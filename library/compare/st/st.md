@@ -1,8 +1,8 @@
 # st · st
 
-**271 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
+**273 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
 
-[40 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [271 passed](#tests-passed)
+[40 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [273 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -55,7 +55,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (9)
+## Inconclusive (7)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -66,8 +66,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 
 <a id="tests-blocked"></a>
 
@@ -81,7 +79,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (271)
+## Passed (273)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -227,6 +225,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-1.md#c-aa7401041aa3) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-1.md#c-abb7df19730f) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-1.md#c-c99f99c90cfd) | Passed · The printed screen could not show text attributes. | [st](../../../results/st/st.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-1.md#c-2e45fb99e705) | Passed | [st](../../../results/st/st.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-1.md#c-89a8b1fcf2df) | Passed | st `2026-11-16T211226Z-b873` |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-1.md#c-444a6dce695c) | Passed | st `2026-11-16T211226Z-b873` |

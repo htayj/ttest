@@ -1,8 +1,8 @@
 # st · xterm (VT420)
 
-**339 of 766 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-terminal.card.md)
+**341 of 766 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-terminal.card.md)
 
-[209 failed](#tests-failed) · [113 unsupported](#tests-unsupported) · [57 inconclusive](#tests-inconclusive) · [48 blocked](#tests-blocked) · [339 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[209 failed](#tests-failed) · [113 unsupported](#tests-unsupported) · [55 inconclusive](#tests-inconclusive) · [48 blocked](#tests-blocked) · [341 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -344,7 +344,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (57)
+## Inconclusive (55)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -369,8 +369,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-2.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-2.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-445fb669db53"></a>[Saving terminal settings and putting them back later](../../xterm/modes/xtsave-xtrestore-private-modes/README.md) | [`restores-set`](_tests-2.md#c-445fb669db53) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [xterm extensions](../../../results/st/xterm.card.md#xterm-modes-xtsave-xtrestore-private-modes) |
 | <a id="t-a925e7300e90"></a>[Saving terminal settings and putting them back later](../../xterm/modes/xtsave-xtrestore-private-modes/README.md) | [`restores-reset`](_tests-2.md#c-a925e7300e90) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [xterm extensions](../../../results/st/xterm.card.md#xterm-modes-xtsave-xtrestore-private-modes) |
 | <a id="t-62a5e993e2e6"></a>[Saving terminal settings and putting them back later](../../xterm/modes/xtsave-xtrestore-private-modes/README.md) | [`demo`](_tests-2.md#c-62a5e993e2e6) | Inconclusive · The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer. | [xterm extensions](../../../results/st/xterm.card.md#xterm-modes-xtsave-xtrestore-private-modes) |
@@ -463,7 +461,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (339)
+## Passed (341)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -632,6 +630,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-2.md#c-aa7401041aa3) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-2.md#c-abb7df19730f) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-2.md#c-c99f99c90cfd) | Passed · The printed screen could not show text attributes. | [st](../../../results/st/st.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-2.md#c-2e45fb99e705) | Passed | [st](../../../results/st/st.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-2.md#c-89a8b1fcf2df) | Passed | st `2026-11-16T211226Z-b873` |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-2.md#c-444a6dce695c) | Passed | st `2026-11-16T211226Z-b873` |
@@ -741,10 +741,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4dcce9791ce3"></a>[Blanking out a few characters](../../ecma-48/erase/ech-erases-characters-at-cursor/README.md) | [`by-count`](_tests-3.md#c-4dcce9791ce3) | Passed | [VT220](../../../results/st/dec-vt220.card.md#ecma-48-erase-ech-erases-characters-at-cursor) |
 | <a id="t-42f5c8579a47"></a>[Blanking out a few characters](../../ecma-48/erase/ech-erases-characters-at-cursor/README.md) | [`no-parameter`](_tests-3.md#c-42f5c8579a47) | Passed | [VT220](../../../results/st/dec-vt220.card.md#ecma-48-erase-ech-erases-characters-at-cursor) |
 | <a id="t-48fdb60a7058"></a>[Blanking out a few characters](../../ecma-48/erase/ech-erases-characters-at-cursor/README.md) | [`demo`](_tests-3.md#c-48fdb60a7058) | Passed | [VT220](../../../results/st/dec-vt220.card.md#ecma-48-erase-ech-erases-characters-at-cursor) |
-| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-3.md#c-1b369e36860f) | Passed | [VT420](../../../results/st/dec-vt420.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-3.md#c-b9330606c8cb) | Passed | [VT420](../../../results/st/dec-vt420.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-3.md#c-6aed803d0a48) | Passed | [VT420](../../../results/st/dec-vt420.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-3.md#c-b212e866da3e) | Passed | [VT420](../../../results/st/dec-vt420.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-3.md#c-1b369e36860f) | Passed | [VT100](../../../results/st/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-3.md#c-b9330606c8cb) | Passed | [VT100](../../../results/st/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-3.md#c-6aed803d0a48) | Passed | [VT100](../../../results/st/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-3.md#c-b212e866da3e) | Passed | [VT100](../../../results/st/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
 | <a id="t-1f00584f0828"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`no-parameter`](_tests-3.md#c-1f00584f0828) | Passed | [st](../../../results/st/st.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-7e5e455a617d"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`zero-parameter`](_tests-3.md#c-7e5e455a617d) | Passed | [st](../../../results/st/st.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-391772ccdddb"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`demo`](_tests-3.md#c-391772ccdddb) | Passed | [st](../../../results/st/st.card.md#ecma-48-reports-da-request-answered) |

@@ -1,8 +1,8 @@
 # WezTerm (kitty keys) · VT100
 
-**250 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md)
+**254 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md)
 
-[52 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [13 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [250 passed](#tests-passed)
+[52 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [13 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [254 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -96,17 +96,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (12)
+## Blocked (8)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-c818b335704d"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`line-out-of-range`](_tests-2.md#c-c818b335704d) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
 | <a id="t-93c829cd31cb"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`column-out-of-range`](_tests-2.md#c-93c829cd31cb) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
 | <a id="t-5cca7a2dc75c"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`demo`](_tests-2.md#c-5cca7a2dc75c) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
@@ -115,7 +111,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (250)
+## Passed (254)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -190,6 +186,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-1.md#c-98e94d5df7b2) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-1.md#c-5bb62440346f) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-1.md#c-6ab367a071ec) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
+| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-a95d4935eea1"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`vt`](_tests-1.md#c-a95d4935eea1) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-2a8434ebf8fd"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`ff`](_tests-1.md#c-2a8434ebf8fd) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-d8d9740d80da"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`demo`](_tests-1.md#c-d8d9740d80da) | Passed | [VT100](../../../results/wezterm-kitty-keyboard/dec-vt100.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |

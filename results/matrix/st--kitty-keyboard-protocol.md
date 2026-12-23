@@ -100,24 +100,25 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 | demo <sub>verified</sub> | fail ×2 | expected the terminal to send `ESC [ 1 3 ~`; it sent `ESC O R` | <img src="../media/ca/cafdb50d5a1e7fc830f1ff7785cc7deb372ee825cadf475560a575c34ac6eaa3.png" alt="Captured terminal output" width="240"> | [2026-11-16T214917Z-7b3d](../st/pairs/2026-11-16T214917Z-7b3d.tar.zst) |
 | [Keeping main and alternate screen settings separate](../../library/kitty-keyboard-protocol/keyboard/independent-screen-stacks/README.md) · scored <sub>verified</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-11-16T215027Z-0a9b](../st/pairs/2026-11-16T215027Z-0a9b.tar.zst) |
 | demo <sub>verified</sub> | unsupported ×2 | no reply before the sentinel | <img src="../media/84/8432068478958504b1169eb36a484e2b0e2e1e1e9e73a8587aecb2124fe95f7f.png" alt="Captured terminal output" width="240"> | [2026-11-16T215010Z-107e](../st/pairs/2026-11-16T215010Z-107e.tar.zst) |
-| [The number pad can report its own keys](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) · kp-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 4 h` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-1 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 34 7E] (gui)` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `0x0A`; it sent `ESC [ B` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-3 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 2 u`; it sent `ESC [ 6 ~` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-4 <sub>draft</sub> | fail ×2 | expected the terminal to send `0x08`; it sent `ESC [ D` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-5 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 45] (gui)` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-6 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 8 u`; it sent `ESC [ C` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-7 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 3 u`; it sent `ESC [ H` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-8 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 9 u`; it sent `ESC [ A` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-9 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 1 u`; it sent `ESC [ 5 ~` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-decimal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 3 ~`; it sent `ESC [ P` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-divide <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 0 u`; it sent `/` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-multiply <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 1 u`; it sent `*` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-subtract <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 2 u`; it sent `-` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-add <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 3 u`; it sent `+` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 4 u`; it sent `0x0D` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 5 u`; it sent `=` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
-| kp-separator <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 6 u`; it sent `,` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
+| [The number pad can report its own keys](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) · demo <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `ESC [ 4 ~` | <img src="../media/25/255c6af31b0f6d03c21bf491a8dd78abfa7080e6d6e3ce6749d2169762e54026.png" alt="Captured terminal output" width="240"> | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 4 h` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-1 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `ESC [ 4 ~` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 0 u`; it sent `ESC [ B` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-3 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 2 u`; it sent `ESC [ 6 ~` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-4 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 7 u`; it sent `ESC [ D` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-5 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 5 7 4 0 4 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `5` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-6 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 8 u`; it sent `ESC [ C` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-7 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ~` or `ESC [ 7 ~`; it sent `ESC [ H` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-8 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 9 u`; it sent `ESC [ A` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-9 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 2 1 u`; it sent `ESC [ 5 ~` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-add <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 3 u`; it sent `+` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-decimal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 3 ~`; it sent `ESC [ P` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-divide <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 0 u`; it sent `/` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 4 u`; it sent `0x0D` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-equal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 5 u`; it sent `=` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-multiply <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 1 u`; it sent `*` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-separator <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 6 u`; it sent `,` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| kp-subtract <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 7 4 1 2 u`; it sent `-` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
 | [Traditional Enter, Escape and Tab bytes](../../library/kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md) · enter <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC 0x0D`; it sent `0x0D` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
 | escape <sub>draft</sub> | pass ×2 | input bytes `ESC ESC [hex: 1B 1B] (gui)` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
 | backspace <sub>draft</sub> | fail ×2 | expected the terminal to send `0x7F`; it sent `0x08` |  | [2026-12-20T135626Z-f740](../st/pairs/2026-12-20T135626Z-f740.tar.zst) |
@@ -169,20 +170,21 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 | y <sub>draft</sub> | pass ×2 | input bytes `0x19 [hex: 19] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | z <sub>draft</sub> | pass ×2 | input bytes `0x1A [hex: 1A] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | space <sub>draft</sub> | pass ×2 | input bytes `0x00 [hex: 00] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| [Arrow keys in application mode](../../library/kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md) · up <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 41] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
+| [Arrow keys in application mode](../../library/kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md) · end <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ; 2 F` or `ESC [ 8 ; 2 ~`; it sent `ESC [ K` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| home <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 7E] (gui)` |  | [2026-12-23T015619Z-82ff](../st/pairs/2026-12-23T015619Z-82ff.tar.zst) |
+| up <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 41] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | down <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 42] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | left <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 36 44] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | right <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 36 43] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| home <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 7E] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| end <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 4A] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | [Keeping Enter usable with disambiguation](../../library/kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md) · demo <sub>verified</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` | <img src="../media/da/daf49ce1b366c49b6a161719841faaadae6774f21f4c986cd581352084607fb9.png" alt="Captured terminal output" width="240"> | [2026-11-16T214946Z-afe5](../st/pairs/2026-11-16T214946Z-afe5.tar.zst) |
 | scored <sub>verified</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-11-16T214829Z-4818](../st/pairs/2026-11-16T214829Z-4818.tar.zst) |
-| [Arrow keys in normal mode](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) · up <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 41] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| down <sub>draft</sub> | fail ×2 | expected the terminal to send `0x0A`; it sent `ESC [ B` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| left <sub>draft</sub> | fail ×2 | expected the terminal to send `0x08`; it sent `ESC [ D` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| right <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 36 43] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| home <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 48] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
-| end <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 34 7E] (gui)` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
+| [Arrow keys in normal mode](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) · demo <sub>draft</sub> | pass ×2 | input bytes `ESC [ A [hex: 1B 5B 41] (gui)` | <img src="../media/8a/8a2c6a97cae89877a309f2f0bb3704713ef1b5cad72d4544b0b09af0c80bcab3.png" alt="Captured terminal output" width="240"> | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| down <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 42] (gui)` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| end <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ; 2 F` or `ESC [ 8 ; 2 ~`; it sent `ESC [ K` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| home <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ~` or `ESC [ 7 ~`; it sent `ESC [ H` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| left <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 36 44] (gui)` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| right <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 36 43] (gui)` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
+| up <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 31 3B 32 41] (gui)` |  | [2026-12-23T015908Z-f45e](../st/pairs/2026-12-23T015908Z-f45e.tar.zst) |
 | [Traditional editing-key reports](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) · insert <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 4 h` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | delete <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 3 ~`; it sent `ESC [ P` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
 | page-up <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 5 ; 3 ~`; it sent `ESC [ 5 ~` |  | [2026-12-20T135947Z-e6f5](../st/pairs/2026-12-20T135947Z-e6f5.tar.zst) |
@@ -200,24 +202,25 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 | f10 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 1 ; 6 ~`; it sent nothing |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
 | f11 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 3 ; 6 ~`; it sent nothing |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
 | f12 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 4 ; 6 ~`; it sent nothing |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| [Typing with the keypad in legacy mode](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) · kp-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 4 h` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-1 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 34 7E] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-2 <sub>draft</sub> | fail ×2 | expected the terminal to send `0x0A`; it sent `ESC [ B` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-3 <sub>draft</sub> | pass ×2 | input bytes `3 [hex: 33] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-4 <sub>draft</sub> | fail ×2 | expected the terminal to send `0x08`; it sent `ESC [ D` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-5 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 45] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-6 <sub>draft</sub> | pass ×2 | input bytes `6 [hex: 36] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-7 <sub>draft</sub> | pass ×2 | input bytes `7 [hex: 37] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-8 <sub>draft</sub> | pass ×2 | input bytes `8 [hex: 38] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-9 <sub>draft</sub> | pass ×2 | input bytes `9 [hex: 39] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-decimal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 3 ~`; it sent `ESC [ P` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-divide <sub>draft</sub> | pass ×2 | input bytes `/ [hex: 2F] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-multiply <sub>draft</sub> | pass ×2 | input bytes `* [hex: 2A] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-subtract <sub>draft</sub> | pass ×2 | input bytes `- [hex: 2D] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-add <sub>draft</sub> | pass ×2 | input bytes `+ [hex: 2B] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-enter <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-equal <sub>draft</sub> | pass ×2 | input bytes `= [hex: 3D] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
-| kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-20T140743Z-d958](../st/pairs/2026-12-20T140743Z-d958.tar.zst) |
+| [Typing with the keypad in legacy mode](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) · demo <sub>draft</sub> | pass ×2 | input bytes `4 [hex: 34] (gui)` | <img src="../media/56/56f25ec9a98fa70f6740706cd5818cc80917f474e1b0e7faa52a383a569edb23.png" alt="Captured terminal output" width="240"> | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-0 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 2 ~`; it sent `ESC [ 4 h` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-1 <sub>draft</sub> | pass ×2 | input bytes `1 [hex: 31] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-2 <sub>draft</sub> | pass ×2 | input bytes `2 [hex: 32] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-3 <sub>draft</sub> | pass ×2 | input bytes `3 [hex: 33] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-4 <sub>draft</sub> | pass ×2 | input bytes `4 [hex: 34] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-5 <sub>draft</sub> | unobservable ×2 | input bytes `(input unavailable: No pinned terminfo bytes for this key chord) [hex: 1B 5B 45] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-6 <sub>draft</sub> | pass ×2 | input bytes `6 [hex: 36] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-7 <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 ~` or `ESC [ 7 ~`; it sent `ESC [ H` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-8 <sub>draft</sub> | pass ×2 | input bytes `8 [hex: 38] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-9 <sub>draft</sub> | pass ×2 | input bytes `9 [hex: 39] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-add <sub>draft</sub> | pass ×2 | input bytes `+ [hex: 2B] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-decimal <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 3 ~`; it sent `ESC [ P` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-divide <sub>draft</sub> | pass ×2 | input bytes `/ [hex: 2F] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-enter <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-equal <sub>draft</sub> | pass ×2 | input bytes `= [hex: 3D] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-multiply <sub>draft</sub> | pass ×2 | input bytes `* [hex: 2A] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
+| kp-subtract <sub>draft</sub> | pass ×2 | input bytes `- [hex: 2D] (gui)` |  | [2026-12-23T020009Z-dca8](../st/pairs/2026-12-23T020009Z-dca8.tar.zst) |
 | [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `0x01` |  | [2026-12-20T141211Z-6919](../st/pairs/2026-12-20T141211Z-6919.tar.zst) |
 | b <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent `0x02` |  | [2026-12-20T141211Z-6919](../st/pairs/2026-12-20T141211Z-6919.tar.zst) |
 | c <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent nothing |  | [2026-12-20T141211Z-6919](../st/pairs/2026-12-20T141211Z-6919.tar.zst) |

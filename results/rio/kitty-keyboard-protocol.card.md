@@ -36,8 +36,8 @@ This card covers 37 of the 39 behaviours in [kitty comprehensive keyboard protoc
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
 | ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
 | ❌ fail | [Traditional editing-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F1. The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F2. The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F3.* |
-| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The two runs did not measure every required step for this rule.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports.<br>*The two runs did not measure every required step for this rule.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row.<br>*The test could not determine the expected bytes for keypad 5 from the terminfo capability kbeg.* |
 | ❌ fail | [Traditional shortcuts on printable keys](#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
 | ❌ fail | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
@@ -474,49 +474,64 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **What you should see:** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
 
-*No screenshot was captured for this behaviour in this run.*
+![The number pad can report its own keys on Rio in an isolated X11 window (test demo)](../media/5f/5f795a6c22b244101b3aca7f32043fce2207acbe30191b63216aa6f1d78a58cf.png)
 
 **What went wrong**
 
+- Test *kp-0*: expected the terminal to send `0`; it sent `ESC [ 5 7 3 9 9 u`
+- Test *kp-1*: expected the terminal to send `1`; it sent `ESC [ 5 7 4 0 0 u`
+- Test *kp-2*: expected the terminal to send `2`; it sent `ESC [ 5 7 4 0 1 u`
+- Test *kp-3*: expected the terminal to send `3`; it sent `ESC [ 5 7 4 0 2 u`
+- Test *kp-4*: expected the terminal to send `4`; it sent `ESC [ 5 7 4 0 3 u`
+- Test *kp-5*: expected the terminal to send `ESC [ E` or `ESC [ 5 7 4 2 7 ~`; it sent nothing
+- Test *kp-6*: expected the terminal to send `6`; it sent `ESC [ 5 7 4 0 5 u`
+- Test *kp-7*: expected the terminal to send `7`; it sent `ESC [ 5 7 4 0 6 u`
+- Test *kp-8*: expected the terminal to send `8`; it sent `ESC [ 5 7 4 0 7 u`
+- Test *kp-9*: expected the terminal to send `9`; it sent `ESC [ 5 7 4 0 8 u`
+- Test *kp-add*: expected the terminal to send `+`; it sent `ESC [ 5 7 4 1 3 u`
+- Test *kp-decimal*: expected the terminal to send `.`; it sent `ESC [ 5 7 4 0 9 u`
+- Test *kp-divide*: expected the terminal to send `/`; it sent `ESC [ 5 7 4 1 0 u`
+- Test *kp-enter*: expected the terminal to send `ESC [ 5 7 4 1 4 ; 1 2 9 u`; it sent `ESC [ 5 7 4 1 4 u`
+- Test *kp-equal*: expected the terminal to send `=`; it sent `ESC [ 5 7 4 1 5 u`
+- Test *kp-multiply*: expected the terminal to send `*`; it sent `ESC [ 5 7 4 1 1 u`
 - Test *kp-separator*: expected the terminal to send `,`; it sent `ESC [ 4 4 u`
+- Test *kp-subtract*: expected the terminal to send `-`; it sent `ESC [ 5 7 4 1 2 u`
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
-Rows expected: 18. Stimuli admitted: 3. Stimuli proven delivered: 3. Rows matched: 0.
+Rows expected: 18. Stimuli admitted: 63. Stimuli proven delivered: 63. Rows matched: 0.
 
-**Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
-
-| Case | Result | Capture | Target | Run |
-|---|---|---|---|---|
-| `kp-0` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031331Z-fcd0` |
-| `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-2` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-3` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-6` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-7` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-8` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-9` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-decimal` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-divide` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-multiply` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-subtract` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-add` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-enter` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031633Z-e763` |
-| `kp-equal` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T031948Z-2328` |
-| `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-11-27T031948Z-2328` |
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T083111Z-c15d`, primary cold run of a paired acquisition, recorded 2026-12-20T08:31:11Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 6e74c39ab218fa0b4142b4de730106e92a5ea324d4c5e7d1440b48f501e79acc.
+- Run `2026-12-23T014814Z-cca1`, primary cold run of a paired acquisition, recorded 2026-12-23T01:48:14Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1b34fb7df10333c062af00a6940368f4e3412b2e`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 54b7744751587bec65562a9777bc4f1e54d84838b7197f75799c21f304e5d0cd.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: expected `(:INPUT (:BYTES 48))`; input bytes `ESC [ 5 7 3 9 9 u (fail) [hex: 1B 5B 35 37 33 39 39 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: expected `(:INPUT (:BYTES 49))`; input bytes `ESC [ 5 7 4 0 0 u (fail) [hex: 1B 5B 35 37 34 30 30 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: expected `(:INPUT (:BYTES 50))`; input bytes `ESC [ 5 7 4 0 1 u (fail) [hex: 1B 5B 35 37 34 30 31 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: expected `(:INPUT (:BYTES 51))`; input bytes `ESC [ 5 7 4 0 2 u (fail) [hex: 1B 5B 35 37 34 30 32 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: expected `(:INPUT (:BYTES 52))`; input bytes `ESC [ 5 7 4 0 3 u (fail) [hex: 1B 5B 35 37 34 30 33 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 69) (:BYTES 27 91 53 55 52 50 55 126)))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: expected `(:INPUT (:BYTES 54))`; input bytes `ESC [ 5 7 4 0 5 u (fail) [hex: 1B 5B 35 37 34 30 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: expected `(:INPUT (:BYTES 55))`; input bytes `ESC [ 5 7 4 0 6 u (fail) [hex: 1B 5B 35 37 34 30 36 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: expected `(:INPUT (:BYTES 56))`; input bytes `ESC [ 5 7 4 0 7 u (fail) [hex: 1B 5B 35 37 34 30 37 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9`: expected `(:INPUT (:BYTES 57))`; input bytes `ESC [ 5 7 4 0 8 u (fail) [hex: 1B 5B 35 37 34 30 38 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add`: expected `(:INPUT (:BYTES 43))`; input bytes `ESC [ 5 7 4 1 3 u (fail) [hex: 1B 5B 35 37 34 31 33 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal`: expected `(:INPUT (:BYTES 46))`; input bytes `ESC [ 5 7 4 0 9 u (fail) [hex: 1B 5B 35 37 34 30 39 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide`: expected `(:INPUT (:BYTES 47))`; input bytes `ESC [ 5 7 4 1 0 u (fail) [hex: 1B 5B 35 37 34 31 30 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 52 59 49 50 57 117))`; input bytes `ESC [ 5 7 4 1 4 u (fail) [hex: 1B 5B 35 37 34 31 34 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal`: expected `(:INPUT (:BYTES 61))`; input bytes `ESC [ 5 7 4 1 5 u (fail) [hex: 1B 5B 35 37 34 31 35 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply`: expected `(:INPUT (:BYTES 42))`; input bytes `ESC [ 5 7 4 1 1 u (fail) [hex: 1B 5B 35 37 34 31 31 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator`: expected `(:INPUT (:BYTES 44))`; input bytes `ESC [ 4 4 u (fail) [hex: 1B 5B 34 34 75] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract`: expected `(:INPUT (:BYTES 45))`; input bytes `ESC [ 5 7 4 1 2 u (fail) [hex: 1B 5B 35 37 34 31 32 75] (gui)`
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -699,39 +714,27 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 ![Arrow keys in normal mode on Rio in an isolated X11 window (test demo)](../media/ba/ba68620749f89ed1e4a42b9286d46676734c711eb818f43c3a8f020d93e4f93f.png)
 
-- Test *down*: Neither cold run matched the expected response.
-- Test *left*: Neither cold run matched the expected response.
-- Test *home*: The terminal used Shift+home (ScrollToTop) instead of sending the expected bytes to the program.
-- Test *end*: This terminal's own key description (terminfo) has no entry for this chord, so there were no expected bytes to compare.
-
 **What went wrong**
 
+- Test *end*: expected the terminal to send `ESC [ 1 ; 2 F` or `ESC [ 8 ; 2 ~`; it sent nothing
 - Test *home*: expected the terminal to send `ESC [ 1 ; 2 H` or `ESC [ 7 ; 2 ~`; it sent nothing
-
-**Why this could not be scored**
-
-- Test *down*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
-- Test *left*: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
-- Test *end*: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
-Rows expected: 6. Stimuli admitted: 21. Stimuli proven delivered: 21. Rows matched: 2.
+Rows expected: 6. Stimuli admitted: 36. Stimuli proven delivered: 36. Rows matched: 4.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#demo` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home` ❌, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#right` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-27T033349Z-638e`, primary cold run of a paired acquisition, recorded 2026-11-27T03:33:49Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5a7d0ac68f9602c6773338da330da4061d6d59e7371ef37bf8efb03030f58eb8.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left`: The first key matched its input sequence. The original check used a cursor movement command and stopped before the remaining keys.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference.
+- Run `2026-12-23T015046Z-557c`, primary cold run of a paired acquisition, recorded 2026-12-23T01:50:46Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1b34fb7df10333c062af00a6940368f4e3412b2e`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 54b7744751587bec65562a9777bc4f1e54d84838b7197f75799c21f304e5d0cd.
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 49 59 50 70) (:BYTES 27 91 56 59 50 126)))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#home`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 49 59 50 72) (:BYTES 27 91 55 59 50 126)))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -792,43 +795,26 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 *No screenshot was captured for this behaviour in this run.*
 
-**Why this could not be scored**
-
-- Test *f1*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F1.
-- Test *f2*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F2.
-- Test *f3*: The terminfo function key names end at kf63. There is no name in that range for Ctrl+Alt+F3.
-
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
-Rows expected: 12. Stimuli admitted: 21. Stimuli proven delivered: 21. Rows matched: 0.
+Rows expected: 12. Stimuli admitted: 77. Stimuli proven delivered: 77. Rows matched: 11.
 
 **Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
-| `f4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f6` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f7` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f8` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f9` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f10` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f11` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
-| `f12` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
+| `f3` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-20T083111Z-c15d` |
 | `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-11-27T033818Z-8bc8` |
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` ❔, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` ❔</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` ✅, `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T083111Z-c15d`, primary cold run of a paired acquisition, recorded 2026-12-20T08:31:11Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 6e74c39ab218fa0b4142b4de730106e92a5ea324d4c5e7d1440b48f501e79acc.
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3`: No pinned terminfo bytes for this key chord
+- Run `2026-12-23T015046Z-557c`, primary cold run of a paired acquisition, recorded 2026-12-23T01:50:46Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1b34fb7df10333c062af00a6940368f4e3412b2e`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 54b7744751587bec65562a9777bc4f1e54d84838b7197f75799c21f304e5d0cd.
 
 </details>
 
@@ -840,44 +826,29 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 **What you should see:** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
 
-*No screenshot was captured for this behaviour in this run.*
+![Typing with the keypad in legacy mode on Rio in an isolated X11 window (test demo)](../media/c5/c5ae9913d28d8dc7572f5624e68797755c831a600509fb23055e777181310596.png)
+
+**Why this could not be scored**
+
+- Test *kp-5*: The test could not determine the expected bytes for keypad 5 from the terminfo capability kbeg.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
-Rows expected: 18. Stimuli admitted: 4. Stimuli proven delivered: 4. Rows matched: 1.
+Rows expected: 18. Stimuli admitted: 69. Stimuli proven delivered: 69. Rows matched: 17.
 
-**Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
-
-| Case | Result | Capture | Target | Run |
-|---|---|---|---|---|
-| `kp-0` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-1` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-2` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-3` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-4` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-5` | ❔ unobservable | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-6` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-7` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-8` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-9` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-decimal` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-divide` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-multiply` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-subtract` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-add` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034240Z-a483` |
-| `kp-enter` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034757Z-cd49` |
-| `kp-equal` | ✅ pass | Measured twice | kitty-keyboard-protocol | `2026-11-27T034757Z-cd49` |
-| `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-11-27T034757Z-cd49` |
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#demo` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-3` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` ❔, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-6` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-7` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-8` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-9` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-add` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-decimal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-separator` ✅, `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-subtract` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T083111Z-c15d`, primary cold run of a paired acquisition, recorded 2026-12-20T08:31:11Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 6e74c39ab218fa0b4142b4de730106e92a5ea324d4c5e7d1440b48f501e79acc.
+- Run `2026-12-23T015341Z-0927`, primary cold run of a paired acquisition, recorded 2026-12-23T01:53:41Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1b34fb7df10333c062af00a6940368f4e3412b2e`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 54b7744751587bec65562a9777bc4f1e54d84838b7197f75799c21f304e5d0cd.
+- Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5`: No pinned terminfo bytes for this key chord
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -889,123 +860,79 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 **What you should see:** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
 
-![Traditional shortcuts on printable keys on Rio in an isolated X11 window (test demo)](../media/aa/aa969d9912fadd26cd0568abf2503f6ca464a11cfbe1150ab3d8d3bbe2bef299.png)
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
-- Test *a*: expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `0x01`
-- Test *b*: expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent nothing
-- Test *c*: expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent nothing
-- Test *e*: expected the terminal to send `ESC [ 1 0 1 ; 6 u`; it sent `0x05`
-- Test *f*: expected the terminal to send `ESC [ 1 0 2 ; 6 u`; it sent nothing
-- Test *g*: expected the terminal to send `ESC [ 1 0 3 ; 6 u`; it sent `0x07`
-- Test *h*: expected the terminal to send `ESC [ 1 0 4 ; 6 u`; it sent `0x08`
-- Test *i*: expected the terminal to send `ESC [ 1 0 5 ; 6 u`; it sent `0x09`
-- Test *j*: expected the terminal to send `ESC [ 1 0 6 ; 6 u`; it sent `0x0A`
-- Test *k*: expected the terminal to send `ESC [ 1 0 7 ; 6 u`; it sent `0x0B`
-- Test *l*: expected the terminal to send `ESC [ 1 0 8 ; 6 u`; it sent `0x0C`
-- Test *m*: expected the terminal to send `ESC [ 1 0 9 ; 6 u`; it sent `0x0D`
-- Test *n*: expected the terminal to send `ESC [ 1 1 0 ; 6 u`; it sent nothing
-- Test *o*: expected the terminal to send `ESC [ 1 1 1 ; 6 u`; it sent nothing
-- Test *p*: expected the terminal to send `ESC [ 1 1 2 ; 6 u`; it sent nothing
-- Test *q*: expected the terminal to send `ESC [ 1 1 3 ; 6 u`; it sent `0x11`
-- Test *s*: expected the terminal to send `ESC [ 1 1 5 ; 6 u`; it sent `0x13`
-- Test *t*: expected the terminal to send `ESC [ 1 1 6 ; 6 u`; it sent `0x14`
-- Test *u*: expected the terminal to send `ESC [ 1 1 7 ; 6 u`; it sent `0x15`
-- Test *v*: expected the terminal to send `ESC [ 1 1 8 ; 6 u`; it sent nothing
-- Test *w*: expected the terminal to send `ESC [ 1 1 9 ; 6 u`; it sent `0x17`
-- Test *x*: expected the terminal to send `ESC [ 1 2 0 ; 6 u`; it sent `0x18`
-- Test *y*: expected the terminal to send `ESC [ 1 2 1 ; 6 u`; it sent `0x19`
-- Test *z*: expected the terminal to send `ESC [ 1 2 2 ; 6 u`; it sent `0x1A`
-- Test *digit-0*: expected the terminal to send `0`; it sent nothing
-- Test *digit-1*: expected the terminal to send `ESC [ 4 9 ; 6 u`; it sent `!`
-- Test *digit-2*: expected the terminal to send `ESC [ 5 0 ; 6 u`; it sent `0x00`
-- Test *digit-3*: expected the terminal to send `ESC [ 5 1 ; 6 u`; it sent `#`
-- Test *digit-4*: expected the terminal to send `ESC [ 5 2 ; 6 u`; it sent `$`
-- Test *digit-5*: expected the terminal to send `ESC [ 5 3 ; 6 u`; it sent `%`
-- Test *digit-6*: expected the terminal to send `ESC [ 5 4 ; 6 u`; it sent `0x1E`
-- Test *digit-7*: expected the terminal to send `ESC [ 5 5 ; 6 u`; it sent `&`
-- Test *digit-8*: expected the terminal to send `ESC [ 5 6 ; 6 u`; it sent `*`
-- Test *digit-9*: expected the terminal to send `ESC [ 5 7 ; 6 u`; it sent `(`
-- Test *grave*: expected the terminal to send `````; it sent `0x00`
-- Test *minus*: expected the terminal to send `-`; it sent nothing
-- Test *equal*: expected the terminal to send `=`; it sent nothing
-- Test *bracket-left*: expected the terminal to send `ESC [ 9 1 ; 6 u`; it sent nothing
-- Test *bracket-right*: expected the terminal to send `ESC [ 9 3 ; 6 u`; it sent nothing
-- Test *backslash*: expected the terminal to send `ESC [ 9 2 ; 6 u`; it sent `0x1C`
-- Test *semicolon*: expected the terminal to send `ESC [ 5 9 ; 6 u`; it sent `:`
-- Test *apostrophe*: expected the terminal to send `ESC [ 3 9 ; 6 u`; it sent `"`
-- Test *period*: expected the terminal to send `ESC [ 4 6 ; 6 u`; it sent `>`
-- Test *slash*: expected the terminal to send `ESC [ 4 7 ; 6 u`; it sent `0x7F`
+- Test *d*: expected the terminal to send `ESC [ 1 0 0 ; 6 u`; it sent nothing
+- Test *r*: expected the terminal to send `ESC [ 1 1 4 ; 6 u`; it sent nothing
 
 The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
-Rows expected: 47. Stimuli admitted: 252. Stimuli proven delivered: 252. Rows matched: 0.
+Rows expected: 47. Stimuli admitted: 12. Stimuli proven delivered: 12. Rows matched: 0.
 
 **Other recorded cases** These cases come from separate runs. They do not contribute to the rule’s score or delivery counts.
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
-| `d` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125452Z-6f97` |
-| `r` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125452Z-6f97` |
-| `comma` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125452Z-6f97` |
-
-The picture has not been compared with an approved picture for this terminal.
+| `a` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `b` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `c` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `e` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `f` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `g` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `h` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `i` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `j` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `k` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `l` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `m` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `n` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `o` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `p` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `q` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `s` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `t` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `u` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `v` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `w` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `x` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `y` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `z` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-0` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-1` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-2` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-3` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-4` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-5` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-6` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-7` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-8` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `digit-9` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `grave` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `minus` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `equal` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `bracket-left` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `bracket-right` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `backslash` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `semicolon` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `apostrophe` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `comma` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-23T012417Z-fb62` |
+| `period` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `slash` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
+| `demo` | ✅ pass | Two launches | kitty-keyboard-protocol | `2026-12-21T110118Z-ee8c` |
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#b` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#c` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#e` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#f` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#g` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#h` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#j` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#k` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#l` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#n` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#o` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#p` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#q` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#s` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#t` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#u` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#v` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#w` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-0` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-1` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-2` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-3` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-4` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-5` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-6` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-7` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-8` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-9` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#grave` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#equal` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-left` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-right` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#semicolon` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#period` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#slash` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#demo` ✅</sub>
+<sub>`kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix` · status draft · tests `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#d` ❌, `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#r` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T110118Z-ee8c`, primary cold run of a paired acquisition, recorded 2026-12-21T11:01:18Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 255c8da09b7fd879c6d2999f53eb04b2d3f08cc2aae066b6f1447f9b11dbf0f8.
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a`: expected `(:INPUT (:BYTES 27 91 57 55 59 54 117))`; input bytes `0x01 (fail) [hex: 01] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#b`: expected `(:INPUT (:BYTES 27 91 57 56 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#c`: expected `(:INPUT (:BYTES 27 91 57 57 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#e`: expected `(:INPUT (:BYTES 27 91 49 48 49 59 54 117))`; input bytes `0x05 (fail) [hex: 05] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#f`: expected `(:INPUT (:BYTES 27 91 49 48 50 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#g`: expected `(:INPUT (:BYTES 27 91 49 48 51 59 54 117))`; input bytes `0x07 (fail) [hex: 07] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#h`: expected `(:INPUT (:BYTES 27 91 49 48 52 59 54 117))`; input bytes `0x08 (fail) [hex: 08] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i`: expected `(:INPUT (:BYTES 27 91 49 48 53 59 54 117))`; input bytes `0x09 (fail) [hex: 09] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#j`: expected `(:INPUT (:BYTES 27 91 49 48 54 59 54 117))`; input bytes `0x0A (fail) [hex: 0A] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#k`: expected `(:INPUT (:BYTES 27 91 49 48 55 59 54 117))`; input bytes `0x0B (fail) [hex: 0B] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#l`: expected `(:INPUT (:BYTES 27 91 49 48 56 59 54 117))`; input bytes `0x0C (fail) [hex: 0C] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m`: expected `(:INPUT (:BYTES 27 91 49 48 57 59 54 117))`; input bytes `0x0D (fail) [hex: 0D] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#n`: expected `(:INPUT (:BYTES 27 91 49 49 48 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#o`: expected `(:INPUT (:BYTES 27 91 49 49 49 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#p`: expected `(:INPUT (:BYTES 27 91 49 49 50 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#q`: expected `(:INPUT (:BYTES 27 91 49 49 51 59 54 117))`; input bytes `0x11 (fail) [hex: 11] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#s`: expected `(:INPUT (:BYTES 27 91 49 49 53 59 54 117))`; input bytes `0x13 (fail) [hex: 13] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#t`: expected `(:INPUT (:BYTES 27 91 49 49 54 59 54 117))`; input bytes `0x14 (fail) [hex: 14] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#u`: expected `(:INPUT (:BYTES 27 91 49 49 55 59 54 117))`; input bytes `0x15 (fail) [hex: 15] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#v`: expected `(:INPUT (:BYTES 27 91 49 49 56 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#w`: expected `(:INPUT (:BYTES 27 91 49 49 57 59 54 117))`; input bytes `0x17 (fail) [hex: 17] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x`: expected `(:INPUT (:BYTES 27 91 49 50 48 59 54 117))`; input bytes `0x18 (fail) [hex: 18] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y`: expected `(:INPUT (:BYTES 27 91 49 50 49 59 54 117))`; input bytes `0x19 (fail) [hex: 19] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z`: expected `(:INPUT (:BYTES 27 91 49 50 50 59 54 117))`; input bytes `0x1A (fail) [hex: 1A] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-0`: expected `(:INPUT (:BYTES 48))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-1`: expected `(:INPUT (:BYTES 27 91 52 57 59 54 117))`; input bytes `! (fail) [hex: 21] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-2`: expected `(:INPUT (:BYTES 27 91 53 48 59 54 117))`; input bytes `0x00 (fail) [hex: 00] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-3`: expected `(:INPUT (:BYTES 27 91 53 49 59 54 117))`; input bytes `# (fail) [hex: 23] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-4`: expected `(:INPUT (:BYTES 27 91 53 50 59 54 117))`; input bytes `$ (fail) [hex: 24] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-5`: expected `(:INPUT (:BYTES 27 91 53 51 59 54 117))`; input bytes `% (fail) [hex: 25] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-6`: expected `(:INPUT (:BYTES 27 91 53 52 59 54 117))`; input bytes `0x1E (fail) [hex: 1E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-7`: expected `(:INPUT (:BYTES 27 91 53 53 59 54 117))`; input bytes `& (fail) [hex: 26] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-8`: expected `(:INPUT (:BYTES 27 91 53 54 59 54 117))`; input bytes `* (fail) [hex: 2A] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-9`: expected `(:INPUT (:BYTES 27 91 53 55 59 54 117))`; input bytes `( (fail) [hex: 28] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#grave`: expected `(:INPUT (:BYTES 96))`; input bytes `0x00 (fail) [hex: 00] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus`: expected `(:INPUT (:BYTES 45))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#equal`: expected `(:INPUT (:BYTES 61))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-left`: expected `(:INPUT (:BYTES 27 91 57 49 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-right`: expected `(:INPUT (:BYTES 27 91 57 51 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash`: expected `(:INPUT (:BYTES 27 91 57 50 59 54 117))`; input bytes `0x1C (fail) [hex: 1C] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#semicolon`: expected `(:INPUT (:BYTES 27 91 53 57 59 54 117))`; input bytes `: (fail) [hex: 3A] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe`: expected `(:INPUT (:BYTES 27 91 51 57 59 54 117))`; input bytes `" (fail) [hex: 22] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#period`: expected `(:INPUT (:BYTES 27 91 52 54 59 54 117))`; input bytes `> (fail) [hex: 3E] (gui)`
-- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#slash`: expected `(:INPUT (:BYTES 27 91 52 55 59 54 117))`; input bytes `0x7F (fail) [hex: 7F] (gui)`
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-12-23T013824Z-7ab3`, primary cold run of a paired acquisition, recorded 2026-12-23T01:38:24Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `1b34fb7df10333c062af00a6940368f4e3412b2e`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 4842c4d6f103c5e2b96b17f46ea56b238b92f8c7e26069b3d61808ee949afbe0.
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#d`: expected `(:INPUT (:BYTES 27 91 49 48 48 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#r`: expected `(:INPUT (:BYTES 27 91 49 49 52 59 54 117))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 
 </details>
 
@@ -1528,6 +1455,70 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T015341Z-0927`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T015046Z-557c`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T014814Z-cca1`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T013824Z-7ab3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-21T110838Z-0ddb`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
@@ -1544,23 +1535,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-21T110118Z-ee8c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?62;4;6;22;52c`
-- secondary device attributes (DA2): `>0;528;1c`
-- version (XTVERSION): `Rio 0.5.28`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T083111Z-c15d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-20T083111Z-c15d`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -1688,7 +1663,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-27T033349Z-638e`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-11-27T033349Z-638e`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -1825,47 +1800,79 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` | fail | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` | fail | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down` | fail | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#end` | unobservable | fail |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#left` | fail | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | unobservable | pass |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | fail |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` | unobservable | fail |
+| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#d` | pass | fail |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#r` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-left` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/modifier-as-key#meta-left` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#minus` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#equal` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/functional-key-codes#media-play-pause` | pass | fail |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` | pass | fail |
 | `kitty-keyboard-protocol/keyboard/repeat-event#scored` | unobservable | pass |
 | `kitty-keyboard-protocol/keyboard/repeat-event#demo` | unobservable | pass |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#home` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-down` | fail | missing |
 | `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#page-up` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f10` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f11` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f12` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f4` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f5` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f6` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f7` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f8` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f9` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1` | unobservable | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-2` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-4` | fail | missing |
-| `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-5` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f3` | unobservable | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#a` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#apostrophe` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#b` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#backslash` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-left` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#bracket-right` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#c` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-0` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-1` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-2` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-3` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-4` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-5` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-6` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-7` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-8` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#digit-9` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#e` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#f` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#g` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#grave` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#h` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#j` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#k` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#l` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#n` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#o` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#p` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#period` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#q` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#s` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#semicolon` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#slash` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#t` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#u` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#v` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#w` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#x` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#y` | fail | missing |
+| `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#z` | fail | missing |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

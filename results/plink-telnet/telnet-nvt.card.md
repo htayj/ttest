@@ -2,7 +2,7 @@
 
 PuTTY's command-line connection tool, plink, connecting to the suite's TELNET server over loopback. Only its handshake is recorded: the options it agrees to, the window size and terminal type it reports. plink has no screen of its own, so nothing here is a terminal display result.
 
-The newest results recorded outcomes for 3 behaviours: 1 pass, 2 unobservable. Of the unobservable ones: 2 not checked yet.
+The newest results recorded outcomes for 3 behaviours: 2 pass, 1 unobservable. Of the unobservable ones: 1 not checked yet.
 
 <sub>Verification of the rules themselves: 3 draft.</sub>
 
@@ -18,7 +18,7 @@ This card covers 3 of the 7 behaviours in [TELNET Network Virtual Terminal (RFC 
 |---|---|---|
 | ✅ pass | [The client declines an option it cannot use](#telnet-nvt-negotiation-refuses-unsupported-option) | The host asks the client to enable a feature that the client does not support. |
 | ❔ not checked yet | [Return sends a line break](#telnet-nvt-input-return-sends-nvt-newline) | When Return is set to end a line, the client sends the network's two-byte newline.<br>*The test could not confirm delivery of the input this check needs.* |
-| ❔ not checked yet | [A reserved byte travels as data](#telnet-nvt-input-doubles-iac-in-binary-data) | The client normally uses byte 255 to start a command.<br>*The test could not confirm delivery of the input this check needs.* |
+| ✅ pass | [A reserved byte travels as data](#telnet-nvt-input-doubles-iac-in-binary-data) | The client normally uses byte 255 to start a command. |
 
 <a id="telnet-nvt-negotiation-refuses-unsupported-option"></a>
 
@@ -72,7 +72,14 @@ When Return is set to end a line, the client sends the network's two-byte newlin
 
 **What you should see:** In the connection record, the text entered before and after Return is separated by a carriage return and line feed, with no extra byte between them.
 
-*No screenshot was captured for this behaviour in this run.*
+<details><summary>The connection record (test demo)</summary>
+
+```
+Connection record (TELNET)
+PTY before input  iflag=24 cflag=983231 lflag=35376
+```
+
+</details>
 
 **Why this could not be scored**
 
@@ -84,8 +91,8 @@ When Return is set to end a line, the client sends the network's two-byte newlin
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100910Z-b1ff`, primary cold run of a paired acquisition, recorded 2026-12-19T10:09:10Z.
-- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Run `2026-12-23T032441Z-7691`, primary cold run of a paired acquisition, recorded 2026-12-23T03:24:41Z.
+- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `036db1a414941392b11309d927b6ac56fb3d5215`
 - Capture: PLINK; no window, so no picture was taken; grid 24 × 80; environment ecd589843c1f9629b73498ad758d93079202fb3a56865e4d6b18a0f71a3e7589.
 - Note from test `telnet-nvt/input/return-sends-nvt-newline#demo`: the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists
 
@@ -93,28 +100,40 @@ When Return is set to end a line, the client sends the network's two-byte newlin
 
 <a id="telnet-nvt-input-doubles-iac-in-binary-data"></a>
 
-## ❔ A reserved byte travels as data
+## ✅ A reserved byte travels as data
 
 The client normally uses byte 255 to start a command. When the same byte is part of binary input, the client sends it twice so the host can recover one data byte.
 
 **What you should see:** The wire record shows two adjacent copies of byte 255 between the surrounding input markers. After decoding, the host gets exactly one.
 
-*No screenshot was captured for this behaviour in this run.*
+<details><summary>The connection record (test demo)</summary>
 
-**Why this could not be scored**
+```
+Connection record (TELNET)
+Plink 0.85 decodes Linux PARMRK pairs before TELNET encoding.
+PTY before input  iflag=24 cflag=983231 lflag=35376
+PTY after input  iflag=24 cflag=983231 lflag=35376
+host sent:
+  FF FD 00                                          |...|
+client sent:
+  FF FB 00                                          |...|
+typed at the client:
+  50 47 51 56 FF 48 4E 4D 5A 0D                     |PGQV.HNMZ.|
+client sent:
+  50 47 51 56 FF FF 48 4E 4D 5A 0D                  |PGQV..HNMZ.|
+```
 
-- Test *demo*: the test could not confirm delivery of the input this check needs
+</details>
 
 [Compare with the original](../../library/telnet-nvt/input/doubles-iac-in-binary-data/README.md)
 
-<sub>`telnet-nvt/input/doubles-iac-in-binary-data` · status draft · tests `telnet-nvt/input/doubles-iac-in-binary-data#demo` ❔</sub>
+<sub>`telnet-nvt/input/doubles-iac-in-binary-data` · status draft · tests `telnet-nvt/input/doubles-iac-in-binary-data#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T100910Z-b1ff`, primary cold run of a paired acquisition, recorded 2026-12-19T10:09:10Z.
-- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
+- Run `2026-12-23T032441Z-7691`, primary cold run of a paired acquisition, recorded 2026-12-23T03:24:41Z.
+- Terminal `plink-telnet 0.85` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `036db1a414941392b11309d927b6ac56fb3d5215`
 - Capture: PLINK; no window, so no picture was taken; grid 24 × 80; environment ecd589843c1f9629b73498ad758d93079202fb3a56865e4d6b18a0f71a3e7589.
-- Note from test `telnet-nvt/input/doubles-iac-in-binary-data#demo`: the client's terminal does not pass 8-bit input unchanged
 
 </details>
 
@@ -136,8 +155,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| telnet-nvt | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
-| telnet-nvt (own) | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
+| telnet-nvt | — (2/2, n<10) | 66.7% (2/3) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 |
+| telnet-nvt (own) | — (2/2, n<10) | 66.7% (2/3) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 |
 
 ### Verified-only set
 
@@ -154,7 +173,12 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T100910Z-b1ff`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-23T032441Z-7691`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): —
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: unknown
+- Run `2026-12-19T100910Z-b1ff`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): —
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

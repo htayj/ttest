@@ -2,7 +2,7 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 72 behaviours: 45 pass, 17 fail, 1 unsupported, 9 unobservable. Of the unobservable ones: 4 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 46 pass, 17 fail, 1 unsupported, 8 unobservable. Of the unobservable ones: 3 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -53,7 +53,7 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
 | ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
-| ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
+| ✅ pass | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
@@ -108,9 +108,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Run `2026-12-23T005724Z-931f`, primary cold run of a paired acquisition, recorded 2026-12-23T00:57:24Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment aa9685b76d7d13f04ece114ffaa4dfde9c326eda7565bf036ed5a17604503458.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -529,9 +529,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Run `2026-12-23T005724Z-931f`, primary cold run of a paired acquisition, recorded 2026-12-23T00:57:24Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment aa9685b76d7d13f04ece114ffaa4dfde9c326eda7565bf036ed5a17604503458.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1223,52 +1223,55 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What went wrong**
 
-- Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
 - Test *set-gives-132*: expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80
-
-One behaviour on this card relies on this one and was not scored: [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes).
+- Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
-<sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#demo` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌</sub>
+<sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
-- Note from test `dec-vt100/modes/deccolm-selects-column-count#demo`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
-- Note from test `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Run `2026-12-23T005724Z-931f`, primary cold run of a paired acquisition, recorded 2026-12-23T00:57:24Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment aa9685b76d7d13f04ece114ffaa4dfde9c326eda7565bf036ed5a17604503458.
 - Note from test `dec-vt100/modes/deccolm-selects-column-count#set-gives-132`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Note from test `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Note from test `dec-vt100/modes/deccolm-selects-column-count#demo`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
-## ⏸️ Switching the line width clears the screen
+## ✅ Switching the line width clears the screen
 
 Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-*No screenshot was captured for this behaviour in this run.*
+![Switching the line width clears the screen on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/20/209f305371f99d9d61df7ec22fe82bdb108e2ee8addb45c93c34ecb4fe6ff14f.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out unobservable on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ⏸️</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Run `2026-12-23T005724Z-931f`, primary cold run of a paired acquisition, recorded 2026-12-23T00:57:24Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment aa9685b76d7d13f04ece114ffaa4dfde9c326eda7565bf036ed5a17604503458.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#demo`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2322,8 +2325,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 71.4% (45/63) | 87.5% (63/72) | 72 | 45 | 17 | 0 | 1 | 9 | 0 | 0 |
-| dec-vt100 (own) | 81.5% (44/54) | 88.5% (54/61) | 61 | 44 | 10 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 | 71.9% (46/64) | 88.9% (64/72) | 72 | 46 | 17 | 0 | 1 | 8 | 0 | 0 |
+| dec-vt100 (own) | 81.8% (45/55) | 90.2% (55/61) | 61 | 45 | 10 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2343,7 +2346,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T210105Z-bfff`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-23T005724Z-931f`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2473,7 +2476,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 12 behaviours
+- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 11 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

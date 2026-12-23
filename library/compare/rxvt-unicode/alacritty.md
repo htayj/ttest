@@ -1,8 +1,8 @@
 # Alacritty · urxvt
 
-**258 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/rxvt-unicode.card.md)
+**262 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/rxvt-unicode.card.md)
 
-[91 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [18 blocked](#tests-blocked) · [258 passed](#tests-passed)
+[91 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [262 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -128,17 +128,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (18)
+## Blocked (14)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-1a75f0283c6a"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`one-line`](_tests-1.md#c-1a75f0283c6a) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 | <a id="t-5aa046899adc"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`bottom-above-top`](_tests-1.md#c-5aa046899adc) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 | <a id="t-e09e38140aa2"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`demo`](_tests-1.md#c-e09e38140aa2) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
@@ -153,7 +149,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (258)
+## Passed (262)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -247,6 +243,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-1.md#c-98e94d5df7b2) | Passed | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-1.md#c-5bb62440346f) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-1.md#c-6ab367a071ec) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
+| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Passed | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Passed | [urxvt](../../../results/alacritty/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Passed | [urxvt](../../../results/alacritty/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters) |
@@ -416,4 +416,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5b333834bc08"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`until-redesignated`](_tests-2.md#c-5b333834bc08) | Passed | [VT102](../../../results/alacritty/dec-vt102.card.md#ecma-35-designation-designation-survives-locking-shifts) |
 | <a id="t-4bccaf532471"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`demo`](_tests-2.md#c-4bccaf532471) | Passed | [ECMA-35](../../../results/alacritty/ecma-35.card.md#ecma-35-designation-designation-survives-locking-shifts) |
 
-360 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+364 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

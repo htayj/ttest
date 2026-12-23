@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results counted 113 behaviours: 78 pass, 22 fail, 1 unsupported, 12 unobservable. 14 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
+The newest results counted 113 behaviours: 79 pass, 22 fail, 1 unsupported, 11 unobservable. 14 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 4 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -120,7 +120,7 @@ This card covers 113 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*Not all required rows were checked.* |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -778,9 +778,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T182529Z-c596`, primary cold run of a paired acquisition, recorded 2026-12-22T18:25:29Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 86dfe7044b3c7e98afb3efa6750fa9ceda7ba28365aa0a98c4dc57982383214e.
+- Run `2026-12-23T035643Z-64fb`, primary cold run of a paired acquisition, recorded 2026-12-23T03:56:43Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `19ec3b734059ef3b5eeba08fa3ff852eddf0df4c`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 317eaf54ace91721aa6ddc0aea0af32cf291c1f7f1cd455229c52faf1b9ff61c.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3274,34 +3274,45 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ✅ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/fc/fca21ecbcb4718b01559b1902b7285e6e3d73f95441edf592d7b4f399bd6c4cc.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/29/29e0c9a95d9bc0bf89f617f3f99b7fe6e7e47de9144e5a2710421c4504a6994f.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/42/42bf3b703e2ca67cb67a5cc1225940cb5a44097d643ff92f2fd72cd82af935dc.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/df/df8a4afcf2357b395aa6f17c442042fef03b16f5d90b3a1822b7136bb50ff1da.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
 ![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test demo)](../media/72/72f2ee118c3ed3692115675dba954d1035e94a2aaff6d1f1b557e4d9fc7173ab.png)
-
-*No screenshot was captured for this behaviour in this run.*
-
-**Why this could not be scored**
-
-- Test *el*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *ed*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T055121Z-c454`, primary cold run of a paired acquisition, recorded 2026-12-21T05:51:21Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 3e6657ebba4698384f72efca5d1c6eefc6fc1cf36a11379fc6191b081bbbeb47.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-23T035643Z-64fb`, primary cold run of a paired acquisition, recorded 2026-12-23T03:56:43Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `19ec3b734059ef3b5eeba08fa3ff852eddf0df4c`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 317eaf54ace91721aa6ddc0aea0af32cf291c1f7f1cd455229c52faf1b9ff61c.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3935,9 +3946,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
+| dec-vt102 | 77.5% (79/102) | 90.3% (102/113) | 113 | 79 | 22 | 0 | 1 | 11 | 0 | 0 |
 | dec-vt102 (own) | 83.3% (10/12) | 75% (12/16) | 16 | 10 | 2 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 72.3% (34/47) | 88.7% (47/53) | 53 | 34 | 13 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt100 (own) | 72.9% (35/48) | 90.6% (48/53) | 53 | 35 | 13 | 0 | 0 | 5 | 0 | 0 |
 | ecma-48 (own) | 100% (34/34) | 100% (34/34) | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -3945,8 +3956,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
-| cumulative L1 | 77.2% (78/101) | 89.4% (101/113) | 113 | 78 | 22 | 0 | 1 | 12 | 0 | 0 |
+| L1 dec-vt102 | 77.5% (79/102) | 90.3% (102/113) | 113 | 79 | 22 | 0 | 1 | 11 | 0 | 0 |
+| cumulative L1 | 77.5% (79/102) | 90.3% (102/113) | 113 | 79 | 22 | 0 | 1 | 11 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3972,7 +3983,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T182529Z-c596`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-23T035643Z-64fb`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T182529Z-c596`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -4136,7 +4163,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-18T032523Z-a3a8`: primary cold run of a paired acquisition · no level limit · 21 behaviours
+- Run `2026-12-18T032523Z-a3a8`: primary cold run of a paired acquisition · no level limit · 20 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

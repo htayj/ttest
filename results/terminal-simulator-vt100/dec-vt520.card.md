@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 18 behaviours: 4 pass, 5 fail, 7 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check, 4 not checked yet.
+The newest results recorded outcomes for 18 behaviours: 4 pass, 6 fail, 6 unobservable, 2 not-applicable. Of the unobservable ones: 2 blocked by another check, 4 not checked yet.
 
 <sub>Verification of the rules themselves: 1 verified; 15 awaiting re-verification; 2 draft.</sub>
 
@@ -23,7 +23,6 @@ This card covers 18 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
 | ❌ fail | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
-| ⏸️ blocked by another check | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Not scored: it relies on [“Asking the terminal for its model number and version”](#dec-vt220-reports-da2-reply-shape), which came out fail on this terminal. |
 | ➖ not-applicable | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. |
 | ➖ not-applicable | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour. |
 | ❔ not checked yet | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
@@ -32,6 +31,7 @@ This card covers 18 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ❌ fail | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
 | ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
+| ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
 
 <a id="ecma-48-reports-cpr-reply"></a>
@@ -208,8 +208,6 @@ Besides asking what kind of device the terminal is, a program can ask a second q
 - Test *zero-parameter*: expected an answer like `ESC [ > n ; n ; … c`; it answered `ESC [ ? 1 ; 0 c`
 - Test *demo*: expected an answer like `ESC [ > n ; n ; … c`; it answered `ESC [ ? 1 ; 0 c`
 
-One behaviour on this card relies on this one and was not scored: [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reports/da2-reply-shape/README.md)
@@ -218,9 +216,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144737Z-3d78`, single session with resets between cases, recorded 2026-12-19T14:47:37Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Run `2026-12-23T032213Z-d67d`, primary cold run of a paired acquisition, recorded 2026-12-23T03:22:13Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `84d470e8cabf289e3cfb30ad43b32f8d074c4263`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9daaafa7344f9189f5b14a4493bee7d83522059511e7024c32532ff0d9ba8df8.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -552,27 +550,33 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt520-reports-da2-identifies-vt520"></a>
 
-## ⏸️ Telling programs it is a VT520 when asked for model details
+## ❌ Telling programs it is a VT520 when asked for model details
 
 Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. The VT520 has its own model number in that answer, so programs can tell it from a VT420 or VT510.
 
 **What you should see:** The terminal was asked for its model, firmware version and keyboard. The line "Terminal answered:" must start ESC \[ &gt; 6 4 (or 6 5 for the colour VT525), followed by the firmware version, then 0 or 1 for the keyboard and a final c, as the "Correct answer:" line above it describes. Another model number, such as 4 1 for a VT420 or 6 1 for a VT510, or no answer, means the terminal is not identifying as a VT520.
 
-*No screenshot was captured for this behaviour in this run.*
+![Telling programs it is a VT520 when asked for model details on Genuine VT100 firmware (emulated) (test demo)](../media/f0/f0f267af1817e5ba893d73b3c435aa0be57b29eab7dae8fd6ee035257778df2a.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Asking the terminal for its model number and version”](#dec-vt220-reports-da2-reply-shape), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *da2*: expected an answer like `ESC [ > (6 4 or 6 5) ; n ; (0 or 1) c`; it answered `ESC [ ? 1 ; 0 c`
+- Test *demo*: expected an answer like `ESC [ > (6 4 or 6 5) ; n ; (0 or 1) c`; it answered `ESC [ ? 1 ; 0 c`
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt520/reports/da2-identifies-vt520/README.md)
 
-<sub>`dec-vt520/reports/da2-identifies-vt520` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt520/reports/da2-identifies-vt520#da2` ⏸️, `dec-vt520/reports/da2-identifies-vt520#demo` ⏸️</sub>
+<sub>`dec-vt520/reports/da2-identifies-vt520` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt520/reports/da2-identifies-vt520#da2` ❌, `dec-vt520/reports/da2-identifies-vt520#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T144737Z-3d78`, single session with resets between cases, recorded 2026-12-19T14:47:37Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
+- Run `2026-12-23T032213Z-d67d`, primary cold run of a paired acquisition, recorded 2026-12-23T03:22:13Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `84d470e8cabf289e3cfb30ad43b32f8d074c4263`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 9daaafa7344f9189f5b14a4493bee7d83522059511e7024c32532ff0d9ba8df8.
+- Note from test `dec-vt520/reports/da2-identifies-vt520#da2`: The secondary identification request returned the primary identity before the cursor reply.
+- Note from test `dec-vt520/reports/da2-identifies-vt520#demo`: The secondary identification request returned the primary identity before the cursor reply.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -630,8 +634,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | — (4/9, n<10) | 56.3% (9/16) | 18 | 4 | 5 | 0 | 0 | 7 | 2 | 0 |
-| dec-vt520 (own) | — (0/3, n<10) | 33.3% (3/9) | 11 | 0 | 3 | 0 | 0 | 6 | 2 | 0 |
+| dec-vt520 | 40% (4/10) | 62.5% (10/16) | 18 | 4 | 6 | 0 | 0 | 6 | 2 | 0 |
+| dec-vt520 (own) | — (0/4, n<10) | 44.4% (4/9) | 11 | 0 | 4 | 0 | 0 | 5 | 2 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -645,8 +649,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L2 dec-vt220 (not claimed on the wire) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | L4 dec-vt420 (not claimed on the wire) | — (0/3, n<10) | 42.9% (3/7) | 7 | 0 | 3 | 0 | 0 | 4 | 0 | 0 |
-| L5 dec-vt520 (not claimed on the wire) | — | 0% (0/2) | 4 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
-| cumulative L1–L5 | — (4/9, n<10) | 56.3% (9/16) | 18 | 4 | 5 | 0 | 0 | 7 | 2 | 0 |
+| L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 50% (1/2) | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
+| cumulative L1–L5 | 40% (4/10) | 62.5% (10/16) | 18 | 4 | 6 | 0 | 0 | 6 | 2 | 0 |
 
 ### Verified-only set
 
@@ -675,6 +679,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T032213Z-d67d`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-21T074525Z-3dff`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -757,7 +777,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T144737Z-3d78`: single session with resets between cases · no level limit · 7 behaviours
+- Run `2026-12-19T144737Z-3d78`: single session with resets between cases · no level limit · 5 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

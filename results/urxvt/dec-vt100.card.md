@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 25 behaviours: 12 pass, 9 fail, 4 unobservable. 3 more were measured only in part and are not counted. Of the unobservable ones: 2 blocked by another check, 2 not checked yet.
+The newest results counted 25 behaviours: 12 pass, 10 fail, 3 unobservable. 3 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 6 verified-provisional; 10 awaiting re-verification; 9 draft.</sub>
 
@@ -31,7 +31,7 @@ This card covers 25 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
-| ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
+| ❌ fail | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
 | ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
@@ -65,9 +65,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160930Z-d717`, primary cold run of a paired acquisition, recorded 2026-12-22T16:09:30Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6e591559486051dc60b1e659dd5c1647d94406f9`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf110d1ba4facd8259b86712532c56da7f4cd943395737e3f1549571f511d946.
+- Run `2026-12-23T005352Z-ea24`, primary cold run of a paired acquisition, recorded 2026-12-23T00:53:52Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 415ecb38e55b26ee33da6633f40be35b3c80cc11f89e7e95f23a1cf988a1d4f7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -155,9 +155,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T212148Z-6ba3`, single cold capture, recorded 2026-12-19T21:21:48Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b4b3fe479e89920fcf36b4eff7d6ffc2ee4ad8a1d74238c9d9ed5c847fbea02.
+- Run `2026-12-23T005352Z-ea24`, primary cold run of a paired acquisition, recorded 2026-12-23T00:53:52Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 415ecb38e55b26ee33da6633f40be35b3c80cc11f89e7e95f23a1cf988a1d4f7.
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: Readback: printed screen contents
@@ -490,8 +490,6 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 - Test *set-gives-132*: expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80
 - Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
 
-One behaviour on this card relies on this one and was not scored: [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
@@ -500,36 +498,46 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T212148Z-6ba3`, single cold capture, recorded 2026-12-19T21:21:48Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b4b3fe479e89920fcf36b4eff7d6ffc2ee4ad8a1d74238c9d9ed5c847fbea02.
+- Run `2026-12-23T005352Z-ea24`, primary cold run of a paired acquisition, recorded 2026-12-23T00:53:52Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 415ecb38e55b26ee33da6633f40be35b3c80cc11f89e7e95f23a1cf988a1d4f7.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
-## ⏸️ Switching the line width clears the screen
+## ❌ Switching the line width clears the screen
 
 Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-*No screenshot was captured for this behaviour in this run.*
+![Switching the line width clears the screen on rxvt-unicode in an isolated X11 window (test demo)](../media/47/47137c65c1f51479427cb2bcab26a1a56607803f83601927f278136ae71453ac.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *clears-screen*: expected the cell at row 5, column 5 to hold an empty cell; the cell at row 5, column 5 held “m”; expected the cursor at row 1, column 1; the cursor was at row 5, column 6
+- Test *demo*: expected the terminal to report the cursor at row 1, column 1; it reported row 12, column 40
+- Test *homes-cursor*: expected the terminal to report the cursor at row 1, column 1; it reported row 10, column 10
+- Test *removes-margins*: expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ⏸️</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❌, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ❌, `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ❌, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T212148Z-6ba3`, single cold capture, recorded 2026-12-19T21:21:48Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b4b3fe479e89920fcf36b4eff7d6ffc2ee4ad8a1d74238c9d9ed5c847fbea02.
+- Run `2026-12-23T005352Z-ea24`, primary cold run of a paired acquisition, recorded 2026-12-23T00:53:52Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 415ecb38e55b26ee33da6633f40be35b3c80cc11f89e7e95f23a1cf988a1d4f7.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: Readback: printed screen contents; Column mode switched on and off in this window. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#demo`: Column mode switched on and off in this window. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor`: Column mode switched on and off in this window. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins`: Column mode switched on and off in this window. The width stayed at 80 columns. This case checks only the side effects.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -915,8 +923,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 57.1% (12/21) | 84% (21/25) | 25 | 12 | 9 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 55% (11/20) | 83.3% (20/24) | 24 | 11 | 9 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt100 | 54.5% (12/22) | 88% (22/25) | 25 | 12 | 10 | 0 | 0 | 3 | 0 | 0 |
+| dec-vt100 (own) | 52.4% (11/21) | 87.5% (21/24) | 24 | 11 | 10 | 0 | 0 | 3 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
@@ -935,7 +943,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T160930Z-d717`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-23T005352Z-ea24`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-22T160930Z-d717`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —
@@ -1025,7 +1051,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T212148Z-6ba3`: single cold capture · no level limit · 5 behaviours
+- Run `2026-12-19T212148Z-6ba3`: single cold capture · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

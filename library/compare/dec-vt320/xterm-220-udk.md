@@ -2,16 +2,18 @@
 
 **466 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/dec-vt320.card.md)
 
-[20 failed](#tests-failed) · [29 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [466 passed](#tests-passed) · [8 not applicable](#tests-excluded)
+[22 failed](#tests-failed) · [29 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [466 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (20)
+## Failed (22)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-6ab04663d66b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-dec`](_tests-1.md#c-6ab04663d66b) | Failed · expected no answer; it answered `ESC [ ? 7 ; 1 $ y` | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
+| <a id="t-6c978f75d03b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`demo`](_tests-1.md#c-6c978f75d03b) | Failed · expected no answer; it answered `ESC [ ? 7 ; 1 $ y` | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 | <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Failed · expected the terminal to report its `" p` setting as `ESC [ 6 3 ; 1 " p`; it reported `ESC [ 6 2 ; 1 " p` | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Failed · expected the terminal to report its `" p` setting as `ESC [ 6 3 ; 1 " p`; it reported `ESC [ 6 2 ; 1 " p` | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-c88987d92264"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`valid`](_tests-1.md#c-c88987d92264) | Failed · expected an answer like `ESC P … ESC \ (ST terminator)`; it answered `ESC P 1 $ r 0 m ESC \` | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
@@ -88,14 +90,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (4)
+## Blocked (2)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-593d24ef673f"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqpsr`](_tests-1.md#c-593d24ef673f) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
-| <a id="t-6ab04663d66b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-dec`](_tests-1.md#c-6ab04663d66b) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 | <a id="t-e2501b5a9a1c"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-ansi`](_tests-1.md#c-e2501b5a9a1c) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
-| <a id="t-6c978f75d03b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`demo`](_tests-1.md#c-6c978f75d03b) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220-udk/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 
 <a id="tests-passed"></a>
 

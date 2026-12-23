@@ -1,28 +1,28 @@
 # Plink · Telnet NVT
 
-**2 of 4 applicable tests passed.** [Compare terminals on Telnet NVT](../telnet-nvt.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/plink-telnet/telnet-nvt.card.md)
+**3 of 4 applicable tests passed.** [Compare terminals on Telnet NVT](../telnet-nvt.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/plink-telnet/telnet-nvt.card.md)
 
-[2 blocked](#tests-blocked) · [2 passed](#tests-passed) · [8 not applicable](#tests-excluded)
+[1 blocked](#tests-blocked) · [3 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-blocked"></a>
 
-## Blocked (2)
+## Blocked (1)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-2eb258126636"></a>[Return sends a line break](../../telnet-nvt/input/return-sends-nvt-newline/README.md) | [`demo`](_tests-1.md#c-2eb258126636) | Blocked · The client's terminal passes Return as a bare carriage return, so no independent newline mapping exists. | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) |
-| <a id="t-c1cbfba8304e"></a>[A reserved byte travels as data](../../telnet-nvt/input/doubles-iac-in-binary-data/README.md) | [`demo`](_tests-1.md#c-c1cbfba8304e) | Blocked · The client's terminal does not pass 8-bit input unchanged. | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
 
 <a id="tests-passed"></a>
 
-## Passed (2)
+## Passed (3)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-a7ef669ef90b"></a>[The client declines an option it cannot use](../../telnet-nvt/negotiation/refuses-unsupported-option/README.md) | [`demo`](_tests-1.md#c-a7ef669ef90b) | Passed | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-negotiation-refuses-unsupported-option) |
 | <a id="t-57f980f5f186"></a>[The client declines an option it cannot use](../../telnet-nvt/negotiation/refuses-unsupported-option/README.md) | [`second-option`](_tests-1.md#c-57f980f5f186) | Passed | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-negotiation-refuses-unsupported-option) |
+| <a id="t-c1cbfba8304e"></a>[A reserved byte travels as data](../../telnet-nvt/input/doubles-iac-in-binary-data/README.md) | [`demo`](_tests-1.md#c-c1cbfba8304e) | Passed | [Telnet NVT](../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
 
 <a id="tests-excluded"></a>
 

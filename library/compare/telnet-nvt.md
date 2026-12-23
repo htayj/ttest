@@ -5,7 +5,7 @@
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
 | [GNU Telnet](telnet-nvt/inetutils-telnet.md) | [4/4](telnet-nvt/inetutils-telnet.md) | 0 | 0 | 0 | 0 |
-| [Plink](telnet-nvt/plink-telnet.md) | [2/4](telnet-nvt/plink-telnet.md) | 0 | 0 | 0 | [2](telnet-nvt/plink-telnet.md#tests-blocked) |
+| [Plink](telnet-nvt/plink-telnet.md) | [3/4](telnet-nvt/plink-telnet.md) | 0 | 0 | 0 | [1](telnet-nvt/plink-telnet.md#tests-blocked) |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -21,12 +21,12 @@ Each row is one behaviour that the TELNET Network Virtual Terminal (RFC 854) sco
 |---|---|---|
 | [The client declines an option it cannot use](../telnet-nvt/negotiation/refuses-unsupported-option/README.md) <sub>`telnet-nvt/negotiation/refuses-unsupported-option`</sub> | [✅](../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-negotiation-refuses-unsupported-option) | [✅](../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-negotiation-refuses-unsupported-option) |
 | [Return sends a line break](../telnet-nvt/input/return-sends-nvt-newline/README.md) <sub>`telnet-nvt/input/return-sends-nvt-newline`</sub> | [✅](../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) | [❔ not checked yet](../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) |
-| [A reserved byte travels as data](../telnet-nvt/input/doubles-iac-in-binary-data/README.md) <sub>`telnet-nvt/input/doubles-iac-in-binary-data`</sub> | [✅](../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) | [❔ not checked yet](../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
+| [A reserved byte travels as data](../telnet-nvt/input/doubles-iac-in-binary-data/README.md) <sub>`telnet-nvt/input/doubles-iac-in-binary-data`</sub> | [✅](../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) | [✅](../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-doubles-iac-in-binary-data) |
 | [Wrapping at the right edge](../dumb/output/auto-margin-wraps/README.md) <sub>`dumb/output/auto-margin-wraps`</sub> |  |  |
 | [Leaving unfamiliar controls uninterpreted](../dumb/output/unknown-controls-have-no-effect/README.md) <sub>`dumb/output/unknown-controls-have-no-effect`</sub> |  |  |
 | [Returning to the start of a line](../ecma-48/controls/cr-moves-to-line-home/README.md) <sub>`ecma-48/controls/cr-moves-to-line-home`</sub> |  |  |
 | [Moving down without returning left](../ecma-48/controls/lf-moves-to-following-line/README.md) <sub>`ecma-48/controls/lf-moves-to-following-line`</sub> |  |  |
-| gave a definite result | 3 of 7 | 1 of 7 |
+| gave a definite result | 3 of 7 | 2 of 7 |
 
 See also: [the behaviours of TELNET Network Virtual Terminal (RFC 854)](../README.md#telnet-nvt) · [overview](../../README.md) · [test coverage](../coverage.md)
 

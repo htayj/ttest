@@ -218,7 +218,10 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 | kp-enter <sub>draft</sub> | pass ×2 | input bytes `0x0D [hex: 0D] (gui)` |  | [2026-12-20T124718Z-d4d7](../wezterm/pairs/2026-12-20T124718Z-d4d7.tar.zst) |
 | kp-equal <sub>draft</sub> | pass ×2 | input bytes `= [hex: 3D] (gui)` |  | [2026-12-20T124718Z-d4d7](../wezterm/pairs/2026-12-20T124718Z-d4d7.tar.zst) |
 | kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-20T124718Z-d4d7](../wezterm/pairs/2026-12-20T124718Z-d4d7.tar.zst) |
-| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `0x01` |  | [2026-12-20T125141Z-8dac](../wezterm/pairs/2026-12-20T125141Z-8dac.tar.zst) |
+| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · t <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 6 ; 6 u`; it sent nothing |  | [2026-12-23T013848Z-232b](../wezterm/pairs/2026-12-23T013848Z-232b.tar.zst) |
+| n <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 1 0 ; 6 u`; it sent nothing |  | [2026-12-23T013848Z-232b](../wezterm/pairs/2026-12-23T013848Z-232b.tar.zst) |
+| m <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 9 ; 6 u`; it sent nothing |  | [2026-12-23T012433Z-d6ae](../wezterm/pairs/2026-12-23T012433Z-d6ae.tar.zst) |
+| a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `0x01` |  | [2026-12-20T125141Z-8dac](../wezterm/pairs/2026-12-20T125141Z-8dac.tar.zst) |
 | b <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent `0x02` |  | [2026-12-20T125141Z-8dac](../wezterm/pairs/2026-12-20T125141Z-8dac.tar.zst) |
 | c <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent nothing |  | [2026-12-20T125141Z-8dac](../wezterm/pairs/2026-12-20T125141Z-8dac.tar.zst) |
 | d <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 0 ; 6 u`; it sent `0x04` |  | [2026-12-20T125141Z-8dac](../wezterm/pairs/2026-12-20T125141Z-8dac.tar.zst) |

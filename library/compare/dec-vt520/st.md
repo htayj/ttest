@@ -1,8 +1,8 @@
 # st · VT520
 
-**343 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/dec-vt520.card.md)
+**345 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/dec-vt520.card.md)
 
-[189 failed](#tests-failed) · [70 unsupported](#tests-unsupported) · [34 inconclusive](#tests-inconclusive) · [52 blocked](#tests-blocked) · [343 passed](#tests-passed) · [7 not applicable](#tests-excluded)
+[189 failed](#tests-failed) · [72 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [50 blocked](#tests-blocked) · [345 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -204,10 +204,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (70)
+## Unsupported (72)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-737cce15c995"></a>[Telling programs it is a VT520 when asked for model details](../../dec-vt520/reports/da2-identifies-vt520/README.md) | [`da2`](_tests-1.md#c-737cce15c995) | Unsupported · The test received no reply to this request. | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-reports-da2-identifies-vt520) |
+| <a id="t-6aef430a8423"></a>[Telling programs it is a VT520 when asked for model details](../../dec-vt520/reports/da2-identifies-vt520/README.md) | [`demo`](_tests-1.md#c-6aef430a8423) | Unsupported · The test received no reply to this request. | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-reports-da2-identifies-vt520) |
 | <a id="t-1c39bb8e8cb6"></a>[Asking for a checksum of part of the screen](../../dec-vt420/checksum/decrqcra-echoes-request-id/README.md) | [`reply-shape`](_tests-1.md#c-1c39bb8e8cb6) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report. | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-checksum-decrqcra-echoes-request-id) |
 | <a id="t-bba2a383df8a"></a>[Asking for a checksum of part of the screen](../../dec-vt420/checksum/decrqcra-echoes-request-id/README.md) | [`demo`](_tests-1.md#c-bba2a383df8a) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report. | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-checksum-decrqcra-echoes-request-id) |
 | <a id="t-5b61cb7b5967"></a>[The same text gives the same checksum](../../dec-vt420/checksum/decrqcra-same-text-same-sum/README.md) | [`equal`](_tests-1.md#c-5b61cb7b5967) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT420 screen checksum (DECRQCRA). This result covers only that report. | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-checksum-decrqcra-same-text-same-sum) |
@@ -281,7 +283,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (34)
+## Inconclusive (32)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -317,19 +319,15 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-2.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-2.md#c-80d513151396) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Inconclusive · The printed copy contains the text but omits the style of each character. | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 
 <a id="tests-blocked"></a>
 
-## Blocked (52)
+## Blocked (50)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-83f9b99a7f76"></a>[Switching the terminal into its VT520 (level 5) mode](../../dec-vt520/level/decscl-sixty-five-selects-level-five/README.md) | [`report`](_tests-1.md#c-83f9b99a7f76) | Blocked · Required check was inconclusive. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-level-decscl-sixty-five-selects-level-five) |
 | <a id="t-49cea98c58bc"></a>[Switching the terminal into its VT520 (level 5) mode](../../dec-vt520/level/decscl-sixty-five-selects-level-five/README.md) | [`demo`](_tests-1.md#c-49cea98c58bc) | Blocked · Required check was inconclusive. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-level-decscl-sixty-five-selects-level-five) |
-| <a id="t-737cce15c995"></a>[Telling programs it is a VT520 when asked for model details](../../dec-vt520/reports/da2-identifies-vt520/README.md) | [`da2`](_tests-1.md#c-737cce15c995) | Blocked · Required check was unsupported. [Asking the terminal for its model number and version](#t-6401cbacb521) | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-reports-da2-identifies-vt520) |
-| <a id="t-6aef430a8423"></a>[Telling programs it is a VT520 when asked for model details](../../dec-vt520/reports/da2-identifies-vt520/README.md) | [`demo`](_tests-1.md#c-6aef430a8423) | Blocked · Required check was unsupported. [Asking the terminal for its model number and version](#t-6401cbacb521) | [VT520](../../../results/st/dec-vt520.card.md#dec-vt520-reports-da2-identifies-vt520) |
 | <a id="t-ec63f9a92d62"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`twenty-four-then-thirty-six`](_tests-1.md#c-ec63f9a92d62) | Blocked · Required check was unsupported. [Asking how much of the page is on view](#t-9a5c6e7b761b) | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
 | <a id="t-4bdab72557f4"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`demo`](_tests-1.md#c-4bdab72557f4) | Blocked · Required check was unsupported. [Asking how much of the page is on view](#t-9a5c6e7b761b) | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
 | <a id="t-91e1a72efff8"></a>[Choosing to work as a VT420](../../dec-vt420/level/decscl-sixty-four-selects-level-four/README.md) | [`level-four`](_tests-1.md#c-91e1a72efff8) | Blocked · Required check was inconclusive. The linked result is from a different run. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT420](../../../results/st/dec-vt420.card.md#dec-vt420-level-decscl-sixty-four-selects-level-four) |
@@ -381,7 +379,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (343)
+## Passed (345)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -552,6 +550,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-2.md#c-aa7401041aa3) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-2.md#c-abb7df19730f) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-2.md#c-c99f99c90cfd) | Passed · The printed screen could not show text attributes. | [st](../../../results/st/st.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-2.md#c-2e45fb99e705) | Passed | [st](../../../results/st/st.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-2.md#c-89a8b1fcf2df) | Passed | st `2026-11-16T211226Z-b873` |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-2.md#c-444a6dce695c) | Passed | st `2026-11-16T211226Z-b873` |

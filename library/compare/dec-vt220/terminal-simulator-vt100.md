@@ -2,13 +2,13 @@
 
 **308 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt220.card.md)
 
-[102 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [22 blocked](#tests-blocked) · [308 passed](#tests-passed) · [5 not applicable](#tests-excluded)
+[105 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [19 blocked](#tests-blocked) · [308 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (102)
+## Failed (105)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -33,6 +33,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-6401cbacb521"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`no-parameter`](_tests-1.md#c-6401cbacb521) | Failed · expected an answer like `ESC [ > n ; n ; … c`; it answered `ESC [ ? 1 ; 0 c` | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-614f4788004e"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`zero-parameter`](_tests-1.md#c-614f4788004e) | Failed · expected an answer like `ESC [ > n ; n ; … c`; it answered `ESC [ ? 1 ; 0 c` | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-dee31ad76eb4"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`demo`](_tests-1.md#c-dee31ad76eb4) | Failed · expected an answer like `ESC [ > n ; n ; … c`; it answered `ESC [ ? 1 ; 0 c` | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reports-da2-reply-shape) |
+| <a id="t-b7fb9c735516"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`mid-screen`](_tests-1.md#c-b7fb9c735516) | Failed · expected the terminal to report the cursor at row 7, column 15; it reported row 7, column 16 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
+| <a id="t-bd4e7370d6ef"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`bottom-right`](_tests-1.md#c-bd4e7370d6ef) | Failed · expected the terminal to report the cursor at row 20, column 70; it reported row 20, column 71 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
+| <a id="t-32a44c7e3545"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`demo`](_tests-1.md#c-32a44c7e3545) | Failed · expected the terminal to report the cursor at row 8, column 41; it reported row 8, column 42 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
 | <a id="t-9ef8490b1f93"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`origin-mode`](_tests-1.md#c-9ef8490b1f93) | Failed · expected the terminal to report the cursor at row 24, column 1; it reported row 6, column 1 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
 | <a id="t-17b547d4f839"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`margins`](_tests-1.md#c-17b547d4f839) | Failed · expected the terminal to report the cursor at row 11, column 1; it reported row 10, column 1 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
 | <a id="t-b4d9778465e2"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`demo`](_tests-1.md#c-b4d9778465e2) | Failed · expected the terminal to report the cursor at row 11, column 2; it reported row 6, column 2 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
@@ -169,7 +172,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (22)
+## Blocked (19)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -188,9 +191,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-dd8e6093947f"></a>[In VT100 mode the soft reset is ignored](../../dec-vt220/level/decstr-ignored-at-level-one/README.md) | [`demo`](_tests-1.md#c-dd8e6093947f) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-level-decstr-ignored-at-level-one) |
 | <a id="t-5a1bb405b00e"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`reply-prefix`](_tests-1.md#c-5a1bb405b00e) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
 | <a id="t-384931d79e4a"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`demo`](_tests-1.md#c-384931d79e4a) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
-| <a id="t-b7fb9c735516"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`mid-screen`](_tests-1.md#c-b7fb9c735516) | Blocked · Required check failed. The linked result is from a different run. [A soft reset undoes a scrolling region and relative addressing](#t-9ef8490b1f93) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
-| <a id="t-bd4e7370d6ef"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`bottom-right`](_tests-1.md#c-bd4e7370d6ef) | Blocked · Required check failed. The linked result is from a different run. [A soft reset undoes a scrolling region and relative addressing](#t-9ef8490b1f93) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
-| <a id="t-32a44c7e3545"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`demo`](_tests-1.md#c-32a44c7e3545) | Blocked · Required check failed. The linked result is from a different run. [A soft reset undoes a scrolling region and relative addressing](#t-9ef8490b1f93) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
 | <a id="t-7b9bfd68ed80"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`overwrites`](_tests-1.md#c-7b9bfd68ed80) | Blocked · Required check failed. [Typing in insert mode](#t-bf01e51aa654) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-8d775b35d513"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`demo`](_tests-1.md#c-8d775b35d513) | Blocked · Required check failed. [Typing in insert mode](#t-bf01e51aa654) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-d213512c8b82"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`protection`](_tests-1.md#c-d213512c8b82) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |

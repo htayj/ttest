@@ -1359,6 +1359,18 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
+![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/ed/ed234e1cac2380e3a86c93665af87bb1abc98e32fbb6bf633a319228e431f570.gif)
+
+*No change seen during 4.1 seconds (target region).*
+
+![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/41/41e0608cfae03da68c84c0571f18ab1e10bfd4c6a68c5721ecd5ad600865ce4f.png)
+
+![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/c8/c88050a2a12b3c8029acf2dce6b096500573f0e41ad61553047b8137d31c3045.png)
+
+![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/c8/c88050a2a12b3c8029acf2dce6b096500573f0e41ad61553047b8137d31c3045.png)
+
+![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/41/41e0608cfae03da68c84c0571f18ab1e10bfd4c6a68c5721ecd5ad600865ce4f.png)
+
 ![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test bold)](../media/29/2961beef571bb971255ee243b9d023979441b5e3c2171700b0d2fe61eb60c29c.png)
 
 ![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test bold)](../media/d9/d968d24f56aac9b3ebf3ab53d3ccfe8065c1afd65803495902954e64b06480a4.png)
@@ -1375,37 +1387,33 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 ![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test clear-then-reverse)](../media/22/22741f9815cca72d4edbf14e0fc06a87602b7f539f3753c84713f92a5fb8a4e0.png)
 
-![Highlighting a block of text that is already on the screen on Rio in an isolated X11 window (test demo)](../media/18/18cbfed9c3fed818b1625436b980b6d8aad5be45a9f8738e1fab39325780bcc3.gif)
-
-*No change seen during 4.0 seconds (target region).*
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
 - Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”
 - Test *clear-then-reverse*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E”
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
 - Test *set-clear-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T183121Z-4d15`, primary cold run of a paired acquisition, recorded 2026-12-22T18:31:21Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Run `2026-12-23T024152Z-350a`, primary cold run of a paired acquisition, recorded 2026-12-23T02:41:52Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6ce39585a106e0209e6b0ff0f66dba7815d98ced`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 7b9a2291fabb498e4b1994bdebe1ed6c7816d3ffb94c4e188b0ebe702c69ee3e.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: The style chart cannot show all attributes of a blank cell.; Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1418,6 +1426,18 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
+![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/0c/0ca007f20369525492e45873fa8cfebee5018e2c68216e8b46c182e432034755.gif)
+
+*No change seen during 4.1 seconds (target region).*
+
+![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/77/77127516acbed0451e62301a5cd768484e9b4b2547a6bb846570ab4ba2a654d1.png)
+
+![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/06/0664401d4ef25aa5e063eaca2fe007528d6657da3a24215c5bb9ad5edd890379.png)
+
+![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/06/0664401d4ef25aa5e063eaca2fe007528d6657da3a24215c5bb9ad5edd890379.png)
+
+![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/77/77127516acbed0451e62301a5cd768484e9b4b2547a6bb846570ab4ba2a654d1.png)
+
 ![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test toggle-bold)](../media/c1/c19a151efcdff0c3e013d7695eb4c945125072cfcb570f870181cd1f920d819e.png)
 
 ![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test toggle-bold)](../media/95/95df76fa630d3168f14bd501152969554745c2c10ce9ea8f5802b252c2cd4e2e.png)
@@ -1426,35 +1446,31 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 ![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test toggle-bold)](../media/c1/c19a151efcdff0c3e013d7695eb4c945125072cfcb570f870181cd1f920d819e.png)
 
-![Flipping highlighting on and off over a block of text on Rio in an isolated X11 window (test demo)](../media/b8/b86f2f1ab775ce0680a9dac677552b328a492a6343170939b9bed2c635407498.gif)
-
-*No change seen during 4.0 seconds (target region).*
+*No screenshot was captured for this behaviour in this run.*
 
 **What went wrong**
 
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
 - Test *toggle-bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
 - Test *toggle-blink*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *demo*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T182059Z-8ff5`, primary cold run of a paired acquisition, recorded 2026-12-22T18:20:59Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Run `2026-12-23T024152Z-350a`, primary cold run of a paired acquisition, recorded 2026-12-23T02:41:52Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6ce39585a106e0209e6b0ff0f66dba7815d98ced`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 7b9a2291fabb498e4b1994bdebe1ed6c7816d3ffb94c4e188b0ebe702c69ee3e.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum, :grid-attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1754,6 +1770,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T024152Z-350a`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own formatted screen copy: `(:calibrated :terminal :rio :attributes (:bold :underline :reverse))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- Rio supplied the letters through screen selection. On two matching frames each letter must match exactly one of eight controls for bold, underline and reverse. If the commands can set blink, this comparison can show a mismatch but cannot establish a pass.
 - Run `2026-12-22T213401Z-edd0`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`

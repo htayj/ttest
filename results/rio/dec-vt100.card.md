@@ -2,15 +2,15 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 29 behaviours: 8 pass, 12 fail, 1 unsupported, 8 unobservable. Of the unobservable ones: 6 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 30 behaviours: 9 pass, 13 fail, 1 unsupported, 7 unobservable. Of the unobservable ones: 5 blocked by another check, 2 not checked yet.
 
-<sub>Verification of the rules themselves: 4 verified; 3 verified-provisional; 15 awaiting re-verification; 7 draft.</sub>
+<sub>Verification of the rules themselves: 4 verified; 4 verified-provisional; 15 awaiting re-verification; 7 draft.</sub>
 
 <sub>ttest scorecard · terminal `rio` 0.5.28 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 29 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 82 have not been run on Rio in an isolated X11 window for this card.
+This card covers 30 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 81 have not been run on Rio in an isolated X11 window for this card.
 
 ## Summary
 
@@ -31,7 +31,7 @@ This card covers 29 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
-| ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
+| ✅ pass | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
 | ❌ fail | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
@@ -43,6 +43,7 @@ This card covers 29 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
+| ❌ fail | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -64,9 +65,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T215321Z-ed7d`, primary cold run of a paired acquisition, recorded 2026-12-22T21:53:21Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9a3a6b03a8acc78b3b12a78ef723945178606af0`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 886d51512accd1bc430d1358d3503e691e4c1d2a0a052de7e19c1a4a477d23ca.
+- Run `2026-12-23T024410Z-158e`, primary cold run of a paired acquisition, recorded 2026-12-23T02:44:10Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `200bc2883bb6e67b5956b2560a6f9209638bf321`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 504d888e524cae871525cf7505da66de57a2bb0c94c5d54643f7d0cc4cef12c0.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -244,9 +245,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T215321Z-ed7d`, primary cold run of a paired acquisition, recorded 2026-12-22T21:53:21Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9a3a6b03a8acc78b3b12a78ef723945178606af0`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 886d51512accd1bc430d1358d3503e691e4c1d2a0a052de7e19c1a4a477d23ca.
+- Run `2026-12-23T004806Z-2e8d`, primary cold run of a paired acquisition, recorded 2026-12-23T00:48:06Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 8065f6a8df33c388079aabe0abba232bcd7368f4aa0165149f5ff140bae90f83.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -491,8 +492,6 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 - Test *set-gives-132*: expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80
 - Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
 
-One behaviour on this card relies on this one and was not scored: [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
@@ -501,36 +500,41 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T204141Z-b71a`, single cold capture, recorded 2026-12-19T20:41:41Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 17dc23a07f92e35a3185d6f289cf457b7208f3c1597c2d467beac3a8b7770158.
+- Run `2026-12-23T004806Z-2e8d`, primary cold run of a paired acquisition, recorded 2026-12-23T00:48:06Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 8065f6a8df33c388079aabe0abba232bcd7368f4aa0165149f5ff140bae90f83.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
-## ⏸️ Switching the line width clears the screen
+## ✅ Switching the line width clears the screen
 
 Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-*No screenshot was captured for this behaviour in this run.*
+![Switching the line width clears the screen on Rio in an isolated X11 window (test demo)](../media/d9/d9b6be9396fd1f93033eac8550f527bdddf96d6c0dcaa603713d85d0ed26a454.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ⏸️</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ✅, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T204141Z-b71a`, single cold capture, recorded 2026-12-19T20:41:41Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 17dc23a07f92e35a3185d6f289cf457b7208f3c1597c2d467beac3a8b7770158.
+- Run `2026-12-23T004806Z-2e8d`, primary cold run of a paired acquisition, recorded 2026-12-23T00:48:06Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 8065f6a8df33c388079aabe0abba232bcd7368f4aa0165149f5ff140bae90f83.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#demo`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins`: A separate column request moved the cursor from row 9, column 13 to the top left. The width stayed at 80 columns. This case checks only the side effects.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -965,6 +969,50 @@ It depends on [“Moving the cursor down stops at the bottom of the scrolling re
 
 </details>
 
+<a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
+
+## ❌ Erasing leaves plain blanks, whatever the style
+
+When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
+
+**What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/fd/fd2f77ead32c4548c9b43da55e3f0a14e57a6c0be14487cb80121010eb294dca.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/ed/ed89e46eb948f95dd866c5f8354b082f7a6e64f48f6be971d70931a3c39374e0.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/ed/ed89e46eb948f95dd866c5f8354b082f7a6e64f48f6be971d70931a3c39374e0.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/fd/fd2f77ead32c4548c9b43da55e3f0a14e57a6c0be14487cb80121010eb294dca.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/f3/f31c482bd5c1b54ba420a5cf20ce2e6e57406269d2f20ed9cf03cb30f31d134a.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/b4/b4976f8c480a8bd55d8025a5cc5ec74ceb091b9ec3f90308c540d600e3291439.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/b4/b4976f8c480a8bd55d8025a5cc5ec74ceb091b9ec3f90308c540d600e3291439.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/f3/f31c482bd5c1b54ba420a5cf20ce2e6e57406269d2f20ed9cf03cb30f31d134a.png)
+
+1 required case still lack a current result. A measured failure already settles this rule.
+
+**What went wrong**
+
+- Test *ed*: expected the cell at row 4, column 1 to hold an empty cell; the cell at row 4, column 1 held an empty cell
+
+[Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
+
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❌, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-23T024410Z-158e`, primary cold run of a paired acquisition, recorded 2026-12-23T02:44:10Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `200bc2883bb6e67b5956b2560a6f9209638bf321`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 504d888e524cae871525cf7505da66de57a2bb0c94c5d54643f7d0cc4cef12c0.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+
+</details>
+
 ## The numbers
 
 **Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
@@ -983,8 +1031,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 38.1% (8/21) | 72.4% (21/29) | 29 | 8 | 12 | 0 | 1 | 8 | 0 | 0 |
-| dec-vt100 (own) | 36.8% (7/19) | 76% (19/25) | 25 | 7 | 11 | 0 | 1 | 6 | 0 | 0 |
+| dec-vt100 | 39.1% (9/23) | 76.7% (23/30) | 30 | 9 | 13 | 0 | 1 | 7 | 0 | 0 |
+| dec-vt100 (own) | 38.1% (8/21) | 80.8% (21/26) | 26 | 8 | 12 | 0 | 1 | 5 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 
@@ -1004,7 +1052,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T215321Z-ed7d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-23T024410Z-158e`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T004806Z-2e8d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T215321Z-ed7d`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -1116,7 +1196,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T204141Z-b71a`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-19T204141Z-b71a`: single cold capture · no level limit · 8 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

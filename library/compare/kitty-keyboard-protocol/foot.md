@@ -1,8 +1,8 @@
 # foot · kitty keyboard
 
-**217 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-keyboard-protocol.card.md)
+**219 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-keyboard-protocol.card.md)
 
-[103 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [217 passed](#tests-passed)
+[103 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [219 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -127,17 +127,15 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (3)
+## Blocked (1)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-5f5300d4d298"></a>[Codes for keys that do not type text](../../kitty-keyboard-protocol/keyboard/functional-key-codes/README.md) | [`media-reverse`](_tests-1.md#c-5f5300d4d298) | Blocked · The keyboard used by Foot has no key for reverse playback. Rewind sends a different code. | kitty keyboard `2026-12-19T124024Z-b1e3` |
-| <a id="t-a7a1416c5d7c"></a>[Distinguishing a repeated key from its first press](../../kitty-keyboard-protocol/keyboard/repeat-event/README.md) | [`scored`](_tests-2.md#c-a7a1416c5d7c) | Blocked · The controller cannot independently count the repeats generated while Escape is held down. | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
-| <a id="t-7159a488192b"></a>[Distinguishing a repeated key from its first press](../../kitty-keyboard-protocol/keyboard/repeat-event/README.md) | [`demo`](_tests-2.md#c-7159a488192b) | Blocked · The controller cannot independently count the repeats generated while Escape is held down. | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
 
 <a id="tests-passed"></a>
 
-## Passed (217)
+## Passed (219)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -350,6 +348,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-28d9205c9cdb"></a>[Reading the current keyboard settings](../../kitty-keyboard-protocol/keyboard/query-current-flags/README.md) | [`demo`](_tests-2.md#c-28d9205c9cdb) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) |
 | <a id="t-20eb7257f669"></a>[Reporting when Escape is released](../../kitty-keyboard-protocol/keyboard/release-event/README.md) | [`scored`](_tests-2.md#c-20eb7257f669) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) |
 | <a id="t-b610c05273ef"></a>[Reporting when Escape is released](../../kitty-keyboard-protocol/keyboard/release-event/README.md) | [`demo`](_tests-2.md#c-b610c05273ef) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) |
+| <a id="t-a7a1416c5d7c"></a>[Distinguishing a repeated key from its first press](../../kitty-keyboard-protocol/keyboard/repeat-event/README.md) | [`scored`](_tests-2.md#c-a7a1416c5d7c) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
+| <a id="t-7159a488192b"></a>[Distinguishing a repeated key from its first press](../../kitty-keyboard-protocol/keyboard/repeat-event/README.md) | [`demo`](_tests-2.md#c-7159a488192b) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
 | <a id="t-fd3a1c92f337"></a>[Replacing keyboard settings](../../kitty-keyboard-protocol/keyboard/replace-flags/README.md) | [`scored`](_tests-2.md#c-fd3a1c92f337) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) |
 | <a id="t-7aa8aba7cdec"></a>[Replacing keyboard settings](../../kitty-keyboard-protocol/keyboard/replace-flags/README.md) | [`demo`](_tests-2.md#c-7aa8aba7cdec) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) |
 | <a id="t-05944b5849f6"></a>[How Shift changes a shortcut report](../../kitty-keyboard-protocol/keyboard/shifted-alternate-key/README.md) | [`i`](_tests-2.md#c-05944b5849f6) | Passed | [kitty keyboard](../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) |

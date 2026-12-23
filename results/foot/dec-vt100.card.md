@@ -2,15 +2,15 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results counted 21 behaviours: 4 pass, 8 fail, 1 unsupported, 8 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 6 blocked by another check, 2 not checked yet.
+The newest results counted 21 behaviours: 4 pass, 8 fail, 1 unsupported, 8 unobservable. 5 more were measured only in part and are not counted. Of the unobservable ones: 6 blocked by another check, 2 not checked yet.
 
-<sub>Verification of the rules themselves: 4 verified; 3 verified-provisional; 13 awaiting re-verification; 5 draft.</sub>
+<sub>Verification of the rules themselves: 4 verified; 4 verified-provisional; 13 awaiting re-verification; 5 draft.</sub>
 
 <sub>ttest scorecard · terminal `foot` 1.28.0 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 21 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 4 more were measured only in part and are not counted. The remaining 86 have not been run on foot on an isolated Wayland display for this card.
+This card covers 21 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 5 more were measured only in part and are not counted. The remaining 85 have not been run on foot on an isolated Wayland display for this card.
 
 ## Summary
 
@@ -39,6 +39,7 @@ This card covers 21 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*Not all required rows were checked.* |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*Not all required rows were checked.* |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -60,9 +61,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T214756Z-e951`, primary cold run of a paired acquisition, recorded 2026-12-22T21:47:56Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9a3a6b03a8acc78b3b12a78ef723945178606af0`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 748c87c00a8565df16bc8c8339e027c06df56346812cf5d6881beed89947bbc9.
+- Run `2026-12-23T024301Z-9402`, primary cold run of a paired acquisition, recorded 2026-12-23T02:43:01Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `200bc2883bb6e67b5956b2560a6f9209638bf321`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 2188b47211124f9a43b77d872d11e710f357f19c95167ca6c7317e34cdbccfa6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -204,9 +205,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T214756Z-e951`, primary cold run of a paired acquisition, recorded 2026-12-22T21:47:56Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9a3a6b03a8acc78b3b12a78ef723945178606af0`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 748c87c00a8565df16bc8c8339e027c06df56346812cf5d6881beed89947bbc9.
+- Run `2026-12-23T004134Z-6279`, primary cold run of a paired acquisition, recorded 2026-12-23T00:41:34Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a021c736686f5247ce811323f7064867e3d35a153ee57f4d75e6846ef92002fa.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -414,9 +415,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T200116Z-2ca4`, single cold capture, recorded 2026-12-19T20:01:16Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
+- Run `2026-12-23T004134Z-6279`, primary cold run of a paired acquisition, recorded 2026-12-23T00:41:34Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a021c736686f5247ce811323f7064867e3d35a153ee57f4d75e6846ef92002fa.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -437,13 +438,13 @@ It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-decc
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
-<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ⏸️</sub>
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ⏸️, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T200116Z-2ca4`, single cold capture, recorded 2026-12-19T20:01:16Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 432eb9d0d24b66baaf7bf0c7c9dfa65ab30b416ace780d21ff1c8327c6e852b0.
+- Run `2026-12-23T004134Z-6279`, primary cold run of a paired acquisition, recorded 2026-12-23T00:41:34Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a332c990ea5862803a4f4c4dd888f7f31eca245`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a021c736686f5247ce811323f7064867e3d35a153ee57f4d75e6846ef92002fa.
 
 </details>
 
@@ -794,6 +795,46 @@ The picture has not been compared with an approved picture for this terminal.
 
 </details>
 
+<a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
+
+## ❔ Erasing leaves plain blanks, whatever the style
+
+When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
+
+**What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/91/91ce29551a4807088741f2ea40ec15199e8ffb314fc070e922042643607c6564.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/a9/a997139bd689500a0e219719845db3b1ae208284e4ffbbd334d26c646f470df0.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test ed)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/97/972bbbf0445e8db3c18640727a8350b1b3e58d6ed1f450abb25409d2d0d5c5e9.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/11/11f1841380f1795b9a47c920dfe1b5eede164d6b4fdbf5d38381d4dde4f2b970.png)
+
+![Erasing leaves plain blanks, whatever the style on foot on an isolated Wayland display (test el)](../media/de/de078f2aaaf3acde41901180e67de7834bb11131cd843da896c91a162dbea11d.png)
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
+[Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
+
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-23T024301Z-9402`, primary cold run of a paired acquisition, recorded 2026-12-23T02:43:01Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `200bc2883bb6e67b5956b2560a6f9209638bf321`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 2188b47211124f9a43b77d872d11e710f357f19c95167ca6c7317e34cdbccfa6.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+
+</details>
+
 ## The numbers
 
 **Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
@@ -833,7 +874,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T214756Z-e951`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-23T024301Z-9402`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T004134Z-6279`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T214756Z-e951`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -913,7 +986,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T200116Z-2ca4`: single cold capture · no level limit · 5 behaviours
+- Run `2026-12-19T200116Z-2ca4`: single cold capture · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

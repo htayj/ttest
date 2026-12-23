@@ -271,6 +271,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [xterm-220--dec-vt220](xterm-220--dec-vt220.md)
 - [xterm-220--dec-vt320](xterm-220--dec-vt320.md)
 - [xterm-220--dec-vt420](xterm-220--dec-vt420.md)
+- [xterm-220--dec-vt520](xterm-220--dec-vt520.md)
 - [xterm-220--ecma-35](xterm-220--ecma-35.md)
 - [xterm-220--ecma-48](xterm-220--ecma-48.md)
 - [xterm-220--in-band-resize-2048](xterm-220--in-band-resize-2048.md)

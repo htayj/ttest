@@ -7,12 +7,12 @@
 | [Alacritty](st/alacritty.md) | [256/323](st/alacritty.md) | [52](st/alacritty.md#tests-failed) | 0 | [9](st/alacritty.md#tests-inconclusive) | [6](st/alacritty.md#tests-blocked) |
 | [common-term (cross-check)](st/common-term.md) | [302/323](st/common-term.md) | [15](st/common-term.md#tests-failed) | 0 | [6](st/common-term.md#tests-inconclusive) | 0 |
 | [contour](st/contour.md) | [293/323](st/contour.md) | [22](st/contour.md#tests-failed) | 0 | [6](st/contour.md#tests-inconclusive) | [2](st/contour.md#tests-blocked) |
-| [foot](st/foot.md) | [285/323](st/foot.md) | [21](st/foot.md#tests-failed) | 0 | [11](st/foot.md#tests-inconclusive) | [6](st/foot.md#tests-blocked) |
+| [foot](st/foot.md) | [287/323](st/foot.md) | [21](st/foot.md#tests-failed) | 0 | [9](st/foot.md#tests-inconclusive) | [6](st/foot.md#tests-blocked) |
 | [Ghostty](st/ghostty.md) | [299/323](st/ghostty.md) | [15](st/ghostty.md#tests-failed) | 0 | [9](st/ghostty.md#tests-inconclusive) | 0 |
 | [libghostty-vt (engine)](st/ghostty-vt.md) | [300/323](st/ghostty-vt.md) | [12](st/ghostty-vt.md#tests-failed) | 0 | [11](st/ghostty-vt.md#tests-inconclusive) | 0 |
 | [kitty](st/kitty.md) | [282/323](st/kitty.md) | [32](st/kitty.md#tests-failed) | 0 | [9](st/kitty.md#tests-inconclusive) | 0 |
-| [rio](st/rio.md) | [252/323](st/rio.md) | [47](st/rio.md#tests-failed) | 0 | [18](st/rio.md#tests-inconclusive) | [6](st/rio.md#tests-blocked) |
-| [st](st/st.md) | [271/323](st/st.md) | [40](st/st.md#tests-failed) | 0 | [9](st/st.md#tests-inconclusive) | [3](st/st.md#tests-blocked) |
+| [rio](st/rio.md) | [253/323](st/rio.md) | [48](st/rio.md#tests-failed) | 0 | [16](st/rio.md#tests-inconclusive) | [6](st/rio.md#tests-blocked) |
+| [st](st/st.md) | [273/323](st/st.md) | [40](st/st.md#tests-failed) | 0 | [7](st/st.md#tests-inconclusive) | [3](st/st.md#tests-blocked) |
 | [VT100 (emulated)](st/terminal-simulator-vt100.md) | [249/321](st/terminal-simulator-vt100.md) | [58](st/terminal-simulator-vt100.md#tests-failed) | 0 | [14](st/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
 | [tmux in xterm](st/tmux-in-xterm.md) | [267/323](st/tmux-in-xterm.md) | [45](st/tmux-in-xterm.md#tests-failed) | 0 | [11](st/tmux-in-xterm.md#tests-inconclusive) | 0 |
 | [rxvt-unicode](st/urxvt.md) | [270/323](st/urxvt.md) | [48](st/urxvt.md#tests-failed) | 0 | [5](st/urxvt.md#tests-inconclusive) | 0 |

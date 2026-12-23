@@ -1,14 +1,14 @@
 # contour · VT102
 
-**318 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt102.card.md)
+**321 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt102.card.md)
 
-[45 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [9 blocked](#tests-blocked) · [318 passed](#tests-passed)
+[49 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [321 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (45)
+## Failed (49)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -33,6 +33,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5a4c9e09d9f3"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`demo`](_tests-1.md#c-5a4c9e09d9f3) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-1.md#c-a4e728049137) | Failed · expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-1.md#c-bad89f73548e) | Failed · expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80 | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-selects-column-count) |
+| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 10, column 10 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Failed · expected the cell at row 5, column 5 to hold an empty cell; the cell at row 5, column 5 held “m”; expected the cursor at row 1, column 1; the cursor was at row 5, column 6 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 12, column 40 | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Failed · expected the cell at row 8, column 20 to hold “A”; the cell at row 8, column 20 held an empty cell | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Failed · expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R` | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Failed · expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R` | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
@@ -77,23 +81,16 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (9)
+## Blocked (2)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-826f449333b3"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`restores-origin-mode-set`](_tests-1.md#c-826f449333b3) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Cursor jumps inside a scrolling region (origin mode)](#t-6930f81d6edb) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
 | <a id="t-d42bb5cc9746"></a>[Saving and restoring origin mode](../../dec-vt100/cursor/decsc-saves-origin-mode/README.md) | [`demo`](_tests-1.md#c-d42bb5cc9746) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Cursor jumps inside a scrolling region (origin mode)](#t-6930f81d6edb) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-cursor-decsc-saves-origin-mode) |
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 
 <a id="tests-passed"></a>
 
-## Passed (318)
+## Passed (321)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -194,6 +191,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d4123b6dc552"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`scored`](_tests-1.md#c-d4123b6dc552) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-1.md#c-98e94d5df7b2) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-1.md#c-5bb62440346f) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-1.md#c-6ab367a071ec) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-a95d4935eea1"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`vt`](_tests-1.md#c-a95d4935eea1) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-2a8434ebf8fd"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`ff`](_tests-1.md#c-2a8434ebf8fd) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
@@ -416,4 +416,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-12d354ebac66"></a>[Identifying VT52 compatibility mode](../../dec-vt52/reports/esc-z-identifies-as-vt52/README.md) | [`answered`](_tests-2.md#c-12d354ebac66) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt52-reports-esc-z-identifies-as-vt52) |
 | <a id="t-a6b70ded2de4"></a>[Identifying VT52 compatibility mode](../../dec-vt52/reports/esc-z-identifies-as-vt52/README.md) | [`demo`](_tests-2.md#c-a6b70ded2de4) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt52-reports-esc-z-identifies-as-vt52) |
 
-46 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+53 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

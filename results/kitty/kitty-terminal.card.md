@@ -583,8 +583,8 @@ Rows expected: 5. Stimuli admitted: 14. Stimuli proven delivered: 14. Rows match
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
-| `enter` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
-| `escape` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
+| `enter` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-23T013748Z-d2b9` |
+| `escape` | ❌ fail | Two launches, incomplete measurement | kitty-keyboard-protocol | `2026-12-23T023435Z-31b3` |
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -942,8 +942,8 @@ Rows expected: 47. Stimuli admitted: 264. Stimuli proven delivered: 264. Rows ma
 
 | Case | Result | Capture | Target | Run |
 |---|---|---|---|---|
-| `n` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
-| `t` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
+| `n` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-23T013748Z-d2b9` |
+| `t` | ❌ fail | Measured twice | kitty-keyboard-protocol | `2026-12-23T013748Z-d2b9` |
 | `w` | Input unconfirmed | Shared session | kitty-keyboard-protocol | `2026-12-19T125426Z-8bfe` |
 
 The picture has not been compared with an approved picture for this terminal.

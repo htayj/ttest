@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 116 behaviours: 69 pass, 27 fail, 20 unobservable. Of the unobservable ones: 10 blocked by another check, 10 not checked yet.
+The newest results recorded outcomes for 116 behaviours: 69 pass, 28 fail, 19 unobservable. Of the unobservable ones: 10 blocked by another check, 9 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 5 verified-provisional; 71 awaiting re-verification; 17 draft.</sub>
 
@@ -107,7 +107,7 @@ This card covers 116 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ❔ not checked yet | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.* |
+| ❌ fail | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -765,9 +765,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T190233Z-e6aa`, primary cold run of a paired acquisition, recorded 2026-12-22T19:02:33Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75017e33b69c961085131173b4396e6937bdd310`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 5bf97002c8b3f80bd404831823710c75598204797953c9ce56fec3546e33bbb5.
+- Run `2026-12-23T035804Z-776b`, primary cold run of a paired acquisition, recorded 2026-12-23T03:58:04Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `19ec3b734059ef3b5eeba08fa3ff852eddf0df4c`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment f840d7b0db1a7a1f27b78789e9e79932523e3e0ecbb051e44c2cd718cf05952e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3049,34 +3049,47 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ❌ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/fd/fd2f77ead32c4548c9b43da55e3f0a14e57a6c0be14487cb80121010eb294dca.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/03/030fa870131e20e02ee1eefb996e66e97582023b1fdc8f383042fbc081bf06f2.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/03/030fa870131e20e02ee1eefb996e66e97582023b1fdc8f383042fbc081bf06f2.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test ed)](../media/fd/fd2f77ead32c4548c9b43da55e3f0a14e57a6c0be14487cb80121010eb294dca.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/f3/f31c482bd5c1b54ba420a5cf20ce2e6e57406269d2f20ed9cf03cb30f31d134a.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/ab/ab3a67e1808d010af17fd79306e7576398f5ce619568a6de072cc5349fb871c3.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/ab/ab3a67e1808d010af17fd79306e7576398f5ce619568a6de072cc5349fb871c3.png)
+
+![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test el)](../media/f3/f31c482bd5c1b54ba420a5cf20ce2e6e57406269d2f20ed9cf03cb30f31d134a.png)
+
 ![Erasing leaves plain blanks, whatever the style on Rio in an isolated X11 window (test demo)](../media/bb/bbea3d71063aa45b419cf53c690f2b3d0a3f34c032b64197bbc9be73ee366b30.png)
 
-*No screenshot was captured for this behaviour in this run.*
+**What went wrong**
 
-**Why this could not be scored**
-
-- Test *el*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
-- Test *ed*: No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style.
+- Test *ed*: expected the cell at row 4, column 1 to hold an empty cell; the cell at row 4, column 1 held an empty cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❌, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T062631Z-6b6a`, primary cold run of a paired acquisition, recorded 2026-12-21T06:26:31Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 9f1768a6929de415706af9ad22f1ee444bd66601d6944e0c3fab7c64ede836c9.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-23T035804Z-776b`, primary cold run of a paired acquisition, recorded 2026-12-23T03:58:04Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `19ec3b734059ef3b5eeba08fa3ff852eddf0df4c`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment f840d7b0db1a7a1f27b78789e9e79932523e3e0ecbb051e44c2cd718cf05952e.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the calibrated plain and reversed space controls; Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3717,9 +3730,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 71.9% (69/96) | 82.8% (96/116) | 116 | 69 | 27 | 0 | 0 | 20 | 0 | 0 |
+| dec-vt102 | 71.1% (69/97) | 83.6% (97/116) | 116 | 69 | 28 | 0 | 0 | 19 | 0 | 0 |
 | dec-vt102 (own) | 66.7% (8/12) | 75% (12/16) | 16 | 8 | 4 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt100 (own) | 64.3% (27/42) | 77.8% (42/54) | 54 | 27 | 15 | 0 | 0 | 12 | 0 | 0 |
+| dec-vt100 (own) | 62.8% (27/43) | 79.6% (43/54) | 54 | 27 | 16 | 0 | 0 | 11 | 0 | 0 |
 | ecma-48 (own) | 100% (34/34) | 94.4% (34/36) | 36 | 34 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 8 | 0 | 0 | 2 | 0 | 0 |
 
@@ -3727,8 +3740,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 71.9% (69/96) | 82.8% (96/116) | 116 | 69 | 27 | 0 | 0 | 20 | 0 | 0 |
-| cumulative L1 | 71.9% (69/96) | 82.8% (96/116) | 116 | 69 | 27 | 0 | 0 | 20 | 0 | 0 |
+| L1 dec-vt102 | 71.1% (69/97) | 83.6% (97/116) | 116 | 69 | 28 | 0 | 0 | 19 | 0 | 0 |
+| cumulative L1 | 71.1% (69/97) | 83.6% (97/116) | 116 | 69 | 28 | 0 | 0 | 19 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3754,7 +3767,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T190233Z-e6aa`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-23T035804Z-776b`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T190233Z-e6aa`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`
@@ -3902,7 +3931,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T010040Z-f680`: primary cold run of a paired acquisition · no level limit · 22 behaviours
+- Run `2026-12-19T010040Z-f680`: primary cold run of a paired acquisition · no level limit · 21 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

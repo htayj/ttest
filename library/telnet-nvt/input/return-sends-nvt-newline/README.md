@@ -17,7 +17,7 @@ No originating client capture.
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
 | [GNU inetutils 2.7 telnet](../../../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) | TELNET Network Virtual Terminal (RFC 854) | ✅ pass |  |
-| [plink (PuTTY 0.85) as a TELNET client](../../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline)<br><sub>Earlier runs: [2026-12-07T113542Z-6a80](../../../../results/plink-telnet/pairs/2026-12-07T113542Z-6a80.tar.zst)</sub> | TELNET Network Virtual Terminal (RFC 854) | ❔ not checked yet |  |
+| [plink (PuTTY 0.85) as a TELNET client](../../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline)<br><sub>Earlier runs: [2026-12-19T100910Z-b1ff](../../../../results/plink-telnet/pairs/2026-12-19T100910Z-b1ff.tar.zst), [2026-12-07T113542Z-6a80](../../../../results/plink-telnet/pairs/2026-12-07T113542Z-6a80.tar.zst)</sub> | TELNET Network Virtual Terminal (RFC 854) | ❔ not checked yet |  |
 
 Selected cold-run evidence: [inetutils-telnet--telnet-nvt](../../../../results/matrix/inetutils-telnet--telnet-nvt.md), [plink-telnet--telnet-nvt](../../../../results/matrix/plink-telnet--telnet-nvt.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 

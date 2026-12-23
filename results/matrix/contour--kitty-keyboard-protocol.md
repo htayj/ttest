@@ -563,7 +563,8 @@ A case can match twice without testing every key in its rule. A shortcut used by
 | kp-multiply <sub>draft</sub> | pass ×2 | input bytes `* [hex: 2A] (gui)` |  | [2026-12-22T223411Z-2421](../contour/pairs/2026-12-22T223411Z-2421.tar.zst) |
 | kp-separator <sub>draft</sub> | pass ×2 | input bytes `, [hex: 2C] (gui)` |  | [2026-12-22T223411Z-2421](../contour/pairs/2026-12-22T223411Z-2421.tar.zst) |
 | kp-subtract <sub>draft</sub> | pass ×2 | input bytes `- [hex: 2D] (gui)` |  | [2026-12-22T223411Z-2421](../contour/pairs/2026-12-22T223411Z-2421.tar.zst) |
-| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `A` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
+| [Traditional shortcuts on printable keys](../../library/kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) · e <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 1 ; 6 u`; it sent nothing |  | [2026-12-23T013622Z-333c](../contour/pairs/2026-12-23T013622Z-333c.tar.zst) |
+| a <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 7 ; 6 u`; it sent `A` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
 | b <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 8 ; 6 u`; it sent `B` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
 | c <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 9 9 ; 6 u`; it sent `C` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |
 | d <sub>draft</sub> | fail ×2 | expected the terminal to send `ESC [ 1 0 0 ; 6 u`; it sent `D` |  | [2026-12-21T105130Z-b97d](../contour/pairs/2026-12-21T105130Z-b97d.tar.zst) |

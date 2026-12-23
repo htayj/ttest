@@ -2,13 +2,13 @@
 
 **301 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/rxvt-unicode.card.md)
 
-[67 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [7 blocked](#tests-blocked) · [301 passed](#tests-passed)
+[71 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [301 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (67)
+## Failed (71)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -51,6 +51,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5a4c9e09d9f3"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`demo`](_tests-1.md#c-5a4c9e09d9f3) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-1.md#c-a4e728049137) | Failed · expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-1.md#c-bad89f73548e) | Failed · expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-selects-column-count) |
+| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 10, column 10 | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1 | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Failed · expected the cell at row 5, column 5 to hold an empty cell; the cell at row 5, column 5 held “m”; expected the cursor at row 1, column 1; the cursor was at row 5, column 6 | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
+| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 12, column 40 | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-a95d4935eea1"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`vt`](_tests-1.md#c-a95d4935eea1) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 10 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-2a8434ebf8fd"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`ff`](_tests-1.md#c-2a8434ebf8fd) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 10 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-d8d9740d80da"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`demo`](_tests-1.md#c-d8d9740d80da) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30 | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
@@ -96,17 +100,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (7)
+## Blocked (3)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-704fa9b9ce25"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`homes-cursor`](_tests-1.md#c-704fa9b9ce25) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 
 <a id="tests-passed"></a>
 
@@ -416,4 +416,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-80a40aa156b7"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`scrolls`](_tests-2.md#c-80a40aa156b7) | Passed | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 | <a id="t-ec391e6ae6be"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`demo`](_tests-2.md#c-ec391e6ae6be) | Passed | [urxvt](../../../results/urxvt/rxvt-unicode.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 
-58 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+62 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
