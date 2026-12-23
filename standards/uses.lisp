@@ -519,9 +519,9 @@
 
 (uses "osc8-hyperlinks/"
   ("cells/close-already-closed" "A log formatter can end every row with the same close command. It needn’t remember whether that row contained a link.")
-  ("cells/direct-switch-changes-target" "A file listing can give adjacent names different destinations. Opening the second link is enough to end the first.")
+  ("cells/direct-switch-changes-target" "A file listing can give neighbouring names different destinations. Starting a link for the second name ends the first link.")
   ("cells/linked-cell-and-unlinked-neighbor" "A compiler can make the file name clickable and leave the comma immediately after it as ordinary punctuation.")
-  ("cells/overwrite-clears-link" "When a status display overwrites an old clickable web address row with plain status words, clicking those new words no longer opens the old link.")
+  ("cells/overwrite-clears-link" "A build monitor replaces a link to the error log with “Build passed”. Clicking the new message should do nothing.")
   ("parser/st-keeps-control-text-invisible" "A compiler can keep a diagnostic legible on a terminal that understands the control string but offers no way to open a link. Only the file name should appear."))
 
 (uses "synchronized-output-2026/"

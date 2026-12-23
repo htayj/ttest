@@ -12,6 +12,33 @@
   :caption "Each arrow marks the top left corner of a square. Only the squares appear on the terminal."
   :see "Three solid squares, each 16 pixels across and 16 pixels high, start on row 12. Red starts in column 10, green in column 20 and blue in column 30. The rest of the screen stays blank.")
 
+(illustration "osc8-hyperlinks/cells/close-already-closed"
+  :legend t
+  :screen ("X → no link")
+  :caption "The test reads the destination stored with X, even when the terminal draws all letters in the same style."
+  :see "The first cell on row 6 contains X and has no destination.")
+
+(illustration "osc8-hyperlinks/cells/direct-switch-changes-target"
+  :legend t
+  :screen ("A → https://example.invalid/a"
+           "B → https://example.invalid/b")
+  :caption "The letters can look alike on screen. The test reads the address attached to each cell without opening either link."
+  :see "Row 6 reads AB. The first cell keeps its original address and the second gets the new one.")
+
+(illustration "osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor"
+  :legend t
+  :screen ("A → https://example.invalid/a"
+           "B → no link")
+  :caption "The arrow shows where the link leads. The test reads the two cells separately."
+  :see "Row 6 reads AB. Only A carries a link.")
+
+(illustration "osc8-hyperlinks/cells/overwrite-clears-link"
+  :legend t
+  :screen ("X → no link"
+           "B → https://example.invalid/a")
+  :caption "Both letters started with the same destination. Replacing A clears the link in that cell alone."
+  :see "Row 6 now reads XB. B still leads to the original address.")
+
 (illustration "synchronized-output-2026/rendering/sync-holds-until-explicit-release"
   :screen (("Before     " (:sync-wait "WAIT"))
            ("On hold    " (:sync-wait "WAIT"))

@@ -103,6 +103,28 @@
                    (true (search "After   [10]" text))))))))))
     (is = 16 covered)))
 
+(define-test guide-link-keys-match-the-cell-assertions
+  :parent "guide"
+  (let ((catalog (t::load-catalog)) (checked 0))
+    (dolist (entry (t::effective-behaviours catalog "osc8-hyperlinks"))
+      (let* ((demo (t::guide-demo-test catalog entry))
+             (cells (remove-if-not (lambda (step) (eq :expect-link (first step))) (t::case-steps demo))))
+        (when cells
+          (let* ((id (t::behaviour-id (t::resolved-behaviour entry)))
+                 (key (gethash id (t::guide-data-illustrations (t::catalog-guide-data catalog))))
+                 (letters (cond ((search "/close-already-closed" id) "X")
+                                ((search "/overwrite-clears-link" id) "XB")
+                                (t "AB"))))
+            (incf checked)
+            (true (getf key :legend))
+            (is = (length letters) (length cells))
+            (is equal
+                (loop for (nil row col nil uri) in cells
+                      do (is = 6 row)
+                      collect (format nil "~C → ~A" (char letters (1- col)) (or uri "no link")))
+                (getf key :screen))))))
+    (is = 4 checked)))
+
 (define-test guide-exchanges-keep-their-directions-and-bytes
   :parent "guide"
   (let ((diagram (t::exchange-svg '(("Client receives as input" "FF" nil)
