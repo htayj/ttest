@@ -2,7 +2,7 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 72 behaviours: 46 pass, 18 fail, 1 unsupported, 7 unobservable. Of the unobservable ones: 2 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 51 pass, 18 fail, 1 unsupported, 2 unobservable. Of the unobservable ones: 2 blocked by another check.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -57,11 +57,11 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal. The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
-| ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal. The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
-| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
-| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ✅ pass | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
+| ✅ pass | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it. |
+| ✅ pass | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
@@ -1394,32 +1394,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
-
 ![Reversing the screen colours on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
-**Why this could not be scored**
+![Reversing the screen colours on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/0b/0b6e7f298293922a7d7078129bb4dbe5ab37d4eeb7bf34436f04556e81633b26.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
-- Test *demo*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅, `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
+- Run `2026-12-23T094344Z-dd1c`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:44Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1429,36 +1426,32 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ✅ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-*No screenshot was captured for this behaviour in this run.*
-
-![A line of wider letters on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/76/7678a3087d93ccee60423be03ae81d80225acf8e2ec9b1cf68495bbede501180.png)
+Screen measurements for test glyph <img src="../media/68/6848a0b9e4b51cf281d183b0859942573418bd1cdf051bd0f9c26eed970c2b61.png" alt="letter size before the control" width="240"> <img src="../media/09/09381c2004b382af0a8edc625978b4a77560ae026294d752470b1ca3c4c9cd26.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![A line of wider letters on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/76/7678a3087d93ccee60423be03ae81d80225acf8e2ec9b1cf68495bbede501180.png)
 
-**Why this could not be scored**
+![A line of wider letters on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/76/7678a3087d93ccee60423be03ae81d80225acf8e2ec9b1cf68495bbede501180.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T094344Z-dd1c`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:44Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1468,36 +1461,32 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ✅ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-*No screenshot was captured for this behaviour in this run.*
-
-![Two rows make one tall line on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/6a/6a77cf60572824bcb1ab3efeb510bfca91d954e077df551bcfe9ebab68656cfe.png)
+Screen measurements for test glyph <img src="../media/d2/d259a74a8d903bddcf2a5972de29b5dde1eadf95f62b0e5c87fee6d206eb5626.png" alt="letter size before the control" width="240"> <img src="../media/3f/3fb93e22209596ab44fb2fed51890426c2f2fb0724803ed9677873f0ec796043.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![Two rows make one tall line on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/6a/6a77cf60572824bcb1ab3efeb510bfca91d954e077df551bcfe9ebab68656cfe.png)
 
-**Why this could not be scored**
+![Two rows make one tall line on WezTerm with the kitty keyboard protocol turned on (test scored)](../media/6a/6a77cf60572824bcb1ab3efeb510bfca91d954e077df551bcfe9ebab68656cfe.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔, `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T094344Z-dd1c`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:44Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1507,33 +1496,31 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decswl-draws-single-width-again"></a>
 
-## ❔ A wide line drawn at normal width again
+## ✅ A wide line drawn at normal width again
 
 Row 5 is first made double width and BIG is written on it. The row is then switched back to single width and a Z is written at column 30. The letters already on the row and the new Z should now be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test glyph <img src="../media/91/91ad7f0a798b8c16f8d64d9f0e25e4c085e4c0eaa24a4df747c0a93ad80b9d83.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/b0/b0cdbc13af79dc16b9c284148854376682b1f089f81e1e44996c4144d1cf5ad7.png" alt="letter size before the control" width="240"> <img src="../media/48/48bac97fd0d58916be59c266b5762aff3f2892aadd5f6bd7c30bba64a771006a.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![A wide line drawn at normal width again on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/70/7046277cb29d8a06bb5125bd532c6d64d831daba60e6de3ce84d0ccd0ac3e372.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/dd/ddfab56a17f3b82d6ad49a74275869ea6d27bba527276f39b100af43d2dc285d.png" alt="the same rows with fresh normal letters below them" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ❔, `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅, `dec-vt100/rendering/decswl-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T094344Z-dd1c`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:44Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1541,35 +1528,34 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-erase-draws-single-width-again"></a>
 
-## ❔ An erased wide line drawn at normal width again
+## ✅ An erased wide line drawn at normal width again
 
 Row 5 is first made double width and WIDE is written on it. The screen, or the part from row 4 down, is then erased, which returns every completely erased line to single width. BIG and a Z at column 30 written afterwards should be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test ed-two <img src="../media/92/92321f15331c783fabd712b4fc9254cdf562c40d4f4ba5763cb91b02c1c04119.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/b0/b0cdbc13af79dc16b9c284148854376682b1f089f81e1e44996c4144d1cf5ad7.png" alt="letter size before the control" width="240"> <img src="../media/48/48bac97fd0d58916be59c266b5762aff3f2892aadd5f6bd7c30bba64a771006a.png" alt="the same rows with fresh normal letters below them" width="240">
+
+Screen measurements for test ed-zero-from-above <img src="../media/92/92321f15331c783fabd712b4fc9254cdf562c40d4f4ba5763cb91b02c1c04119.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/b0/b0cdbc13af79dc16b9c284148854376682b1f089f81e1e44996c4144d1cf5ad7.png" alt="letter size before the control" width="240"> <img src="../media/48/48bac97fd0d58916be59c266b5762aff3f2892aadd5f6bd7c30bba64a771006a.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ![An erased wide line drawn at normal width again on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/d0/d0416478f86dac28c658d32f49c47a968caa7c5eb6f664d75856d6757ea28a8f.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/03/037f7851381023fb64102a26cd8d7822acf3e177762d2910bc48a4bbea4b7c2d.png" alt="the same rows with fresh normal letters below them" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *ed-two*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *ed-zero-from-above*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ❔, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ❔, `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅, `dec-vt100/rendering/erase-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114223Z-6f95`, single session with resets between cases, recorded 2026-12-19T11:42:23Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T094344Z-dd1c`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:44Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2349,8 +2335,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 70.8% (46/65) | 90.3% (65/72) | 72 | 46 | 18 | 0 | 1 | 7 | 0 | 0 |
-| dec-vt100 (own) | 80.4% (45/56) | 91.8% (56/61) | 61 | 45 | 11 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 | 72.9% (51/70) | 97.2% (70/72) | 72 | 51 | 18 | 0 | 1 | 2 | 0 | 0 |
+| dec-vt100 (own) | 82.0% (50/61) | 100% (61/61) | 61 | 50 | 11 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2370,6 +2356,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T094555Z-c1a1`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T094344Z-dd1c`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-23T070017Z-d19c`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -2500,7 +2518,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-20T023707Z-cfc4`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-20T023707Z-cfc4`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2566,7 +2584,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T114223Z-6f95`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T114223Z-6f95`: single session with resets between cases · no level limit · 13 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

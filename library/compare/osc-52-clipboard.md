@@ -33,7 +33,7 @@ The tests cover 1 behaviour. Captures come from passing runs. Illustrations show
 
 <a id="from-osc-52-clipboard"></a>
 
-### Defined in OSC 52 Manipulate Selection Data
+<details><summary>OSC 52 clipboard · 1 behaviour with examples</summary>
 
 <a id="b-osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection"></a>
 
@@ -50,6 +50,8 @@ A program running in the terminal, even on another computer over ssh, can put te
 *Passing demo on **xterm acting as a VT420**.*
 
 [Compare terminals on 3 tests](osc-52-clipboard/_tests-1.md#c-b62b24929171)
+
+</details>
 
 <a id="results"></a>
 
@@ -90,9 +92,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the OSC 52 Manipulate Selection Data scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in OSC 52 Manipulate Selection Data. The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/osc-52-clipboard.card.md) | [common-term · cross-checks only](../../results/common-term/osc-52-clipboard.card.md) | [contour](../../results/contour/osc-52-clipboard.card.md) | [foot](../../results/foot/osc-52-clipboard.card.md) | [Ghostty](../../results/ghostty/osc-52-clipboard.card.md) | [libghostty-vt](../../results/ghostty-vt/osc-52-clipboard.card.md) | [kitty](../../results/kitty/osc-52-clipboard.card.md) | [rio](../../results/rio/osc-52-clipboard.card.md) | [st](../../results/st/osc-52-clipboard.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/osc-52-clipboard.card.md) | [tmux in xterm](../../results/tmux-in-xterm/osc-52-clipboard.card.md) | [rxvt-unicode](../../results/urxvt/osc-52-clipboard.card.md) | [WezTerm](../../results/wezterm/osc-52-clipboard.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/osc-52-clipboard.card.md) | [xterm](../../results/xterm/osc-52-clipboard.card.md) | [xterm VT102](../../results/xterm-102/osc-52-clipboard.card.md) | [xterm VT220](../../results/xterm-220/osc-52-clipboard.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/osc-52-clipboard.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/osc-52-clipboard.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/osc-52-clipboard.card.md) | [xterm VT320](../../results/xterm-320/osc-52-clipboard.card.md) | [xterm VT420](../../results/xterm-420/osc-52-clipboard.card.md) | [xterm VT520](../../results/xterm-520/osc-52-clipboard.card.md) | [xterm VT525](../../results/xterm-525/osc-52-clipboard.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

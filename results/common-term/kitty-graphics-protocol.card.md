@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 8 behaviours: 8 unsupported.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
+| 🚫 unsupported | [Red, green and blue squares on an otherwise blank screen](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,36 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares on an otherwise blank screen
+## 🚫 Red, green and blue squares on an otherwise blank screen
 
 Programs can draw pictures at the text cursor. This test clears the screen, hides the cursor and puts one solid red, one solid green and one solid blue square in a row, using small raw pictures rather than image files. Nothing else is written on the screen, so the squares carry no labels there; the labelled illustration on this page shows where each one belongs. A reply from the terminal only confirms that it accepted a picture, so the squares themselves are checked.
 
 **What you should see:** In the final rgb-blocks picture the screen is blank apart from three opaque squares, each exactly 16 pixels wide and 16 pixels high, with no scaling or transparency: red with its top-left corner at row 12, column 10; green at row 12, column 20; blue at row 12, column 30. There is no text, no cursor and no picture anywhere else, and any other pixel that changes fails the test. The scoring frames contain a light-and-dark freshness strip on row 18 that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/73/73a6ce09e7490061e8d9b92c2baa157a9375e404092f086c169259e85f142fb7.png)
-
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/2f/2fbfca21c3dcc3f4a9abc2c9e867fd64c9b38b086a9c1d9fea4be4140fe950e0.png)
-
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/02/02e696323eb5e420596143e29587e301058310921b38e6a1927e21b3a169537f.png)
-
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/a8/a820ca7b3992603d8f7daa5e6073dfddad8939cae2b6863ff694951dfb32e2ce.png)
-
 ![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/75/754229454b37cc6d9b12a5fc48de2beee702221b1e42dc379e4729c690172e2d.png)
 
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/69/695f2d032902646244497c93a891fd2cc02b7ddbfc91e451d221ea6080f0502e.png)
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/79/79d302f990461b518bf638fd940be0c1725fa707a269702255ae8b43e110143d.png)
 
-![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/12/12b45a3451a681b4e31fcfe6ad3cb263bae00dcbd9aded335ca570e2fbd7b8b5.png)
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/84/84e53df7cd0f2bdca08574b5bc3f62f090ddc02155c248b18d217fa77bcf2db1.png)
 
 ![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test demo)](../media/71/7191f8fd2e5db9ce7bf8e3adde9c7b99d80303dfa7c04b3a8cc1a3cdd6046c62.png)
 
-**Why this could not be scored**
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/73/73a6ce09e7490061e8d9b92c2baa157a9375e404092f086c169259e85f142fb7.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/d7/d7b2dc7db805249d1647eaf9d1e2eaaf84b30e95fb2e5b89a8306fba22d60d29.png)
 
-- Test *scored*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
-- Test *demo*: the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/e7/e7830466e43e07f424bc42f52c59972c79622ed793f778b6d3b3022d2eda4a3f.png)
+
+![Red, green and blue squares on an otherwise blank screen on common-term in an isolated X11 window (test scored)](../media/a8/a820ca7b3992603d8f7daa5e6073dfddad8939cae2b6863ff694951dfb32e2ce.png)
+
+Screen measurements for test demo <img src="../media/d6/d693aedac4a91aa84a956fc69a0c753d7044b280930079c5d64a57516f6c63fd.png" alt="cursor on a space" width="240"> <img src="../media/58/5876434610a2d028fa56b4db9144855f2ff491c64461c162ec2b1709264f0a9e.png" alt="cursor on A" width="240"> <img src="../media/51/517bde7153691f810ad523ed03fbdb749e0227efd5a09806c8b1fc5b260032fb.png" alt="cleared screen" width="240">
+
+Screen measurements for test scored <img src="../media/5c/5cade146fe659fff915b9957ea82f12bdb48fc12b10457f7ccb7be6dcf307ee5.png" alt="cursor on a space" width="240"> <img src="../media/86/86066e762be3a6c137a28a4849dccc08cde6e98d720d5d7b49e64a58e03efdc4.png" alt="cursor on A" width="240"> <img src="../media/51/517bde7153691f810ad523ed03fbdb749e0227efd5a09806c8b1fc5b260032fb.png" alt="cleared screen" width="240">
+
+**What went wrong**
+
+- Test *demo*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
+- Test *scored*: The terminal printed the graphics query and placement command as text. None of the three squares contained a pixel of the requested colour.
 
 **Illustration, not scored:** drawn by ttest, not captured from the terminal. It labels the cell where the top-left corner of each 16 by 16 pixel square belongs; the test itself writes no labels on the terminal's screen.
 
@@ -70,15 +72,15 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ❔, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ❔</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` 🚫, `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-17T124129Z-0034`, primary cold run of a paired acquisition, recorded 2026-12-17T12:41:29Z.
-- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `c90bb50c048d8f38abb56527b221acfb3183ca57`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 3dce918d7445cbd1916c91e28c894bdbb5435822a4f638961c39206add3c33da.
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: Graphics query did not return the expected identified reply
-- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: Graphics query did not return the expected identified reply
+- Run `2026-12-23T100359Z-3d18`, primary cold run of a paired acquisition, recorded 2026-12-23T10:03:59Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment ea8b603b5ab6421946c67b7468f5553e81d60bcb5d5137e99bde7a3656b2821f.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: The graphics query and placement command appeared as text. No pixel in any square had its requested colour.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -330,8 +332,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
-| kitty-graphics-protocol (own) | — | — | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| kitty-graphics-protocol | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — | — | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -348,7 +350,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-17T124129Z-0034`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-23T100359Z-3d18`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
@@ -359,11 +361,13 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- absolute cursor position: `:graphics`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- When a graphics query goes unanswered but the screen changes, ttest checks whether the terminal printed the commands. It matches the query ID and placement command against characters measured in the same window.
 - Run `2026-11-25T034410Z-8ed2`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
@@ -387,6 +391,9 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour.
 
-No mismatches.
+| test | expected | got |
+|---|---|---|
+| `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` | pass | unsupported |
+| `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` | pass | unsupported |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

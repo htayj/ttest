@@ -2,13 +2,13 @@
 
 **262 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/dec-vt102.card.md)
 
-[91 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [262 passed](#tests-passed)
+[93 failed](#tests-failed) · [13 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [262 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (91)
+## Failed (93)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -54,8 +54,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Failed · The background stayed black and the text kept its original colour. They should have exchanged colours. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
+| <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
+| <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1 | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Failed · expected the terminal to report the cursor at row 3, column 4; it reported row 10, column 4 | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Failed · expected the cursor at row 5, column 1; the cursor was at row 1, column 1 | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
@@ -106,7 +108,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (15)
+## Inconclusive (13)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -118,8 +120,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-eb9ef26e622a"></a>[Printing the margin region or the whole page](../../dec-vt102/printer/decpex-selects-print-extent/README.md) | [`demo`](_tests-1.md#c-eb9ef26e622a) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt102-printer-decpex-selects-print-extent) |
 | <a id="t-ea383c565bda"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`scored`](_tests-1.md#c-ea383c565bda) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
 | <a id="t-862bd83d354c"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`demo`](_tests-1.md#c-862bd83d354c) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/alacritty/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
-| <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150440Z-4e30` |
-| <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150440Z-4e30` |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/alacritty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |

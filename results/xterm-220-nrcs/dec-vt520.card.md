@@ -2,7 +2,7 @@
 
 xterm identifying as a VT220 with UTF-8 disabled and the German keyboard dialect requested. This is a diagnostic configuration for national alphabets, not proof that the dialect works or the correct letters are drawn. It is a modern stand-in, not DEC firmware.
 
-The newest results recorded outcomes for 21 behaviours: 9 pass, 6 fail, 1 unsupported, 1 unobservable, 4 not-applicable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 21 behaviours: 10 pass, 6 fail, 1 unsupported, 4 not-applicable.
 
 <sub>Verification of the rules themselves: 1 verified; 16 awaiting re-verification; 4 draft.</sub>
 
@@ -33,7 +33,7 @@ This card covers 21 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ✅ pass (animation not verified) | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | ❌ fail | [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | DEC terminals can be told to behave like an older, simpler model, which DEC calls a conformance level; the VT520 adds level 5, its own full feature set. |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
+| ✅ pass | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets. |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -539,36 +539,33 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 <a id="dec-vt520-rendering-decscusr-selects-visible-shape"></a>
 
-## ❔ A block cursor and an underline cursor
+## ✅ A block cursor and an underline cursor
 
 Two pictures show the same cursor position between brackets. The first requests a steady block; the second requests a steady underline.
 
 **What you should see:** In block, the blank between brackets on row 8 contains a filled cursor block. In underline, the same blank has only a thin underline. The bracket text does not change. Neither picture tests blinking.
 
-![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test scored)](../media/57/57a0d3387ecbc3075e50595fdf9a3c6dec9e6055aa98172aa27cbab64b2415d2.png)
-
-![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test scored)](../media/be/becf3c70b99941f1f87f53f519aa270dd0e3ca8682e0af7ba6fe6610b65fe160.png)
-
 ![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test demo)](../media/57/57a0d3387ecbc3075e50595fdf9a3c6dec9e6055aa98172aa27cbab64b2415d2.png)
 
 ![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test demo)](../media/be/becf3c70b99941f1f87f53f519aa270dd0e3ca8682e0af7ba6fe6610b65fe160.png)
 
-**Why this could not be scored**
+![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test scored)](../media/57/57a0d3387ecbc3075e50595fdf9a3c6dec9e6055aa98172aa27cbab64b2415d2.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![A block cursor and an underline cursor on xterm requesting an eight-bit German VT220 dialect (test scored)](../media/be/becf3c70b99941f1f87f53f519aa270dd0e3ca8682e0af7ba6fe6610b65fe160.png)
 
-- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
-- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 
-<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` incomparable, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` incomparable</sub>
+<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#demo` ✅, `dec-vt520/rendering/decscusr-selects-visible-shape#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T120253Z-81b9`, single session with resets between cases, recorded 2026-12-19T12:02:53Z.
-- Terminal `xterm-220-nrcs 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 10bca0a0fbfee90a68c4f1f8f321191fc33a7a504553414ae881bd2d5e10eff2.
+- Run `2026-12-23T092953Z-73f4`, primary cold run of a paired acquisition, recorded 2026-12-23T09:29:53Z.
+- Terminal `xterm-220-nrcs 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3498b5a1ae89c8d2a0b1c69d79fca9db6cbc5c6cb35504d2f648f40ca6295515.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#demo`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#scored`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 - Picture check for snapshot block: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot block: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot underline: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -693,8 +690,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 56.3% (9/16) | 94.1% (16/17) | 21 | 9 | 6 | 0 | 1 | 1 | 4 | 0 |
-| dec-vt520 (own) | — (3/8, n<10) | 88.9% (8/9) | 11 | 3 | 4 | 0 | 1 | 1 | 2 | 0 |
+| dec-vt520 | 58.8% (10/17) | 100% (17/17) | 21 | 10 | 6 | 0 | 1 | 0 | 4 | 0 |
+| dec-vt520 (own) | — (4/9, n<10) | 100% (9/9) | 11 | 4 | 4 | 0 | 1 | 0 | 2 | 0 |
 | dec-vt420 (own) | — (0/1, n<10) | 100% (1/1) | 3 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt220 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -708,9 +705,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (3/7, n<10) | 87.5% (7/8) | 10 | 3 | 3 | 0 | 1 | 1 | 2 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (4/8, n<10) | 100% (8/8) | 10 | 4 | 3 | 0 | 1 | 0 | 2 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/2, n<10) | 100% (2/2) | 4 | 0 | 2 | 0 | 0 | 0 | 2 | 0 |
-| cumulative L1–L5 | 56.3% (9/16) | 94.1% (16/17) | 21 | 9 | 6 | 0 | 1 | 1 | 4 | 0 |
+| cumulative L1–L5 | 58.8% (10/17) | 100% (17/17) | 21 | 10 | 6 | 0 | 1 | 0 | 4 | 0 |
 
 ### Verified-only set
 
@@ -739,6 +736,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T092953Z-73f4`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-23T044815Z-b10b`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
@@ -793,7 +808,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T120253Z-81b9`: single session with resets between cases · no level limit · 10 behaviours
+- Run `2026-12-19T120253Z-81b9`: single session with resets between cases · no level limit · 9 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`

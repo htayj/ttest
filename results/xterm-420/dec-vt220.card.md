@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT420 (decTerminalID 420), in an 80×24 window. It stands in for a real VT420, and it is also the reference for xterm's own features and for reading the screen back with checksums.
 
-The newest results counted 155 behaviours: 144 pass, 7 fail, 2 unobservable, 2 not-applicable. 3 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 1 not checked yet.
+The newest results counted 155 behaviours: 145 pass, 7 fail, 1 unobservable, 2 not-applicable. 3 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check.
 
 <sub>Verification of the rules themselves: 23 verified; 9 verified-provisional; 101 awaiting re-verification; 25 draft.</sub>
 
@@ -161,7 +161,7 @@ This card covers 155 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../li
 | ✅ pass | [The compatibility command chooses the reply prefix](#dec-vt220-level-decscl-pc-selects-reply-form) | A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. |
 | ✅ pass | [Hiding and showing the cursor](#dec-vt220-modes-dectcem-is-a-mode) | Programs that draw animations, progress bars or full-screen pictures often hide the blinking cursor so it does not flicker around the screen, and show it again when they are done. |
 | ✅ pass | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once. |
-| ❔ not checked yet | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off.<br>*The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.* |
+| ✅ pass | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off. |
 | ❌ fail | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes. |
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
 | ✅ pass | [Asking whether a printer is attached](#dec-vt220-reports-dsr-printer-status-answered) | A VT220 has a socket for a local printer, and a program can ask the terminal whether a printer is attached and ready before sending it anything to print. |
@@ -4544,32 +4544,33 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-rendering-dectcem-hides-cursor"></a>
 
-## ❔ Hiding the text cursor
+## ✅ Hiding the text cursor
 
 The cursor is positioned between two square brackets and switched off. The letters remain; only the cursor should disappear.
 
 **What you should see:** Row 8 reads Cursor target: \[ \]. The blank inside the brackets has no visible cursor block or underline. A mode report alone cannot prove it vanished.
 
-![Hiding the text cursor on xterm acting as a VT420 (test scored)](../media/b0/b018652c6d743838549d418320c89b5a53e734e0966f696947a191308f0041f3.png)
-
 ![Hiding the text cursor on xterm acting as a VT420 (test demo)](../media/b0/b018652c6d743838549d418320c89b5a53e734e0966f696947a191308f0041f3.png)
 
-**Why this could not be scored**
+![Hiding the text cursor on xterm acting as a VT420 (test scored)](../media/b0/b018652c6d743838549d418320c89b5a53e734e0966f696947a191308f0041f3.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test demo <img src="../media/bd/bd88af9ba51260835312fbc53594e70e1ec3826cb2743ffbf4783caa4d760a0a.png" alt="cursor between the brackets before the hide request" width="240">
 
-- Test *scored*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
-- Test *demo*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
+Screen measurements for test scored <img src="../media/bd/bd88af9ba51260835312fbc53594e70e1ec3826cb2743ffbf4783caa4d760a0a.png" alt="cursor between the brackets before the hide request" width="240">
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The filled cursor was visible between the brackets before the hide request. Only that cell changed and it became blank.
 
 [Compare with the original](../../library/dec-vt220/rendering/dectcem-hides-cursor/README.md)
 
-<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#scored` incomparable, `dec-vt220/rendering/dectcem-hides-cursor#demo` incomparable</sub>
+<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#demo` ✅, `dec-vt220/rendering/dectcem-hides-cursor#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T023608Z-b465`, primary cold run of a paired acquisition, recorded 2026-11-22T02:36:08Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-23T093202Z-bd61`, primary cold run of a paired acquisition, recorded 2026-12-23T09:32:02Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 02c614bf554c853075140523bd2209423539fbe9dd9f37fe7ab44a950e7d977e.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#demo`: The filled cursor was visible between the brackets before the hide request. Only that cell changed and it became blank.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#scored`: The filled cursor was visible between the brackets before the hide request. Only that cell changed and it became blank.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -4977,8 +4978,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 95.4% (144/151) | 98.7% (151/153) | 155 | 144 | 7 | 0 | 0 | 2 | 2 | 0 |
-| dec-vt220 (own) | 86.7% (26/30) | 96.8% (30/31) | 33 | 26 | 4 | 0 | 0 | 1 | 2 | 0 |
+| dec-vt220 | 95.4% (145/152) | 99.3% (152/153) | 155 | 145 | 7 | 0 | 0 | 1 | 2 | 0 |
+| dec-vt220 (own) | 87.1% (27/31) | 100% (31/31) | 33 | 27 | 4 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt102 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 93.9% (46/49) | 98% (49/50) | 50 | 46 | 3 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | 100% (39/39) | 100% (39/39) | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -4990,8 +4991,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 97.5% (115/118) | 99.2% (118/119) | 120 | 115 | 3 | 0 | 0 | 1 | 1 | 0 |
-| L2 dec-vt220 | 87.9% (29/33) | 97.1% (33/34) | 35 | 29 | 4 | 0 | 0 | 1 | 1 | 0 |
-| cumulative L1–L2 | 95.4% (144/151) | 98.7% (151/153) | 155 | 144 | 7 | 0 | 0 | 2 | 2 | 0 |
+| L2 dec-vt220 | 88.2% (30/34) | 100% (34/34) | 35 | 30 | 4 | 0 | 0 | 0 | 1 | 0 |
+| cumulative L1–L2 | 95.4% (145/152) | 99.3% (152/153) | 155 | 145 | 7 | 0 | 0 | 1 | 2 | 0 |
 
 ### Verified-only set
 
@@ -5018,6 +5019,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T093202Z-bd61`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-21T071344Z-c8f3`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
@@ -5169,7 +5189,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-22T023608Z-b465`: primary cold run of a paired acquisition · no level limit · 122 behaviours
+- Run `2026-11-22T023608Z-b465`: primary cold run of a paired acquisition · no level limit · 121 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`

@@ -1,6 +1,6 @@
 # TELNET Network Virtual Terminal (RFC 854)
 
-[About](#about) · [Behaviours](#behaviours) · [Results for 2 terminals](#results)
+[About](#about) · [Behaviours](#behaviours) · [Results for 2 clients](#results)
 
 <a id="about"></a>
 
@@ -55,12 +55,12 @@ When Return is set to end a line, the client sends the network's two-byte newlin
 
 **Expected result.** In the connection record, the text entered before and after Return is separated by a carriage return and line feed, with no extra byte between them.
 
-1. **Person types** Characters, Return, then further characters
-2. **Client sends** `text 0D 0A text`. Separates the two lines with the two-byte NVT CR LF newline
+1. **Person types** Some text, Return, then more text
+2. **Client sends** `text 0D 0A text`. One press of Return sends two bytes
 
-**Illustration.** The carriage-return and line-feed octets appear in hexadecimal as 0D and 0A.
+**Illustration.** In hexadecimal, 0D is a carriage return and 0A is a line feed.
 
-[Compare terminals on 1 test](telnet-nvt/_tests-1.md#c-2eb258126636)
+[Compare clients on 1 test](telnet-nvt/_tests-1.md#c-2eb258126636)
 
 <a id="b-telnet-nvt-input-doubles-iac-in-binary-data"></a>
 
@@ -72,13 +72,13 @@ The client normally uses byte 255 to start a command. When the same byte is part
 
 **Expected result.** The wire record shows two adjacent copies of byte 255 between the surrounding input markers. After decoding, the host gets exactly one.
 
-1. **Client receives as input** `text FF text`. Input contains a single data byte 255
-2. **Client sends** `text FF FF text`. Doubles FF on the wire so it travels as data
-3. **Server reads** `text FF text`. Collapses the FF FF pair back into one byte 255
+1. **Client receives as input** `text FF text`. The input contains a single byte with value 255
+2. **Client sends** `text FF FF text`. The client repeats that byte
+3. **Server reads** `text FF text`. The server converts the pair back into one byte
 
-**Illustration.** Octets appear in hexadecimal. A lone FF byte on the wire introduces a Telnet command.
+**Illustration.** FF is hexadecimal for 255. Telnet reserves that byte for commands, so it takes two copies to send it as data.
 
-[Compare terminals on 1 test](telnet-nvt/_tests-1.md#c-c1cbfba8304e)
+[Compare clients on 1 test](telnet-nvt/_tests-1.md#c-c1cbfba8304e)
 
 <a id="from-telnet-nvt-area-negotiation"></a>
 
@@ -97,9 +97,9 @@ The host asks the client to enable a feature that the client does not support. T
 1. **Server sends** `FF FD 63`. IAC DO 99 asks the client to enable option 99
 2. **Client answers** `FF FC 63`. IAC WONT 99 declines the unsupported option
 
-**Illustration.** Octets appear in hexadecimal, where FF is IAC and 63 is decimal 99.
+**Illustration.** The bytes are in hexadecimal. FF introduces a command. Both messages end in 63, the number for option 99.
 
-[Compare terminals on 2 tests](telnet-nvt/_tests-1.md#c-a7ef669ef90b)
+[Compare clients on 2 tests](telnet-nvt/_tests-1.md#c-a7ef669ef90b)
 
 <a id="not-tested"></a>
 
@@ -114,9 +114,9 @@ These clients carry the connection and leave the display to the terminal they ru
 
 ## Results
 
-**[Compare individual tests](telnet-nvt/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
+**[Compare individual tests](telnet-nvt/_tests-1.md)** · [All targets](../../README.md). Select a client for its results or a count to see those tests.
 
-| Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
+| Client | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
 | [GNU Telnet](telnet-nvt/inetutils-telnet.md) | [4/4](telnet-nvt/inetutils-telnet.md) | 0 | 0 | 0 | 0 |
 | [Plink](telnet-nvt/plink-telnet.md) | [3/4](telnet-nvt/plink-telnet.md) | 0 | 0 | 0 | [1](telnet-nvt/plink-telnet.md#tests-blocked) |
@@ -125,11 +125,11 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 <details><summary>Compare whole behaviours from direct runs</summary>
 
-A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same client ran for other standards.
 
-Each row is one behaviour that the TELNET Network Virtual Terminal (RFC 854) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in TELNET Network Virtual Terminal (RFC 854). The columns follow the order of the [overview](../../README.md). Select a mark to open the client’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that client’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each client.
 
 | behaviour | [inetutils-telnet · transport validation only](../../results/inetutils-telnet/telnet-nvt.card.md) | [plink-telnet · transport validation only](../../results/plink-telnet/telnet-nvt.card.md) |
 |---|---|---|

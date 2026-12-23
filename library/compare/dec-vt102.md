@@ -38,7 +38,7 @@ This standard also includes tests from [ECMA-48](#from-ecma-48), [ECMA-35](#from
 
 <a id="from-dec-vt102"></a>
 
-### Defined in DEC VT102 (DEC Level 1)
+<details><summary>VT102 · 16 behaviours with examples</summary>
 
 [Editing](#from-dec-vt102-area-edit) · [Printer port](#from-dec-vt102-area-printer) · [Reports](#from-dec-vt102-area-reports) · [Reset](#from-dec-vt102-area-reset)
 
@@ -329,6 +329,8 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 *Passing demo with **xterm acting as a VT102** as a stand-in.*
 
 [Compare terminals on 2 tests](dec-vt102/_tests-1.md#c-90f55f968d6c)
+
+</details>
 
 <a id="from-ecma-48"></a>
 
@@ -1974,7 +1976,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 ![Correct result for “A wide line drawn at normal width again”](../../results/media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 2 tests](dec-vt102/_tests-1.md#c-32391fc50ca0)
 
@@ -1990,7 +1992,7 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 ![Correct result for “An erased wide line drawn at normal width again”](../../results/media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 3 tests](dec-vt102/_tests-1.md#c-f08e970579a4)
 
@@ -2421,30 +2423,30 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
-| [Alacritty](dec-vt102/alacritty.md) | [262/382](dec-vt102/alacritty.md) | [91](dec-vt102/alacritty.md#tests-failed) | 0 | [15](dec-vt102/alacritty.md#tests-inconclusive) | [14](dec-vt102/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](dec-vt102/common-term.md) | [357/382](dec-vt102/common-term.md) | [15](dec-vt102/common-term.md#tests-failed) | 0 | [10](dec-vt102/common-term.md#tests-inconclusive) | 0 |
-| [contour](dec-vt102/contour.md) | [321/382](dec-vt102/contour.md) | [49](dec-vt102/contour.md#tests-failed) | 0 | [10](dec-vt102/contour.md#tests-inconclusive) | [2](dec-vt102/contour.md#tests-blocked) |
-| [foot](dec-vt102/foot.md) | [289/382](dec-vt102/foot.md) | [58](dec-vt102/foot.md#tests-failed) | [2](dec-vt102/foot.md#tests-unsupported) | [15](dec-vt102/foot.md#tests-inconclusive) | [18](dec-vt102/foot.md#tests-blocked) |
-| [Ghostty](dec-vt102/ghostty.md) | [301/382](dec-vt102/ghostty.md) | [54](dec-vt102/ghostty.md#tests-failed) | 0 | [15](dec-vt102/ghostty.md#tests-inconclusive) | [12](dec-vt102/ghostty.md#tests-blocked) |
+| [Alacritty](dec-vt102/alacritty.md) | [262/382](dec-vt102/alacritty.md) | [93](dec-vt102/alacritty.md#tests-failed) | 0 | [13](dec-vt102/alacritty.md#tests-inconclusive) | [14](dec-vt102/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](dec-vt102/common-term.md) | [359/382](dec-vt102/common-term.md) | [15](dec-vt102/common-term.md#tests-failed) | 0 | [8](dec-vt102/common-term.md#tests-inconclusive) | 0 |
+| [contour](dec-vt102/contour.md) | [323/382](dec-vt102/contour.md) | [49](dec-vt102/contour.md#tests-failed) | 0 | [8](dec-vt102/contour.md#tests-inconclusive) | [2](dec-vt102/contour.md#tests-blocked) |
+| [foot](dec-vt102/foot.md) | [289/382](dec-vt102/foot.md) | [60](dec-vt102/foot.md#tests-failed) | [2](dec-vt102/foot.md#tests-unsupported) | [13](dec-vt102/foot.md#tests-inconclusive) | [18](dec-vt102/foot.md#tests-blocked) |
+| [Ghostty](dec-vt102/ghostty.md) | [301/382](dec-vt102/ghostty.md) | [56](dec-vt102/ghostty.md#tests-failed) | 0 | [13](dec-vt102/ghostty.md#tests-inconclusive) | [12](dec-vt102/ghostty.md#tests-blocked) |
 | [libghostty-vt (engine)](dec-vt102/ghostty-vt.md) | [302/382](dec-vt102/ghostty-vt.md) | [47](dec-vt102/ghostty-vt.md#tests-failed) | 0 | [21](dec-vt102/ghostty-vt.md#tests-inconclusive) | [12](dec-vt102/ghostty-vt.md#tests-blocked) |
-| [kitty](dec-vt102/kitty.md) | [286/382](dec-vt102/kitty.md) | [71](dec-vt102/kitty.md#tests-failed) | [2](dec-vt102/kitty.md#tests-unsupported) | [15](dec-vt102/kitty.md#tests-inconclusive) | [8](dec-vt102/kitty.md#tests-blocked) |
+| [kitty](dec-vt102/kitty.md) | [286/382](dec-vt102/kitty.md) | [73](dec-vt102/kitty.md#tests-failed) | [2](dec-vt102/kitty.md#tests-unsupported) | [13](dec-vt102/kitty.md#tests-inconclusive) | [8](dec-vt102/kitty.md#tests-blocked) |
 | [rio](dec-vt102/rio.md) | [259/382](dec-vt102/rio.md) | [89](dec-vt102/rio.md#tests-failed) | 0 | [20](dec-vt102/rio.md#tests-inconclusive) | [14](dec-vt102/rio.md#tests-blocked) |
-| [st](dec-vt102/st.md) | [275/382](dec-vt102/st.md) | [79](dec-vt102/st.md#tests-failed) | 0 | [13](dec-vt102/st.md#tests-inconclusive) | [15](dec-vt102/st.md#tests-blocked) |
-| [VT100 (emulated)](dec-vt102/terminal-simulator-vt100.md) | [298/380](dec-vt102/terminal-simulator-vt100.md) | [58](dec-vt102/terminal-simulator-vt100.md#tests-failed) | 0 | [24](dec-vt102/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
-| [tmux in xterm](dec-vt102/tmux-in-xterm.md) | [271/382](dec-vt102/tmux-in-xterm.md) | [82](dec-vt102/tmux-in-xterm.md#tests-failed) | [2](dec-vt102/tmux-in-xterm.md#tests-unsupported) | [19](dec-vt102/tmux-in-xterm.md#tests-inconclusive) | [8](dec-vt102/tmux-in-xterm.md#tests-blocked) |
-| [rxvt-unicode](dec-vt102/urxvt.md) | [301/382](dec-vt102/urxvt.md) | [71](dec-vt102/urxvt.md#tests-failed) | 0 | [7](dec-vt102/urxvt.md#tests-inconclusive) | [3](dec-vt102/urxvt.md#tests-blocked) |
-| [WezTerm](dec-vt102/wezterm.md) | [292/382](dec-vt102/wezterm.md) | [65](dec-vt102/wezterm.md#tests-failed) | [2](dec-vt102/wezterm.md#tests-unsupported) | [18](dec-vt102/wezterm.md#tests-inconclusive) | [5](dec-vt102/wezterm.md#tests-blocked) |
-| [WezTerm (kitty keys)](dec-vt102/wezterm-kitty-keyboard.md) | [286/382](dec-vt102/wezterm-kitty-keyboard.md) | [65](dec-vt102/wezterm-kitty-keyboard.md#tests-failed) | [2](dec-vt102/wezterm-kitty-keyboard.md#tests-unsupported) | [24](dec-vt102/wezterm-kitty-keyboard.md#tests-inconclusive) | [5](dec-vt102/wezterm-kitty-keyboard.md#tests-blocked) |
+| [st](dec-vt102/st.md) | [275/382](dec-vt102/st.md) | [85](dec-vt102/st.md#tests-failed) | 0 | [7](dec-vt102/st.md#tests-inconclusive) | [15](dec-vt102/st.md#tests-blocked) |
+| [VT100 (emulated)](dec-vt102/terminal-simulator-vt100.md) | [311/380](dec-vt102/terminal-simulator-vt100.md) | [58](dec-vt102/terminal-simulator-vt100.md#tests-failed) | 0 | [11](dec-vt102/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](dec-vt102/tmux-in-xterm.md) | [271/382](dec-vt102/tmux-in-xterm.md) | [88](dec-vt102/tmux-in-xterm.md#tests-failed) | [2](dec-vt102/tmux-in-xterm.md#tests-unsupported) | [13](dec-vt102/tmux-in-xterm.md#tests-inconclusive) | [8](dec-vt102/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](dec-vt102/urxvt.md) | [301/382](dec-vt102/urxvt.md) | [73](dec-vt102/urxvt.md#tests-failed) | 0 | [5](dec-vt102/urxvt.md#tests-inconclusive) | [3](dec-vt102/urxvt.md#tests-blocked) |
+| [WezTerm](dec-vt102/wezterm.md) | [299/382](dec-vt102/wezterm.md) | [65](dec-vt102/wezterm.md#tests-failed) | [2](dec-vt102/wezterm.md#tests-unsupported) | [11](dec-vt102/wezterm.md#tests-inconclusive) | [5](dec-vt102/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](dec-vt102/wezterm-kitty-keyboard.md) | [299/382](dec-vt102/wezterm-kitty-keyboard.md) | [65](dec-vt102/wezterm-kitty-keyboard.md#tests-failed) | [2](dec-vt102/wezterm-kitty-keyboard.md#tests-unsupported) | [11](dec-vt102/wezterm-kitty-keyboard.md#tests-inconclusive) | [5](dec-vt102/wezterm-kitty-keyboard.md#tests-blocked) |
 | [xterm](dec-vt102/xterm.md) | [368/382](dec-vt102/xterm.md) | [14](dec-vt102/xterm.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT102](dec-vt102/xterm-102.md) | [362/382](dec-vt102/xterm-102.md) | [20](dec-vt102/xterm-102.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220](dec-vt102/xterm-220.md) | [368/380](dec-vt102/xterm-220.md) | [12](dec-vt102/xterm-220.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220 (8-bit)](dec-vt102/xterm-220-8bit.md) | [368/380](dec-vt102/xterm-220-8bit.md) | [12](dec-vt102/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT220 (German)](dec-vt102/xterm-220-nrcs.md) | [362/380](dec-vt102/xterm-220-nrcs.md) | [12](dec-vt102/xterm-220-nrcs.md#tests-failed) | 0 | [6](dec-vt102/xterm-220-nrcs.md#tests-inconclusive) | 0 |
-| [xterm VT220 (UDK)](dec-vt102/xterm-220-udk.md) | [366/380](dec-vt102/xterm-220-udk.md) | [8](dec-vt102/xterm-220-udk.md#tests-failed) | 0 | [6](dec-vt102/xterm-220-udk.md#tests-inconclusive) | 0 |
+| [xterm VT220 (German)](dec-vt102/xterm-220-nrcs.md) | [368/380](dec-vt102/xterm-220-nrcs.md) | [12](dec-vt102/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](dec-vt102/xterm-220-udk.md) | [372/380](dec-vt102/xterm-220-udk.md) | [8](dec-vt102/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT320](dec-vt102/xterm-320.md) | [368/380](dec-vt102/xterm-320.md) | [12](dec-vt102/xterm-320.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT420](dec-vt102/xterm-420.md) | [368/380](dec-vt102/xterm-420.md) | [12](dec-vt102/xterm-420.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT520](dec-vt102/xterm-520.md) | [368/380](dec-vt102/xterm-520.md) | [12](dec-vt102/xterm-520.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT525](dec-vt102/xterm-525.md) | [362/380](dec-vt102/xterm-525.md) | [12](dec-vt102/xterm-525.md#tests-failed) | 0 | [6](dec-vt102/xterm-525.md#tests-inconclusive) | 0 |
+| [xterm VT525](dec-vt102/xterm-525.md) | [368/380](dec-vt102/xterm-525.md) | [12](dec-vt102/xterm-525.md#tests-failed) | 0 | 0 | 0 |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -2452,9 +2454,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the DEC VT102 (DEC Level 1) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in DEC VT102 (DEC Level 1). The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/dec-vt102.card.md) | [common-term · cross-checks only](../../results/common-term/dec-vt102.card.md) | [contour](../../results/contour/dec-vt102.card.md) | [foot](../../results/foot/dec-vt102.card.md) | [Ghostty](../../results/ghostty/dec-vt102.card.md) | [libghostty-vt](../../results/ghostty-vt/dec-vt102.card.md) | [kitty](../../results/kitty/dec-vt102.card.md) | [rio](../../results/rio/dec-vt102.card.md) | [st](../../results/st/dec-vt102.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/dec-vt102.card.md) | [tmux in xterm](../../results/tmux-in-xterm/dec-vt102.card.md) | [rxvt-unicode](../../results/urxvt/dec-vt102.card.md) | [WezTerm](../../results/wezterm/dec-vt102.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/dec-vt102.card.md) | [xterm](../../results/xterm/dec-vt102.card.md) | [xterm VT102](../../results/xterm-102/dec-vt102.card.md) | [xterm VT220](../../results/xterm-220/dec-vt102.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/dec-vt102.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/dec-vt102.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/dec-vt102.card.md) | [xterm VT320](../../results/xterm-320/dec-vt102.card.md) | [xterm VT420](../../results/xterm-420/dec-vt102.card.md) | [xterm VT520](../../results/xterm-520/dec-vt102.card.md) | [xterm VT525](../../results/xterm-525/dec-vt102.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

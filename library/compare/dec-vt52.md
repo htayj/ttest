@@ -16,15 +16,16 @@ The VT52 predates the ANSI X3.64 terminal standard. When DEC switched to ANSI co
 
 ### Why it matters
 
-Sending a whole screen down a slow serial line could take several seconds. A program could send ESC H to return to the top left, or ESC Y followed by two bytes to pick a row and column. Two more bytes could erase the old value to the end of the line.
+On a serial line carrying 30 characters a second, sending all 1,920 characters on the screen takes 64 seconds. To replace 12.50 with 13.75, a program can send ESC Y, two bytes for the row and column, then the five characters of the new price. Those nine bytes take three tenths of a second.
 
 ### In use today
 
-These commands still matter when running older software on a terminal emulator. The tests include the switch back to ANSI mode, so the next program can use its usual commands.
+When an older program sends ESC Z to identify the terminal, a VT100 in VT52 mode answers ESC / Z. The tests check that today’s emulators give that reply and can switch back to ANSI commands.
 
 ### References
 
 - [Digital’s Video Terminals (vt100.net)](https://vt100.net/dec/vt_history)
+- [VT52 mode commands in the VT100 User Guide](https://vt100.net/docs/vt100-ug/chapter3.html#S3.3.5)
 - [VT52 (Wikipedia)](https://en.wikipedia.org/wiki/VT52)
 
 <a id="behaviours"></a>
@@ -35,7 +36,7 @@ The tests cover 10 behaviours. Captures come from passing runs. Illustrations sh
 
 <a id="from-dec-vt52"></a>
 
-### Defined in DEC VT52 DECscope
+<details><summary>VT52 · 10 behaviours with examples</summary>
 
 [Cursor](#from-dec-vt52-area-cursor) · [Erasing](#from-dec-vt52-area-erase) · [Modes](#from-dec-vt52-area-modes) · [Reports](#from-dec-vt52-area-reports) · [Scrolling](#from-dec-vt52-area-scroll)
 
@@ -228,6 +229,8 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 [Compare terminals on 2 tests](dec-vt52/_tests-1.md#c-3869253581d9)
 
+</details>
+
 <a id="results"></a>
 
 ## Results
@@ -267,9 +270,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the DEC VT52 DECscope scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in DEC VT52 DECscope. The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/dec-vt52.card.md) | [common-term · cross-checks only](../../results/common-term/dec-vt52.card.md) | [contour](../../results/contour/dec-vt52.card.md) | [foot](../../results/foot/dec-vt52.card.md) | [Ghostty](../../results/ghostty/dec-vt52.card.md) | [libghostty-vt](../../results/ghostty-vt/dec-vt52.card.md) | [kitty](../../results/kitty/dec-vt52.card.md) | [rio](../../results/rio/dec-vt52.card.md) | [st](../../results/st/dec-vt52.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/dec-vt52.card.md) | [tmux in xterm](../../results/tmux-in-xterm/dec-vt52.card.md) | [rxvt-unicode](../../results/urxvt/dec-vt52.card.md) | [WezTerm](../../results/wezterm/dec-vt52.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/dec-vt52.card.md) | [xterm](../../results/xterm/dec-vt52.card.md) | [xterm VT102](../../results/xterm-102/dec-vt52.card.md) | [xterm VT220](../../results/xterm-220/dec-vt52.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/dec-vt52.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/dec-vt52.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/dec-vt52.card.md) | [xterm VT320](../../results/xterm-320/dec-vt52.card.md) | [xterm VT420](../../results/xterm-420/dec-vt52.card.md) | [xterm VT520](../../results/xterm-520/dec-vt52.card.md) | [xterm VT525](../../results/xterm-525/dec-vt52.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

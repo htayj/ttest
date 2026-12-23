@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 43 behaviours: 12 pass, 16 fail, 3 unsupported, 12 unobservable. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 43 behaviours: 12 pass, 18 fail, 3 unsupported, 10 unobservable. Of the unobservable ones: 7 blocked by another check, 3 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 32 awaiting re-verification; 8 draft.</sub>
 
@@ -46,8 +46,8 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ❌ fail | [The compatibility command chooses the reply prefix](#dec-vt220-level-decscl-pc-selects-reply-form) | A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. |
 | ❔ not checked yet | [Hiding and showing the cursor](#dec-vt220-modes-dectcem-is-a-mode) | Programs that draw animations, progress bars or full-screen pictures often hide the blinking cursor so it does not flicker around the screen, and show it again when they are done.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ❔ not checked yet | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
-| ❔ not checked yet | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off.<br>*The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.* |
-| ❔ not checked yet | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes.<br>*The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.* |
+| ❌ fail | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off. |
+| ❌ fail | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes. |
 | ❌ fail | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
 | 🚫 unsupported | [Asking whether a printer is attached](#dec-vt220-reports-dsr-printer-status-answered) | A VT220 has a socket for a local printer, and a program can ask the terminal whether a printer is attached and ready before sending it anything to print. |
 | 🚫 unsupported | [Asking whether the programmable keys are locked](#dec-vt220-reports-dsr-udk-status-answered) | On a VT220 a program can load its own text into the function keys, unless the user has locked them in the terminal's set-up. |
@@ -1065,32 +1065,38 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt220-rendering-dectcem-hides-cursor"></a>
 
-## ❔ Hiding the text cursor
+## ❌ Hiding the text cursor
 
 The cursor is positioned between two square brackets and switched off. The letters remain; only the cursor should disappear.
 
 **What you should see:** Row 8 reads Cursor target: \[ \]. The blank inside the brackets has no visible cursor block or underline. A mode report alone cannot prove it vanished.
 
-![Hiding the text cursor on Genuine VT100 firmware (emulated) (test scored)](../media/20/209baeda19364f7d3c5042338fad130b6f74a398eb9db17d8e03b5857eaefc7b.png)
-
 ![Hiding the text cursor on Genuine VT100 firmware (emulated) (test demo)](../media/20/209baeda19364f7d3c5042338fad130b6f74a398eb9db17d8e03b5857eaefc7b.png)
 
-**Why this could not be scored**
+![Hiding the text cursor on Genuine VT100 firmware (emulated) (test scored)](../media/20/209baeda19364f7d3c5042338fad130b6f74a398eb9db17d8e03b5857eaefc7b.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test demo <img src="../media/c3/c341a2e2a9b150933b0bef2160f283b432005242ef4cfaf55449e2b6bc2d3ee1.png" alt="cursor between the brackets before the hide request" width="240">
 
-- Test *scored*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
-- Test *demo*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
+Screen measurements for test scored <img src="../media/c3/c341a2e2a9b150933b0bef2160f283b432005242ef4cfaf55449e2b6bc2d3ee1.png" alt="cursor between the brackets before the hide request" width="240">
+
+**What went wrong**
+
+- Test *demo*: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Test *scored*: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt220/rendering/dectcem-hides-cursor/README.md)
 
-<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#scored` incomparable, `dec-vt220/rendering/dectcem-hides-cursor#demo` incomparable</sub>
+<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#demo` ❌, `dec-vt220/rendering/dectcem-hides-cursor#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153003Z-cd6b`, single session with resets between cases, recorded 2026-12-19T15:30:03Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-23T095346Z-426a`, primary cold run of a paired acquisition, recorded 2026-12-23T09:53:46Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#demo`: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#scored`: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1100,32 +1106,34 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt220-rendering-decdld-loads-custom-glyph"></a>
 
-## ❔ Drawing a small downloaded hollow box
+## ❌ Drawing a small downloaded hollow box
 
 A program can supply its own tiny letter shapes. This demo supplies a hollow box and draws it three times, then switches back to ordinary letters. It tests one shape, not a complete downloadable font.
 
 **What you should see:** Row 6 says ASCII: !!! with ordinary exclamation marks. Row 8 says Custom: followed by three hollow rectangular boxes, not exclamation marks. The boxes have seven dot columns and ten dot rows before the emulator scales them to its font. Row 10 says Back to ASCII: !!! with ordinary punctuation again.
 
-![Drawing a small downloaded hollow box on Genuine VT100 firmware (emulated) (test scored)](../media/ae/ae31f9be81d9d4de559a8537627fdda4d1ae7216ea11b49b51a6419b6b4f8d9d.png)
+![Drawing a small downloaded hollow box on Genuine VT100 firmware (emulated) (test demo)](../media/db/db0f75d215bc6bbbfa224b571c51b951626f3255d33cb9d799af7d1b56215c58.png)
 
-![Drawing a small downloaded hollow box on Genuine VT100 firmware (emulated) (test demo)](../media/ae/ae31f9be81d9d4de559a8537627fdda4d1ae7216ea11b49b51a6419b6b4f8d9d.png)
+![Drawing a small downloaded hollow box on Genuine VT100 firmware (emulated) (test scored)](../media/db/db0f75d215bc6bbbfa224b571c51b951626f3255d33cb9d799af7d1b56215c58.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+- Test *demo*: The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Test *scored*: The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
-- Test *scored*: The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.
-- Test *demo*: The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt220/rendering/decdld-loads-custom-glyph/README.md)
 
-<sub>`dec-vt220/rendering/decdld-loads-custom-glyph` · status draft · tests `dec-vt220/rendering/decdld-loads-custom-glyph#scored` incomparable, `dec-vt220/rendering/decdld-loads-custom-glyph#demo` incomparable</sub>
+<sub>`dec-vt220/rendering/decdld-loads-custom-glyph` · status draft · tests `dec-vt220/rendering/decdld-loads-custom-glyph#demo` ❌, `dec-vt220/rendering/decdld-loads-custom-glyph#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153003Z-cd6b`, single session with resets between cases, recorded 2026-12-19T15:30:03Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-23T095346Z-426a`, primary cold run of a paired acquisition, recorded 2026-12-23T09:53:46Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt220/rendering/decdld-loads-custom-glyph#demo`: The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt220/rendering/decdld-loads-custom-glyph#scored`: The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot custom-glyph: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot custom-glyph: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot custom-glyph: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1573,8 +1581,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 38.7% (12/31) | 72.1% (31/43) | 43 | 12 | 16 | 0 | 3 | 12 | 0 | 0 |
-| dec-vt220 (own) | 15.8% (3/19) | 61.3% (19/31) | 31 | 3 | 13 | 0 | 3 | 12 | 0 | 0 |
+| dec-vt220 | 36.4% (12/33) | 76.7% (33/43) | 43 | 12 | 18 | 0 | 3 | 10 | 0 | 0 |
+| dec-vt220 (own) | 14.3% (3/21) | 67.7% (21/31) | 31 | 3 | 15 | 0 | 3 | 10 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (2/5, n<10) | 100% (5/5) | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1584,8 +1592,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 90% (9/10) | 100% (10/10) | 10 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | 14.3% (3/21) | 63.6% (21/33) | 33 | 3 | 15 | 0 | 3 | 12 | 0 | 0 |
-| cumulative L1–L2 | 38.7% (12/31) | 72.1% (31/43) | 43 | 12 | 16 | 0 | 3 | 12 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | 13.0% (3/23) | 69.7% (23/33) | 33 | 3 | 17 | 0 | 3 | 10 | 0 | 0 |
+| cumulative L1–L2 | 36.4% (12/33) | 76.7% (33/43) | 43 | 12 | 18 | 0 | 3 | 10 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1611,6 +1619,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T095346Z-426a`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-23T012456Z-91c5`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -1783,7 +1807,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T153003Z-cd6b`: single session with resets between cases · no level limit · 16 behaviours
+- Run `2026-12-19T153003Z-cd6b`: single session with resets between cases · no level limit · 14 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

@@ -1,8 +1,8 @@
 # xterm VT420 · VT520
 
-**631 of 679 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt520.card.md)
+**635 of 679 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt520.card.md)
 
-[42 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [631 passed](#tests-passed) · [16 not applicable](#tests-excluded)
+[42 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [635 passed](#tests-passed) · [16 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -64,20 +64,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-1ee4777cf39d"></a>[Keeping the screen when switching between 80 and 132 columns](../../dec-vt520/modes/decncsm-keeps-screen-on-column-change/README.md) | [`keeps-text`](_tests-1.md#c-1ee4777cf39d) | Unsupported · The terminal reported that it does not recognise mode ?95 (DECRQM status 0). | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) |
 | <a id="t-f8542d3d575a"></a>[Keeping the screen when switching between 80 and 132 columns](../../dec-vt520/modes/decncsm-keeps-screen-on-column-change/README.md) | [`demo`](_tests-1.md#c-f8542d3d575a) | Unsupported · The terminal reported that it does not recognise mode ?95 (DECRQM status 0). | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (4)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-65c1755f6988"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`scored`](_tests-1.md#c-65c1755f6988) | Inconclusive · The test needs matching measurements of the block and underline in two independent launches. | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
-| <a id="t-3072105b0750"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`demo`](_tests-1.md#c-3072105b0750) | Inconclusive · The test needs matching measurements of the block and underline in two independent launches. | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-
 <a id="tests-passed"></a>
 
-## Passed (631)
+## Passed (635)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -90,6 +79,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-2dfabdacec0c"></a>[Choosing an underline cursor, blinking or steady](../../dec-vt520/cursor/decscusr-selects-underline-styles/README.md) | [`blinking-underline`](_tests-1.md#c-2dfabdacec0c) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-cursor-decscusr-selects-underline-styles) |
 | <a id="t-dbf2a35a456a"></a>[Choosing an underline cursor, blinking or steady](../../dec-vt520/cursor/decscusr-selects-underline-styles/README.md) | [`steady-underline`](_tests-1.md#c-dbf2a35a456a) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-cursor-decscusr-selects-underline-styles) |
 | <a id="t-8b857ec115bc"></a>[Choosing an underline cursor, blinking or steady](../../dec-vt520/cursor/decscusr-selects-underline-styles/README.md) | [`demo`](_tests-1.md#c-8b857ec115bc) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-cursor-decscusr-selects-underline-styles) |
+| <a id="t-65c1755f6988"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`scored`](_tests-1.md#c-65c1755f6988) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
+| <a id="t-3072105b0750"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`demo`](_tests-1.md#c-3072105b0750) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
 | <a id="t-1c39bb8e8cb6"></a>[Asking for a checksum of part of the screen](../../dec-vt420/checksum/decrqcra-echoes-request-id/README.md) | [`reply-shape`](_tests-1.md#c-1c39bb8e8cb6) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt420-checksum-decrqcra-echoes-request-id) |
 | <a id="t-bba2a383df8a"></a>[Asking for a checksum of part of the screen](../../dec-vt420/checksum/decrqcra-echoes-request-id/README.md) | [`demo`](_tests-1.md#c-bba2a383df8a) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt420-checksum-decrqcra-echoes-request-id) |
 | <a id="t-5b61cb7b5967"></a>[The same text gives the same checksum](../../dec-vt420/checksum/decrqcra-same-text-same-sum/README.md) | [`equal`](_tests-1.md#c-5b61cb7b5967) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt420-checksum-decrqcra-same-text-same-sum) |
@@ -271,6 +262,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/xterm-420/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/xterm-420/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-6401cbacb521"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`no-parameter`](_tests-1.md#c-6401cbacb521) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-614f4788004e"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`zero-parameter`](_tests-1.md#c-614f4788004e) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-dee31ad76eb4"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`demo`](_tests-1.md#c-dee31ad76eb4) | Passed | [VT520](../../../results/xterm-420/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |

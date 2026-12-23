@@ -543,27 +543,24 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
 
-Screen measurements for test glyph <img src="../media/ef/ef032687fd29055caf0c1cf5617a5f1640a03981e5c5c6c66636f851437b5dbb.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/8a/8af9e2b7df0867494dc7f3165a8f30d657695ef4beb4c3f73e6138166503fc39.png" alt="letter size before the control" width="240"> <img src="../media/ca/caf0dc43aa4dab770d2f8e72a189595bbe4a07f8f12f88518dea3404e8c5ff61.png" alt="the same rows with fresh normal letters below them" width="240">
-
 ![A wide line drawn at normal width again on Contour in an isolated X11 window (test demo)](../media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/22/22ebe61a14b60fdfc41b288f7b8fc2a228cfd7d12e04fab71e4b6d414c7f57a5.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/dd/ddfab56a17f3b82d6ad49a74275869ea6d27bba527276f39b100af43d2dc285d.png" alt="the same rows with fresh normal letters below them" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+Screen measurements for test glyph <img src="../media/ef/ef032687fd29055caf0c1cf5617a5f1640a03981e5c5c6c66636f851437b5dbb.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/8a/8af9e2b7df0867494dc7f3165a8f30d657695ef4beb4c3f73e6138166503fc39.png" alt="letter size before the control" width="240"> <img src="../media/ca/caf0dc43aa4dab770d2f8e72a189595bbe4a07f8f12f88518dea3404e8c5ff61.png" alt="the same rows with fresh normal letters below them" width="240">
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅, `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#demo` ✅, `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110101Z-4d3e`, single session with resets between cases, recorded 2026-12-19T11:01:01Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Run `2026-12-23T094837Z-008f`, primary cold run of a paired acquisition, recorded 2026-12-23T09:48:37Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -578,29 +575,26 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
 
+![An erased wide line drawn at normal width again on Contour in an isolated X11 window (test demo)](../media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
+
+Screen measurements for test demo <img src="../media/9f/9f817f14f14f844cd9b12f122ca4b2f9b3d3c3511ccdf7ff2be65b14ab17e35d.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/03/037f7851381023fb64102a26cd8d7822acf3e177762d2910bc48a4bbea4b7c2d.png" alt="the same rows with fresh normal letters below them" width="240">
+
 Screen measurements for test ed-two <img src="../media/9f/9f817f14f14f844cd9b12f122ca4b2f9b3d3c3511ccdf7ff2be65b14ab17e35d.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/8a/8af9e2b7df0867494dc7f3165a8f30d657695ef4beb4c3f73e6138166503fc39.png" alt="letter size before the control" width="240"> <img src="../media/ca/caf0dc43aa4dab770d2f8e72a189595bbe4a07f8f12f88518dea3404e8c5ff61.png" alt="the same rows with fresh normal letters below them" width="240">
 
 Screen measurements for test ed-zero-from-above <img src="../media/9f/9f817f14f14f844cd9b12f122ca4b2f9b3d3c3511ccdf7ff2be65b14ab17e35d.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/8a/8af9e2b7df0867494dc7f3165a8f30d657695ef4beb4c3f73e6138166503fc39.png" alt="letter size before the control" width="240"> <img src="../media/ca/caf0dc43aa4dab770d2f8e72a189595bbe4a07f8f12f88518dea3404e8c5ff61.png" alt="the same rows with fresh normal letters below them" width="240">
-
-![An erased wide line drawn at normal width again on Contour in an isolated X11 window (test demo)](../media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅, `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#demo` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110101Z-4d3e`, single session with resets between cases, recorded 2026-12-19T11:01:01Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Run `2026-12-23T094837Z-008f`, primary cold run of a paired acquisition, recorded 2026-12-23T09:48:37Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -778,6 +772,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T094837Z-008f`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-23T031950Z-4eaf`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
@@ -914,7 +925,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T110101Z-4d3e`: single session with resets between cases · no level limit · 4 behaviours
+- Run `2026-12-19T110101Z-4d3e`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

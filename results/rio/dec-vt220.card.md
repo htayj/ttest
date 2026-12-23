@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 44 behaviours: 19 pass, 13 fail, 3 unsupported, 9 unobservable. Of the unobservable ones: 8 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 44 behaviours: 19 pass, 14 fail, 3 unsupported, 8 unobservable. Of the unobservable ones: 8 blocked by another check.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 33 awaiting re-verification; 8 draft.</sub>
 
@@ -44,7 +44,7 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ❌ fail | [The compatibility command chooses the reply prefix](#dec-vt220-level-decscl-pc-selects-reply-form) | A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. |
 | ✅ pass | [Hiding and showing the cursor](#dec-vt220-modes-dectcem-is-a-mode) | Programs that draw animations, progress bars or full-screen pictures often hide the blinking cursor so it does not flicker around the screen, and show it again when they are done. |
 | ❌ fail | [Switching between national and international alphabets](#dec-vt220-modes-decnrcm-is-a-mode) | VT220s can work with one of several national 7-bit alphabets, in which a few symbols are replaced by letters such as £, Ä or Ø, or with DEC's 8-bit multinational alphabet that has all of them at once. |
-| ❔ not checked yet | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off.<br>*The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.* |
+| ❌ fail | [Hiding the text cursor](#dec-vt220-rendering-dectcem-hides-cursor) | The cursor is positioned between two square brackets and switched off. |
 | ❌ fail | [Drawing a small downloaded hollow box](#dec-vt220-rendering-decdld-loads-custom-glyph) | A program can supply its own tiny letter shapes. |
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
 | 🚫 unsupported | [Asking whether a printer is attached](#dec-vt220-reports-dsr-printer-status-answered) | A VT220 has a socket for a local printer, and a program can ask the terminal whether a printer is attached and ready before sending it anything to print. |
@@ -975,32 +975,38 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt220-rendering-dectcem-hides-cursor"></a>
 
-## ❔ Hiding the text cursor
+## ❌ Hiding the text cursor
 
 The cursor is positioned between two square brackets and switched off. The letters remain; only the cursor should disappear.
 
 **What you should see:** Row 8 reads Cursor target: \[ \]. The blank inside the brackets has no visible cursor block or underline. A mode report alone cannot prove it vanished.
 
-![Hiding the text cursor on Rio in an isolated X11 window (test scored)](../media/1b/1b2fc043c689bf9ad3cc3323deb404a5d4da6500a84d1021ae8d9455cec7a5a4.png)
+![Hiding the text cursor on Rio in an isolated X11 window (test demo)](../media/53/537e1d9ddc7adc3d38710ac79c8a3591dd04c0ae26afab228a193081858f27de.png)
 
-![Hiding the text cursor on Rio in an isolated X11 window (test demo)](../media/1b/1b2fc043c689bf9ad3cc3323deb404a5d4da6500a84d1021ae8d9455cec7a5a4.png)
+![Hiding the text cursor on Rio in an isolated X11 window (test scored)](../media/53/537e1d9ddc7adc3d38710ac79c8a3591dd04c0ae26afab228a193081858f27de.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/53/537e1d9ddc7adc3d38710ac79c8a3591dd04c0ae26afab228a193081858f27de.png" alt="cursor between the brackets before the hide request" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test scored <img src="../media/53/537e1d9ddc7adc3d38710ac79c8a3591dd04c0ae26afab228a193081858f27de.png" alt="cursor between the brackets before the hide request" width="240">
 
-- Test *scored*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
-- Test *demo*: The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards.
+**What went wrong**
+
+- Test *demo*: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.
+- Test *scored*: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt220/rendering/dectcem-hides-cursor/README.md)
 
-<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#scored` incomparable, `dec-vt220/rendering/dectcem-hides-cursor#demo` incomparable</sub>
+<sub>`dec-vt220/rendering/dectcem-hides-cursor` · status draft · tests `dec-vt220/rendering/dectcem-hides-cursor#demo` ❌, `dec-vt220/rendering/dectcem-hides-cursor#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111628Z-5b36`, single session with resets between cases, recorded 2026-12-19T11:16:28Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Run `2026-12-23T093859Z-f0e4`, primary cold run of a paired acquisition, recorded 2026-12-23T09:38:59Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 13845cb0e7d12c224c8cae2fd8814df3e879ddb0bb3508fc844801c48fca8850.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#demo`: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.
+- Note from test `dec-vt220/rendering/dectcem-hides-cursor#scored`: The filled cursor was still visible between the brackets after the hide request. The two pictures are identical.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1413,8 +1419,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 54.3% (19/35) | 79.5% (35/44) | 44 | 19 | 13 | 0 | 3 | 9 | 0 | 0 |
-| dec-vt220 (own) | 37.5% (9/24) | 75% (24/32) | 32 | 9 | 12 | 0 | 3 | 8 | 0 | 0 |
+| dec-vt220 | 52.8% (19/36) | 81.8% (36/44) | 44 | 19 | 14 | 0 | 3 | 8 | 0 | 0 |
+| dec-vt220 (own) | 36% (9/25) | 78.1% (25/32) | 32 | 9 | 13 | 0 | 3 | 7 | 0 | 0 |
 | dec-vt100 (own) | — (3/4, n<10) | 80% (4/5) | 5 | 3 | 1 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1424,8 +1430,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 90% (9/10) | 90.9% (10/11) | 11 | 9 | 1 | 0 | 0 | 1 | 0 | 0 |
-| L2 dec-vt220 | 40% (10/25) | 75.8% (25/33) | 33 | 10 | 12 | 0 | 3 | 8 | 0 | 0 |
-| cumulative L1–L2 | 54.3% (19/35) | 79.5% (35/44) | 44 | 19 | 13 | 0 | 3 | 9 | 0 | 0 |
+| L2 dec-vt220 | 38.5% (10/26) | 78.8% (26/33) | 33 | 10 | 13 | 0 | 3 | 7 | 0 | 0 |
+| cumulative L1–L2 | 52.8% (19/36) | 81.8% (36/44) | 44 | 19 | 14 | 0 | 3 | 8 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1451,6 +1457,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T093859Z-f0e4`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T220025Z-3d27`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
@@ -1621,7 +1643,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, ttest selects the 24 visible rows as a rectangle on the private X11 display. It checks a fresh marker, the rightmost column and the cleared screen before each test. Each read requires a new selection and verified release. This reader cannot verify cell attributes.
-- Run `2026-12-19T111628Z-5b36`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T111628Z-5b36`: single session with resets between cases · no level limit · 17 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

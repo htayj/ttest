@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 107 behaviours: 81 pass, 4 fail, 22 unobservable. Of the unobservable ones: 22 not checked yet.
+The newest results recorded outcomes for 107 behaviours: 86 pass, 4 fail, 17 unobservable. Of the unobservable ones: 17 not checked yet.
 
 <sub>Verification of the rules themselves: 25 verified; 8 verified-provisional; 62 awaiting re-verification; 12 draft.</sub>
 
@@ -93,11 +93,11 @@ This card covers 107 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❔ not checked yet | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back.<br>*The terminal answered the delivery check. No mode report (DECRQM) arrived before that answer.* |
 | ✅ pass | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal. The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
-| ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal. The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.* |
-| ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
-| ❔ not checked yet | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
+| ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ✅ pass | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
+| ✅ pass | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it. |
+| ✅ pass | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ✅ pass | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
@@ -2372,32 +2372,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ✅ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on Genuine VT100 firmware (emulated) (test scored)](../media/18/18fdd9e74101d3eb28d99ce1b99eceafedca2feaf12438e92c5217269bef0d50.png)
+![Reversing the screen colours on Genuine VT100 firmware (emulated) (test demo)](../media/ad/ad5f1f92d26991eae9a1fedfd73b2f1f7bb65154be5948c2292d22902eaba73f.png)
 
-![Reversing the screen colours on Genuine VT100 firmware (emulated) (test demo)](../media/18/18fdd9e74101d3eb28d99ce1b99eceafedca2feaf12438e92c5217269bef0d50.png)
+![Reversing the screen colours on Genuine VT100 firmware (emulated) (test scored)](../media/ad/ad5f1f92d26991eae9a1fedfd73b2f1f7bb65154be5948c2292d22902eaba73f.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
-- Test *demo*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The entire background took the configured text colour. The title and NORMAL COLOURS are black. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` ✅, `dec-vt100/rendering/decscnm-reverses-screen#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-23T095045Z-feaf`, primary cold run of a paired acquisition, recorded 2026-12-23T09:50:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The entire background took the configured text colour. The title and NORMAL COLOURS are black. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The entire background took the configured text colour. The title and NORMAL COLOURS are black. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2407,36 +2404,32 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ✅ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test glyph <img src="../media/38/384082dfb41ab97e892deee07d5e442811be847508d03b9acb1e71c1f40b2956.png" alt="letter size before the control" width="240"> <img src="../media/8b/8bad097c67c99af4f3d370d4ccb9d6bb67432ca8198a0fd17ac5e6b97cd17b3e.png" alt="the same rows with fresh normal letters below them" width="240">
 
-![A line of wider letters on Genuine VT100 firmware (emulated) (test scored)](../media/00/00130b7066445230b54a5bb66e2f3fbf5f6b1903852efbb7981d4ebc17367987.png)
+![A line of wider letters on Genuine VT100 firmware (emulated) (test demo)](../media/38/384082dfb41ab97e892deee07d5e442811be847508d03b9acb1e71c1f40b2956.png)
 
-![A line of wider letters on Genuine VT100 firmware (emulated) (test demo)](../media/00/00130b7066445230b54a5bb66e2f3fbf5f6b1903852efbb7981d4ebc17367987.png)
+![A line of wider letters on Genuine VT100 firmware (emulated) (test scored)](../media/38/384082dfb41ab97e892deee07d5e442811be847508d03b9acb1e71c1f40b2956.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 8 repeats every pixel column of the letters on row 6 twice, with the same height. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T095045Z-feaf`, primary cold run of a paired acquisition, recorded 2026-12-23T09:50:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats every pixel column of the letters on row 6 twice, with the same height. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2446,36 +2439,32 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ✅ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test glyph <img src="../media/29/295435f401fbb4867b1b4e47b434092ba2a4bd4d5e9a31d8604f012ca65be9a8.png" alt="letter size before the control" width="240"> <img src="../media/e8/e873526e4e757110c1a78a4bb402f47fbe85270af46827c3ac7de23d9d43f40e.png" alt="the same rows with fresh normal letters below them" width="240">
 
-![Two rows make one tall line on Genuine VT100 firmware (emulated) (test scored)](../media/92/9200ca986e33cde2986095b5e0ade4e7233ece91f5a62647f8dc34b9bf0f9edb.png)
+![Two rows make one tall line on Genuine VT100 firmware (emulated) (test demo)](../media/29/295435f401fbb4867b1b4e47b434092ba2a4bd4d5e9a31d8604f012ca65be9a8.png)
 
-![Two rows make one tall line on Genuine VT100 firmware (emulated) (test demo)](../media/92/9200ca986e33cde2986095b5e0ade4e7233ece91f5a62647f8dc34b9bf0f9edb.png)
+![Two rows make one tall line on Genuine VT100 firmware (emulated) (test scored)](../media/29/295435f401fbb4867b1b4e47b434092ba2a4bd4d5e9a31d8604f012ca65be9a8.png)
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔, `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T095045Z-feaf`, primary cold run of a paired acquisition, recorded 2026-12-23T09:50:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -2485,33 +2474,31 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decswl-draws-single-width-again"></a>
 
-## ❔ A wide line drawn at normal width again
+## ✅ A wide line drawn at normal width again
 
 Row 5 is first made double width and BIG is written on it. The row is then switched back to single width and a Z is written at column 30. The letters already on the row and the new Z should now be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test glyph <img src="../media/6e/6e3e1e7a7daa059a12b305b2ddbc01b999c0a253d810559156b9d74d55352088.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/e8/e8be4f4c2be3870f2f4e04b76fd979f41f2e2def2bf50a634b8ba99c22adafcf.png" alt="letter size before the control" width="240"> <img src="../media/f6/f6c10ac24948a432bd6ca59b523452ed1c8b420041ed3b71b74bbc962af5a4a8.png" alt="the same rows with fresh normal letters below them" width="240">
 
-![A wide line drawn at normal width again on Genuine VT100 firmware (emulated) (test demo)](../media/de/de4f0e554c6ac27387d29475e8805c05659c333e256c78d5ed43b9f951278262.png)
+![A wide line drawn at normal width again on Genuine VT100 firmware (emulated) (test demo)](../media/d1/d122245f5d5aac13387e1cc0406856e5a7b3020ac65841b4b885ab81d5f73b81.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/87/87ff300e3a220908724b6417309b7b48d42e35b1cde2287f0a5466af12874cb7.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/89/89327a2db3c909fa906824980f02541895d5cd1d491d6ef0b1630beae8fa34ae.png" alt="the same rows with fresh normal letters below them" width="240">
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *glyph*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
 [Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ❔, `dec-vt100/rendering/decswl-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ✅, `dec-vt100/rendering/decswl-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T095045Z-feaf`, primary cold run of a paired acquisition, recorded 2026-12-23T09:50:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2519,35 +2506,34 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-erase-draws-single-width-again"></a>
 
-## ❔ An erased wide line drawn at normal width again
+## ✅ An erased wide line drawn at normal width again
 
 Row 5 is first made double width and WIDE is written on it. The screen, or the part from row 4 down, is then erased, which returns every completely erased line to single width. BIG and a Z at column 30 written afterwards should be drawn at normal width.
 
 **What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test ed-two <img src="../media/d7/d787b547fd66b4341c37d56556af9af537615ebf8e7fb83d62c7a3029e5b4c7a.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/e8/e8be4f4c2be3870f2f4e04b76fd979f41f2e2def2bf50a634b8ba99c22adafcf.png" alt="letter size before the control" width="240"> <img src="../media/f6/f6c10ac24948a432bd6ca59b523452ed1c8b420041ed3b71b74bbc962af5a4a8.png" alt="the same rows with fresh normal letters below them" width="240">
 
-![An erased wide line drawn at normal width again on Genuine VT100 firmware (emulated) (test demo)](../media/ef/efbe8f4794cdff5b145071276cf5bed6667b226fa85262952a6c8715bda1d91f.png)
+Screen measurements for test ed-zero-from-above <img src="../media/d7/d787b547fd66b4341c37d56556af9af537615ebf8e7fb83d62c7a3029e5b4c7a.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/e8/e8be4f4c2be3870f2f4e04b76fd979f41f2e2def2bf50a634b8ba99c22adafcf.png" alt="letter size before the control" width="240"> <img src="../media/f6/f6c10ac24948a432bd6ca59b523452ed1c8b420041ed3b71b74bbc962af5a4a8.png" alt="the same rows with fresh normal letters below them" width="240">
 
-**Why this could not be scored**
+![An erased wide line drawn at normal width again on Genuine VT100 firmware (emulated) (test demo)](../media/55/55d7ecd5de5a1c0f1c8885c265e3a6beb033a776fd787bcc381f673919dd3a20.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+Screen measurements for test demo <img src="../media/d7/d787b547fd66b4341c37d56556af9af537615ebf8e7fb83d62c7a3029e5b4c7a.png" alt="double-width line before restoring normal width" width="240"> <img src="../media/40/40c2ddacfe582ea84cb8cb879991423f3632b7d55f0016314c018b882f88da52.png" alt="the same rows with fresh normal letters below them" width="240">
 
-- Test *ed-two*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *ed-zero-from-above*: This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group.
-- Test *demo*: The final picture cannot show whether the row was double width before the request to restore normal width.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 
 [Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
 
-<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ❔, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ❔, `dec-vt100/rendering/erase-draws-single-width-again#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ✅, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ✅, `dec-vt100/rendering/erase-draws-single-width-again#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T152847Z-3636`, single session with resets between cases, recorded 2026-12-19T15:28:47Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: no route: :glyph-scaled needs one of the eight UTF-8 xterm subjects
+- Run `2026-12-23T095045Z-feaf`, primary cold run of a paired acquisition, recorded 2026-12-23T09:50:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment d3bbc7c8f3e9e2a599b3d79ed53448e6d73d8fde6f174e40f4a87470b75f6ec2.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#demo`: Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. The VT100 comparison checks the ten active scans of each cell and verifies every blank scan line between them.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3312,8 +3298,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 95.3% (81/85) | 79.4% (85/107) | 107 | 81 | 4 | 0 | 0 | 22 | 0 | 0 |
-| dec-vt100 (own) | 92.6% (50/54) | 88.5% (54/61) | 61 | 50 | 4 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 | 95.6% (86/90) | 84.1% (90/107) | 107 | 86 | 4 | 0 | 0 | 17 | 0 | 0 |
+| dec-vt100 (own) | 93.2% (55/59) | 96.7% (59/61) | 61 | 55 | 4 | 0 | 0 | 2 | 0 | 0 |
 | ecma-48 (own) | 100% (21/21) | 65.6% (21/32) | 32 | 21 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -3334,6 +3320,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T095558Z-2f0f`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-23T095045Z-feaf`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T174936Z-3556`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -3467,22 +3485,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-20T040632Z-9630`: primary cold run of a paired acquisition · no level limit · 4 behaviours
-- device attributes (DA1): `?1;0c`
-- secondary device attributes (DA2): —
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:unanswered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-20T015107Z-1f53`: single cold capture · no level limit · 10 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -3567,7 +3569,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
-- Run `2026-12-19T152847Z-3636`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T152847Z-3636`: single session with resets between cases · no level limit · 13 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

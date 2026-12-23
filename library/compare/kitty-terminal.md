@@ -282,14 +282,14 @@ Turning on event reporting alone does not make the editing keys report releases.
 
 With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. The demo uses one key tap: Tap and release F6.
 
-**In practice.** A terminal music player binds Play, Pause, and Volume keys alongside high function keys using their dedicated key numbers.
+**In practice.** In a music player, F6 can open the playlist and the Play key can start the selected track.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 1 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 1 u`. Give ambiguous key presses distinct codes
 3. **Person presses and releases** F6
-4. **Terminal sends** `ESC [ 1 7 ~`
+4. **Terminal sends** `ESC [ 1 7 ~`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 66 tests](kitty-terminal/_tests-1.md#c-264845667920)
 
@@ -331,14 +331,14 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 The same number-pad key can type a number or act as navigation. Reporting every key as an escape code keeps the keypad identity distinct at either Num Lock setting. The demo shows one gesture: Tap keypad 1 with Num Lock off.
 
-**In practice.** A 3D viewer or game binds number-pad keys 1, 3, and 7 to camera angles while top-row digits 1, 3, and 7 choose tools, regardless of Num Lock.
+**In practice.** In a 3D viewer, pressing 1 on the number pad can show the front view while 1 on the top row selects a tool.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 8 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 8 u`. Send an escape code for every key
 3. **Person presses** keypad 1
-4. **Terminal sends** `ESC [ 5 7 4 2 4 u`
+4. **Terminal sends** `ESC [ 5 7 4 2 4 u`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 19 tests](kitty-terminal/_tests-1.md#c-9773fa8901ca)
 
@@ -348,14 +348,14 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. The modifier combinations have their own legacy meanings. The demo uses one key tap: Tap Shift+Tab.
 
-**In practice.** At a plain login prompt, Tab and Enter still arrive as single bytes. The program can read them without a keyboard protocol parser.
+**In practice.** On an order form, Tab moves to the next field. Shift-Tab takes you back to correct a mistake.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** Shift + Tab
-4. **Terminal sends** `ESC [ Z`
+4. **Terminal sends** `ESC [ Z`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 6 tests](kitty-terminal/_tests-1.md#c-0ce0b6a95479)
 
@@ -365,14 +365,14 @@ Enter, Escape, Backspace, Tab and Space can send a single byte rather than a nam
 
 Control changes selected letters, punctuation and digits into control bytes. Some digits retain their printable byte. The demo uses one key tap: Tap Control+I.
 
-**In practice.** With extra keyboard features turned off, pressing Ctrl-C or Ctrl-I still sends the traditional single control byte that older programs and terminal drivers expect.
+**In practice.** In a traditional terminal, Ctrl-I and Tab both send byte 9. Either key can complete a filename at the shell prompt.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** Ctrl + I
-4. **Terminal sends** `0x09`
+4. **Terminal sends** `0x09`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 47 tests](kitty-terminal/_tests-1.md#c-e50e00bf52b0)
 
@@ -384,12 +384,12 @@ Application cursor mode changes the bytes of plain arrow, Home and End keys, but
 
 **In practice.** An older menu can recognise the familiar three-byte arrow sequences after it switches the cursor keys to application mode.
 
-1. **Program sends** `ESC [ ? 1 h`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 h`. Switch the cursor keys to application mode
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** Up
-4. **Terminal sends** `ESC O A`
+4. **Terminal sends** `ESC O A`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 7 tests](kitty-terminal/_tests-1.md#c-1f6702a456d8)
 
@@ -431,14 +431,14 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. A modifier adds a second number. The demo uses one key tap: Tap Insert.
 
-**In practice.** At the default legacy setting, pressing Insert or Page Up still sends the familiar number-and-tilde report that pagers and shells look for.
+**In practice.** An editor can recognise Insert and switch between inserting new letters and typing over existing ones.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** Insert
-4. **Terminal sends** `ESC [ 2 ~`
+4. **Terminal sends** `ESC [ 2 ~`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 6 tests](kitty-terminal/_tests-1.md#c-14a047b54c75)
 
@@ -448,14 +448,14 @@ Insert, Delete, Page Up, Page Down and Menu identify themselves with a number an
 
 The twelve function keys send short legacy reports. Depending on the key, the report ends in a letter or a tilde. The demo uses one key tap: Tap F3.
 
-**In practice.** An older file manager can still offer F1 for help and F5 for copy without negotiating a keyboard protocol first.
+**In practice.** An older file manager can use F3 to view a file and F5 to copy it without first asking for special keyboard settings.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** F3
-4. **Terminal sends** `ESC O R`
+4. **Terminal sends** `ESC O R`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 13 tests](kitty-terminal/_tests-1.md#c-5d9ba7ec43e2)
 
@@ -481,14 +481,14 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. Control and Shift together are checked as a contrast. The demo uses one key tap: Tap Shift+4.
 
-**In practice.** In legacy mode, pressing Alt with a letter still adds an escape byte in front so shell word-motion shortcuts work as usual.
+**In practice.** On a US keyboard, Shift-4 types the dollar sign in $HOME. The shell gets the character directly.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 0 u`
+1. **Program sends** `ESC [ ? 1 l`. Use normal cursor keys
+2. **Program sends** `ESC [ = 0 u`. Turn off the kitty keyboard extensions
 3. **Person presses and releases** Shift + 4
-4. **Terminal sends** `$`
+4. **Terminal sends** `$`. Kitty’s reference encoding
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+**Illustration.** ESC stands for the escape byte (0x1B). Spaces separate the bytes.
 
 [Compare terminals on 48 tests](kitty-terminal/_tests-1.md#c-ce27ee79b631)
 
@@ -498,14 +498,19 @@ A modifier can turn a letter, digit or punctuation key into its shifted characte
 
 An escape-code report can name the active locks. A regular text key can still type ordinary text with a lock on. Turning the locks on and off also tests the lock keys themselves. The demo shows one gesture: Tap A with both locks off.
 
-**In practice.** A password prompt reads the Caps Lock bit on incoming key reports to warn you straight away before you submit a mistyped passphrase.
+**In practice.** A password prompt can warn you that Caps Lock is on as soon as you type the first letter.
 
-1. **Program sends** `ESC [ ? 1 l`
-2. **Program sends** `ESC [ = 8 u`
-3. **Person presses** A
-4. **Terminal sends** `ESC [ 9 7 u`
+**Expected result.** When every key sends a report, 97 identifies the A key. The second number starts at one. Caps Lock adds 64 and Num Lock adds 128. With both locks off, the terminal leaves out the second number.
 
-**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+```
+Locks       Report for A
+Neither     ESC[97u
+Caps Lock   ESC[97;65u
+Num Lock    ESC[97;129u
+Both        ESC[97;193u
+```
+
+**Illustration.** ESC stands for one escape byte. Each row shows just the A key. The test also checks what the terminal sends when you press the lock keys themselves.
 
 [Compare terminals on 3 tests](kitty-terminal/_tests-1.md#c-ac304c9a40fb) · [Next 1 test](kitty-terminal/_tests-2.md#c-18b15cde0c65)
 
@@ -911,7 +916,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
 | [Alacritty](kitty-terminal/alacritty.md) | [203/343](kitty-terminal/alacritty.md) | [117](kitty-terminal/alacritty.md#tests-failed) | [16](kitty-terminal/alacritty.md#tests-unsupported) | [6](kitty-terminal/alacritty.md#tests-inconclusive) | [1](kitty-terminal/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](kitty-terminal/common-term.md) | [64/343](kitty-terminal/common-term.md) | [177](kitty-terminal/common-term.md#tests-failed) | [36](kitty-terminal/common-term.md#tests-unsupported) | [61](kitty-terminal/common-term.md#tests-inconclusive) | [5](kitty-terminal/common-term.md#tests-blocked) |
+| [common-term (cross-check)](kitty-terminal/common-term.md) | [64/343](kitty-terminal/common-term.md) | [189](kitty-terminal/common-term.md#tests-failed) | [38](kitty-terminal/common-term.md#tests-unsupported) | [47](kitty-terminal/common-term.md#tests-inconclusive) | [5](kitty-terminal/common-term.md#tests-blocked) |
 | [contour](kitty-terminal/contour.md) | [202/343](kitty-terminal/contour.md) | [137](kitty-terminal/contour.md#tests-failed) | 0 | [1](kitty-terminal/contour.md#tests-inconclusive) | [3](kitty-terminal/contour.md#tests-blocked) |
 | [foot](kitty-terminal/foot.md) | [219/345](kitty-terminal/foot.md) | [107](kitty-terminal/foot.md#tests-failed) | [16](kitty-terminal/foot.md#tests-unsupported) | [2](kitty-terminal/foot.md#tests-inconclusive) | [1](kitty-terminal/foot.md#tests-blocked) |
 | [Ghostty](kitty-terminal/ghostty.md) | [220/345](kitty-terminal/ghostty.md) | [120](kitty-terminal/ghostty.md#tests-failed) | 0 | [1](kitty-terminal/ghostty.md#tests-inconclusive) | [4](kitty-terminal/ghostty.md#tests-blocked) |
@@ -931,9 +936,9 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 | [xterm VT220 (German)](kitty-terminal/xterm-220-nrcs.md) | [116/343](kitty-terminal/xterm-220-nrcs.md) | [187](kitty-terminal/xterm-220-nrcs.md#tests-failed) | [38](kitty-terminal/xterm-220-nrcs.md#tests-unsupported) | [1](kitty-terminal/xterm-220-nrcs.md#tests-inconclusive) | [1](kitty-terminal/xterm-220-nrcs.md#tests-blocked) |
 | [xterm VT220 (UDK)](kitty-terminal/xterm-220-udk.md) | [78/343](kitty-terminal/xterm-220-udk.md) | [226](kitty-terminal/xterm-220-udk.md#tests-failed) | [38](kitty-terminal/xterm-220-udk.md#tests-unsupported) | 0 | [1](kitty-terminal/xterm-220-udk.md#tests-blocked) |
 | [xterm VT320](kitty-terminal/xterm-320.md) | [116/343](kitty-terminal/xterm-320.md) | [187](kitty-terminal/xterm-320.md#tests-failed) | [38](kitty-terminal/xterm-320.md#tests-unsupported) | [1](kitty-terminal/xterm-320.md#tests-inconclusive) | [1](kitty-terminal/xterm-320.md#tests-blocked) |
-| [xterm VT420](kitty-terminal/xterm-420.md) | [98/343](kitty-terminal/xterm-420.md) | [183](kitty-terminal/xterm-420.md#tests-failed) | [38](kitty-terminal/xterm-420.md#tests-unsupported) | [23](kitty-terminal/xterm-420.md#tests-inconclusive) | [1](kitty-terminal/xterm-420.md#tests-blocked) |
-| [xterm VT520](kitty-terminal/xterm-520.md) | [98/343](kitty-terminal/xterm-520.md) | [183](kitty-terminal/xterm-520.md#tests-failed) | [38](kitty-terminal/xterm-520.md#tests-unsupported) | [23](kitty-terminal/xterm-520.md#tests-inconclusive) | [1](kitty-terminal/xterm-520.md#tests-blocked) |
-| [xterm VT525](kitty-terminal/xterm-525.md) | [98/343](kitty-terminal/xterm-525.md) | [183](kitty-terminal/xterm-525.md#tests-failed) | [38](kitty-terminal/xterm-525.md#tests-unsupported) | [23](kitty-terminal/xterm-525.md#tests-inconclusive) | [1](kitty-terminal/xterm-525.md#tests-blocked) |
+| [xterm VT420](kitty-terminal/xterm-420.md) | [116/343](kitty-terminal/xterm-420.md) | [187](kitty-terminal/xterm-420.md#tests-failed) | [38](kitty-terminal/xterm-420.md#tests-unsupported) | [1](kitty-terminal/xterm-420.md#tests-inconclusive) | [1](kitty-terminal/xterm-420.md#tests-blocked) |
+| [xterm VT520](kitty-terminal/xterm-520.md) | [116/343](kitty-terminal/xterm-520.md) | [187](kitty-terminal/xterm-520.md#tests-failed) | [38](kitty-terminal/xterm-520.md#tests-unsupported) | [1](kitty-terminal/xterm-520.md#tests-inconclusive) | [1](kitty-terminal/xterm-520.md#tests-blocked) |
+| [xterm VT525](kitty-terminal/xterm-525.md) | [116/343](kitty-terminal/xterm-525.md) | [187](kitty-terminal/xterm-525.md#tests-failed) | [38](kitty-terminal/xterm-525.md#tests-unsupported) | [1](kitty-terminal/xterm-525.md#tests-inconclusive) | [1](kitty-terminal/xterm-525.md#tests-blocked) |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -941,9 +946,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the kitty, the terminal scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in kitty, the terminal. The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/kitty-terminal.card.md) | [common-term · cross-checks only](../../results/common-term/kitty-terminal.card.md) | [contour](../../results/contour/kitty-terminal.card.md) | [foot](../../results/foot/kitty-terminal.card.md) | [Ghostty](../../results/ghostty/kitty-terminal.card.md) | [libghostty-vt](../../results/ghostty-vt/kitty-terminal.card.md) | [kitty](../../results/kitty/kitty-terminal.card.md) | [rio](../../results/rio/kitty-terminal.card.md) | [st](../../results/st/kitty-terminal.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/kitty-terminal.card.md) | [tmux in xterm](../../results/tmux-in-xterm/kitty-terminal.card.md) | [rxvt-unicode](../../results/urxvt/kitty-terminal.card.md) | [WezTerm](../../results/wezterm/kitty-terminal.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/kitty-terminal.card.md) | [xterm](../../results/xterm/kitty-terminal.card.md) | [xterm VT102](../../results/xterm-102/kitty-terminal.card.md) | [xterm VT220](../../results/xterm-220/kitty-terminal.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/kitty-terminal.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/kitty-terminal.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/kitty-terminal.card.md) | [xterm VT320](../../results/xterm-320/kitty-terminal.card.md) | [xterm VT420](../../results/xterm-420/kitty-terminal.card.md) | [xterm VT520](../../results/xterm-520/kitty-terminal.card.md) | [xterm VT525](../../results/xterm-525/kitty-terminal.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

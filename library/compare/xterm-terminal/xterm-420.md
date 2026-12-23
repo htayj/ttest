@@ -1,8 +1,8 @@
 # xterm VT420 · xterm (VT420)
 
-**729 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/xterm-terminal.card.md)
+**731 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/xterm-terminal.card.md)
 
-[31 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [729 passed](#tests-passed) · [7 not applicable](#tests-excluded)
+[31 failed](#tests-failed) · [731 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -44,18 +44,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-1d9f260c9cb7"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`bottom-half`](_tests-2.md#c-1d9f260c9cb7) | Failed · expected the terminal to report the cursor at row 6, column 40; it reported row 6, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-5a4c9e09d9f3"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`demo`](_tests-2.md#c-5a4c9e09d9f3) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-
 <a id="tests-passed"></a>
 
-## Passed (729)
+## Passed (731)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -240,6 +231,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/xterm-420/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/xterm-420/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-de0420cb8b10"></a>[Asking whether a printer is attached](../../dec-vt220/reports/dsr-printer-status-answered/README.md) | [`answered`](_tests-1.md#c-de0420cb8b10) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-reports-dsr-printer-status-answered) |
 | <a id="t-b9f2fb8fe009"></a>[Asking whether a printer is attached](../../dec-vt220/reports/dsr-printer-status-answered/README.md) | [`demo`](_tests-1.md#c-b9f2fb8fe009) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-reports-dsr-printer-status-answered) |
 | <a id="t-fff2f5cbb0c5"></a>[Asking whether the programmable keys are locked](../../dec-vt220/reports/dsr-udk-status-answered/README.md) | [`answered`](_tests-1.md#c-fff2f5cbb0c5) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-reports-dsr-udk-status-answered) |
@@ -803,4 +796,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f57748e0f289"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`cuf`](_tests-1.md#c-f57748e0f289) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 | <a id="t-740dcba960e5"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`demo`](_tests-1.md#c-740dcba960e5) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 
-5 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+7 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

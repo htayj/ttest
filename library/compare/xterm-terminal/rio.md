@@ -2,13 +2,13 @@
 
 **372 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm-terminal.card.md)
 
-[221 failed](#tests-failed) · [83 unsupported](#tests-unsupported) · [45 inconclusive](#tests-inconclusive) · [41 blocked](#tests-blocked) · [372 passed](#tests-passed) · [7 not applicable](#tests-excluded)
+[223 failed](#tests-failed) · [83 unsupported](#tests-unsupported) · [43 inconclusive](#tests-inconclusive) · [41 blocked](#tests-blocked) · [372 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (221)
+## Failed (223)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -100,6 +100,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-bb9bfcd90e1d"></a>[The compatibility command chooses the reply prefix](../../dec-vt220/level/decscl-pc-selects-reply-form/README.md) | [`demo`](_tests-1.md#c-bb9bfcd90e1d) | Failed · expected an answer like `ESC [ 5 ; 1 7 R (8-bit introducer)`; it answered `ESC [ 5 ; 1 7 R` | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-level-decscl-pc-selects-reply-form) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Failed · expected the terminal to report mode `?42` as set; it said it does not recognise that mode | [xterm (VT420)](../../../results/rio/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Failed · expected the terminal to report mode `?42` as set; it said it does not recognise that mode | [xterm (VT420)](../../../results/rio/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Failed · The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Failed · The filled cursor was still visible between the brackets after the hide request. The two pictures are identical. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-9ef8490b1f93"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`origin-mode`](_tests-1.md#c-9ef8490b1f93) | Failed · expected the terminal to report the cursor at row 24, column 1; it reported row 10, column 1 | [VT520](../../../results/rio/dec-vt520.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
@@ -326,14 +328,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (45)
+## Inconclusive (43)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-6a17ba20312b"></a>[Highlighting a block of text that is already on the screen](../../dec-vt420/rectangles/deccara-changes-attributes/README.md) | [`set-clear-blink`](_tests-1.md#c-6a17ba20312b) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT420](../../../results/rio/dec-vt420.card.md#dec-vt420-rectangles-deccara-changes-attributes) |
 | <a id="t-78ae431aff27"></a>[Flipping highlighting on and off over a block of text](../../dec-vt420/rectangles/decrara-reverses-attributes/README.md) | [`toggle-blink`](_tests-1.md#c-78ae431aff27) | Inconclusive · No screen checksum or cell attributes were available. A picture alone cannot establish the stored text style. | [VT420](../../../results/rio/dec-vt420.card.md#dec-vt420-rectangles-decrara-reverses-attributes) |
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/rio/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-0202cdb83afd"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`scored`](_tests-1.md#c-0202cdb83afd) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/rio/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/rio/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/rio/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |

@@ -1,8 +1,8 @@
 # common-term (cross-check) · VT220
 
-**404 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt220.card.md)
+**407 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt220.card.md)
 
-[40 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [404 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[40 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [8 inconclusive](#tests-inconclusive) · [11 blocked](#tests-blocked) · [407 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -68,7 +68,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (10)
+## Inconclusive (8)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -80,12 +80,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-eb9ef26e622a"></a>[Printing the margin region or the whole page](../../dec-vt102/printer/decpex-selects-print-extent/README.md) | [`demo`](_tests-1.md#c-eb9ef26e622a) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/common-term/dec-vt102.card.md#dec-vt102-printer-decpex-selects-print-extent) |
 | <a id="t-ea383c565bda"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`scored`](_tests-1.md#c-ea383c565bda) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/common-term/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
 | <a id="t-862bd83d354c"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`demo`](_tests-1.md#c-862bd83d354c) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/common-term/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 
 <a id="tests-blocked"></a>
 
-## Blocked (12)
+## Blocked (11)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -99,12 +97,11 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5a1bb405b00e"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`reply-prefix`](_tests-1.md#c-5a1bb405b00e) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
 | <a id="t-384931d79e4a"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`demo`](_tests-1.md#c-384931d79e4a) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
 | <a id="t-d213512c8b82"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`protection`](_tests-1.md#c-d213512c8b82) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
-| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-ffdbff036a45"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`demo`](_tests-1.md#c-ffdbff036a45) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 
 <a id="tests-passed"></a>
 
-## Passed (404)
+## Passed (407)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -138,6 +135,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b4d9778465e2"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`demo`](_tests-1.md#c-b4d9778465e2) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
 | <a id="t-7b9bfd68ed80"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`overwrites`](_tests-1.md#c-7b9bfd68ed80) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-8d775b35d513"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`demo`](_tests-1.md#c-8d775b35d513) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
+| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-6c12faf2cc02"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`restore-goes-home`](_tests-1.md#c-6c12faf2cc02) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-b13e8387ba3d"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`demo`](_tests-1.md#c-b13e8387ba3d) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-0b82409952c4"></a>[A soft reset brings back ordinary letters](../../dec-vt220/reset/decstr-resets-character-sets/README.md) | [`g0-designation`](_tests-1.md#c-0b82409952c4) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-sets) |
@@ -282,8 +280,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT220](../../../results/common-term/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |

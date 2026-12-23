@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 23 behaviours: 5 pass, 5 fail, 5 unsupported, 4 unobservable, 4 not-applicable. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 23 behaviours: 6 pass, 5 fail, 5 unsupported, 3 unobservable, 4 not-applicable. Of the unobservable ones: 3 blocked by another check.
 
 <sub>Verification of the rules themselves: 1 verified; 18 awaiting re-verification; 4 draft.</sub>
 
@@ -33,7 +33,7 @@ This card covers 23 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | 🚫 unsupported | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit. |
 | 🚫 unsupported | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
+| ✅ pass | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets. |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -599,36 +599,33 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 <a id="dec-vt520-rendering-decscusr-selects-visible-shape"></a>
 
-## ❔ A block cursor and an underline cursor
+## ✅ A block cursor and an underline cursor
 
 Two pictures show the same cursor position between brackets. The first requests a steady block; the second requests a steady underline.
 
 **What you should see:** In block, the blank between brackets on row 8 contains a filled cursor block. In underline, the same blank has only a thin underline. The bracket text does not change. Neither picture tests blinking.
 
-![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test scored)](../media/99/99de36362f692402dcf717f105848e55eee1960cd98b7b24c2a5f9bb9d2daac7.png)
-
-![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test scored)](../media/b7/b72b7f5a7fdeab4eab557d6329d02a562993ce9f05d3521f72f9574cf4baf1ab.png)
-
 ![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test demo)](../media/99/99de36362f692402dcf717f105848e55eee1960cd98b7b24c2a5f9bb9d2daac7.png)
 
 ![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test demo)](../media/b7/b72b7f5a7fdeab4eab557d6329d02a562993ce9f05d3521f72f9574cf4baf1ab.png)
 
-**Why this could not be scored**
+![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test scored)](../media/99/99de36362f692402dcf717f105848e55eee1960cd98b7b24c2a5f9bb9d2daac7.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![A block cursor and an underline cursor on WezTerm in an isolated X11 window (test scored)](../media/b7/b72b7f5a7fdeab4eab557d6329d02a562993ce9f05d3521f72f9574cf4baf1ab.png)
 
-- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
-- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 
-<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` incomparable, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` incomparable</sub>
+<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#demo` ✅, `dec-vt520/rendering/decscusr-selects-visible-shape#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113630Z-741b`, single session with resets between cases, recorded 2026-12-19T11:36:30Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 39bd87a7e4bd49e233854ee5cb3df3f4db83142483568c39cd8a7325ee993902.
+- Run `2026-12-23T094329Z-a112`, primary cold run of a paired acquisition, recorded 2026-12-23T09:43:29Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b0f6c1dd98c058c1cfb626bc51655d6d8eed45c67386ea90daed27782191fecc.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#demo`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#scored`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 - Picture check for snapshot block: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot block: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot underline: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -753,8 +750,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 33.3% (5/15) | 78.9% (15/19) | 23 | 5 | 5 | 0 | 5 | 4 | 4 | 0 |
-| dec-vt520 (own) | — (1/8, n<10) | 72.7% (8/11) | 13 | 1 | 3 | 0 | 4 | 3 | 2 | 0 |
+| dec-vt520 | 37.5% (6/16) | 84.2% (16/19) | 23 | 6 | 5 | 0 | 5 | 3 | 4 | 0 |
+| dec-vt520 (own) | — (2/9, n<10) | 81.8% (9/11) | 13 | 2 | 3 | 0 | 4 | 2 | 2 | 0 |
 | dec-vt420 (own) | — (0/1, n<10) | 100% (1/1) | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -768,9 +765,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 | — (0/7, n<10) | 87.5% (7/8) | 10 | 0 | 2 | 0 | 5 | 1 | 2 | 0 |
+| L4 dec-vt420 | — (1/8, n<10) | 100% (8/8) | 10 | 1 | 2 | 0 | 5 | 0 | 2 | 0 |
 | L5 dec-vt520 | — (0/1, n<10) | 50% (1/2) | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
-| cumulative L1–L5 | 33.3% (5/15) | 78.9% (15/19) | 23 | 5 | 5 | 0 | 5 | 4 | 4 | 0 |
+| cumulative L1–L5 | 37.5% (6/16) | 84.2% (16/19) | 23 | 6 | 5 | 0 | 5 | 3 | 4 | 0 |
 
 ### Verified-only set
 
@@ -799,6 +796,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T094329Z-a112`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-23T074816Z-6388`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -863,7 +876,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T113630Z-741b`: single session with resets between cases · no level limit · 11 behaviours
+- Run `2026-12-19T113630Z-741b`: single session with resets between cases · no level limit · 10 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

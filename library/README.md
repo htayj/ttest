@@ -734,7 +734,7 @@ Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) has 4 behaviours in all: 2
 
 <a id="telnet-nvt"></a>
 
-## TELNET Network Virtual Terminal (RFC 854) <sub>`telnet-nvt`</sub> · [compare terminals](compare/telnet-nvt.md#results)
+## TELNET Network Virtual Terminal (RFC 854) <sub>`telnet-nvt`</sub> · [compare clients](compare/telnet-nvt.md#results)
 
 TELNET Network Virtual Terminal (RFC 854) has 7 behaviours in all: 3 of its own, listed below, and 4 it takes from [dumb terminal](README.md#dumb) (2) and [ECMA-48](README.md#ecma-48) (2). A scorecard for this standard can show results for any of the 7.
 

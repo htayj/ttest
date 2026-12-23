@@ -2,13 +2,13 @@
 
 **267 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/st.card.md)
 
-[45 failed](#tests-failed) · [11 inconclusive](#tests-inconclusive) · [267 passed](#tests-passed)
+[47 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [267 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (45)
+## Failed (47)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -36,6 +36,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d8d9740d80da"></a>[New-line mode also applies to vertical tab and form feed](../../dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md) | [`demo`](_tests-1.md#c-d8d9740d80da) | Failed · expected the terminal to report the cursor at row 6, column 1; it reported row 6, column 30 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-lnm-applies-to-vt-and-ff) |
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Failed · expected the terminal to report mode `?5` as set; it said it does not recognise that mode | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Failed · expected the terminal to report mode `?5` as reset; it said it does not recognise that mode | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Failed · The background stayed black and the text kept its original colour. They should have exchanged colours. | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Failed · The background stayed black and the text kept its original colour. They should have exchanged colours. | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1 | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Failed · expected the terminal to report the cursor at row 3, column 4; it reported row 7, column 4 | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1 | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
@@ -60,7 +62,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (11)
+## Inconclusive (9)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -68,8 +70,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/tmux-in-xterm/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/tmux-in-xterm/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/tmux-in-xterm/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/tmux-in-xterm/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/tmux-in-xterm/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture. | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture. | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
@@ -350,4 +350,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5b333834bc08"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`until-redesignated`](_tests-2.md#c-5b333834bc08) | Passed | [ECMA-35](../../../results/tmux-in-xterm/ecma-35.card.md#ecma-35-designation-designation-survives-locking-shifts) |
 | <a id="t-4bccaf532471"></a>[Switching sets does not forget what was loaded](../../ecma-35/designation/designation-survives-locking-shifts/README.md) | [`demo`](_tests-2.md#c-4bccaf532471) | Passed | [ECMA-35](../../../results/tmux-in-xterm/ecma-35.card.md#ecma-35-designation-designation-survives-locking-shifts) |
 
-317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+319 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

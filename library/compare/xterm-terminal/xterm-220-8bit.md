@@ -1,8 +1,8 @@
 # xterm VT220 (8-bit) · xterm (VT420)
 
-**615 of 760 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/xterm-terminal.card.md)
+**617 of 760 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/xterm-terminal.card.md)
 
-[95 failed](#tests-failed) · [44 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [615 passed](#tests-passed) · [9 not applicable](#tests-excluded)
+[95 failed](#tests-failed) · [44 unsupported](#tests-unsupported) · [4 blocked](#tests-blocked) · [617 passed](#tests-passed) · [9 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -159,15 +159,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-15df344c3c3a"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`plain-total`](_tests-3.md#c-15df344c3c3a) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
 | <a id="t-f553162412ca"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`demo`](_tests-3.md#c-f553162412ca) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-
 <a id="tests-blocked"></a>
 
 ## Blocked (4)
@@ -181,7 +172,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (615)
+## Passed (617)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -259,6 +250,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Passed | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Passed | [xterm (VT420)](../../../results/xterm-220-8bit/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-de0420cb8b10"></a>[Asking whether a printer is attached](../../dec-vt220/reports/dsr-printer-status-answered/README.md) | [`answered`](_tests-1.md#c-de0420cb8b10) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-reports-dsr-printer-status-answered) |
 | <a id="t-b9f2fb8fe009"></a>[Asking whether a printer is attached](../../dec-vt220/reports/dsr-printer-status-answered/README.md) | [`demo`](_tests-1.md#c-b9f2fb8fe009) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-reports-dsr-printer-status-answered) |
 | <a id="t-fff2f5cbb0c5"></a>[Asking whether the programmable keys are locked](../../dec-vt220/reports/dsr-udk-status-answered/README.md) | [`answered`](_tests-1.md#c-fff2f5cbb0c5) | Passed | [VT220](../../../results/xterm-220-8bit/dec-vt220.card.md#dec-vt220-reports-dsr-udk-status-answered) |

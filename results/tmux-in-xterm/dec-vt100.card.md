@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results counted 71 behaviours: 39 pass, 24 fail, 2 unsupported, 6 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 3 blocked by another check, 3 not checked yet.
+The newest results counted 71 behaviours: 39 pass, 25 fail, 2 unsupported, 5 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 3 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -57,7 +57,7 @@ This card covers 71 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
-| ❔ not checked yet | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page.<br>*The test needs two independent captures that can be checked against the terminal’s original text and background colours.* |
+| ❌ fail | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ❌ fail | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ❌ fail | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ❔ not checked yet | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it.<br>*The picture has not been compared with an approved picture for this terminal. The final picture cannot show whether the row was double width before the request to restore normal width.* |
@@ -1360,32 +1360,34 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
 
-## ❔ Reversing the screen colours
+## ❌ Reversing the screen colours
 
 Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on tmux inside xterm (test scored)](../media/f8/f8ebb0dbf9c2e967f4d87aa652de6c83b947bb160c06aa400bf8b667ad2c5fa3.png)
-
 ![Reversing the screen colours on tmux inside xterm (test demo)](../media/f8/f8ebb0dbf9c2e967f4d87aa652de6c83b947bb160c06aa400bf8b667ad2c5fa3.png)
 
-**Why this could not be scored**
+![Reversing the screen colours on tmux inside xterm (test scored)](../media/f8/f8ebb0dbf9c2e967f4d87aa652de6c83b947bb160c06aa400bf8b667ad2c5fa3.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+**What went wrong**
 
-- Test *scored*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
-- Test *demo*: The test needs two independent captures that can be checked against the terminal’s original text and background colours.
+- Test *demo*: The background stayed black and the text kept its original colour. They should have exchanged colours.
+- Test *scored*: The background stayed black and the text kept its original colour. They should have exchanged colours.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
-<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#demo` ❌, `dec-vt100/rendering/decscnm-reverses-screen#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112744Z-2793`, single session with resets between cases, recorded 2026-12-19T11:27:44Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-23T094035Z-6529`, primary cold run of a paired acquisition, recorded 2026-12-23T09:40:35Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14be90c131b626b931f6699c13d029329621b826d3ce635cb21a18bfebd154be.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#demo`: The background stayed black and the text kept its original colour. They should have exchanged colours.
+- Note from test `dec-vt100/rendering/decscnm-reverses-screen#scored`: The background stayed black and the text kept its original colour. They should have exchanged colours.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1401,34 +1403,31 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-Screen measurements for test glyph <img src="../media/86/868c16401c6741cf5638804697205dd607c53454146acc4defa4f52b5a151b0c.png" alt="letter size before the control" width="240"> <img src="../media/5c/5c6084933c73c2033b7e71c55fc724d7b013479bd3d5cd930d7d024f22e3cf70.png" alt="the same rows with fresh normal letters below them" width="240">
+![A line of wider letters on tmux inside xterm (test demo)](../media/86/868c16401c6741cf5638804697205dd607c53454146acc4defa4f52b5a151b0c.png)
 
 ![A line of wider letters on tmux inside xterm (test scored)](../media/86/868c16401c6741cf5638804697205dd607c53454146acc4defa4f52b5a151b0c.png)
 
-![A line of wider letters on tmux inside xterm (test demo)](../media/86/868c16401c6741cf5638804697205dd607c53454146acc4defa4f52b5a151b0c.png)
+Screen measurements for test glyph <img src="../media/86/868c16401c6741cf5638804697205dd607c53454146acc4defa4f52b5a151b0c.png" alt="letter size before the control" width="240"> <img src="../media/5c/5c6084933c73c2033b7e71c55fc724d7b013479bd3d5cd930d7d024f22e3cf70.png" alt="the same rows with fresh normal letters below them" width="240">
 
 **What went wrong**
 
+- Test *demo*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Test *scored*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 - Test *glyph*: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ❌, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112744Z-2793`, single session with resets between cases, recorded 2026-12-19T11:27:44Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-23T094035Z-6529`, primary cold run of a paired acquisition, recorded 2026-12-23T09:40:35Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14be90c131b626b931f6699c13d029329621b826d3ce635cb21a18bfebd154be.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1445,34 +1444,31 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-Screen measurements for test glyph <img src="../media/44/44f8766d86197be9350946cac0530c0b8ca9a0d4ba26bf21a134a99b507cb9b9.png" alt="letter size before the control" width="240"> <img src="../media/70/708dd0f787bb833bb097f66ca48cab4ade4cb4c61c8fc85545e8ddd8f16efa85.png" alt="the same rows with fresh normal letters below them" width="240">
+![Two rows make one tall line on tmux inside xterm (test demo)](../media/44/44f8766d86197be9350946cac0530c0b8ca9a0d4ba26bf21a134a99b507cb9b9.png)
 
 ![Two rows make one tall line on tmux inside xterm (test scored)](../media/44/44f8766d86197be9350946cac0530c0b8ca9a0d4ba26bf21a134a99b507cb9b9.png)
 
-![Two rows make one tall line on tmux inside xterm (test demo)](../media/44/44f8766d86197be9350946cac0530c0b8ca9a0d4ba26bf21a134a99b507cb9b9.png)
+Screen measurements for test glyph <img src="../media/44/44f8766d86197be9350946cac0530c0b8ca9a0d4ba26bf21a134a99b507cb9b9.png" alt="letter size before the control" width="240"> <img src="../media/70/708dd0f787bb833bb097f66ca48cab4ade4cb4c61c8fc85545e8ddd8f16efa85.png" alt="the same rows with fresh normal letters below them" width="240">
 
 **What went wrong**
 
+- Test *demo*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Test *scored*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 - Test *glyph*: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 
 ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#demo` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#scored` ❌, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112744Z-2793`, single session with resets between cases, recorded 2026-12-19T11:27:44Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-23T094035Z-6529`, primary cold run of a paired acquisition, recorded 2026-12-23T09:40:35Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 14be90c131b626b931f6699c13d029329621b826d3ce635cb21a18bfebd154be.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -2304,8 +2300,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 60% (39/65) | 91.5% (65/71) | 71 | 39 | 24 | 0 | 2 | 6 | 0 | 0 |
-| dec-vt100 (own) | 67.9% (38/56) | 93.3% (56/60) | 60 | 38 | 17 | 0 | 1 | 4 | 0 | 0 |
+| dec-vt100 | 59.1% (39/66) | 93.0% (66/71) | 71 | 39 | 25 | 0 | 2 | 5 | 0 | 0 |
+| dec-vt100 (own) | 66.7% (38/57) | 95% (57/60) | 60 | 38 | 18 | 0 | 1 | 3 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2325,6 +2321,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T094035Z-6529`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 12200)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 - Run `2026-12-23T005157Z-3d2a`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
@@ -2505,7 +2519,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112744Z-2793`: single session with resets between cases · no level limit · 24 behaviours
+- Run `2026-12-19T112744Z-2793`: single session with resets between cases · no level limit · 21 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`

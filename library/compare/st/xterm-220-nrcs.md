@@ -1,8 +1,8 @@
 # xterm VT220 (German) · st
 
-**313 of 321 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/st.card.md)
+**315 of 321 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/st.card.md)
 
-[6 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [313 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[6 failed](#tests-failed) · [315 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -19,18 +19,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f7727a38e6b0"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`scored`](_tests-1.md#c-f7727a38e6b0) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 | <a id="t-50089a153f38"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`demo`](_tests-1.md#c-50089a153f38) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/xterm-220-nrcs/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/xterm-220-nrcs/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-
 <a id="tests-passed"></a>
 
-## Passed (313)
+## Passed (315)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -149,6 +140,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
@@ -357,4 +350,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 
-315 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

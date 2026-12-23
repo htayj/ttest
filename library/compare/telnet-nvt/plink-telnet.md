@@ -1,10 +1,10 @@
 # Plink · Telnet NVT
 
-**3 of 4 applicable tests passed.** [Compare terminals on Telnet NVT](../telnet-nvt.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/plink-telnet/telnet-nvt.card.md)
+**3 of 4 applicable tests passed.** [Compare clients on Telnet NVT](../telnet-nvt.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/plink-telnet/telnet-nvt.card.md)
 
 [1 blocked](#tests-blocked) · [3 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 
-Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
+Select a test to compare it across clients. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-blocked"></a>
 

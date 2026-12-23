@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 23 behaviours: 9 pass, 5 fail, 1 unsupported, 6 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check, 3 not checked yet.
+The newest results recorded outcomes for 23 behaviours: 10 pass, 5 fail, 1 unsupported, 5 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 1 verified; 18 awaiting re-verification; 4 draft.</sub>
 
@@ -33,7 +33,7 @@ This card covers 23 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ✅ pass (animation not verified) | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit. |
 | ✅ pass (animation not verified) | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady. |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
+| ✅ pass | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets. |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ✅ pass | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -605,36 +605,33 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 <a id="dec-vt520-rendering-decscusr-selects-visible-shape"></a>
 
-## ❔ A block cursor and an underline cursor
+## ✅ A block cursor and an underline cursor
 
 Two pictures show the same cursor position between brackets. The first requests a steady block; the second requests a steady underline.
 
 **What you should see:** In block, the blank between brackets on row 8 contains a filled cursor block. In underline, the same blank has only a thin underline. The bracket text does not change. Neither picture tests blinking.
 
-![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test scored)](../media/cd/cdf4918a81bfc23b81bc387570a2d6071cc46c0728fa1834022146caf0e36112.png)
-
-![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test scored)](../media/4d/4df3f09254b554953fa16d63711734ef4697340f9603a2362045aab5117992d2.png)
-
 ![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test demo)](../media/cd/cdf4918a81bfc23b81bc387570a2d6071cc46c0728fa1834022146caf0e36112.png)
 
 ![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test demo)](../media/4d/4df3f09254b554953fa16d63711734ef4697340f9603a2362045aab5117992d2.png)
 
-**Why this could not be scored**
+![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test scored)](../media/cd/cdf4918a81bfc23b81bc387570a2d6071cc46c0728fa1834022146caf0e36112.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![A block cursor and an underline cursor on Ghostty GUI in an isolated X11 window (test scored)](../media/4d/4df3f09254b554953fa16d63711734ef4697340f9603a2362045aab5117992d2.png)
 
-- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
-- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 
-<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` incomparable, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` incomparable</sub>
+<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#demo` ✅, `dec-vt520/rendering/decscusr-selects-visible-shape#scored` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111105Z-8619`, single session with resets between cases, recorded 2026-12-19T11:11:05Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b998c2b1614396a04b261dc041bf7abf22f4457294e2f084db6656e8a4d902c1.
+- Run `2026-12-23T093755Z-5dc0`, primary cold run of a paired acquisition, recorded 2026-12-23T09:37:55Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 58ef9f9354ca60197e1a47c01423b5c7152a44e485b6649a9e096978dcb733b1.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#demo`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#scored`: The filled block between the brackets changed to a thin underline at the bottom of the same cell. All other pixels stayed the same.
 - Picture check for snapshot block: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot block: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot underline: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -756,8 +753,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 60% (9/15) | 71.4% (15/21) | 23 | 9 | 5 | 0 | 1 | 6 | 2 | 0 |
-| dec-vt520 (own) | — (3/8, n<10) | 61.5% (8/13) | 13 | 3 | 4 | 0 | 1 | 5 | 0 | 0 |
+| dec-vt520 | 62.5% (10/16) | 76.2% (16/21) | 23 | 10 | 5 | 0 | 1 | 5 | 2 | 0 |
+| dec-vt520 (own) | — (4/9, n<10) | 69.2% (9/13) | 13 | 4 | 4 | 0 | 1 | 4 | 0 | 0 |
 | dec-vt420 (own) | — (1/1, n<10) | 100% (1/1) | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -771,9 +768,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (4/7, n<10) | 87.5% (7/8) | 10 | 4 | 2 | 0 | 1 | 1 | 2 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (5/8, n<10) | 100% (8/8) | 10 | 5 | 2 | 0 | 1 | 0 | 2 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 25% (1/4) | 4 | 0 | 1 | 0 | 0 | 3 | 0 | 0 |
-| cumulative L1–L5 | 60% (9/15) | 71.4% (15/21) | 23 | 9 | 5 | 0 | 1 | 6 | 2 | 0 |
+| cumulative L1–L5 | 62.5% (10/16) | 76.2% (16/21) | 23 | 10 | 5 | 0 | 1 | 5 | 2 | 0 |
 
 ### Verified-only set
 
@@ -802,6 +799,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T093755Z-5dc0`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-12-21T042904Z-c67a`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
@@ -853,7 +867,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T111105Z-8619`: single session with resets between cases · no level limit · 11 behaviours
+- Run `2026-12-19T111105Z-8619`: single session with resets between cases · no level limit · 10 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

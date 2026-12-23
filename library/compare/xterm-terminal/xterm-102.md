@@ -1,14 +1,14 @@
 # xterm VT102 · xterm (VT420)
 
-**583 of 757 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/xterm-terminal.card.md)
+**585 of 757 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/xterm-terminal.card.md)
 
-[104 failed](#tests-failed) · [52 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [583 passed](#tests-passed) · [12 not applicable](#tests-excluded)
+[106 failed](#tests-failed) · [52 unsupported](#tests-unsupported) · [14 blocked](#tests-blocked) · [585 passed](#tests-passed) · [12 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (104)
+## Failed (106)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -94,6 +94,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-bb9bfcd90e1d"></a>[The compatibility command chooses the reply prefix](../../dec-vt220/level/decscl-pc-selects-reply-form/README.md) | [`demo`](_tests-1.md#c-bb9bfcd90e1d) | Failed · expected an answer like `ESC [ 5 ; 1 7 R (8-bit introducer)`; it answered `ESC [ 5 ; 1 7 R` | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-level-decscl-pc-selects-reply-form) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Failed · expected the terminal to report mode `?42` as set; it said it does not recognise that mode | [xterm (VT420)](../../../results/xterm-102/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Failed · expected the terminal to report mode `?42` as set; it said it does not recognise that mode | [xterm (VT420)](../../../results/xterm-102/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
+| <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-b2ce33fdaf52"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`last-column-overwrites`](_tests-1.md#c-b2ce33fdaf52) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-9e03e046e7b1"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`demo`](_tests-1.md#c-9e03e046e7b1) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-b7b5096e0512"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`pound`](_tests-2.md#c-b7b5096e0512) | Failed · Both launches drew a hollow box in place of each £. The control showed £ correctly and the rest of the line matched. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
@@ -176,17 +178,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-15df344c3c3a"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`plain-total`](_tests-3.md#c-15df344c3c3a) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm (VT420)](../../../results/xterm-102/xterm-terminal.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
 | <a id="t-f553162412ca"></a>[Switching how the screen checksum is worked out](../../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md) | [`demo`](_tests-3.md#c-f553162412ca) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm (VT420)](../../../results/xterm-102/xterm-terminal.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (4)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
-| <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
-
 <a id="tests-blocked"></a>
 
 ## Blocked (14)
@@ -210,7 +201,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (583)
+## Passed (585)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -270,6 +261,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-cec620954014"></a>[The compatibility command chooses the reply prefix](../../dec-vt220/level/decscl-pc-selects-reply-form/README.md) | [`pc-1`](_tests-1.md#c-cec620954014) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-level-decscl-pc-selects-reply-form) |
 | <a id="t-c47a58630471"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c47a58630471) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-modes-dectcem-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-b7fb9c735516"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`mid-screen`](_tests-1.md#c-b7fb9c735516) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
 | <a id="t-bd4e7370d6ef"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`bottom-right`](_tests-1.md#c-bd4e7370d6ef) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
 | <a id="t-32a44c7e3545"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`demo`](_tests-1.md#c-32a44c7e3545) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |

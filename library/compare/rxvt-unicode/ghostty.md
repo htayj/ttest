@@ -2,13 +2,13 @@
 
 **301 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/rxvt-unicode.card.md)
 
-[54 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [301 passed](#tests-passed)
+[56 failed](#tests-failed) · [13 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [301 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (54)
+## Failed (56)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -37,8 +37,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Failed · expected the terminal to report the cursor at row 8, column 20; it reported row 10, column 20 | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
 | <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
+| <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Failed · Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
+| <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Failed · Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 ; 5 2 c` | [urxvt](../../../results/ghostty/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Failed · expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 ; 5 2 c` | [urxvt](../../../results/ghostty/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-5c880dcf2967"></a>[VT52 arrow commands move one step and stop at the edge](../../dec-vt52/cursor/cursor-moves-stop-at-edges/README.md) | [`up`](_tests-2.md#c-5c880dcf2967) | Failed · expected the terminal to report the cursor at row 9, column 10; it reported row 1, column 3 | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt52-cursor-cursor-moves-stop-at-edges) |
@@ -69,7 +71,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (15)
+## Inconclusive (13)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -81,8 +83,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-eb9ef26e622a"></a>[Printing the margin region or the whole page](../../dec-vt102/printer/decpex-selects-print-extent/README.md) | [`demo`](_tests-1.md#c-eb9ef26e622a) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-decpex-selects-print-extent) |
 | <a id="t-ea383c565bda"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`scored`](_tests-1.md#c-ea383c565bda) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
 | <a id="t-862bd83d354c"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`demo`](_tests-1.md#c-862bd83d354c) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/ghostty/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
-| <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150511Z-0661` |
-| <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | VT100 `2026-12-19T150511Z-0661` |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Inconclusive · This run calibrated the size comparison only for eight UTF-8 xterm configurations. This terminal was outside that group. | [VT100](../../../results/ghostty/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |

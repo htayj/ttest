@@ -33,7 +33,7 @@ The tests cover 3 behaviours. Captures come from passing runs. Illustrations sho
 
 <a id="from-xterm-color-control"></a>
 
-### Defined in XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)
+<details><summary>xterm colours · 3 behaviours with examples</summary>
 
 - [Asking what colour a palette entry really is](#b-xterm-color-control-colour-osc-four-reports-palette-colour)
 - [Changing a colour of the terminal's palette](#b-xterm-color-control-colour-osc-four-sets-palette-colour)
@@ -87,6 +87,8 @@ Apart from the numbered palette, a terminal has a default text colour and a defa
 
 [Compare terminals on 3 tests](xterm-color-control/_tests-1.md#c-1fd1305a24ae)
 
+</details>
+
 <a id="results"></a>
 
 ## Results
@@ -126,9 +128,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS). The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-color-control.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-color-control.card.md) | [contour](../../results/contour/xterm-color-control.card.md) | [foot](../../results/foot/xterm-color-control.card.md) | [Ghostty](../../results/ghostty/xterm-color-control.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-color-control.card.md) | [kitty](../../results/kitty/xterm-color-control.card.md) | [rio](../../results/rio/xterm-color-control.card.md) | [st](../../results/st/xterm-color-control.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-color-control.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-color-control.card.md) | [rxvt-unicode](../../results/urxvt/xterm-color-control.card.md) | [WezTerm](../../results/wezterm/xterm-color-control.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-color-control.card.md) | [xterm](../../results/xterm/xterm-color-control.card.md) | [xterm VT102](../../results/xterm-102/xterm-color-control.card.md) | [xterm VT220](../../results/xterm-220/xterm-color-control.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-color-control.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-color-control.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-color-control.card.md) | [xterm VT320](../../results/xterm-320/xterm-color-control.card.md) | [xterm VT420](../../results/xterm-420/xterm-color-control.card.md) | [xterm VT520](../../results/xterm-520/xterm-color-control.card.md) | [xterm VT525](../../results/xterm-525/xterm-color-control.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

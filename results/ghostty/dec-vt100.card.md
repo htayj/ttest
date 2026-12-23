@@ -409,9 +409,9 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T140137Z-82e4`, primary cold run of a paired acquisition, recorded 2026-12-22T14:01:37Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 685ea85a2acce633dbc9602071aa724f380bbc2f4b5783adb88c2cad58ade398.
+- Run `2026-12-23T094938Z-76de`, primary cold run of a paired acquisition, recorded 2026-12-23T09:49:38Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 0c8b9a43e9249ac85291f75a9f3f73d6d2e72845c8a11e40a3f4721038026b26.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 
 </details>
@@ -440,9 +440,9 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T140137Z-82e4`, primary cold run of a paired acquisition, recorded 2026-12-22T14:01:37Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 685ea85a2acce633dbc9602071aa724f380bbc2f4b5783adb88c2cad58ade398.
+- Run `2026-12-23T094938Z-76de`, primary cold run of a paired acquisition, recorded 2026-12-23T09:49:38Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 0c8b9a43e9249ac85291f75a9f3f73d6d2e72845c8a11e40a3f4721038026b26.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 
 </details>
@@ -622,7 +622,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-23T004427Z-bca1`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-23T094938Z-76de`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`
@@ -639,7 +639,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-22T140137Z-82e4`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-23T004427Z-bca1`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

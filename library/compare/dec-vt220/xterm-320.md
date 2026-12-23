@@ -1,8 +1,8 @@
 # xterm VT320 · VT220
 
-**448 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/dec-vt220.card.md)
+**450 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/dec-vt220.card.md)
 
-[20 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [448 passed](#tests-passed) · [5 not applicable](#tests-excluded)
+[20 failed](#tests-failed) · [450 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -33,18 +33,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-1d9f260c9cb7"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`bottom-half`](_tests-1.md#c-1d9f260c9cb7) | Failed · expected the terminal to report the cursor at row 6, column 40; it reported row 6, column 80 | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-5a4c9e09d9f3"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`demo`](_tests-1.md#c-5a4c9e09d9f3) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-
 <a id="tests-passed"></a>
 
-## Passed (448)
+## Passed (450)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -91,6 +82,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Passed | [xterm (VT420)](../../../results/xterm-320/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Passed | [xterm (VT420)](../../../results/xterm-320/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/xterm-320/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/xterm-320/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-6401cbacb521"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`no-parameter`](_tests-1.md#c-6401cbacb521) | Passed | [VT520](../../../results/xterm-320/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-614f4788004e"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`zero-parameter`](_tests-1.md#c-614f4788004e) | Passed | [VT520](../../../results/xterm-320/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-dee31ad76eb4"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`demo`](_tests-1.md#c-dee31ad76eb4) | Passed | [VT520](../../../results/xterm-320/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
@@ -509,4 +502,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b26046403d96"></a>[Identifying as a VT220](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220) | [`da1`](_tests-1.md#c-b26046403d96) | Not applicable · identity assertion is for dec-vt220; subject is configured to identify as dec-vt320 |  |
 | <a id="t-05dd095d28e9"></a>[Identifying as a VT220](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220) | [`demo`](_tests-1.md#c-05dd095d28e9) | Not applicable · identity assertion is for dec-vt220; subject is configured to identify as dec-vt320 |  |
 
-317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+315 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

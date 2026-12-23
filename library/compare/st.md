@@ -1337,7 +1337,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 ![Correct result for “A wide line drawn at normal width again”](../../results/media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 2 tests](st/_tests-1.md#c-32391fc50ca0)
 
@@ -1353,7 +1353,7 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 ![Correct result for “An erased wide line drawn at normal width again”](../../results/media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 3 tests](st/_tests-1.md#c-f08e970579a4)
 
@@ -2047,29 +2047,29 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
 | [Alacritty](st/alacritty.md) | [256/323](st/alacritty.md) | [52](st/alacritty.md#tests-failed) | 0 | [9](st/alacritty.md#tests-inconclusive) | [6](st/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](st/common-term.md) | [302/323](st/common-term.md) | [15](st/common-term.md#tests-failed) | 0 | [6](st/common-term.md#tests-inconclusive) | 0 |
-| [contour](st/contour.md) | [293/323](st/contour.md) | [22](st/contour.md#tests-failed) | 0 | [6](st/contour.md#tests-inconclusive) | [2](st/contour.md#tests-blocked) |
+| [common-term (cross-check)](st/common-term.md) | [304/323](st/common-term.md) | [15](st/common-term.md#tests-failed) | 0 | [4](st/common-term.md#tests-inconclusive) | 0 |
+| [contour](st/contour.md) | [295/323](st/contour.md) | [22](st/contour.md#tests-failed) | 0 | [4](st/contour.md#tests-inconclusive) | [2](st/contour.md#tests-blocked) |
 | [foot](st/foot.md) | [287/323](st/foot.md) | [21](st/foot.md#tests-failed) | 0 | [9](st/foot.md#tests-inconclusive) | [6](st/foot.md#tests-blocked) |
 | [Ghostty](st/ghostty.md) | [299/323](st/ghostty.md) | [15](st/ghostty.md#tests-failed) | 0 | [9](st/ghostty.md#tests-inconclusive) | 0 |
 | [libghostty-vt (engine)](st/ghostty-vt.md) | [300/323](st/ghostty-vt.md) | [12](st/ghostty-vt.md#tests-failed) | 0 | [11](st/ghostty-vt.md#tests-inconclusive) | 0 |
 | [kitty](st/kitty.md) | [282/323](st/kitty.md) | [32](st/kitty.md#tests-failed) | 0 | [9](st/kitty.md#tests-inconclusive) | 0 |
 | [rio](st/rio.md) | [253/323](st/rio.md) | [48](st/rio.md#tests-failed) | 0 | [16](st/rio.md#tests-inconclusive) | [6](st/rio.md#tests-blocked) |
 | [st](st/st.md) | [273/323](st/st.md) | [40](st/st.md#tests-failed) | 0 | [7](st/st.md#tests-inconclusive) | [3](st/st.md#tests-blocked) |
-| [VT100 (emulated)](st/terminal-simulator-vt100.md) | [249/321](st/terminal-simulator-vt100.md) | [58](st/terminal-simulator-vt100.md#tests-failed) | 0 | [14](st/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
-| [tmux in xterm](st/tmux-in-xterm.md) | [267/323](st/tmux-in-xterm.md) | [45](st/tmux-in-xterm.md#tests-failed) | 0 | [11](st/tmux-in-xterm.md#tests-inconclusive) | 0 |
+| [VT100 (emulated)](st/terminal-simulator-vt100.md) | [256/321](st/terminal-simulator-vt100.md) | [58](st/terminal-simulator-vt100.md#tests-failed) | 0 | [7](st/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](st/tmux-in-xterm.md) | [267/323](st/tmux-in-xterm.md) | [47](st/tmux-in-xterm.md#tests-failed) | 0 | [9](st/tmux-in-xterm.md#tests-inconclusive) | 0 |
 | [rxvt-unicode](st/urxvt.md) | [270/323](st/urxvt.md) | [48](st/urxvt.md#tests-failed) | 0 | [5](st/urxvt.md#tests-inconclusive) | 0 |
-| [WezTerm](st/wezterm.md) | [283/323](st/wezterm.md) | [28](st/wezterm.md#tests-failed) | 0 | [12](st/wezterm.md#tests-inconclusive) | 0 |
-| [WezTerm (kitty keys)](st/wezterm-kitty-keyboard.md) | [281/323](st/wezterm-kitty-keyboard.md) | [28](st/wezterm-kitty-keyboard.md#tests-failed) | 0 | [14](st/wezterm-kitty-keyboard.md#tests-inconclusive) | 0 |
+| [WezTerm](st/wezterm.md) | [288/323](st/wezterm.md) | [28](st/wezterm.md#tests-failed) | 0 | [7](st/wezterm.md#tests-inconclusive) | 0 |
+| [WezTerm (kitty keys)](st/wezterm-kitty-keyboard.md) | [288/323](st/wezterm-kitty-keyboard.md) | [28](st/wezterm-kitty-keyboard.md#tests-failed) | 0 | [7](st/wezterm-kitty-keyboard.md#tests-inconclusive) | 0 |
 | [xterm](st/xterm.md) | [315/323](st/xterm.md) | [8](st/xterm.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT102](st/xterm-102.md) | [309/323](st/xterm-102.md) | [14](st/xterm-102.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220](st/xterm-220.md) | [315/321](st/xterm-220.md) | [6](st/xterm-220.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220 (8-bit)](st/xterm-220-8bit.md) | [315/321](st/xterm-220-8bit.md) | [6](st/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT220 (German)](st/xterm-220-nrcs.md) | [313/321](st/xterm-220-nrcs.md) | [6](st/xterm-220-nrcs.md#tests-failed) | 0 | [2](st/xterm-220-nrcs.md#tests-inconclusive) | 0 |
-| [xterm VT220 (UDK)](st/xterm-220-udk.md) | [317/321](st/xterm-220-udk.md) | [2](st/xterm-220-udk.md#tests-failed) | 0 | [2](st/xterm-220-udk.md#tests-inconclusive) | 0 |
+| [xterm VT220 (German)](st/xterm-220-nrcs.md) | [315/321](st/xterm-220-nrcs.md) | [6](st/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](st/xterm-220-udk.md) | [319/321](st/xterm-220-udk.md) | [2](st/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT320](st/xterm-320.md) | [315/321](st/xterm-320.md) | [6](st/xterm-320.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT420](st/xterm-420.md) | [315/321](st/xterm-420.md) | [6](st/xterm-420.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT520](st/xterm-520.md) | [315/321](st/xterm-520.md) | [6](st/xterm-520.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT525](st/xterm-525.md) | [313/321](st/xterm-525.md) | [6](st/xterm-525.md#tests-failed) | 0 | [2](st/xterm-525.md#tests-inconclusive) | 0 |
+| [xterm VT525](st/xterm-525.md) | [315/321](st/xterm-525.md) | [6](st/xterm-525.md#tests-failed) | 0 | 0 | 0 |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -2077,9 +2077,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the st (suckless simple terminal) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). No result is taken from another terminal or another standard.
+Each row covers one behaviour in st (suckless simple terminal). The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/st.card.md) | [common-term · cross-checks only](../../results/common-term/st.card.md) | [contour](../../results/contour/st.card.md) | [foot](../../results/foot/st.card.md) | [Ghostty](../../results/ghostty/st.card.md) | [libghostty-vt](../../results/ghostty-vt/st.card.md) | [kitty](../../results/kitty/st.card.md) | [rio](../../results/rio/st.card.md) | [st](../../results/st/st.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/st.card.md) | [tmux in xterm](../../results/tmux-in-xterm/st.card.md) | [rxvt-unicode](../../results/urxvt/st.card.md) | [WezTerm](../../results/wezterm/st.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/st.card.md) | [xterm](../../results/xterm/st.card.md) | [xterm VT102](../../results/xterm-102/st.card.md) | [xterm VT220](../../results/xterm-220/st.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/st.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/st.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/st.card.md) | [xterm VT320](../../results/xterm-320/st.card.md) | [xterm VT420](../../results/xterm-420/st.card.md) | [xterm VT520](../../results/xterm-520/st.card.md) | [xterm VT525](../../results/xterm-525/st.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

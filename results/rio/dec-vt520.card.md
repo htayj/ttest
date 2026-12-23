@@ -2,7 +2,7 @@
 
 Rio running on a private display with a fixed font and a fresh configuration, drawn by the software Vulkan driver. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 30 behaviours: 6 pass, 9 fail, 3 unsupported, 10 unobservable, 2 not-applicable. Of the unobservable ones: 4 blocked by another check, 6 not checked yet.
+The newest results recorded outcomes for 30 behaviours: 6 pass, 10 fail, 3 unsupported, 9 unobservable, 2 not-applicable. Of the unobservable ones: 4 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 24 awaiting re-verification; 4 draft.</sub>
 
@@ -40,7 +40,7 @@ This card covers 30 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ❔ not checked yet | [Choosing a block cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-block-styles) | A program can ask for the cursor to be a solid block that either blinks or stays lit.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | ❔ not checked yet | [Choosing an underline cursor, blinking or steady](#dec-vt520-cursor-decscusr-selects-underline-styles) | Instead of a solid block, a program can ask for the cursor to be a thin line under the character position, blinking or steady.<br>*The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer.* |
 | 🚫 unsupported | [Keeping the screen when switching between 80 and 132 columns](#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. |
-| ❔ not checked yet | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets.<br>*The test needs matching measurements of the block and underline in two independent launches.* |
+| ❌ fail | [A block cursor and an underline cursor](#dec-vt520-rendering-decscusr-selects-visible-shape) | Two pictures show the same cursor position between brackets. |
 | ❌ fail | [Choosing which terminal model to identify as](#dec-vt520-reports-dectid-selects-primary-da-answer) | A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. |
 | ❌ fail | [Telling programs it is a VT520 when asked for model details](#dec-vt520-reports-da2-identifies-vt520) | Besides the basic identification, a program can ask DEC terminals for a second, more detailed one: the exact model, its firmware version and the keyboard attached. |
 | ❌ fail | [Resetting tab stops to every 8 columns in one step](#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | Tab stops are the columns the cursor jumps to when a tab character arrives. |
@@ -870,36 +870,38 @@ DEC terminals can switch between 80 and 132 characters per line, and normally wi
 
 <a id="dec-vt520-rendering-decscusr-selects-visible-shape"></a>
 
-## ❔ A block cursor and an underline cursor
+## ❌ A block cursor and an underline cursor
 
 Two pictures show the same cursor position between brackets. The first requests a steady block; the second requests a steady underline.
 
 **What you should see:** In block, the blank between brackets on row 8 contains a filled cursor block. In underline, the same blank has only a thin underline. The bracket text does not change. Neither picture tests blinking.
 
-![A block cursor and an underline cursor on Rio in an isolated X11 window (test scored)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
-
-![A block cursor and an underline cursor on Rio in an isolated X11 window (test scored)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
-
 ![A block cursor and an underline cursor on Rio in an isolated X11 window (test demo)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
 
 ![A block cursor and an underline cursor on Rio in an isolated X11 window (test demo)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
 
-**Why this could not be scored**
+![A block cursor and an underline cursor on Rio in an isolated X11 window (test scored)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![A block cursor and an underline cursor on Rio in an isolated X11 window (test scored)](../media/c3/c3e9e8f5298e9efa340c5729b3ba39935ba58200e851e7e1085ff8a819269732.png)
 
-- Test *scored*: The test needs matching measurements of the block and underline in two independent launches.
-- Test *demo*: The test needs matching measurements of the block and underline in two independent launches.
+**What went wrong**
+
+- Test *demo*: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
+- Test *scored*: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture.
 
 [Compare with the original](../../library/dec-vt520/rendering/decscusr-selects-visible-shape/README.md)
 
-<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#scored` incomparable, `dec-vt520/rendering/decscusr-selects-visible-shape#demo` incomparable</sub>
+<sub>`dec-vt520/rendering/decscusr-selects-visible-shape` · status draft · tests `dec-vt520/rendering/decscusr-selects-visible-shape#demo` ❌, `dec-vt520/rendering/decscusr-selects-visible-shape#scored` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111720Z-d2a4`, single session with resets between cases, recorded 2026-12-19T11:17:20Z.
-- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment d775645833d42aae9a51a759a6ac92984da01f1d480fa0e5edae279b791adf00.
+- Run `2026-12-23T093913Z-db77`, primary cold run of a paired acquisition, recorded 2026-12-23T09:39:13Z.
+- Terminal `rio 0.5.28` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: RIO; 12 pt; renderer Vulkan lavapipe; grid 24 × 80; crop 0 2 560 336; environment 13845cb0e7d12c224c8cae2fd8814df3e879ddb0bb3508fc844801c48fca8850.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#demo`: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
+- Note from test `dec-vt520/rendering/decscusr-selects-visible-shape#scored`: The cursor stayed a filled block between the brackets after the request for an underline. The two pictures are identical.
 - Picture check for snapshot block: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot block: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot underline: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -1024,8 +1026,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 33.3% (6/18) | 64.3% (18/28) | 30 | 6 | 9 | 0 | 3 | 10 | 2 | 0 |
-| dec-vt520 (own) | — (0/5, n<10) | 38.5% (5/13) | 13 | 0 | 4 | 0 | 1 | 8 | 0 | 0 |
+| dec-vt520 | 31.6% (6/19) | 67.9% (19/28) | 30 | 6 | 10 | 0 | 3 | 9 | 2 | 0 |
+| dec-vt520 (own) | — (0/6, n<10) | 46.2% (6/13) | 13 | 0 | 5 | 0 | 1 | 7 | 0 | 0 |
 | dec-vt420 (own) | — (0/3, n<10) | 100% (3/3) | 5 | 0 | 2 | 0 | 1 | 0 | 2 | 0 |
 | dec-vt320 (own) | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (1/3, n<10) | 75% (3/4) | 4 | 1 | 2 | 0 | 0 | 1 | 0 | 0 |
@@ -1039,9 +1041,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (5/7, n<10) | 100% (7/7) | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 75% (3/4) | 4 | 1 | 2 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (0/6, n<10) | 60% (6/10) | 12 | 0 | 4 | 0 | 2 | 4 | 2 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (0/7, n<10) | 70% (7/10) | 12 | 0 | 5 | 0 | 2 | 3 | 2 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 25% (1/4) | 4 | 0 | 1 | 0 | 0 | 3 | 0 | 0 |
-| cumulative L1–L5 | 33.3% (6/18) | 64.3% (18/28) | 30 | 6 | 9 | 0 | 3 | 10 | 2 | 0 |
+| cumulative L1–L5 | 31.6% (6/19) | 67.9% (19/28) | 30 | 6 | 10 | 0 | 3 | 9 | 2 | 0 |
 
 ### Verified-only set
 
@@ -1070,6 +1072,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T093913Z-db77`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;4;6;22;52c`
+- secondary device attributes (DA2): `>0;528;1c`
+- version (XTVERSION): `Rio 0.5.28`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-23T050900Z-ee50`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
@@ -1150,7 +1168,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111720Z-d2a4`: single session with resets between cases · no level limit · 6 behaviours
+- Run `2026-12-19T111720Z-d2a4`: single session with resets between cases · no level limit · 5 behaviours
 - device attributes (DA1): `?62;4;6;22;52c`
 - secondary device attributes (DA2): `>0;528;1c`
 - version (XTVERSION): `Rio 0.5.28`

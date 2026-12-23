@@ -1675,7 +1675,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 ![Correct result for “A wide line drawn at normal width again”](../../results/media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 2 tests](rxvt-unicode/_tests-1.md#c-32391fc50ca0)
 
@@ -1691,7 +1691,7 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 ![Correct result for “An erased wide line drawn at normal width again”](../../results/media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 3 tests](rxvt-unicode/_tests-1.md#c-f08e970579a4)
 
@@ -2418,30 +2418,30 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
-| [Alacritty](rxvt-unicode/alacritty.md) | [262/382](rxvt-unicode/alacritty.md) | [91](rxvt-unicode/alacritty.md#tests-failed) | 0 | [15](rxvt-unicode/alacritty.md#tests-inconclusive) | [14](rxvt-unicode/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](rxvt-unicode/common-term.md) | [357/382](rxvt-unicode/common-term.md) | [15](rxvt-unicode/common-term.md#tests-failed) | 0 | [10](rxvt-unicode/common-term.md#tests-inconclusive) | 0 |
-| [contour](rxvt-unicode/contour.md) | [321/382](rxvt-unicode/contour.md) | [49](rxvt-unicode/contour.md#tests-failed) | 0 | [10](rxvt-unicode/contour.md#tests-inconclusive) | [2](rxvt-unicode/contour.md#tests-blocked) |
-| [foot](rxvt-unicode/foot.md) | [289/382](rxvt-unicode/foot.md) | [58](rxvt-unicode/foot.md#tests-failed) | [2](rxvt-unicode/foot.md#tests-unsupported) | [15](rxvt-unicode/foot.md#tests-inconclusive) | [18](rxvt-unicode/foot.md#tests-blocked) |
-| [Ghostty](rxvt-unicode/ghostty.md) | [301/382](rxvt-unicode/ghostty.md) | [54](rxvt-unicode/ghostty.md#tests-failed) | 0 | [15](rxvt-unicode/ghostty.md#tests-inconclusive) | [12](rxvt-unicode/ghostty.md#tests-blocked) |
+| [Alacritty](rxvt-unicode/alacritty.md) | [262/382](rxvt-unicode/alacritty.md) | [93](rxvt-unicode/alacritty.md#tests-failed) | 0 | [13](rxvt-unicode/alacritty.md#tests-inconclusive) | [14](rxvt-unicode/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](rxvt-unicode/common-term.md) | [359/382](rxvt-unicode/common-term.md) | [15](rxvt-unicode/common-term.md#tests-failed) | 0 | [8](rxvt-unicode/common-term.md#tests-inconclusive) | 0 |
+| [contour](rxvt-unicode/contour.md) | [323/382](rxvt-unicode/contour.md) | [49](rxvt-unicode/contour.md#tests-failed) | 0 | [8](rxvt-unicode/contour.md#tests-inconclusive) | [2](rxvt-unicode/contour.md#tests-blocked) |
+| [foot](rxvt-unicode/foot.md) | [289/382](rxvt-unicode/foot.md) | [60](rxvt-unicode/foot.md#tests-failed) | [2](rxvt-unicode/foot.md#tests-unsupported) | [13](rxvt-unicode/foot.md#tests-inconclusive) | [18](rxvt-unicode/foot.md#tests-blocked) |
+| [Ghostty](rxvt-unicode/ghostty.md) | [301/382](rxvt-unicode/ghostty.md) | [56](rxvt-unicode/ghostty.md#tests-failed) | 0 | [13](rxvt-unicode/ghostty.md#tests-inconclusive) | [12](rxvt-unicode/ghostty.md#tests-blocked) |
 | [libghostty-vt (engine)](rxvt-unicode/ghostty-vt.md) | [302/382](rxvt-unicode/ghostty-vt.md) | [47](rxvt-unicode/ghostty-vt.md#tests-failed) | 0 | [21](rxvt-unicode/ghostty-vt.md#tests-inconclusive) | [12](rxvt-unicode/ghostty-vt.md#tests-blocked) |
-| [kitty](rxvt-unicode/kitty.md) | [286/382](rxvt-unicode/kitty.md) | [71](rxvt-unicode/kitty.md#tests-failed) | [2](rxvt-unicode/kitty.md#tests-unsupported) | [15](rxvt-unicode/kitty.md#tests-inconclusive) | [8](rxvt-unicode/kitty.md#tests-blocked) |
+| [kitty](rxvt-unicode/kitty.md) | [286/382](rxvt-unicode/kitty.md) | [73](rxvt-unicode/kitty.md#tests-failed) | [2](rxvt-unicode/kitty.md#tests-unsupported) | [13](rxvt-unicode/kitty.md#tests-inconclusive) | [8](rxvt-unicode/kitty.md#tests-blocked) |
 | [rio](rxvt-unicode/rio.md) | [259/382](rxvt-unicode/rio.md) | [89](rxvt-unicode/rio.md#tests-failed) | 0 | [20](rxvt-unicode/rio.md#tests-inconclusive) | [14](rxvt-unicode/rio.md#tests-blocked) |
-| [st](rxvt-unicode/st.md) | [275/382](rxvt-unicode/st.md) | [79](rxvt-unicode/st.md#tests-failed) | 0 | [13](rxvt-unicode/st.md#tests-inconclusive) | [15](rxvt-unicode/st.md#tests-blocked) |
-| [VT100 (emulated)](rxvt-unicode/terminal-simulator-vt100.md) | [298/380](rxvt-unicode/terminal-simulator-vt100.md) | [58](rxvt-unicode/terminal-simulator-vt100.md#tests-failed) | 0 | [24](rxvt-unicode/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
-| [tmux in xterm](rxvt-unicode/tmux-in-xterm.md) | [271/382](rxvt-unicode/tmux-in-xterm.md) | [82](rxvt-unicode/tmux-in-xterm.md#tests-failed) | [2](rxvt-unicode/tmux-in-xterm.md#tests-unsupported) | [19](rxvt-unicode/tmux-in-xterm.md#tests-inconclusive) | [8](rxvt-unicode/tmux-in-xterm.md#tests-blocked) |
-| [rxvt-unicode](rxvt-unicode/urxvt.md) | [301/382](rxvt-unicode/urxvt.md) | [71](rxvt-unicode/urxvt.md#tests-failed) | 0 | [7](rxvt-unicode/urxvt.md#tests-inconclusive) | [3](rxvt-unicode/urxvt.md#tests-blocked) |
-| [WezTerm](rxvt-unicode/wezterm.md) | [292/382](rxvt-unicode/wezterm.md) | [65](rxvt-unicode/wezterm.md#tests-failed) | [2](rxvt-unicode/wezterm.md#tests-unsupported) | [18](rxvt-unicode/wezterm.md#tests-inconclusive) | [5](rxvt-unicode/wezterm.md#tests-blocked) |
-| [WezTerm (kitty keys)](rxvt-unicode/wezterm-kitty-keyboard.md) | [286/382](rxvt-unicode/wezterm-kitty-keyboard.md) | [65](rxvt-unicode/wezterm-kitty-keyboard.md#tests-failed) | [2](rxvt-unicode/wezterm-kitty-keyboard.md#tests-unsupported) | [24](rxvt-unicode/wezterm-kitty-keyboard.md#tests-inconclusive) | [5](rxvt-unicode/wezterm-kitty-keyboard.md#tests-blocked) |
+| [st](rxvt-unicode/st.md) | [275/382](rxvt-unicode/st.md) | [85](rxvt-unicode/st.md#tests-failed) | 0 | [7](rxvt-unicode/st.md#tests-inconclusive) | [15](rxvt-unicode/st.md#tests-blocked) |
+| [VT100 (emulated)](rxvt-unicode/terminal-simulator-vt100.md) | [311/380](rxvt-unicode/terminal-simulator-vt100.md) | [58](rxvt-unicode/terminal-simulator-vt100.md#tests-failed) | 0 | [11](rxvt-unicode/terminal-simulator-vt100.md#tests-inconclusive) | 0 |
+| [tmux in xterm](rxvt-unicode/tmux-in-xterm.md) | [271/382](rxvt-unicode/tmux-in-xterm.md) | [88](rxvt-unicode/tmux-in-xterm.md#tests-failed) | [2](rxvt-unicode/tmux-in-xterm.md#tests-unsupported) | [13](rxvt-unicode/tmux-in-xterm.md#tests-inconclusive) | [8](rxvt-unicode/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](rxvt-unicode/urxvt.md) | [301/382](rxvt-unicode/urxvt.md) | [73](rxvt-unicode/urxvt.md#tests-failed) | 0 | [5](rxvt-unicode/urxvt.md#tests-inconclusive) | [3](rxvt-unicode/urxvt.md#tests-blocked) |
+| [WezTerm](rxvt-unicode/wezterm.md) | [299/382](rxvt-unicode/wezterm.md) | [65](rxvt-unicode/wezterm.md#tests-failed) | [2](rxvt-unicode/wezterm.md#tests-unsupported) | [11](rxvt-unicode/wezterm.md#tests-inconclusive) | [5](rxvt-unicode/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](rxvt-unicode/wezterm-kitty-keyboard.md) | [299/382](rxvt-unicode/wezterm-kitty-keyboard.md) | [65](rxvt-unicode/wezterm-kitty-keyboard.md#tests-failed) | [2](rxvt-unicode/wezterm-kitty-keyboard.md#tests-unsupported) | [11](rxvt-unicode/wezterm-kitty-keyboard.md#tests-inconclusive) | [5](rxvt-unicode/wezterm-kitty-keyboard.md#tests-blocked) |
 | [xterm](rxvt-unicode/xterm.md) | [368/382](rxvt-unicode/xterm.md) | [14](rxvt-unicode/xterm.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT102](rxvt-unicode/xterm-102.md) | [362/382](rxvt-unicode/xterm-102.md) | [20](rxvt-unicode/xterm-102.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220](rxvt-unicode/xterm-220.md) | [368/380](rxvt-unicode/xterm-220.md) | [12](rxvt-unicode/xterm-220.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT220 (8-bit)](rxvt-unicode/xterm-220-8bit.md) | [368/380](rxvt-unicode/xterm-220-8bit.md) | [12](rxvt-unicode/xterm-220-8bit.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT220 (German)](rxvt-unicode/xterm-220-nrcs.md) | [362/380](rxvt-unicode/xterm-220-nrcs.md) | [12](rxvt-unicode/xterm-220-nrcs.md#tests-failed) | 0 | [6](rxvt-unicode/xterm-220-nrcs.md#tests-inconclusive) | 0 |
-| [xterm VT220 (UDK)](rxvt-unicode/xterm-220-udk.md) | [366/380](rxvt-unicode/xterm-220-udk.md) | [8](rxvt-unicode/xterm-220-udk.md#tests-failed) | 0 | [6](rxvt-unicode/xterm-220-udk.md#tests-inconclusive) | 0 |
+| [xterm VT220 (German)](rxvt-unicode/xterm-220-nrcs.md) | [368/380](rxvt-unicode/xterm-220-nrcs.md) | [12](rxvt-unicode/xterm-220-nrcs.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT220 (UDK)](rxvt-unicode/xterm-220-udk.md) | [372/380](rxvt-unicode/xterm-220-udk.md) | [8](rxvt-unicode/xterm-220-udk.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT320](rxvt-unicode/xterm-320.md) | [368/380](rxvt-unicode/xterm-320.md) | [12](rxvt-unicode/xterm-320.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT420](rxvt-unicode/xterm-420.md) | [368/380](rxvt-unicode/xterm-420.md) | [12](rxvt-unicode/xterm-420.md#tests-failed) | 0 | 0 | 0 |
 | [xterm VT520](rxvt-unicode/xterm-520.md) | [368/380](rxvt-unicode/xterm-520.md) | [12](rxvt-unicode/xterm-520.md#tests-failed) | 0 | 0 | 0 |
-| [xterm VT525](rxvt-unicode/xterm-525.md) | [362/380](rxvt-unicode/xterm-525.md) | [12](rxvt-unicode/xterm-525.md#tests-failed) | 0 | [6](rxvt-unicode/xterm-525.md#tests-inconclusive) | 0 |
+| [xterm VT525](rxvt-unicode/xterm-525.md) | [368/380](rxvt-unicode/xterm-525.md) | [12](rxvt-unicode/xterm-525.md#tests-failed) | 0 | 0 | 0 |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -2449,9 +2449,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the rxvt-unicode (urxvt) own extensions scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). No result is taken from another terminal or another standard.
+Each row covers one behaviour in rxvt-unicode (urxvt) own extensions. The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/rxvt-unicode.card.md) | [common-term · cross-checks only](../../results/common-term/rxvt-unicode.card.md) | [contour](../../results/contour/rxvt-unicode.card.md) | [foot](../../results/foot/rxvt-unicode.card.md) | [Ghostty](../../results/ghostty/rxvt-unicode.card.md) | [libghostty-vt](../../results/ghostty-vt/rxvt-unicode.card.md) | [kitty](../../results/kitty/rxvt-unicode.card.md) | [rio](../../results/rio/rxvt-unicode.card.md) | [st](../../results/st/rxvt-unicode.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/rxvt-unicode.card.md) | [tmux in xterm](../../results/tmux-in-xterm/rxvt-unicode.card.md) | [rxvt-unicode](../../results/urxvt/rxvt-unicode.card.md) | [WezTerm](../../results/wezterm/rxvt-unicode.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/rxvt-unicode.card.md) | [xterm](../../results/xterm/rxvt-unicode.card.md) | [xterm VT102](../../results/xterm-102/rxvt-unicode.card.md) | [xterm VT220](../../results/xterm-220/rxvt-unicode.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/rxvt-unicode.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/rxvt-unicode.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/rxvt-unicode.card.md) | [xterm VT320](../../results/xterm-320/rxvt-unicode.card.md) | [xterm VT420](../../results/xterm-420/rxvt-unicode.card.md) | [xterm VT520](../../results/xterm-520/rxvt-unicode.card.md) | [xterm VT525](../../results/xterm-525/rxvt-unicode.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

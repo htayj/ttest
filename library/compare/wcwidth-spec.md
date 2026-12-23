@@ -33,7 +33,7 @@ The tests cover 12 behaviours. Captures come from passing runs. Illustrations sh
 
 <a id="from-wcwidth-spec"></a>
 
-### Defined in wcwidth specification (python-wcwidth, measured by ucs-detect)
+<details><summary>wcwidth · 12 behaviours with examples</summary>
 
 - [Soft hyphen keeps a printable cell](#b-wcwidth-spec-width-exceptions)
 - [Hangul joining pieces share their base cells](#b-wcwidth-spec-width-hangul)
@@ -320,6 +320,8 @@ After    10  11 [12]
 
 [Compare terminals on 2 tests](wcwidth-spec/_tests-2.md#c-f468459a6457)
 
+</details>
+
 <a id="results"></a>
 
 ## Results
@@ -359,9 +361,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the wcwidth specification (python-wcwidth, measured by ucs-detect) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in wcwidth specification (python-wcwidth, measured by ucs-detect). The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/wcwidth-spec.card.md) | [common-term · cross-checks only](../../results/common-term/wcwidth-spec.card.md) | [contour](../../results/contour/wcwidth-spec.card.md) | [foot](../../results/foot/wcwidth-spec.card.md) | [Ghostty](../../results/ghostty/wcwidth-spec.card.md) | [libghostty-vt](../../results/ghostty-vt/wcwidth-spec.card.md) | [kitty](../../results/kitty/wcwidth-spec.card.md) | [rio](../../results/rio/wcwidth-spec.card.md) | [st](../../results/st/wcwidth-spec.card.md) | [tmux in xterm](../../results/tmux-in-xterm/wcwidth-spec.card.md) | [rxvt-unicode](../../results/urxvt/wcwidth-spec.card.md) | [WezTerm](../../results/wezterm/wcwidth-spec.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/wcwidth-spec.card.md) | [xterm](../../results/xterm/wcwidth-spec.card.md) | [xterm VT102](../../results/xterm-102/wcwidth-spec.card.md) | [xterm VT220](../../results/xterm-220/wcwidth-spec.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/wcwidth-spec.card.md) | [xterm VT320](../../results/xterm-320/wcwidth-spec.card.md) | [xterm VT420](../../results/xterm-420/wcwidth-spec.card.md) | [xterm VT520](../../results/xterm-520/wcwidth-spec.card.md) | [xterm VT525](../../results/xterm-525/wcwidth-spec.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

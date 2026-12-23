@@ -1,8 +1,8 @@
 # contour · st
 
-**293 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/st.card.md)
+**295 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/st.card.md)
 
-[22 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [293 passed](#tests-passed)
+[22 failed](#tests-failed) · [4 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [295 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -37,7 +37,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (6)
+## Inconclusive (4)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -45,8 +45,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
 | <a id="t-99041e4f9287"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`demo`](_tests-1.md#c-99041e4f9287) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 
 <a id="tests-blocked"></a>
 
@@ -59,7 +57,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (293)
+## Passed (295)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -168,8 +166,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-1.md#c-832cbc6012c2) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |
 | <a id="t-bd0c6d75eb46"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate`](_tests-1.md#c-bd0c6d75eb46) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |

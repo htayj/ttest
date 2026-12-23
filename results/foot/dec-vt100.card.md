@@ -456,7 +456,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-Screen measurements for test glyph <img src="../media/01/01a97b523fcc1db9cb0fdb53990147047d3bd214fc84fc0e3858e676c711229b.png" alt="letter size before the control" width="240"> <img src="../media/85/858cf74da29f680eb2d0e519d98d8d8c7d3265bac0dc0c4196b66f94a1c92ffb.png" alt="the same rows with fresh normal letters below them" width="240">
+Screen measurements for test glyph <img src="../media/04/049a029154e2ce00bc5a93ab761110108f04c15cd3fe8474ca0f576a011fc896.png" alt="letter size before the control" width="240"> <img src="../media/4b/4b12fa481ceef0a44babe60c0fd6c4193fa85467982bbfde9a92d6d652c2d23f.png" alt="the same rows with fresh normal letters below them" width="240">
 
 2 required cases still lack a current result. A measured failure already settles this rule.
 
@@ -472,9 +472,9 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T140115Z-f319`, primary cold run of a paired acquisition, recorded 2026-12-22T14:01:15Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment e1fbe743d7751c0efc39d1b9c80e3fbfde53db4f9162e70101b8f2032794c1df.
+- Run `2026-12-23T094911Z-8c7d`, primary cold run of a paired acquisition, recorded 2026-12-23T09:49:11Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0d9ce3bd274b6048def14a91869b438e6131db115ed6e4e5169e7862988bffef.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: Row 8 repeats the normal line on row 6 pixel for pixel. Its letters should be twice as wide.
 
 </details>
@@ -487,7 +487,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-Screen measurements for test glyph <img src="../media/f8/f8015c9d238b348ff5d44e48eb73a4ebc719e91b3065a0c0b43a0a8aa7eaf1c5.png" alt="letter size before the control" width="240"> <img src="../media/1a/1a0fe75d0bcbf7c0b4e39ae39fd67cdfc9870bc15e7cbc70edac5d26408f3105.png" alt="the same rows with fresh normal letters below them" width="240">
+Screen measurements for test glyph <img src="../media/cf/cf87e8da2152a11c4af866017e2269317d5549b7bc5e652508953a69b7c00813.png" alt="letter size before the control" width="240"> <img src="../media/e4/e49dd350782cc11b9e6e85a2353a2f038716280407672e723b0b37b798406e1a.png" alt="the same rows with fresh normal letters below them" width="240">
 
 2 required cases still lack a current result. A measured failure already settles this rule.
 
@@ -503,9 +503,9 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T140115Z-f319`, primary cold run of a paired acquisition, recorded 2026-12-22T14:01:15Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `6282ae11047b2fde0a0e4e97d668cac56659cb25`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment e1fbe743d7751c0efc39d1b9c80e3fbfde53db4f9162e70101b8f2032794c1df.
+- Run `2026-12-23T094911Z-8c7d`, primary cold run of a paired acquisition, recorded 2026-12-23T09:49:11Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 0d9ce3bd274b6048def14a91869b438e6131db115ed6e4e5169e7862988bffef.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: Rows 8 and 9 each repeat the normal line on row 6 pixel for pixel. They should form one line twice as wide and tall.
 
 </details>
@@ -874,6 +874,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T094911Z-8c7d`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-23T024301Z-9402`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
@@ -923,22 +939,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T210623Z-f97f`: primary cold run of a paired acquisition · no level limit · 4 behaviours
-- device attributes (DA1): `?62;4;22;28;52c`
-- secondary device attributes (DA2): `>1;012800;0c`
-- version (XTVERSION): `foot(1.28.0)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-22T140115Z-f319`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

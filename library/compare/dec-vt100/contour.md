@@ -1,8 +1,8 @@
 # contour · VT100
 
-**283 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt100.card.md)
+**285 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt100.card.md)
 
-[42 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [283 passed](#tests-passed)
+[42 failed](#tests-failed) · [2 blocked](#tests-blocked) · [285 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -55,15 +55,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-80a40aa156b7"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`scrolls`](_tests-2.md#c-80a40aa156b7) | Failed · expected row 2 to read “top”; row 2 was blank; expected row 3 to read “next”; row 3 was blank | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 | <a id="t-ec391e6ae6be"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`demo`](_tests-2.md#c-ec391e6ae6be) | Failed · expected row 1 to read “S”; row 1 was blank; expected the cell at row 2, column 12 to hold “1”; the cell at row 2, column 12 held an empty cell; expected the cell at row 3, column 12 to hold “2”; the cell at row 3, column 12 held an empty cell | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-
 <a id="tests-blocked"></a>
 
 ## Blocked (2)
@@ -75,7 +66,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (283)
+## Passed (285)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -166,8 +157,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-c7a5e5b25a74"></a>[Asking the terminal for its line settings](../../dec-vt100/reports/decreqtparm-reply-shape/README.md) | [`unsolicited-allowed`](_tests-1.md#c-c7a5e5b25a74) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-reports-decreqtparm-reply-shape) |
 | <a id="t-b628ed5fa8bf"></a>[Asking the terminal for its line settings](../../dec-vt100/reports/decreqtparm-reply-shape/README.md) | [`no-parameter`](_tests-1.md#c-b628ed5fa8bf) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-reports-decreqtparm-reply-shape) |

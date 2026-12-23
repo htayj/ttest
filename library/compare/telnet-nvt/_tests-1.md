@@ -1,6 +1,6 @@
 # Telnet NVT · Test by test
 
-[Compare totals](../telnet-nvt.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
+[Compare totals](../telnet-nvt.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that client.
 
 **✓** Passed · **×** Failed · **U** Unsupported · **?** Inconclusive · **B** Blocked · **–** Not applicable
 

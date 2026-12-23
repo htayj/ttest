@@ -1,8 +1,8 @@
 # xterm VT220 (UDK) · st
 
-**317 of 321 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/st.card.md)
+**319 of 321 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/st.card.md)
 
-[2 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [317 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[2 failed](#tests-failed) · [319 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -15,18 +15,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b7b5096e0512"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`pound`](_tests-1.md#c-b7b5096e0512) | Failed · The cells show the same picture this terminal draws for #1#, where £1£ was expected. The pinned font agrees. | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
 | <a id="t-c2899be65adb"></a>[The British character set shows a pound sign for #](../../dec-vt100/charset/scs-uk-set-shows-pound/README.md) | [`demo`](_tests-1.md#c-c2899be65adb) | Failed · The cells show the same picture this terminal draws for #1ABC, where £1ABC was expected. The pinned font agrees. | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-charset-scs-uk-set-shows-pound) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/xterm-220-udk/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [st](../../../results/xterm-220-udk/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-
 <a id="tests-passed"></a>
 
-## Passed (317)
+## Passed (319)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -149,6 +140,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4f5440fdd47d"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`set`](_tests-1.md#c-4f5440fdd47d) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a0fa59fbc586"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`reset`](_tests-1.md#c-a0fa59fbc586) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T075037Z-278f` |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/xterm-220-udk/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T075037Z-278f` |
@@ -357,4 +350,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Not applicable · identity assertion is for dec-vt102; subject is configured to identify as dec-vt220 |  |
 
-315 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

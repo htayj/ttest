@@ -35,7 +35,7 @@ The tests cover 3 behaviours. Captures come from passing runs. Illustrations sho
 
 <a id="from-xterm-extended-sgr-color"></a>
 
-### Defined in Indexed (88/256) and direct-colour SGR 38/48
+<details><summary>256/true colour · 3 behaviours with examples</summary>
 
 - [Picking text and background colours from a 256-colour palette](#b-xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour)
 - [Picking any colour by its red, green and blue amounts](#b-xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour)
@@ -89,6 +89,8 @@ The international standard that defines the extended colour codes separates thei
 
 [Compare terminals on 4 tests](xterm-extended-sgr-color/_tests-1.md#c-955da26a8a3e)
 
+</details>
+
 <a id="results"></a>
 
 ## Results
@@ -128,9 +130,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the Indexed (88/256) and direct-colour SGR 38/48 scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
+Each row covers one behaviour in Indexed (88/256) and direct-colour SGR 38/48. The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/xterm-extended-sgr-color.card.md) | [common-term · cross-checks only](../../results/common-term/xterm-extended-sgr-color.card.md) | [contour](../../results/contour/xterm-extended-sgr-color.card.md) | [foot](../../results/foot/xterm-extended-sgr-color.card.md) | [Ghostty](../../results/ghostty/xterm-extended-sgr-color.card.md) | [libghostty-vt](../../results/ghostty-vt/xterm-extended-sgr-color.card.md) | [kitty](../../results/kitty/xterm-extended-sgr-color.card.md) | [rio](../../results/rio/xterm-extended-sgr-color.card.md) | [st](../../results/st/xterm-extended-sgr-color.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/xterm-extended-sgr-color.card.md) | [tmux in xterm](../../results/tmux-in-xterm/xterm-extended-sgr-color.card.md) | [rxvt-unicode](../../results/urxvt/xterm-extended-sgr-color.card.md) | [WezTerm](../../results/wezterm/xterm-extended-sgr-color.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/xterm-extended-sgr-color.card.md) | [xterm](../../results/xterm/xterm-extended-sgr-color.card.md) | [xterm VT102](../../results/xterm-102/xterm-extended-sgr-color.card.md) | [xterm VT220](../../results/xterm-220/xterm-extended-sgr-color.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/xterm-extended-sgr-color.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/xterm-extended-sgr-color.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/xterm-extended-sgr-color.card.md) | [xterm VT320](../../results/xterm-320/xterm-extended-sgr-color.card.md) | [xterm VT420](../../results/xterm-420/xterm-extended-sgr-color.card.md) | [xterm VT520](../../results/xterm-520/xterm-extended-sgr-color.card.md) | [xterm VT525](../../results/xterm-525/xterm-extended-sgr-color.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

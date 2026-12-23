@@ -1,8 +1,8 @@
 # common-term (cross-check) · VT100
 
-**321 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt100.card.md)
+**323 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt100.card.md)
 
-[6 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [321 passed](#tests-passed)
+[6 failed](#tests-failed) · [323 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -19,18 +19,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5aa046899adc"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`bottom-above-top`](_tests-1.md#c-5aa046899adc) | Failed · expected the terminal to report the cursor at row 7, column 7; it reported row 1, column 1 | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 | <a id="t-e09e38140aa2"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`demo`](_tests-1.md#c-e09e38140aa2) | Failed · expected the terminal to report the cursor at row 7, column 20; it reported row 1, column 1 | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-
 <a id="tests-passed"></a>
 
-## Passed (321)
+## Passed (323)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -142,8 +133,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-reports-cpr-honours-origin-mode) |

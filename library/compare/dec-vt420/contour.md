@@ -1,14 +1,14 @@
 # contour · VT420
 
-**534 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt420.card.md)
+**538 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt420.card.md)
 
-[84 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [14 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [534 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[86 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [8 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [538 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (84)
+## Failed (86)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -41,6 +41,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-e4fddd26942d"></a>[Asking for a compatibility level that does not exist changes nothing](../../dec-vt220/level/decscl-ignores-unsupported-level/README.md) | [`demo`](_tests-1.md#c-e4fddd26942d) | Failed · expected the cursor at row 10, column 2; the cursor was at row 24, column 2 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-level-decscl-ignores-unsupported-level) |
 | <a id="t-118dc4306101"></a>[In VT100 mode the soft reset is ignored](../../dec-vt220/level/decstr-ignored-at-level-one/README.md) | [`keeps-origin-mode`](_tests-1.md#c-118dc4306101) | Failed · expected the cursor at row 10, column 1; the cursor was at row 24, column 1 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-level-decstr-ignored-at-level-one) |
 | <a id="t-dd8e6093947f"></a>[In VT100 mode the soft reset is ignored](../../dec-vt220/level/decstr-ignored-at-level-one/README.md) | [`demo`](_tests-1.md#c-dd8e6093947f) | Failed · expected the cursor at row 10, column 2; the cursor was at row 24, column 2 | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-level-decstr-ignored-at-level-one) |
+| <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
+| <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Failed · The three custom characters match the ordinary exclamation marks above and below them pixel for pixel, including the gap before the dot. The requested hollow boxes should have continuous sides. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-b2ce33fdaf52"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`last-column-overwrites`](_tests-1.md#c-b2ce33fdaf52) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-9e03e046e7b1"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`demo`](_tests-1.md#c-9e03e046e7b1) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-0b82409952c4"></a>[A soft reset brings back ordinary letters](../../dec-vt220/reset/decstr-resets-character-sets/README.md) | [`g0-designation`](_tests-1.md#c-0b82409952c4) | Failed · expected row 3 to read “qx”; row 3 read “─│” | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-sets) |
@@ -109,14 +111,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (14)
+## Inconclusive (8)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-| <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
-| <a id="t-5d87b2e8f2ba"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`demo`](_tests-1.md#c-5d87b2e8f2ba) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |
 | <a id="t-0202cdb83afd"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`scored`](_tests-1.md#c-0202cdb83afd) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-0e063d982596"></a>[Printing the displayed page](../../dec-vt102/printer/mc-zero-prints-screen/README.md) | [`demo`](_tests-1.md#c-0e063d982596) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-zero-prints-screen) |
 | <a id="t-91e10a50d705"></a>[Sending raw text to the printer](../../dec-vt102/printer/mc-five-routes-to-printer/README.md) | [`scored`](_tests-1.md#c-91e10a50d705) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-mc-five-routes-to-printer) |
@@ -125,8 +123,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-eb9ef26e622a"></a>[Printing the margin region or the whole page](../../dec-vt102/printer/decpex-selects-print-extent/README.md) | [`demo`](_tests-1.md#c-eb9ef26e622a) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [xterm (VT420)](../../../results/contour/xterm-terminal.card.md#dec-vt102-printer-decpex-selects-print-extent) |
 | <a id="t-ea383c565bda"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`scored`](_tests-1.md#c-ea383c565bda) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
 | <a id="t-862bd83d354c"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`demo`](_tests-2.md#c-862bd83d354c) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
-| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
-| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 
 <a id="tests-blocked"></a>
 
@@ -139,7 +135,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (534)
+## Passed (538)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -314,6 +310,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d475eb80feea"></a>[Hiding and showing the cursor](../../dec-vt220/modes/dectcem-is-a-mode/README.md) | [`demo`](_tests-1.md#c-d475eb80feea) | Passed | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-modes-dectcem-is-a-mode) |
 | <a id="t-c544d451a69e"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`round-trip`](_tests-1.md#c-c544d451a69e) | Passed | [xterm (VT420)](../../../results/contour/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
 | <a id="t-a85e1b300b2a"></a>[Switching between national and international alphabets](../../dec-vt220/modes/decnrcm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-a85e1b300b2a) | Passed | [xterm (VT420)](../../../results/contour/xterm-terminal.card.md#dec-vt220-modes-decnrcm-is-a-mode) |
+| <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Passed | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
+| <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Passed | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-6401cbacb521"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`no-parameter`](_tests-1.md#c-6401cbacb521) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-614f4788004e"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`zero-parameter`](_tests-1.md#c-614f4788004e) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
 | <a id="t-dee31ad76eb4"></a>[Asking the terminal for its model number and version](../../dec-vt220/reports/da2-reply-shape/README.md) | [`demo`](_tests-1.md#c-dee31ad76eb4) | Passed | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt220-reports-da2-reply-shape) |
@@ -453,8 +451,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-2.md#c-052b79da3389) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-2.md#c-cae22d2bc8ff) | Passed · Together rows 8 and 9 repeat every pixel of the letters on row 6 twice across and twice down. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-2.md#c-32391fc50ca0) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
+| <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-1e537117ca9a) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-2.md#c-f08e970579a4) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-2.md#c-80d513151396) | Passed · Row 5 started with double-width letters. After the change, BIG and the Z at column 30 both match the normal font pixel for pixel. | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
+| <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-b163568a8746) | Passed | [VT100](../../../results/contour/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
 | <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-2.md#c-1440ba5b42bb) | Passed | [VT420](../../../results/contour/dec-vt420.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-2.md#c-832cbc6012c2) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |
 | <a id="t-bd0c6d75eb46"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate`](_tests-2.md#c-bd0c6d75eb46) | Passed | [VT102](../../../results/contour/dec-vt102.card.md#dec-vt100-reset-ris-reply-timing) |

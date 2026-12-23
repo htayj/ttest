@@ -37,7 +37,7 @@ This standard also includes tests from [ECMA-48](#from-ecma-48), [ECMA-35](#from
 
 <a id="from-dec-vt420"></a>
 
-### Defined in DEC VT420 (DEC Level 4)
+<details><summary>VT420 · 36 behaviours with examples</summary>
 
 [Checksums](#from-dec-vt420-area-checksum) · [Editing](#from-dec-vt420-area-edit) · [Page and screen size](#from-dec-vt420-area-geometry) · [Keyboard](#from-dec-vt420-area-keyboard) · [Conformance level](#from-dec-vt420-area-level) · [Margins](#from-dec-vt420-area-margins) · [Pages](#from-dec-vt420-area-pages) · [Rectangular areas](#from-dec-vt420-area-rectangles) · [Reports](#from-dec-vt420-area-reports) · [Scrolling](#from-dec-vt420-area-scroll)
 
@@ -700,6 +700,8 @@ This request moves the cursor one column to the left; when the cursor is already
 *Passing demo with **xterm acting as a VT420** as a stand-in.*
 
 [Compare terminals on 3 tests](dec-vt420/_tests-1.md#c-28a61edf1b09)
+
+</details>
 
 <a id="from-ecma-48"></a>
 
@@ -2447,7 +2449,7 @@ Row 5 is first made double width and BIG is written on it. The row is then switc
 
 ![Correct result for “A wide line drawn at normal width again”](../../results/media/1f/1fe9caa5c41468ee8167c24cc56f5fac39224fdeeb77077382b750187f749234.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 2 tests](dec-vt420/_tests-2.md#c-32391fc50ca0)
 
@@ -2463,7 +2465,7 @@ Row 5 is first made double width and WIDE is written on it. The screen, or the p
 
 ![Correct result for “An erased wide line drawn at normal width again”](../../results/media/40/40d8ccd8096b001cdd996fbfaedbed0a92e174a64c4d60827487e3b3d183ea47.png)
 
-*Passing demo on **xterm acting as an eight-bit VT220**.*
+*Passing demo on **WezTerm in an isolated X11 window**.*
 
 [Compare terminals on 3 tests](dec-vt420/_tests-2.md#c-f08e970579a4)
 
@@ -3403,7 +3405,7 @@ When a VT220 is told to behave like a VT100, it must also ignore the VT220's own
 
 **In practice.** An older application may be partway through filling a form in VT100 mode. A soft reset intended for a newer terminal must leave its settings alone.
 
-**Expected result.** The terminal was switched to VT100 mode, rows 5 to 10 were made a scrolling region with positions counted from its top, and then a soft reset was sent, which a VT100 does not know. The cursor was then sent to "row 24", which inside the region means row 10, so the A covers the dot on row 10. The line "Terminal answered:" must match "Correct answer: row 6, column 2". A terminal that obeyed the soft reset puts the A on row 24 and answers row 24.
+**Expected result.** Rows 5 to 10 still form a scrolling region after the soft reset. A jump to row 24 stops at the bottom of that region. The program writes A there and the cursor moves one column to the right.
 
 ```
  1  In VT100 mode the soft reset is ignored
@@ -3414,7 +3416,7 @@ When a VT220 is told to behave like a VT100, it must also ignore the VT220's own
 16  Terminal answered:   row 6, column 2
 ```
 
-**Illustration.** Left-hand numbers mark screen rows and omit blank rows. Level 1 ignores DECSTR, keeping the rows 5-to-10 scrolling region and origin mode active so row 24 clamps onto screen row 10.
+**Illustration.** The numbers on the left count from the top of the screen. The terminal counts from the top of the scrolling region, so it reports row 6 for screen row 10.
 
 [Compare terminals on 2 tests](dec-vt420/_tests-1.md#c-118dc4306101)
 
@@ -3538,9 +3540,9 @@ The cursor is positioned between two square brackets and switched off. The lette
 
 **Expected result.** Row 8 reads Cursor target: \[ \]. The blank inside the brackets has no visible cursor block or underline. A mode report alone cannot prove it vanished.
 
-![Correct result for “Hiding the text cursor”](../../results/media/2d/2d1347e883c8b90140fe19aeeb524aeadfea79890a8685442618faa53080fd8d.png)
+![Correct result for “Hiding the text cursor”](../../results/media/b0/b018652c6d743838549d418320c89b5a53e734e0966f696947a191308f0041f3.png)
 
-*Passing demo on **common-term in an isolated X11 window**.*
+*Passing demo on **Native xterm in an isolated X11 window**.*
 
 [Compare terminals on 2 tests](dec-vt420/_tests-1.md#c-df560106c4f5)
 
@@ -3552,16 +3554,23 @@ A program can supply its own tiny letter shapes. This demo supplies a hollow box
 
 **In practice.** A circuit viewer can upload the shape of a resistor and then put a copy anywhere on the screen with a single character.
 
-**Expected result.** Row 6 says ASCII: !!! with ordinary exclamation marks. Row 8 says Custom: followed by three hollow rectangular boxes, not exclamation marks. The boxes have seven dot columns and ten dot rows before the emulator scales them to its font. Row 10 says Back to ASCII: !!! with ordinary punctuation again.
+**Expected result.** Three hollow boxes appear between two rows of exclamation marks. Each box starts as a pattern of seven dots across and ten dots high.
 
 ```
- 1  Drawing a small downloaded hollow box
  6  ASCII: !!!
  8  Custom: ▯▯▯
 10  Back to ASCII: !!!
+
+    Row 8 enlarged
+
+    █▀▀▀▀▀█  █▀▀▀▀▀█  █▀▀▀▀▀█
+    █     █  █     █  █     █
+    █     █  █     █  █     █
+    █     █  █     █  █     █
+    █▄▄▄▄▄█  █▄▄▄▄▄█  █▄▄▄▄▄█
 ```
 
-**Illustration.** Left-hand numbers mark screen rows and omit blank rows. Each sample transmits !!!, while row 8 designates the DECDLD soft font mapping exclamation marks to a 7-by-10 hollow rectangle.
+**Illustration.** The program sends the same three exclamation marks on all three rows. Only row 8 uses the downloaded font.
 
 [Compare terminals on 2 tests](dec-vt420/_tests-1.md#c-a48a97ac797f)
 
@@ -3690,7 +3699,7 @@ With automatic wrapping off, text that reaches the right edge of the screen does
 
 **In practice.** A shell that expects long commands to continue on the next row needs to turn wrapping back on after a soft reset.
 
-**Expected result.** After the soft reset, the letters ABCDE were written starting in column 77 of row 5. With wrapping off, the row ends in ABCE: D and then E both land in the last column, E on top of D, and the dot at the start of row 6 stays visible. A terminal that leaves wrapping on shows ABCD at the end of row 5 and puts the E over the dot on row 6.
+**Expected result.** The program writes ABCDE starting in column 77. Row 5 ends with ABCE and the dot at the start of the next row stays visible.
 
 ```
  1  A soft reset turns automatic wrapping off
@@ -3699,7 +3708,7 @@ With automatic wrapping off, text that reaches the right edge of the screen does
  6  . <- this dot stays: E must not wrap onto this row
 ```
 
-**Illustration.** Left-hand numbers mark screen rows and omit blank rows. DECSTR disables auto-wrap, placing D in column 80 and overwriting column 80 with E.
+**Illustration.** D and E both land in column 80. If wrapping were still on, E would replace the dot on row 6.
 
 [Compare terminals on 2 tests](dec-vt420/_tests-1.md#c-b2ce33fdaf52)
 
@@ -4139,30 +4148,30 @@ The full cursor report includes whether newly written text is protected from sel
 
 | Terminal | Passed / applicable | Failed | Unsupported | Inconclusive | Blocked |
 |---|--:|--:|--:|--:|--:|
-| [Alacritty](dec-vt420/alacritty.md) | [314/633](dec-vt420/alacritty.md) | [200](dec-vt420/alacritty.md#tests-failed) | [59](dec-vt420/alacritty.md#tests-unsupported) | [19](dec-vt420/alacritty.md#tests-inconclusive) | [41](dec-vt420/alacritty.md#tests-blocked) |
-| [common-term (cross-check)](dec-vt420/common-term.md) | [448/633](dec-vt420/common-term.md) | [108](dec-vt420/common-term.md#tests-failed) | [40](dec-vt420/common-term.md#tests-unsupported) | [10](dec-vt420/common-term.md#tests-inconclusive) | [27](dec-vt420/common-term.md#tests-blocked) |
-| [contour](dec-vt420/contour.md) | [534/637](dec-vt420/contour.md) | [84](dec-vt420/contour.md#tests-failed) | [3](dec-vt420/contour.md#tests-unsupported) | [14](dec-vt420/contour.md#tests-inconclusive) | [2](dec-vt420/contour.md#tests-blocked) |
-| [foot](dec-vt420/foot.md) | [379/633](dec-vt420/foot.md) | [138](dec-vt420/foot.md#tests-failed) | [54](dec-vt420/foot.md#tests-unsupported) | [20](dec-vt420/foot.md#tests-inconclusive) | [42](dec-vt420/foot.md#tests-blocked) |
-| [Ghostty](dec-vt420/ghostty.md) | [437/633](dec-vt420/ghostty.md) | [111](dec-vt420/ghostty.md#tests-failed) | [37](dec-vt420/ghostty.md#tests-unsupported) | [19](dec-vt420/ghostty.md#tests-inconclusive) | [29](dec-vt420/ghostty.md#tests-blocked) |
+| [Alacritty](dec-vt420/alacritty.md) | [316/633](dec-vt420/alacritty.md) | [204](dec-vt420/alacritty.md#tests-failed) | [59](dec-vt420/alacritty.md#tests-unsupported) | [13](dec-vt420/alacritty.md#tests-inconclusive) | [41](dec-vt420/alacritty.md#tests-blocked) |
+| [common-term (cross-check)](dec-vt420/common-term.md) | [451/633](dec-vt420/common-term.md) | [108](dec-vt420/common-term.md#tests-failed) | [42](dec-vt420/common-term.md#tests-unsupported) | [8](dec-vt420/common-term.md#tests-inconclusive) | [24](dec-vt420/common-term.md#tests-blocked) |
+| [contour](dec-vt420/contour.md) | [538/637](dec-vt420/contour.md) | [86](dec-vt420/contour.md#tests-failed) | [3](dec-vt420/contour.md#tests-unsupported) | [8](dec-vt420/contour.md#tests-inconclusive) | [2](dec-vt420/contour.md#tests-blocked) |
+| [foot](dec-vt420/foot.md) | [381/633](dec-vt420/foot.md) | [142](dec-vt420/foot.md#tests-failed) | [54](dec-vt420/foot.md#tests-unsupported) | [14](dec-vt420/foot.md#tests-inconclusive) | [42](dec-vt420/foot.md#tests-blocked) |
+| [Ghostty](dec-vt420/ghostty.md) | [439/633](dec-vt420/ghostty.md) | [115](dec-vt420/ghostty.md#tests-failed) | [37](dec-vt420/ghostty.md#tests-unsupported) | [13](dec-vt420/ghostty.md#tests-inconclusive) | [29](dec-vt420/ghostty.md#tests-blocked) |
 | [libghostty-vt (engine)](dec-vt420/ghostty-vt.md) | [406/633](dec-vt420/ghostty-vt.md) | [118](dec-vt420/ghostty-vt.md#tests-failed) | [50](dec-vt420/ghostty-vt.md#tests-unsupported) | [25](dec-vt420/ghostty-vt.md#tests-inconclusive) | [34](dec-vt420/ghostty-vt.md#tests-blocked) |
-| [kitty](dec-vt420/kitty.md) | [369/633](dec-vt420/kitty.md) | [166](dec-vt420/kitty.md#tests-failed) | [47](dec-vt420/kitty.md#tests-unsupported) | [19](dec-vt420/kitty.md#tests-inconclusive) | [32](dec-vt420/kitty.md#tests-blocked) |
-| [rio](dec-vt420/rio.md) | [311/633](dec-vt420/rio.md) | [193](dec-vt420/rio.md#tests-failed) | [59](dec-vt420/rio.md#tests-unsupported) | [29](dec-vt420/rio.md#tests-inconclusive) | [41](dec-vt420/rio.md#tests-blocked) |
-| [st](dec-vt420/st.md) | [316/637](dec-vt420/st.md) | [182](dec-vt420/st.md#tests-failed) | [72](dec-vt420/st.md#tests-unsupported) | [21](dec-vt420/st.md#tests-inconclusive) | [46](dec-vt420/st.md#tests-blocked) |
-| [VT100 (emulated)](dec-vt420/terminal-simulator-vt100.md) | [314/632](dec-vt420/terminal-simulator-vt100.md) | [174](dec-vt420/terminal-simulator-vt100.md#tests-failed) | [68](dec-vt420/terminal-simulator-vt100.md#tests-unsupported) | [32](dec-vt420/terminal-simulator-vt100.md#tests-inconclusive) | [44](dec-vt420/terminal-simulator-vt100.md#tests-blocked) |
-| [tmux in xterm](dec-vt420/tmux-in-xterm.md) | [330/633](dec-vt420/tmux-in-xterm.md) | [189](dec-vt420/tmux-in-xterm.md#tests-failed) | [56](dec-vt420/tmux-in-xterm.md#tests-unsupported) | [23](dec-vt420/tmux-in-xterm.md#tests-inconclusive) | [35](dec-vt420/tmux-in-xterm.md#tests-blocked) |
-| [rxvt-unicode](dec-vt420/urxvt.md) | [359/633](dec-vt420/urxvt.md) | [165](dec-vt420/urxvt.md#tests-failed) | [67](dec-vt420/urxvt.md#tests-unsupported) | [11](dec-vt420/urxvt.md#tests-inconclusive) | [31](dec-vt420/urxvt.md#tests-blocked) |
-| [WezTerm](dec-vt420/wezterm.md) | [397/633](dec-vt420/wezterm.md) | [135](dec-vt420/wezterm.md#tests-failed) | [40](dec-vt420/wezterm.md#tests-unsupported) | [30](dec-vt420/wezterm.md#tests-inconclusive) | [31](dec-vt420/wezterm.md#tests-blocked) |
-| [WezTerm (kitty keys)](dec-vt420/wezterm-kitty-keyboard.md) | [391/633](dec-vt420/wezterm-kitty-keyboard.md) | [135](dec-vt420/wezterm-kitty-keyboard.md#tests-failed) | [40](dec-vt420/wezterm-kitty-keyboard.md#tests-unsupported) | [36](dec-vt420/wezterm-kitty-keyboard.md#tests-inconclusive) | [31](dec-vt420/wezterm-kitty-keyboard.md#tests-blocked) |
-| [xterm](dec-vt420/xterm.md) | [600/633](dec-vt420/xterm.md) | [31](dec-vt420/xterm.md#tests-failed) | 0 | [2](dec-vt420/xterm.md#tests-inconclusive) | 0 |
-| [xterm VT102](dec-vt420/xterm-102.md) | [456/628](dec-vt420/xterm-102.md) | [104](dec-vt420/xterm-102.md#tests-failed) | [50](dec-vt420/xterm-102.md#tests-unsupported) | [4](dec-vt420/xterm-102.md#tests-inconclusive) | [14](dec-vt420/xterm-102.md#tests-blocked) |
-| [xterm VT220](dec-vt420/xterm-220.md) | [485/628](dec-vt420/xterm-220.md) | [95](dec-vt420/xterm-220.md#tests-failed) | [42](dec-vt420/xterm-220.md#tests-unsupported) | [2](dec-vt420/xterm-220.md#tests-inconclusive) | [4](dec-vt420/xterm-220.md#tests-blocked) |
-| [xterm VT220 (8-bit)](dec-vt420/xterm-220-8bit.md) | [488/631](dec-vt420/xterm-220-8bit.md) | [95](dec-vt420/xterm-220-8bit.md#tests-failed) | [42](dec-vt420/xterm-220-8bit.md#tests-unsupported) | [2](dec-vt420/xterm-220-8bit.md#tests-inconclusive) | [4](dec-vt420/xterm-220-8bit.md#tests-blocked) |
-| [xterm VT220 (German)](dec-vt420/xterm-220-nrcs.md) | [482/631](dec-vt420/xterm-220-nrcs.md) | [93](dec-vt420/xterm-220-nrcs.md#tests-failed) | [42](dec-vt420/xterm-220-nrcs.md#tests-unsupported) | [10](dec-vt420/xterm-220-nrcs.md#tests-inconclusive) | [4](dec-vt420/xterm-220-nrcs.md#tests-blocked) |
-| [xterm VT220 (UDK)](dec-vt420/xterm-220-udk.md) | [487/628](dec-vt420/xterm-220-udk.md) | [85](dec-vt420/xterm-220-udk.md#tests-failed) | [42](dec-vt420/xterm-220-udk.md#tests-unsupported) | [10](dec-vt420/xterm-220-udk.md#tests-inconclusive) | [4](dec-vt420/xterm-220-udk.md#tests-blocked) |
-| [xterm VT320](dec-vt420/xterm-320.md) | [522/628](dec-vt420/xterm-320.md) | [93](dec-vt420/xterm-320.md#tests-failed) | [11](dec-vt420/xterm-320.md#tests-unsupported) | [2](dec-vt420/xterm-320.md#tests-inconclusive) | 0 |
-| [xterm VT420](dec-vt420/xterm-420.md) | [600/633](dec-vt420/xterm-420.md) | [31](dec-vt420/xterm-420.md#tests-failed) | 0 | [2](dec-vt420/xterm-420.md#tests-inconclusive) | 0 |
-| [xterm VT520](dec-vt420/xterm-520.md) | [595/628](dec-vt420/xterm-520.md) | [31](dec-vt420/xterm-520.md#tests-failed) | 0 | [2](dec-vt420/xterm-520.md#tests-inconclusive) | 0 |
-| [xterm VT525](dec-vt420/xterm-525.md) | [581/628](dec-vt420/xterm-525.md) | [29](dec-vt420/xterm-525.md#tests-failed) | 0 | [18](dec-vt420/xterm-525.md#tests-inconclusive) | 0 |
+| [kitty](dec-vt420/kitty.md) | [371/633](dec-vt420/kitty.md) | [170](dec-vt420/kitty.md#tests-failed) | [47](dec-vt420/kitty.md#tests-unsupported) | [13](dec-vt420/kitty.md#tests-inconclusive) | [32](dec-vt420/kitty.md#tests-blocked) |
+| [rio](dec-vt420/rio.md) | [311/633](dec-vt420/rio.md) | [195](dec-vt420/rio.md#tests-failed) | [59](dec-vt420/rio.md#tests-unsupported) | [27](dec-vt420/rio.md#tests-inconclusive) | [41](dec-vt420/rio.md#tests-blocked) |
+| [st](dec-vt420/st.md) | [318/637](dec-vt420/st.md) | [190](dec-vt420/st.md#tests-failed) | [72](dec-vt420/st.md#tests-unsupported) | [11](dec-vt420/st.md#tests-inconclusive) | [46](dec-vt420/st.md#tests-blocked) |
+| [VT100 (emulated)](dec-vt420/terminal-simulator-vt100.md) | [327/632](dec-vt420/terminal-simulator-vt100.md) | [178](dec-vt420/terminal-simulator-vt100.md#tests-failed) | [68](dec-vt420/terminal-simulator-vt100.md#tests-unsupported) | [15](dec-vt420/terminal-simulator-vt100.md#tests-inconclusive) | [44](dec-vt420/terminal-simulator-vt100.md#tests-blocked) |
+| [tmux in xterm](dec-vt420/tmux-in-xterm.md) | [332/633](dec-vt420/tmux-in-xterm.md) | [197](dec-vt420/tmux-in-xterm.md#tests-failed) | [56](dec-vt420/tmux-in-xterm.md#tests-unsupported) | [13](dec-vt420/tmux-in-xterm.md#tests-inconclusive) | [35](dec-vt420/tmux-in-xterm.md#tests-blocked) |
+| [rxvt-unicode](dec-vt420/urxvt.md) | [361/633](dec-vt420/urxvt.md) | [169](dec-vt420/urxvt.md#tests-failed) | [67](dec-vt420/urxvt.md#tests-unsupported) | [5](dec-vt420/urxvt.md#tests-inconclusive) | [31](dec-vt420/urxvt.md#tests-blocked) |
+| [WezTerm](dec-vt420/wezterm.md) | [406/633](dec-vt420/wezterm.md) | [137](dec-vt420/wezterm.md#tests-failed) | [40](dec-vt420/wezterm.md#tests-unsupported) | [19](dec-vt420/wezterm.md#tests-inconclusive) | [31](dec-vt420/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](dec-vt420/wezterm-kitty-keyboard.md) | [406/633](dec-vt420/wezterm-kitty-keyboard.md) | [137](dec-vt420/wezterm-kitty-keyboard.md#tests-failed) | [40](dec-vt420/wezterm-kitty-keyboard.md#tests-unsupported) | [19](dec-vt420/wezterm-kitty-keyboard.md#tests-inconclusive) | [31](dec-vt420/wezterm-kitty-keyboard.md#tests-blocked) |
+| [xterm](dec-vt420/xterm.md) | [602/633](dec-vt420/xterm.md) | [31](dec-vt420/xterm.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT102](dec-vt420/xterm-102.md) | [458/628](dec-vt420/xterm-102.md) | [106](dec-vt420/xterm-102.md#tests-failed) | [50](dec-vt420/xterm-102.md#tests-unsupported) | 0 | [14](dec-vt420/xterm-102.md#tests-blocked) |
+| [xterm VT220](dec-vt420/xterm-220.md) | [487/628](dec-vt420/xterm-220.md) | [95](dec-vt420/xterm-220.md#tests-failed) | [42](dec-vt420/xterm-220.md#tests-unsupported) | 0 | [4](dec-vt420/xterm-220.md#tests-blocked) |
+| [xterm VT220 (8-bit)](dec-vt420/xterm-220-8bit.md) | [490/631](dec-vt420/xterm-220-8bit.md) | [95](dec-vt420/xterm-220-8bit.md#tests-failed) | [42](dec-vt420/xterm-220-8bit.md#tests-unsupported) | 0 | [4](dec-vt420/xterm-220-8bit.md#tests-blocked) |
+| [xterm VT220 (German)](dec-vt420/xterm-220-nrcs.md) | [490/631](dec-vt420/xterm-220-nrcs.md) | [95](dec-vt420/xterm-220-nrcs.md#tests-failed) | [42](dec-vt420/xterm-220-nrcs.md#tests-unsupported) | 0 | [4](dec-vt420/xterm-220-nrcs.md#tests-blocked) |
+| [xterm VT220 (UDK)](dec-vt420/xterm-220-udk.md) | [495/628](dec-vt420/xterm-220-udk.md) | [87](dec-vt420/xterm-220-udk.md#tests-failed) | [42](dec-vt420/xterm-220-udk.md#tests-unsupported) | 0 | [4](dec-vt420/xterm-220-udk.md#tests-blocked) |
+| [xterm VT320](dec-vt420/xterm-320.md) | [524/628](dec-vt420/xterm-320.md) | [93](dec-vt420/xterm-320.md#tests-failed) | [11](dec-vt420/xterm-320.md#tests-unsupported) | 0 | 0 |
+| [xterm VT420](dec-vt420/xterm-420.md) | [602/633](dec-vt420/xterm-420.md) | [31](dec-vt420/xterm-420.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT520](dec-vt420/xterm-520.md) | [597/628](dec-vt420/xterm-520.md) | [31](dec-vt420/xterm-520.md#tests-failed) | 0 | 0 | 0 |
+| [xterm VT525](dec-vt420/xterm-525.md) | [589/628](dec-vt420/xterm-525.md) | [31](dec-vt420/xterm-525.md#tests-failed) | 0 | [8](dec-vt420/xterm-525.md#tests-inconclusive) | 0 |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
@@ -4170,9 +4179,9 @@ The total includes unsupported, blocked and inconclusive tests. Unsupported appl
 
 A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
-Each row is one behaviour that the DEC VT420 (DEC Level 4) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). No result is taken from another terminal or another standard.
+Each row covers one behaviour in DEC VT420 (DEC Level 4). The columns follow the order of the [overview](../../README.md). Select a mark to open the terminal’s scorecard at that behaviour, or the behaviour’s name to open its page in the [behaviour library](../README.md). Each result comes from that terminal’s own scorecard for this standard.
 
-✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, counts for each terminal how many of the behaviours that apply gave a definite result, out of how many apply.
+✅ passed · ❌ failed · 🚫 not supported · ➖ does not apply · ❔ no definite result, followed by the reason. ‡ cannot be run on this route; opens the scorecard, which names the route gaps. These are not failures and count in neither part of passed/total. A blank cell has no result on that behaviour scorecard. The last row, “gave a definite result”, shows how many applicable behaviours gave a definite result for each terminal.
 
 | behaviour | [Alacritty](../../results/alacritty/dec-vt420.card.md) | [common-term · cross-checks only](../../results/common-term/dec-vt420.card.md) | [contour](../../results/contour/dec-vt420.card.md) | [foot](../../results/foot/dec-vt420.card.md) | [Ghostty](../../results/ghostty/dec-vt420.card.md) | [libghostty-vt](../../results/ghostty-vt/dec-vt420.card.md) | [kitty](../../results/kitty/dec-vt420.card.md) | [rio](../../results/rio/dec-vt420.card.md) | [st](../../results/st/dec-vt420.card.md) | [VT100 (emulated)](../../results/terminal-simulator-vt100/dec-vt420.card.md) | [tmux in xterm](../../results/tmux-in-xterm/dec-vt420.card.md) | [rxvt-unicode](../../results/urxvt/dec-vt420.card.md) | [WezTerm](../../results/wezterm/dec-vt420.card.md) | [wezterm-kitty-keyboard](../../results/wezterm-kitty-keyboard/dec-vt420.card.md) | [xterm](../../results/xterm/dec-vt420.card.md) | [xterm VT102](../../results/xterm-102/dec-vt420.card.md) | [xterm VT220](../../results/xterm-220/dec-vt420.card.md) | [xterm VT220 (8-bit)](../../results/xterm-220-8bit/dec-vt420.card.md) | [xterm VT220 (German)](../../results/xterm-220-nrcs/dec-vt420.card.md) | [xterm VT220 (UDK)](../../results/xterm-220-udk/dec-vt420.card.md) | [xterm VT320](../../results/xterm-320/dec-vt420.card.md) | [xterm VT420](../../results/xterm-420/dec-vt420.card.md) | [xterm VT520](../../results/xterm-520/dec-vt420.card.md) | [xterm VT525](../../results/xterm-525/dec-vt420.card.md) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

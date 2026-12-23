@@ -1,8 +1,8 @@
 # xterm VT525 · VT100
 
-**305 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/dec-vt100.card.md)
+**311 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/dec-vt100.card.md)
 
-[12 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [6 inconclusive](#tests-inconclusive) · [305 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[12 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [311 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -36,22 +36,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-8469f0c16431"></a>[Asking the terminal for its line settings](../../dec-vt100/reports/decreqtparm-reply-shape/README.md) | [`on-request-only`](_tests-1.md#c-8469f0c16431) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-reports-decreqtparm-reply-shape) |
 | <a id="t-8d3a7a6ad757"></a>[Asking the terminal for its line settings](../../dec-vt100/reports/decreqtparm-reply-shape/README.md) | [`demo`](_tests-1.md#c-8d3a7a6ad757) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-reports-decreqtparm-reply-shape) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (6)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Inconclusive · The test needs two independent captures that can be checked against the terminal’s original text and background colours. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
-| <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
-| <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
-| <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
-| <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
-
 <a id="tests-passed"></a>
 
-## Passed (305)
+## Passed (311)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -142,7 +129,13 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-0260f1285c35"></a>[Switching the whole screen to dark-on-light](../../dec-vt100/modes/decscnm-is-a-mode/README.md) | [`demo`](_tests-1.md#c-0260f1285c35) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-modes-decscnm-is-a-mode) |
 | <a id="t-a77266694b62"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`esc-a-moves-up`](_tests-1.md#c-a77266694b62) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
 | <a id="t-7ce16306c33a"></a>[Switching to the older VT52 command set](../../dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md) | [`demo`](_tests-1.md#c-7ce16306c33a) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-modes-decanm-reset-enters-vt52-mode) |
+| <a id="t-2e766576fbf9"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`scored`](_tests-1.md#c-2e766576fbf9) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
+| <a id="t-475e8a8ab7a3"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`scored`](_tests-1.md#c-475e8a8ab7a3) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
+| <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-fc432a6c2772"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`glyph`](_tests-1.md#c-fc432a6c2772) | Passed · Counted in the scaled glyph class. The wide letters match the pinned DejaVu Sans Mono drawn twice as wide at unchanged height, pixel for pixel. This compares visible letters, not DEC hardware or how many columns the row accepts. | VT100 `2026-11-24T075731Z-8320` |
+| <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
+| <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-cae22d2bc8ff"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`glyph`](_tests-1.md#c-cae22d2bc8ff) | Passed · Counted in the scaled glyph class. The rows together look exactly like xterm's own font (the pinned DejaVu Sans Mono) drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This shows the picture matches xterm's font enlarged; it does not show how a DEC terminal draws double-size letters, which row drew which half, or how many columns the rows accept. | VT100 `2026-11-24T075731Z-8320` |
 | <a id="t-32391fc50ca0"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`glyph`](_tests-1.md#c-32391fc50ca0) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T075941Z-d23a` |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-1e537117ca9a) | Passed | [VT100](../../../results/xterm-525/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
