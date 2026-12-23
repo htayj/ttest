@@ -17,8 +17,19 @@
         ps.ironclad
       ]);
       coreExecutable = pkgs: "${self.packages.${pkgs.stdenv.hostPlatform.system}.ttest-core}/bin/ttest-core";
-      # Extracted evidence on tmpfs shares the builder's memory budget. The
-      # site holds scorecards and comparisons together for size checks.
+      # Keep the expanded recordings on disk during page builds. A tmpfs
+      # build directory would keep several GiB of evidence resident at
+      # the same time as the scorecards and their comparison tables.
+      pageSource = ''
+        export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+        mkdir -p "$out"
+        cp -r "$src" "$out/.source"
+        chmod -R u+w "$out/.source"
+        cd "$out/.source"
+        python3 -I scripts/evidence.py check --snapshot
+        python3 -I scripts/evidence.py materialize
+      '';
+      # The site holds scorecards and comparisons together for size checks.
       # The report keeps the selected cards while printing their evidence.
       pageCommand = command:
         let heap = if command == "library" then "3456" else "4352";
@@ -347,12 +358,7 @@
               };
             }
             ''
-              export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
-              cp -r "$src" source
-              chmod -R u+w source
-              cd source
-              python3 -I scripts/evidence.py check --snapshot
-              python3 -I scripts/evidence.py materialize
+              ${pageSource}
               python3 -I scripts/evidence.py check
               generated="$out"
               mkdir -p "$generated/library"
@@ -391,6 +397,8 @@
                 done
                 exit 1
               fi
+              cd "$out"
+              rm -r .source
             '';
         site =
           let
@@ -424,21 +432,21 @@
               TTEST_SITE_COMMIT = self.shortRev or self.dirtyShortRev or "unknown";
             }
             ''
-              export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
-              cp -r "$src" source
-              chmod -R u+w source
-              cd source
-              python3 -I scripts/evidence.py check --snapshot
-              python3 -I scripts/evidence.py materialize
-              ${pageCommand "site"} --out "$out"
-              ${pageCommand "site"} --out "$TMPDIR/again" > /dev/null
-              diff -r "$out" "$TMPDIR/again" || {
+              ${pageSource}
+              ${pageCommand "site"} --out "$out/.site"
+              ${pageCommand "site"} --out "$out/.again" > /dev/null
+              diff -r "$out/.site" "$out/.again" || {
                 echo "ttest site is not deterministic: two builds differ" >&2
                 exit 1
               }
-              bash scripts/check-site.sh "$out"
-              python3 -I scripts/evidence-inventory.py --root . --site "$out" \
+              bash scripts/check-site.sh "$out/.site"
+              python3 -I scripts/evidence-inventory.py --root . --site "$out/.site" \
                 --baseline scripts/evidence-baseline.json --check --out "$TMPDIR/inventory.json"
+              cd "$out"
+              rm -r .source .again
+              shopt -s dotglob
+              mv .site/* .
+              rmdir .site
             '';
       } // nixpkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         ghostty-vt =
