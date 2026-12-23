@@ -125,6 +125,15 @@
              ("Server reads" "text FF text" "The server converts the pair back into one byte"))
   :caption "FF is hexadecimal for 255. Telnet reserves that byte for commands, so it takes two copies to send it as data.")
 
+(illustration "kitty-keyboard-protocol/keyboard/lock-modifier-bits"
+  :screen ("Locks       Report for A"
+           "Neither     ESC[97u"
+           "Caps Lock   ESC[97;65u"
+           "Num Lock    ESC[97;129u"
+           "Both        ESC[97;193u")
+  :caption "ESC stands for one escape byte. Each row shows just the A key. The test also checks what the terminal sends when you press the lock keys themselves."
+  :see "When every key sends a report, 97 identifies the A key. The second number starts at one. Caps Lock adds 64 and Num Lock adds 128. With both locks off, the terminal leaves out the second number.")
+
 (illustration "kitty-keyboard-protocol/keyboard/detect-before-da1"
   :exchange (("Program sends" "ESC [ ? u" "Queries active kitty keyboard flags")
              ("Program sends" "ESC [ c" "Follows immediately with a universal DA1 identity query")

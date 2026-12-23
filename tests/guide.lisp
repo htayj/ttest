@@ -63,6 +63,23 @@
         (is string= (remove #\Space (first reference))
             (remove #\Space (second reply)) "~A" id)))))
 
+(define-test guide-shows-the-same-key-with-each-lock-combination
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (entry (resolved-entry catalog "kitty-keyboard-protocol"
+                                "kitty-keyboard-protocol/keyboard/lock-modifier-bits"))
+         (picture (first (t::guide-pictures catalog nil entry nil)))
+         (rows (rest (second picture))))
+    (is eq :screen (first picture))
+    (is = 4 (length rows))
+    (loop for row in rows
+          for label in '("Neither" "Caps Lock" "Num Lock" "Both")
+          for locks in '(nil (:caps-lock) (:num-lock) (:caps-lock :num-lock))
+          for event = (t::kitty-key-event :a :flags 8 :modifiers locks)
+          for bytes = (first (getf event :allowed))
+          do (is = 27 (first bytes))
+             (is equal (format nil "~12AESC~A" label (map 'string #'code-char (rest bytes))) row))))
+
 (define-test guide-keeps-the-step-being-tested
   :parent "guide"
   (let ((catalog (t::load-catalog)))
