@@ -863,6 +863,10 @@
         (:status (status-expectation-inlines expected))
         (:cursor-report (inlines "the cursor report to show " (cursor-report-inlines (rest expected))))
         (:client-wire (inlines "the client to send " (list :code (prin1-to-string (second expected)))))
+        (:serve-require-pty (inlines (ecase (second expected)
+                                      (:return-is-newline "Return to enter a newline on the client's terminal")
+                                      (:binary-safe "the client's terminal to deliver a literal FF byte"))))
+        (:serve-type (inlines "verified input to the client"))
         (:client-stdout (inlines "the client's output to show " (list :code (prin1-to-string (second expected)))))
         (:cursor-reports (inlines (format nil "cursor reports naming ~{~D,~D~} and then ~{~D,~D~}"
                                           (second expected) (third expected))))

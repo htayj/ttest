@@ -181,6 +181,26 @@
 (defmethod serve-channel-termios ((transport serve-client-transport))
   (serve-client-request transport "termios"))
 
+#+linux
+(defmethod serve-channel-ff-decoder ((transport serve-client-transport) termios)
+  ;; PuTTY 0.85 unix/plink.c, from_tty: on a local tty the Linux
+  ;; PARMRK escape FF FF is consumed as one byte before backend_send.
+  ;; Keep the review tied to this build even if the catalog pin moves.
+  (let* ((policy (serve-client-transport-policy transport)) (client (getf policy :client)))
+    (when (and (serve-client-admitted-p transport)
+               (eq :plink (getf policy :adapter)) (eq :telnet (getf policy :protocol))
+               (equal client (getf (rest (assoc :plink *serve-reviewed-clients*)) :client))
+               (equal "putty-0.85" (getf client :package))
+               (equal "ab7563791db09ade8da6c7d02eea26b91950a21d6c41d1370ac974c196ddb006" (getf client :sha256))
+               (eq :on (telnet-option-state-at (serve-channel-framer transport) :remote 0))
+               (equal '(24 80) (serve-channel-pty-size transport))
+               (eql 24 (getf termios :rows)) (eql 80 (getf termios :cols))
+               (eql (logior sb-posix:parmrk sb-posix:inpck) (getf termios :iflag))
+               (integerp (getf termios :cflag)) (integerp (getf termios :lflag))
+               (= sb-posix:cs8 (logand sb-posix:csize (getf termios :cflag)))
+               (not (logtest (logior sb-posix:echo sb-posix:icanon sb-posix:isig) (getf termios :lflag))))
+      :plink-parmrk)))
+
 (defmethod serve-channel-read-stdout ((transport serve-client-transport) timeout)
   (let ((path (merge-pathnames "client.stdout" (serve-client-transport-work transport)))
         (deadline (deadline-after (max 0 (or timeout 0)))))

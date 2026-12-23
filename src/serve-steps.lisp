@@ -11,6 +11,9 @@
 (defgeneric serve-channel-startup (channel))
 (defgeneric serve-channel-pty-size (channel))
 (defgeneric serve-channel-termios (channel))
+(defgeneric serve-channel-ff-decoder (channel termios)
+  (:documentation "Identify a verified client decoder for a literal FF on a marked PTY.")
+  (:method (channel termios) (declare (ignore channel termios)) nil))
 
 (defparameter *serve-record-bound* 65536)
 (defparameter *serve-stdout-bound* 262144)
@@ -37,7 +40,7 @@
 
 (defstruct (serve-case (:constructor make-serve-case (id)))
   id (random (make-random-state t)) (positions '()) (markers '())
-  (journal '()) (client (serve-octets)) (events '()) (stdout-start 0) (tdors '()))
+  (journal '()) (client (serve-octets)) (events '()) (stdout-start 0) (tdors '()) pty)
 
 (defvar *serve-links* (make-hash-table :test 'eq :weakness :key))
 
@@ -297,9 +300,9 @@
   (list* :serve-transcript :protocol (serve-channel-protocol channel)
          :records (mapcar (lambda (entry) (list (first entry) (coerce (second entry) 'list)))
                           (reverse (serve-case-journal case)))
-         more))
+         (if (serve-case-pty case) (list* :pty (serve-case-pty case) more) more)))
 
-(defmacro with-serve-step ((channel case session) &body body)
+(defmacro with-serve-step ((channel case session &optional unavailable-expectation) &body body)
   (let ((transport (gensym "TRANSPORT")))
     `(let ((,transport (session-transport ,session)))
        (if (not (serve-channel-p ,transport))
@@ -308,7 +311,8 @@
              (declare (ignorable ,case))
              (handler-case (progn ,@body)
                (serve-unavailable (condition)
-                 (values :unobservable (serve-transcript ,channel ,case) nil (ttest-error-message condition) 1))))))))
+                 (values :unobservable (serve-transcript ,channel ,case) ,unavailable-expectation
+                         (ttest-error-message condition) 1))))))))
 
 (defun serve-send-problem (step)
   (unless (and (rest step) (every #'serve-send-item-p (rest step)))
@@ -331,12 +335,26 @@
 
 (defun serve-type-step (session arguments env)
   (declare (ignore env))
-  (with-serve-step (channel case session)
-    (let ((octets (apply #'concatenate 'vector (mapcar (lambda (item) (serve-type-octets case item)) arguments))))
+  (with-serve-step (channel case session (cons :serve-type arguments))
+    (let* ((octets (apply #'concatenate 'vector (mapcar (lambda (item) (serve-type-octets case item)) arguments)))
+           (pty (serve-case-pty case)) (decoder (getf pty :ff-decoder)))
+      ;; A marked input path is reviewed only for a single literal FF
+      ;; surrounded by fresh ASCII markers in the negotiated binary direction.
+      (when decoder
+        (unless (and (equal arguments '((:marker :before) (:bytes 255) (:marker :after) (:return)))
+                     (not (getf pty :after))
+                     (eq decoder (serve-channel-ff-decoder channel (getf pty :before))))
+          (serve-unavailable "the marked terminal input route cannot deliver this stimulus"))
+        (unless (equal (getf pty :before) (serve-channel-termios channel))
+          (serve-unavailable "the client's terminal settings changed during input")))
       (setf (serve-link-typed (serve-link channel)) t)
       (unless (serve-channel-type channel octets)
         (serve-unavailable "the client has no controlled input route"))
       (serve-record case :typed octets)
+      (when decoder
+        (setf (getf pty :after) (serve-channel-termios channel))
+        (unless (equal (getf pty :before) (getf pty :after))
+          (serve-unavailable "the client's terminal settings changed during input")))
       (values :pass nil nil nil))))
 
 (register-observation-kind :serve-type #'serve-type-problem #'serve-type-step :assertion nil :transport :stimulus)
@@ -381,10 +399,12 @@
 
 (defun serve-require-pty-step (session arguments env)
   (declare (ignore env))
-  (with-serve-step (channel case session)
-    (let ((termios (serve-channel-termios channel)) (feature (first arguments)))
+  (with-serve-step (channel case session (cons :serve-require-pty arguments))
+    (let* ((termios (serve-channel-termios channel)) (feature (first arguments))
+           (decoder (and termios (eq feature :binary-safe) (serve-channel-ff-decoder channel termios))))
+      (setf (serve-case-pty case) (list :feature feature :before termios :ff-decoder decoder :after nil))
       (cond ((null termios) (serve-unavailable "the client's terminal settings could not be read"))
-            ((serve-pty-feature-p termios feature) (values :pass nil nil nil))
+            ((or (serve-pty-feature-p termios feature) decoder) (values :pass nil nil nil))
             (t (serve-unavailable (ecase feature
                                     (:return-is-newline "the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists")
                                     (:binary-safe "the client's terminal does not pass 8-bit input unchanged"))))))))
@@ -657,6 +677,14 @@
 (defun serve-transcript-text (observed)
   (with-output-to-string (stream)
     (format stream "Connection record (~A)~%" (if (eq :supdup (getf (rest observed) :protocol)) "SUPDUP" "TELNET"))
+    (let ((pty (getf (rest observed) :pty)))
+      (when (getf pty :ff-decoder)
+        (format stream "Plink 0.85 decodes Linux PARMRK pairs before TELNET encoding.~%"))
+      (dolist (when-read '(:before :after))
+        (let ((settings (getf pty when-read)))
+          (when settings
+            (format stream "PTY ~(~A~) input  iflag=~D cflag=~D lflag=~D~%"
+                    when-read (getf settings :iflag) (getf settings :cflag) (getf settings :lflag))))))
     (loop for (direction octets) in (getf (rest observed) :records)
           do (format stream "~A:~%" (or (cdr (assoc direction *serve-direction-labels*)) direction))
              (loop for start from 0 below (length octets) by 16

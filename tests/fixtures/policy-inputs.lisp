@@ -386,7 +386,7 @@
    :sha256 "a7e70a3cc23e98b5efb1522e8570d6d08a8f2995e5f8b976e591402acab1e367"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/results.lisp"
-   :sha256 "57f343df1a3bd358da8e503ae44ac0feb1892cf533cda2e00dbb48a4718ba1b2"
+   :sha256 "f35c94165d7f9bb999e0251500fede72d1f8eaed6957ca24745193465d2e5092"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/rgb-placement.lisp"
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"

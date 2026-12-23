@@ -127,6 +127,13 @@ The [adapter contract tests](../tests/views.lisp) check every configuration in t
 
 The planner starts with the terminal configurations and targets in the overview. It includes draft cases. On x86-64 Linux, `scripts/dev-env` supplies the flat VT100 simulator and both pinned Telnet clients. The Telnet tests run on loopback in a private network namespace.
 
+The input tests record the client's PTY settings. For Plink 0.85, Linux
+quotes a typed `FF` as `FF FF` under `PARMRK`. Plink's `from_tty` in
+`unix/plink.c` consumes that pair as one byte. After BINARY negotiation the
+test types one `FF` between fresh markers, checks the settings again and
+requires two bytes on the wire and one after Telnet decoding. The harness
+leaves the PTY unchanged. Return still needs a verified newline mapping.
+
 Use the first command below to see every scheduled batch, and the second to get a tab-separated inventory with one row per case per comparison. The inventory requires a materialized evidence tree.
 
 The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Select a column heading to compare terminals, then **Compare individual tests** to see how each handled the same test. Each mark links to that result. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.

@@ -339,6 +339,8 @@
                      "Keyboard fixtures have no admitted Foot route" "Foot has no admitted compound lock action"
                      "input injection is unavailable" "the client has no controlled input route"
                      "the client's terminal settings could not be read"
+                     "the client's terminal settings changed during input"
+                     "the marked terminal input route cannot deliver this stimulus"
                      "the client's terminal passes Return as a bare carriage return, so no independent newline mapping exists"
                      "the client's terminal does not pass 8-bit input unchanged") :test #'equal)
       (and (or (uiop:string-prefix-p "Controller action capability :" part)
