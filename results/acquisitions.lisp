@@ -8210,3 +8210,8 @@
 ("st/pairs/2026-12-23T070611Z-21c1/run.lisp" :pair :cross-check)
 ("urxvt/pairs/2026-12-23T070810Z-d401/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-12-23T072141Z-1409/run.lisp" :pair :cross-check)
+("contour/pairs/2026-12-23T072223Z-dea8/run.lisp" :pair :cross-check)
+("contour/pairs/2026-12-23T072422Z-f18b/run.lisp" :pair :cross-check)
+("contour/pairs/2026-12-23T072632Z-1f8c/run.lisp" :pair :cross-check)
+("xterm-102/pairs/2026-12-23T072842Z-1c7e/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-23T073040Z-55fe/run.lisp" :pair :cross-check)
