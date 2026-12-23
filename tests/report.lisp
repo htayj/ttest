@@ -269,13 +269,16 @@
                (setf (t::result-io result) events)
                (false (t::reviewed-report-reasons run nil))))
     (let ((test (unanswered-test "kitty/sgr/sgr-221-resets-only-bold"
-                                 (list :reply (t::intensity-reply-pattern 2)) "DECRQSS not answered"
+                                 '(:reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 2)))
+                                 "DECRQSS not answered"
                                  (list (report-event :tx '(:dcs "$qr")) fence da))))
+      (false (t::unanswered-report-request (t::result-expected test) (t::result-note test)))
       (false (t::recorded-report-reason run test))
       (setf (t::result-io test) (list (report-event :tx '(:dcs "$qm")) fence da fence da))
       (is eq :fenced-silence (first (t::recorded-report-reason run test)))
       (false (t::report-verdict test (t::run-probe run)))
-      (setf (t::result-expected test) (list :reply (t::intensity-reply-pattern 4)))
+      (setf (t::result-expected test)
+            '(:reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 4))))
       (false (t::recorded-report-reason run test)))
     (let ((test (unanswered-test "target/checksum/region" '(:checksum (1 1 4 8) :pid 11)
                                  "DECRQCRA not answered" (list fence da))))

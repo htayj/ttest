@@ -1763,6 +1763,16 @@
                        (loop for event in (cddr tail) while (eq :rx (getf event :direction)) collect event)))
           (equalp #() (fenced-report-bytes exchange probe request)))))))
 
+(defun recorded-report-request (result)
+  ;; CHECK-INTENSITY-REPORT records a reply matcher. Recognise exactly
+  ;; the runner's two SGR patterns here, for the delivery note only.
+  (let ((expected (result-expected result)) (note (result-note result)))
+    (if (and (consp expected) (eq (first expected) :reply) (equal note "DECRQSS not answered")
+             (intensity-report-pattern
+              (list (list :decrqss '(:send (:dcs "$qm")) (cons :expect-reply (rest expected))))))
+        (values '(:dcs "$qm") "graphic rendition report (DECRQSS)")
+        (unanswered-report-request expected note))))
+
 (defun recorded-report-reason (run result)
   ;; Reconstruct what was tried, without changing an outcome or the
   ;; explanation stored in the recording.
@@ -1773,7 +1783,7 @@
           (when name
             (list :skipped-report
                   (format nil "The test had no available reader for this report. It did not send a ~A request." name))))
-        (multiple-value-bind (request name) (unanswered-report-request (result-expected result) (result-note result))
+        (multiple-value-bind (request name) (recorded-report-request result)
           (when (and request (or (equalp #() (fenced-report-bytes result (run-probe run) request))
                                  (resize-mode-delivery-check-p result (run-probe run))))
             (list :fenced-silence

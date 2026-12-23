@@ -232,16 +232,14 @@
     ("st" :st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3")
     ("urxvt" :urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31")))
 
-(defun intensity-reply-pattern (value)
-  (list :dcs :params '(1) :intermediate "$" :final #\r :payload (list :sgr-rendition value)))
-
 (defun intensity-report-pattern (groups)
   ;; The two intensity resets have one observation, a literal SGR
   ;; request and a rendition matcher. Never promote a probe result to
   ;; a general route or run arbitrary :via sends on a level-1 terminal.
   (when (and (consp groups) (null (rest groups)))
     (loop for value in '(1 2)
-          for pattern = (intensity-reply-pattern value)
+          for pattern = (list :dcs :params '(1) :intermediate "$" :final #\r
+                              :payload (list :sgr-rendition value))
           when (equal (first groups) (list :decrqss '(:send (:dcs "$qm")) (list :expect-reply pattern)))
             return pattern)))
 
@@ -3461,12 +3459,6 @@
       (:status
        (when (and (equal note "DECRQSS not answered") (stringp (second expected)))
          (values (list :dcs (concatenate 'string "$q" (second expected))) "setting report (DECRQSS)")))
-      (:reply
-       ;; CHECK-INTENSITY-REPORT stores a reply matcher. Recover the
-       ;; exact request so the caller can check it and the following DA1.
-       (when (and (equal note "DECRQSS not answered") (null (cddr expected))
-                  (loop for value in '(1 2) thereis (equal (second expected) (intensity-reply-pattern value))))
-         (values '(:dcs "$qm") "graphic rendition report (DECRQSS)")))
       (:cursor-report
        (when (equal note "DECRQPSR not answered")
          (values '(:csi "1$" #\w) "cursor information report (DECCIR)")))
