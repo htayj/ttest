@@ -188,6 +188,8 @@ The tmux controller uses a private server inside xterm-102. It sends input throu
 
 `ttest e2e --session` admits one fresh terminal and records the ordered tests that ran in it. Each test gets its normal reset and input cleanup. The planner selects separate launches for tests that depend on initial state, mode changes requiring isolation, geometry or glyph calibration. OSC 52 tests also get their own terminal because a reset can leave the application holding the clipboard or primary selection. Sessions never provide a reference vote.
 
+In Common-Term revision `8bfc651`, writing a selection can interrupt the parser and discard the rest of the input buffer. The three OSC 52 cases send the write separately, wait 100 ms and send a NUL to finish the interrupted escape sequence. The runner requires the terminal’s exact identity reply before it asks for the selection and again after the query. A missing identity reply leaves the test inconclusive. If both checks succeed and the terminal sends no selection data, the round trip is unsupported. That result tells us nothing about whether the write alone worked.
+
 `--survey` allows keyboard rows in a single capture and records keys the controller cannot send as unavailable. Run `--missing` without `--survey` to collect two independent captures for required keyboard rows that have only a survey recording.
 
 Use `--upgrade-rows --distinct` to repeat only the keyboard rows already exercised in one launch. This skips missing cases, explicit blockers, and rows that already have two launches. It preserves the full list of prerequisites. The runner and the audit compare the ordered keyboard checks in each replay, including the bytes received before an early failure.

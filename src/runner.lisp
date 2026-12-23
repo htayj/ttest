@@ -1528,6 +1528,70 @@
                (when seen (return-from resync-after-reset t))))
     (step-fail "terminal did not resynchronize after reset")))
 
+(defvar *selection-fence* nil)
+
+(defparameter *selection-exchanges*
+  '(((:osc "52;c;aGVsbG8=") (:osc "52;c;?"))
+    ((:osc "52;p;d29ybGQ=") (:osc "52;p;?"))
+    ((:osc "52;c;dHRlc3Q=") (:osc "52;c;?"))))
+
+(defun selection-exchange-p (forms)
+  (member forms *selection-exchanges* :test #'equal))
+
+(defun common-term-selection-p (subject environment semantic-config probe)
+  (let ((store "/nix/store/j56laag9q8wswhyq874y693nhh092rss-common-term-0-unstable-2026-11-24-8bfc651"))
+    (and (equal subject "common-term") (eq :common-term (getf environment :terminal))
+         (eq :common-term (getf semantic-config :terminal))
+         (equal store (getf environment :package-store))
+         (equal (list :common-term store) (common-term-observer-pin semantic-config))
+         (equal "?1;2c" (getf probe :da1)))))
+
+(defun send-selection-exchange (session forms probe)
+  ;; Common-Term 8bfc651 can drop the rest of the PTY read on a write
+  ;; to the selection, then back off for a second (src/window.lisp).
+  ;; Keep the query in a separate read. Only an exact DA1 before it
+  ;; confirms recovery. The query itself still needs its own sentinel.
+  (let ((start (length (session-io session))))
+    (session-send session (first forms))
+    (sleep 0.1)
+    ;; An error in %handle-osc-52 leaves the continuation waiting for
+    ;; the second byte of ST (emulator.lisp and parser-osc.lisp).
+    ;; NUL returns that continuation to ground without dispatching the
+    ;; write again. The ground parser ignores NUL. Keep it apart from
+    ;; both OSC sequences, and require the exact response to DA1.
+    (session-send session '(:bytes 0))
+    (multiple-value-bind (answers seen)
+        (session-collect session *da1-reply-pattern* *da1-request* :timeout 2.5)
+      (if (and seen (null answers) (null (session-pending session))
+               (input-parser-complete-p (session-decoder session))
+               (equalp #() (fenced-report-bytes
+                            (make-result :io (nthcdr start (session-ordered-io session))) probe '(:bytes 0))))
+          (progn (session-send session (second forms)) :pass)
+          (values :unobservable nil nil "The terminal did not confirm recovery after the clipboard write.")))))
+
+(defun expect-selection-reply (session arguments required probe)
+  (multiple-value-bind (outcome actual expected note) (expect-reply session arguments required probe)
+    ;; The normal query accepts any DA1. Require this terminal's exact
+    ;; identity on both sides of the read. Bytes discarded by the parser
+    ;; must never look like a missing OSC 52 reply.
+    (let* ((forms (find-if (lambda (pair)
+                             (equal arguments (list (list :osc :terminator :st :payload (second (first pair))))))
+                           *selection-exchanges*))
+           (reply (and forms (fenced-report-bytes (make-result :io (session-ordered-io session))
+                                                 probe (second forms)))))
+      (if (and reply (null (session-pending session)) (input-parser-complete-p (session-decoder session))
+               (case outcome
+                 (:pass (equalp reply (encode-form (first forms))))
+                 (:fail
+                  (let ((controls (feed-parser (make-reply-parser) reply)))
+                    (and (= 1 (length controls)) (eq :osc (control-kind (first controls)))
+                         (uiop:string-prefix-p "52;" (control-payload (first controls)))
+                         (equalp reply (control-raw (first controls))))))
+                 ((:unsupported :not-applicable) (zerop (length reply)))))
+          (values outcome actual expected note)
+          (values :unobservable actual expected
+                  (or note "The clipboard query did not have an unambiguous reply and delivery check."))))))
+
 (defun send-step-forms (session forms)
   (if (notany #'reset-form-p forms)
       (if (and (equal forms '((:csi "?1004" #\h))) (not (session-input-transaction session))
@@ -1875,9 +1939,10 @@
   (destructuring-bind (kind &rest arguments) test-step
     (let ((geometry (env-geometry env)))
       (case kind
-        (:send (if (and *glyph-scaled-case-state* *delivery-mutation*)
-                   (glyph-scaled-send session arguments)
-                   (send-step-forms session (level-selection-stimulus session arguments))))
+        (:send (cond ((and *glyph-scaled-case-state* *delivery-mutation*) (glyph-scaled-send session arguments))
+                     ((and *selection-fence* (selection-exchange-p arguments))
+                      (send-selection-exchange session arguments (env-probe env)))
+                     (t (send-step-forms session (level-selection-stimulus session arguments)))))
         (:input (perform-input-block session arguments env))
         (:printer-mark (session-mark-printer session (first arguments)))
         (:expect-printer
@@ -1903,7 +1968,9 @@
         (:expect-cursor (if (eq *screen-origin* :side-margins)
                             (expect-reported-margin session arguments env)
                             (expect-cursor session arguments geometry)))
-        (:expect-reply (expect-reply session arguments (env-required env) (env-probe env)))
+        (:expect-reply (if *selection-fence*
+                           (expect-selection-reply session arguments (env-required env) (env-probe env))
+                           (expect-reply session arguments (env-required env) (env-probe env))))
         (:expect-grid (expect-grid session arguments env))
         (:expect-glyph
          (if (equal '(:glyph-scaled) (env-forced-routes env))
@@ -4500,6 +4567,11 @@
                   (eq :wezterm (getf semantic-config :terminal))
                   (equal *wezterm-store* (getf (getf (getf semantic-config :render-policy) :terminal-package) :store))
                   (member (wezterm-config-options subject) '(nil (:enable-kitty-keyboard t)) :test #'equal)))
+           (*selection-fence*
+             (and (not initial-probe) (not max-level) (not *delivery-mutation*)
+                  (session-controller session) (getf e2e :source-hash)
+                  (equal (behaviour-id behaviour) "osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection")
+                  (common-term-selection-p subject-id environment semantic-config probe)))
            (*kitty-reset-input* (and (session-controller session) (getf e2e :source-hash)
                                      (equal subject-id "kitty") (eq :kitty (getf environment :terminal))
                                      (eq :kitty (getf semantic-config :terminal))))
