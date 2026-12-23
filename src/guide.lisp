@@ -265,6 +265,15 @@ requests them. Never complete a partial series with another recording."
            (and stand-in ", standing in for the original system")
            ". This terminal passed the test."))
 
+(defun guide-display-discrepancy-p (subject id)
+  ;; Each declaration documents a VT100 cursor check that passes even
+  ;; though the simulator misdraws the right edge. Leave the recordings
+  ;; in the library, but never use them to illustrate a correct screen.
+  (and (equal subject "terminal-simulator-vt100")
+       (member id '("dec-vt100/lines/decdhl-halves-line-width"
+                    "dec-vt100/tabs/ht-stops-at-last-column"
+                    "dec-vt100/modes/deccolm-selects-column-count") :test #'equal)))
+
 (defun guide-exemplar-picture (catalog resolved library-directory alt)
   (let* ((behaviour (resolved-behaviour resolved))
          (id (behaviour-id behaviour))
@@ -281,6 +290,7 @@ requests them. Never complete a partial series with another recording."
                     (equal in (and (getf provenance :override-in) (catalog-id (getf provenance :override-in))))
                     (member (getf provenance :test) (guide-picture-test-ids catalog resolved) :test #'equal)
                     (equal (exemplar-system-id spec) (exemplar-system-id provenance))
+                    (not (guide-display-discrepancy-p (exemplar-system-id provenance) id))
                     (guide-picture-item (getf provenance :evidence) (guide-needs-animation-p catalog resolved)))))
     (when item
       (guide-picture-block item (list :exemplar id in (getf item :path))
@@ -305,6 +315,7 @@ requests them. Never complete a partial series with another recording."
           for run = (getf scored :run)
           when (and (eq :pass (counted-entry-outcome entry))
                     (not (eq :common-term-engine (run-backend run)))
+                    (not (guide-display-discrepancy-p (run-subject run) id))
                     (equal (resolved-overridden-in resolved) (getf entry :overridden-in)))
             append (loop for result in (getf entry :results)
                          for items = (and (eq :pass (result-outcome result))

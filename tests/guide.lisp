@@ -164,6 +164,26 @@
       (setf (getf entry :outcome) :pass (t::run-backend run) :common-term-engine)
       (false (picture)))))
 
+(define-test guide-avoids-known-rendering-discrepancies
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (id "dec-vt100/lines/decdhl-halves-line-width")
+         (resolved (resolved-entry catalog "dec-vt100" id))
+         (demo (t::make-result :test-id (concatenate 'string id "#demo") :behaviour-id id :outcome :pass
+                               :evidence '((:kind :png :path "right-edge.png"))))
+         (entry (list :id id :results (list demo) :status :verified :outcome :pass))
+         (run (t::make-run :subject "terminal-simulator-vt100" :backend :tty))
+         (scored (list :score (list :behaviours (list entry)) :run run :directory "results/paired/"))
+         (cards (list (list :rows (list (cons id scored))))))
+    (true (t::guide-display-discrepancy-p (t::exemplar-system-id (t::behaviour-exemplar
+                                                                 (t::resolved-behaviour resolved))) id))
+    (false (t::guide-terminal-pictures catalog cards resolved "Big Z" nil))
+    (setf (t::run-subject run) "common-term")
+    (true (t::guide-terminal-pictures catalog cards resolved "Big Z" nil))
+    (setf (t::run-backend run) :common-term-engine)
+    (false (t::guide-terminal-pictures catalog cards resolved "Big Z" nil))
+    (false (t::guide-display-discrepancy-p "terminal-simulator-vt100" "dec-vt100/lines/decdwl-halves-line-width"))))
+
 (define-test guide-keeps-named-views-together
   :parent "guide"
   (let* ((catalog (t::load-catalog))
