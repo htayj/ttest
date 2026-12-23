@@ -1,6 +1,6 @@
 # VT100 (emulated) · xterm mouse
 
-**0 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-mouse.card.md)
+**0 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-mouse.card.md)
 
 [16 failed](#tests-failed) · [12 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked)
 

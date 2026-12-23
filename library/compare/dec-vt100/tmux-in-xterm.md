@@ -1,6 +1,6 @@
 # tmux in xterm · VT100
 
-**235 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt100.card.md)
+**235 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt100.card.md)
 
 [69 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [235 passed](#tests-passed)
 

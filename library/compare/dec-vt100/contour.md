@@ -1,6 +1,6 @@
 # contour · VT100
 
-**283 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt100.card.md)
+**283 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt100.card.md)
 
 [42 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [283 passed](#tests-passed)
 

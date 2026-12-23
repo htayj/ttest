@@ -1,6 +1,6 @@
 # contour · titles
 
-**9 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-title.card.md)
+**9 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-title.card.md)
 
 [1 inconclusive](#tests-inconclusive) · [9 passed](#tests-passed)
 

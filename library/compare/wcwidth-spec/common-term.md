@@ -1,6 +1,6 @@
 # common-term (cross-check) · wcwidth
 
-**255 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/wcwidth-spec.card.md)
+**255 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/wcwidth-spec.card.md)
 
 [43 failed](#tests-failed) · [255 passed](#tests-passed)
 

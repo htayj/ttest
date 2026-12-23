@@ -1,6 +1,6 @@
 # st · in-band resize
 
-**0 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/in-band-resize-2048.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/in-band-resize-2048.card.md)
 
 [6 failed](#tests-failed) · [4 inconclusive](#tests-inconclusive)
 

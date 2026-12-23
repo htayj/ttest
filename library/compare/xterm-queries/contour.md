@@ -1,6 +1,6 @@
 # contour · xterm queries
 
-**7 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-queries.card.md)
+**7 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-queries.card.md)
 
 [3 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [7 passed](#tests-passed)
 

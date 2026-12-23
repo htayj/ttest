@@ -1,6 +1,6 @@
 # xterm · xterm (VT420)
 
-**729 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-terminal.card.md)
+**729 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-terminal.card.md)
 
 [31 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [729 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

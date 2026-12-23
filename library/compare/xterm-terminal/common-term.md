@@ -1,8 +1,8 @@
 # common-term (cross-check) · xterm (VT420)
 
-**497 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-terminal.card.md)
+**497 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-terminal.card.md)
 
-[154 failed](#tests-failed) · [71 unsupported](#tests-unsupported) · [13 inconclusive](#tests-inconclusive) · [27 blocked](#tests-blocked) · [497 passed](#tests-passed) · [7 not applicable](#tests-excluded)
+[154 failed](#tests-failed) · [74 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [27 blocked](#tests-blocked) · [497 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -169,7 +169,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (71)
+## Unsupported (74)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -224,6 +224,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-020de8d1107d"></a>[Asking the keyboard to report Ctrl and Alt combinations in full](../../xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys/README.md) | [`demo`](_tests-2.md#c-020de8d1107d) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm keys](../../../results/common-term/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) |
 | <a id="t-538360a2d351"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`reported`](_tests-2.md#c-538360a2d351) | Unsupported · The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0). | [xterm keys](../../../results/common-term/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
 | <a id="t-02c4bf3dfd14"></a>[Asking for the keyboard setting through the general settings report](../../xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md) | [`demo`](_tests-2.md#c-02c4bf3dfd14) | Unsupported · The terminal replied that it cannot report the modifyOtherKeys setting (DECRQSS status 0). | [xterm keys](../../../results/common-term/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) |
+| <a id="t-b62b24929171"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`clipboard`](_tests-2.md#c-b62b24929171) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
+| <a id="t-4a90ee4728ec"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`primary`](_tests-2.md#c-4a90ee4728ec) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
+| <a id="t-020bfc861de3"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`demo`](_tests-2.md#c-020bfc861de3) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
 | <a id="t-778b83bda229"></a>[Setting the window title](../../xterm-title/title/osc-two-sets-window-title/README.md) | [`reported`](_tests-3.md#c-778b83bda229) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [titles](../../../results/common-term/xterm-title.card.md#xterm-title-title-osc-two-sets-window-title) |
 | <a id="t-446f01b719ad"></a>[Setting the window title](../../xterm-title/title/osc-two-sets-window-title/README.md) | [`demo`](_tests-3.md#c-446f01b719ad) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [titles](../../../results/common-term/xterm-title.card.md#xterm-title-title-osc-two-sets-window-title) |
 | <a id="t-a50e85da9922"></a>[Setting the window title and the icon name together](../../xterm-title/title/osc-zero-sets-title-and-icon-label/README.md) | [`icon-label`](_tests-3.md#c-a50e85da9922) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [titles](../../../results/common-term/xterm-title.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) |
@@ -247,7 +250,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (13)
+## Inconclusive (10)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -261,9 +264,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-862bd83d354c"></a>[Ending a printed page with form feed](../../dec-vt102/printer/decpff-controls-form-feed/README.md) | [`demo`](_tests-1.md#c-862bd83d354c) | Inconclusive · The test could not monitor printer output. The screen alone cannot show which bytes went to the printer. | [VT102](../../../results/common-term/dec-vt102.card.md#dec-vt102-printer-decpff-controls-form-feed) |
 | <a id="t-1e537117ca9a"></a>[A wide line drawn at normal width again](../../dec-vt100/rendering/decswl-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-1e537117ca9a) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-decswl-draws-single-width-again) |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-2.md#c-b163568a8746) | Inconclusive · The final picture cannot show whether the row was double width before the request to restore normal width. | [VT100](../../../results/common-term/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-b62b24929171"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`clipboard`](_tests-2.md#c-b62b24929171) | Inconclusive · the delivery check received no answer, so the test cannot tell whether the request was processed | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
-| <a id="t-4a90ee4728ec"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`primary`](_tests-2.md#c-4a90ee4728ec) | Inconclusive · the delivery check received no answer, so the test cannot tell whether the request was processed | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
-| <a id="t-020bfc861de3"></a>[Copying to the clipboard from a program, and reading it back](../../osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) | [`demo`](_tests-2.md#c-020bfc861de3) | Inconclusive · the delivery check received no answer, so the test cannot tell whether the request was processed | [OSC 52 clipboard](../../../results/common-term/osc-52-clipboard.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) |
 
 <a id="tests-blocked"></a>
 

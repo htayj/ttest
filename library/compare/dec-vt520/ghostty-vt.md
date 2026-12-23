@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · VT520
 
-**443 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt520.card.md)
+**443 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt520.card.md)
 
 [126 failed](#tests-failed) · [52 unsupported](#tests-unsupported) · [31 inconclusive](#tests-inconclusive) · [36 blocked](#tests-blocked) · [443 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

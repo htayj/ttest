@@ -1,6 +1,6 @@
 # VT100 (emulated) · sync output
 
-**0 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/synchronized-output-2026.card.md)
+**0 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/synchronized-output-2026.card.md)
 
 [6 unsupported](#tests-unsupported)
 

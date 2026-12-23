@@ -1,6 +1,6 @@
 # foot · VT320
 
-**346 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt320.card.md)
+**346 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt320.card.md)
 
 [91 failed](#tests-failed) · [42 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [36 blocked](#tests-blocked) · [346 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

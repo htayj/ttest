@@ -1,6 +1,6 @@
 # st · Test by test
 
-[Compare totals](../st.md) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
+[Compare totals](../st.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
 
 **✓** Passed · **×** Failed · **U** Unsupported · **?** Inconclusive · **B** Blocked · **–** Not applicable
 

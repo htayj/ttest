@@ -1,6 +1,6 @@
 # rxvt-unicode · kitty keyboard
 
-**102 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/kitty-keyboard-protocol.card.md)
+**102 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/kitty-keyboard-protocol.card.md)
 
 [183 failed](#tests-failed) · [22 unsupported](#tests-unsupported) · [15 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [102 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

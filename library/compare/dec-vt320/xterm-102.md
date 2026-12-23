@@ -1,8 +1,8 @@
 # xterm VT102 · VT320
 
-**435 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt320.card.md)
+**435 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt320.card.md)
 
-[43 failed](#tests-failed) · [35 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [435 passed](#tests-passed) · [8 not applicable](#tests-excluded)
+[43 failed](#tests-failed) · [37 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [10 blocked](#tests-blocked) · [435 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -58,7 +58,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (35)
+## Unsupported (37)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -70,6 +70,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-3f048addc9dd"></a>[A switch the terminal cannot turn on says it is fixed off](../../dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md) | [`asked`](_tests-1.md#c-3f048addc9dd) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqm-hem-answers-permanently-reset) |
 | <a id="t-089cdaabe454"></a>[A switch the terminal cannot turn on says it is fixed off](../../dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md) | [`after-set`](_tests-1.md#c-089cdaabe454) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqm-hem-answers-permanently-reset) |
 | <a id="t-de4c6f130b76"></a>[A switch the terminal cannot turn on says it is fixed off](../../dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md) | [`demo`](_tests-1.md#c-de4c6f130b76) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 mode report (DECRQM). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqm-hem-answers-permanently-reset) |
+| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Unsupported · The terminal identified below VT320 level. It answered the delivery and reset checks without sending the requested conformance level report. The selected level remains unknown. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
+| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Unsupported · The terminal identified below VT320 level. It answered the delivery and reset checks without sending the requested conformance level report. The selected level remains unknown. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-c52a87c328e2"></a>[Asking for the saved-cursor details: the position](../../dec-vt320/reports/deccir-reports-cursor-position/README.md) | [`mid-screen`](_tests-1.md#c-c52a87c328e2) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-deccir-reports-cursor-position) |
 | <a id="t-e70e512f6a39"></a>[Asking for the saved-cursor details: the position](../../dec-vt320/reports/deccir-reports-cursor-position/README.md) | [`bottom-right`](_tests-1.md#c-e70e512f6a39) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-deccir-reports-cursor-position) |
 | <a id="t-35c322dc8bfc"></a>[Asking for the saved-cursor details: the position](../../dec-vt320/reports/deccir-reports-cursor-position/README.md) | [`demo`](_tests-1.md#c-35c322dc8bfc) | Unsupported · The terminal identified as level 1. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report. | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-deccir-reports-cursor-position) |
@@ -111,7 +113,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (12)
+## Blocked (10)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -119,8 +121,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-6ab04663d66b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-dec`](_tests-1.md#c-6ab04663d66b) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 | <a id="t-e2501b5a9a1c"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-ansi`](_tests-1.md#c-e2501b5a9a1c) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 | <a id="t-6c978f75d03b"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`demo`](_tests-1.md#c-6c978f75d03b) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
-| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Blocked · Required check failed. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
-| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Blocked · Required check failed. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-1efc34e309ab"></a>[Asking for a compatibility level that does not exist changes nothing](../../dec-vt220/level/decscl-ignores-unsupported-level/README.md) | [`keeps-origin-mode`](_tests-1.md#c-1efc34e309ab) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-level-decscl-ignores-unsupported-level) |
 | <a id="t-e4fddd26942d"></a>[Asking for a compatibility level that does not exist changes nothing](../../dec-vt220/level/decscl-ignores-unsupported-level/README.md) | [`demo`](_tests-1.md#c-e4fddd26942d) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-level-decscl-ignores-unsupported-level) |
 | <a id="t-118dc4306101"></a>[In VT100 mode the soft reset is ignored](../../dec-vt220/level/decstr-ignored-at-level-one/README.md) | [`keeps-origin-mode`](_tests-1.md#c-118dc4306101) | Blocked · Required check failed. The linked result is from a different run. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt220-level-decstr-ignored-at-level-one) |

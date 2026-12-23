@@ -1,6 +1,6 @@
 # xterm VT102 · VT102
 
-**362 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt102.card.md)
+**362 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt102.card.md)
 
 [20 failed](#tests-failed) · [362 passed](#tests-passed)
 

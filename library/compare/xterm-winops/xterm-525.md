@@ -1,6 +1,6 @@
 # xterm VT525 · window ops
 
-**9 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-winops.card.md)
+**9 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-winops.card.md)
 
 [9 passed](#tests-passed)
 

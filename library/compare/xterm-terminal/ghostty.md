@@ -1,6 +1,6 @@
 # Ghostty · xterm (VT420)
 
-**514 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/xterm-terminal.card.md)
+**514 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/xterm-terminal.card.md)
 
 [132 failed](#tests-failed) · [65 unsupported](#tests-unsupported) · [22 inconclusive](#tests-inconclusive) · [29 blocked](#tests-blocked) · [514 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

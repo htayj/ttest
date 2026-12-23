@@ -1,6 +1,6 @@
 # rxvt-unicode · xterm queries
 
-**0 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-queries.card.md)
+**0 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-queries.card.md)
 
 [13 unsupported](#tests-unsupported)
 

@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · kitty keyboard
 
-**192 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-keyboard-protocol.card.md)
+**192 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-keyboard-protocol.card.md)
 
 [60 failed](#tests-failed) · [48 inconclusive](#tests-inconclusive) · [25 blocked](#tests-blocked) · [192 passed](#tests-passed)
 

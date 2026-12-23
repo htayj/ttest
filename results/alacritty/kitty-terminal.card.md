@@ -16,7 +16,7 @@ This card covers 3 of the 49 behaviours in [kitty, the terminal](../../library/m
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
+| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.* |
 | ❌ fail | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 
@@ -34,22 +34,22 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
-- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
+- Test *scored*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty/sgr/sgr-221-resets-only-bold/README.md)
 
-<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#scored` ❔, `kitty/sgr/sgr-221-resets-only-bold#demo` ❔</sub>
+<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#demo` ❔, `kitty/sgr/sgr-221-resets-only-bold#scored` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T071429Z-e1de`, single session with resets between cases, recorded 2026-12-20T07:14:29Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b7c1121ad447e7369a5a74d829815eb03936bb4fac5e419c5b540ead63725931.
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: no route: needs one of :decrqss
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: no route: needs one of :decrqss
+- Run `2026-12-23T053038Z-cd6c`, primary cold run of a paired acquisition, recorded 2026-12-23T05:30:38Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `262dc84cf689a4e3bf2042165757ed3085d2e481`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 042cc59408e257f51e054faca28b4d3dfe1473a3af80dc9007d526f5df4b5bdb.
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: DECRQSS not answered
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: DECRQSS not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -158,7 +158,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T071429Z-e1de`: single session with resets between cases · no level limit · 3 behaviours
+- Run `2026-12-23T053038Z-cd6c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T071429Z-e1de`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

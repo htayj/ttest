@@ -1,6 +1,6 @@
 # Ghostty · VT220
 
-**362 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt220.card.md)
+**362 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt220.card.md)
 
 [67 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [18 blocked](#tests-blocked) · [362 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

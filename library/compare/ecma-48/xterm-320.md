@@ -1,6 +1,6 @@
 # xterm VT320 · ECMA-48
 
-**142 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/ecma-48.card.md)
+**142 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/ecma-48.card.md)
 
 [142 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # xterm VT220 (German) · xterm queries
 
-**11 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-queries.card.md)
+**11 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-queries.card.md)
 
 [2 unsupported](#tests-unsupported) · [11 passed](#tests-passed)
 

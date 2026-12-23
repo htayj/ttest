@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · xterm (VT420)
 
-**472 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-terminal.card.md)
+**472 of 762 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-terminal.card.md)
 
 [138 failed](#tests-failed) · [90 unsupported](#tests-unsupported) · [28 inconclusive](#tests-inconclusive) · [34 blocked](#tests-blocked) · [472 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

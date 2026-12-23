@@ -1,6 +1,6 @@
 # xterm · urxvt
 
-**368 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/rxvt-unicode.card.md)
+**368 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/rxvt-unicode.card.md)
 
 [14 failed](#tests-failed) · [368 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # rio · hyperlinks
 
-**10 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/osc8-hyperlinks.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/osc8-hyperlinks.card.md)
 
 [10 passed](#tests-passed)
 

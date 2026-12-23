@@ -1,6 +1,6 @@
 # rio · alt screen
 
-**7 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm-alt-screen.card.md)
+**7 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm-alt-screen.card.md)
 
 [6 failed](#tests-failed) · [7 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # xterm VT220 (8-bit) · VT100
 
-**311 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt100.card.md)
+**311 of 327 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt100.card.md)
 
 [12 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [311 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # Ghostty · VT520
 
-**474 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt520.card.md)
+**474 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt520.card.md)
 
 [119 failed](#tests-failed) · [39 unsupported](#tests-unsupported) · [25 inconclusive](#tests-inconclusive) · [31 blocked](#tests-blocked) · [474 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # st · st
 
-**273 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
+**273 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
 
 [40 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [273 passed](#tests-passed)
 
@@ -123,9 +123,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-daa1d354963d"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`line-zero`](_tests-1.md#c-daa1d354963d) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-b3dc099108ee"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`column-zero`](_tests-1.md#c-b3dc099108ee) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-a3bf5d55cc2a"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`demo`](_tests-1.md#c-a3bf5d55cc2a) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
-| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Passed | [VT520](../../../results/st/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Passed | [VT520](../../../results/st/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Passed | [VT520](../../../results/st/dec-vt520.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Passed | [VT320](../../../results/st/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Passed | [VT320](../../../results/st/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Passed | [VT320](../../../results/st/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
 | <a id="t-324e588e5efc"></a>[Moving the cursor up stops at the top of the scrolling region](../../dec-vt100/cursor/cuu-stops-at-top-margin/README.md) | [`screen-top`](_tests-1.md#c-324e588e5efc) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cuu-stops-at-top-margin) |
 | <a id="t-d4953ec0ad3b"></a>[Moving the cursor up stops at the top of the scrolling region](../../dec-vt100/cursor/cuu-stops-at-top-margin/README.md) | [`above-region`](_tests-1.md#c-d4953ec0ad3b) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cuu-stops-at-top-margin) |
 | <a id="t-b9ace0765916"></a>[Moving the cursor down stops at the bottom of the scrolling region](../../dec-vt100/cursor/cud-stops-at-bottom-margin/README.md) | [`screen-bottom`](_tests-1.md#c-b9ace0765916) | Passed | [st](../../../results/st/st.card.md#dec-vt100-cursor-cud-stops-at-bottom-margin) |

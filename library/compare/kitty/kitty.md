@@ -1,6 +1,6 @@
 # kitty · kitty extensions
 
-**4 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/kitty.card.md)
+**4 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/kitty.card.md)
 
 [4 passed](#tests-passed)
 

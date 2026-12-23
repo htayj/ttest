@@ -1,6 +1,6 @@
 # common-term (cross-check) · VT420
 
-**448 of 633 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt420.card.md)
+**448 of 633 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt420.card.md)
 
 [108 failed](#tests-failed) · [40 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [27 blocked](#tests-blocked) · [448 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

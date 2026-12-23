@@ -1,6 +1,6 @@
 # xterm VT220 (UDK) · xterm extensions
 
-**17 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/xterm.card.md)
+**17 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/xterm.card.md)
 
 [3 unsupported](#tests-unsupported) · [17 passed](#tests-passed)
 

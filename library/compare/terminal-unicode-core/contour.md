@@ -1,6 +1,6 @@
 # contour · Unicode core
 
-**14 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/terminal-unicode-core.card.md)
+**14 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/terminal-unicode-core.card.md)
 
 [14 passed](#tests-passed)
 

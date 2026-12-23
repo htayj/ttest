@@ -1,6 +1,6 @@
 # xterm VT220 (8-bit) · VT220
 
-**453 of 475 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt220.card.md)
+**453 of 475 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt220.card.md)
 
 [20 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [453 passed](#tests-passed)
 

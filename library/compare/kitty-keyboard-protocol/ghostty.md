@@ -1,6 +1,6 @@
 # Ghostty · kitty keyboard
 
-**204 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/kitty-keyboard-protocol.card.md)
+**204 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/kitty-keyboard-protocol.card.md)
 
 [116 failed](#tests-failed) · [1 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [204 passed](#tests-passed)
 

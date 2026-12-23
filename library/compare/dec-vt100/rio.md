@@ -1,6 +1,6 @@
 # rio · VT100
 
-**219 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/dec-vt100.card.md)
+**219 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/dec-vt100.card.md)
 
 [80 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [12 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [219 passed](#tests-passed)
 

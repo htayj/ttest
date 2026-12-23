@@ -1,6 +1,6 @@
 # WezTerm (kitty keys) · xterm extensions
 
-**11 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/xterm.card.md)
+**11 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/xterm.card.md)
 
 [3 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 passed](#tests-passed)
 

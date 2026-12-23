@@ -193,9 +193,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T234757Z-73d5`, primary cold run of a paired acquisition, recorded 2026-12-20T23:47:57Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-23T074938Z-21ba`, primary cold run of a paired acquisition, recorded 2026-12-23T07:49:38Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -266,23 +266,31 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
+Screen measurements for test col-overflow <img src="../media/d0/d0f6978829c191f841603dc5c311f2b631bc7c40c11b5d6cb486e833fb4f9999.png" alt="right edge after a jump to column 999" width="240"> <img src="../media/28/287fce707f90044bc041b7ceb65cae0ef6975cf360439e51ed4069a3ddaa19f8.png" alt="right edge after writing Z" width="240"> <img src="../media/f4/f4a15be6fcea7d610a945c2263c2ddccecd6ca406840670b65030761557c6672.png" alt="cursor after a direct jump to column 80" width="240"> <img src="../media/5d/5ddaa0f0444777c4f667487be3c303c661e0dbf2176c303a8512d2daa2e07df8.png" alt="last visible cell compared with the Y and Z on row 8" width="240">
+
+Screen measurements for test both-overflow <img src="../media/cf/cf48fd2d1a6dc8acd91dcf3df7c042120329fceec9e88e0e39ada27a18bfdf8d.png" alt="right edge after a jump to column 999" width="240"> <img src="../media/4e/4e113d8df1af2f5380321ce1198885c3fbe2848d9a6189a4456563fd11bb7294.png" alt="right edge after writing Z" width="240"> <img src="../media/0e/0e225392a544d234b28de5daaff5fb3d94897cd48c25b5cfcd58faf439a9bcfe.png" alt="cursor after a direct jump to column 80" width="240"> <img src="../media/2f/2f8073bf55cf2309a21eedefe74cbf60ed1788cfab4868766db43c85b5e32a46.png" alt="last visible cell compared with the Y and Z on row 8" width="240">
+
 ![Jumping past the edge of the screen stops at the edge on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/54/548d8865c47fce46dd5ce4a6e55c98ae1717838fe418f6d443caa1cd2851fcc3.png)
 
 **What went wrong**
 
+- Test *col-overflow*: expected the terminal to report the cursor at row 1, column 80; it reported row 1, column 81
+- Test *both-overflow*: expected the terminal to report the cursor at row 24, column 80; it reported row 24, column 81
 - Test *demo*: expected the cell at row 1, column 80 to hold “R”; the cell at row 1, column 80 held an empty cell; expected the cell at row 24, column 80 to hold “C”; the cell at row 24, column 80 held an empty cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
-<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ❌</sub>
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ❌, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ❌, `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T234757Z-73d5`, primary cold run of a paired acquisition, recorded 2026-12-20T23:47:57Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-23T074938Z-21ba`, primary cold run of a paired acquisition, recorded 2026-12-23T07:49:38Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7c44d0f860422ed75752780008defc3ba6b0b2eb3c91256ca9179c522e3d6a6e.
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#col-overflow`: After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1427,6 +1435,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T074938Z-21ba`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T220343Z-838c`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -1463,7 +1487,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-20T234757Z-73d5`: primary cold run of a paired acquisition · no level limit · 9 behaviours
+- Run `2026-12-20T234757Z-73d5`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

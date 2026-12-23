@@ -1,8 +1,8 @@
 # xterm VT220 · VT420
 
-**485 of 632 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/dec-vt420.card.md)
+**485 of 628 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/dec-vt420.card.md)
 
-[95 failed](#tests-failed) · [42 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [485 passed](#tests-passed) · [8 not applicable](#tests-excluded)
+[95 failed](#tests-failed) · [42 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [485 passed](#tests-passed) · [12 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -168,16 +168,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (8)
+## Blocked (4)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
 | <a id="t-ec63f9a92d62"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`twenty-four-then-thirty-six`](_tests-1.md#c-ec63f9a92d62) | Blocked · Required check was unsupported. [Asking how much of the page is on view](#t-9a5c6e7b761b) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
 | <a id="t-4bdab72557f4"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`demo`](_tests-1.md#c-4bdab72557f4) | Blocked · Required check was unsupported. [Asking how much of the page is on view](#t-9a5c6e7b761b) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
-| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
-| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 | <a id="t-593d24ef673f"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqpsr`](_tests-1.md#c-593d24ef673f) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 | <a id="t-e2501b5a9a1c"></a>[In VT100 mode the newer questions go unanswered](../../dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md) | [`decrqm-ansi`](_tests-1.md#c-e2501b5a9a1c) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking for the saved-cursor details: the position](#t-c52a87c328e2) | [VT320](../../../results/xterm-220/dec-vt320.card.md#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) |
 
@@ -675,10 +671,14 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-excluded"></a>
 
-## Not applicable (8)
+## Not applicable (12)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
+| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/xterm-220/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 | <a id="t-0c77ffdb574f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`vt100-mode`](_tests-1.md#c-0c77ffdb574f) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt220 |  |
 | <a id="t-afde6ce1745f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`back-to-level-three`](_tests-1.md#c-afde6ce1745f) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt220 |  |
 | <a id="t-58759efb765a"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`demo`](_tests-1.md#c-58759efb765a) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt220 |  |

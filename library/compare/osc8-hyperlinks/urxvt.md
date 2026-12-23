@@ -1,6 +1,6 @@
 # rxvt-unicode · hyperlinks
 
-**2 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/osc8-hyperlinks.card.md)
+**2 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/osc8-hyperlinks.card.md)
 
 [8 unsupported](#tests-unsupported) · [2 passed](#tests-passed)
 

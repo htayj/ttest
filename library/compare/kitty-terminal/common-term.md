@@ -1,6 +1,6 @@
 # common-term (cross-check) · kitty protocols
 
-**64 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/kitty-terminal.card.md)
+**64 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/kitty-terminal.card.md)
 
 [177 failed](#tests-failed) · [36 unsupported](#tests-unsupported) · [61 inconclusive](#tests-inconclusive) · [5 blocked](#tests-blocked) · [64 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

@@ -16,8 +16,8 @@ This card covers 2 of the 49 behaviours in [kitty terminal protocol extensions](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
-| ❔ not checked yet | [Turning off faint without turning off bold](#kitty-sgr-sgr-222-resets-only-faint) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
+| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.* |
+| ❔ not checked yet | [Turning off faint without turning off bold](#kitty-sgr-sgr-222-resets-only-faint) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.* |
 
 <a id="kitty-sgr-sgr-221-resets-only-bold"></a>
 
@@ -27,28 +27,28 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 **What you should see:** Row 5 shows a directly selected FAINT sample. Row 7 shows the same word after both styles were selected and only bold was removed. Both samples should look alike: dim but not heavy. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
 
-![Turning off bold without turning off faint on Genuine VT100 firmware (emulated) (test demo)](../media/b9/b96e9f3f0f9bed9078b3c0147fb0bae39191bfcc1f0d67ca3db328310bf25310.png)
+![Turning off bold without turning off faint on Genuine VT100 firmware (emulated) (test demo)](../media/10/104d7423ced0f85f5475f845383fa3edd62394c5e6059a55de97d2427b8f12b8.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
-- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
+- Test *scored*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty/sgr/sgr-221-resets-only-bold/README.md)
 
-<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#scored` ❔, `kitty/sgr/sgr-221-resets-only-bold#demo` ❔</sub>
+<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#demo` ❔, `kitty/sgr/sgr-221-resets-only-bold#scored` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143937Z-96a1`, single session with resets between cases, recorded 2026-12-19T14:39:37Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: no route: needs one of :decrqss
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: no route: needs one of :decrqss
+- Run `2026-12-23T053245Z-0c0f`, primary cold run of a paired acquisition, recorded 2026-12-23T05:32:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `262dc84cf689a4e3bf2042165757ed3085d2e481`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6e00ac581b72a085d22e8da6abd07c4bf797454a86a577be730da2b76dea1219.
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: DECRQSS not answered
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: DECRQSS not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -61,28 +61,28 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 **What you should see:** Row 5 shows a directly selected BOLD sample. Row 7 shows the same word after both styles were selected and only faint was removed. Both samples should look alike: heavy but not dim. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
 
-![Turning off faint without turning off bold on Genuine VT100 firmware (emulated) (test demo)](../media/b0/b0e917090c3c92f7d12953b93aa1dcd95bed85a0d2dd26d20dfa51da2613dc13.png)
+![Turning off faint without turning off bold on Genuine VT100 firmware (emulated) (test demo)](../media/87/87ad210be18672567264a644200aeaadd5c8b34b3104e78ca4c4160c4d22671f.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
-- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
+- Test *scored*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty/sgr/sgr-222-resets-only-faint/README.md)
 
-<sub>`kitty/sgr/sgr-222-resets-only-faint` · status verified · tests `kitty/sgr/sgr-222-resets-only-faint#scored` ❔, `kitty/sgr/sgr-222-resets-only-faint#demo` ❔</sub>
+<sub>`kitty/sgr/sgr-222-resets-only-faint` · status verified · tests `kitty/sgr/sgr-222-resets-only-faint#demo` ❔, `kitty/sgr/sgr-222-resets-only-faint#scored` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T143937Z-96a1`, single session with resets between cases, recorded 2026-12-19T14:39:37Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment cc6a1b08272563af4858acc80ef2a1966cb6db0748458cb0219405fcd734c07e.
-- Note from test `kitty/sgr/sgr-222-resets-only-faint#scored`: no route: needs one of :decrqss
-- Note from test `kitty/sgr/sgr-222-resets-only-faint#demo`: no route: needs one of :decrqss
+- Run `2026-12-23T053245Z-0c0f`, primary cold run of a paired acquisition, recorded 2026-12-23T05:32:45Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `262dc84cf689a4e3bf2042165757ed3085d2e481`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6e00ac581b72a085d22e8da6abd07c4bf797454a86a577be730da2b76dea1219.
+- Note from test `kitty/sgr/sgr-222-resets-only-faint#demo`: DECRQSS not answered
+- Note from test `kitty/sgr/sgr-222-resets-only-faint#scored`: DECRQSS not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -123,7 +123,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T143937Z-96a1`: single session with resets between cases · no level limit · 2 behaviours
+- Run `2026-12-23T053245Z-0c0f`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

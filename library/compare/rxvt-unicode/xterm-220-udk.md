@@ -1,6 +1,6 @@
 # xterm VT220 (UDK) · urxvt
 
-**366 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/rxvt-unicode.card.md)
+**366 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/rxvt-unicode.card.md)
 
 [8 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [366 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
@@ -321,10 +321,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-35b80f7a4407"></a>[Erasing from the start of the row to the cursor](../../ecma-48/erase/el-one-erases-from-start-of-line/README.md) | [`demo`](_tests-2.md#c-35b80f7a4407) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-erase-el-one-erases-from-start-of-line) |
 | <a id="t-dd9a07b68140"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`erases-line`](_tests-2.md#c-dd9a07b68140) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
 | <a id="t-30d15def8f9c"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`demo`](_tests-2.md#c-30d15def8f9c) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
-| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-2.md#c-1b369e36860f) | Passed | [VT520](../../../results/xterm-220-udk/dec-vt520.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-2.md#c-b9330606c8cb) | Passed | [VT520](../../../results/xterm-220-udk/dec-vt520.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-2.md#c-6aed803d0a48) | Passed | [VT520](../../../results/xterm-220-udk/dec-vt520.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-2.md#c-b212e866da3e) | Passed | [VT520](../../../results/xterm-220-udk/dec-vt520.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-2.md#c-1b369e36860f) | Passed | [xterm (VT420)](../../../results/xterm-220-udk/xterm-terminal.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-2.md#c-b9330606c8cb) | Passed | [xterm (VT420)](../../../results/xterm-220-udk/xterm-terminal.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-2.md#c-6aed803d0a48) | Passed | [xterm (VT420)](../../../results/xterm-220-udk/xterm-terminal.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-2.md#c-b212e866da3e) | Passed | [xterm (VT420)](../../../results/xterm-220-udk/xterm-terminal.card.md#ecma-48-reports-cpr-reply) |
 | <a id="t-1f00584f0828"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`no-parameter`](_tests-2.md#c-1f00584f0828) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-7e5e455a617d"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`zero-parameter`](_tests-2.md#c-7e5e455a617d) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-391772ccdddb"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`demo`](_tests-2.md#c-391772ccdddb) | Passed | [ECMA-48](../../../results/xterm-220-udk/ecma-48.card.md#ecma-48-reports-da-request-answered) |

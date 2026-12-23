@@ -1,6 +1,6 @@
 # xterm VT525 · titles
 
-**1 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-title.card.md)
+**1 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-title.card.md)
 
 [9 unsupported](#tests-unsupported) · [1 passed](#tests-passed)
 

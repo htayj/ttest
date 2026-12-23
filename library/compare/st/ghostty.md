@@ -1,6 +1,6 @@
 # Ghostty · st
 
-**299 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/st.card.md)
+**299 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/st.card.md)
 
 [15 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [299 passed](#tests-passed)
 

@@ -1,8 +1,8 @@
 # tmux in xterm · VT420
 
-**330 of 637 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt420.card.md)
+**330 of 633 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt420.card.md)
 
-[189 failed](#tests-failed) · [56 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [39 blocked](#tests-blocked) · [330 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[189 failed](#tests-failed) · [56 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [35 blocked](#tests-blocked) · [330 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -297,7 +297,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (39)
+## Blocked (35)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -305,10 +305,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4bdab72557f4"></a>[Showing more lines on the screen](../../dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md) | [`demo`](_tests-1.md#c-4bdab72557f4) | Blocked · Required check was unsupported. [Asking how much of the page is on view](#t-9a5c6e7b761b) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-geometry-decsnls-sets-lines-per-screen) |
 | <a id="t-91e1a72efff8"></a>[Choosing to work as a VT420](../../dec-vt420/level/decscl-sixty-four-selects-level-four/README.md) | [`level-four`](_tests-1.md#c-91e1a72efff8) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-level-decscl-sixty-four-selects-level-four) |
 | <a id="t-4ff01ee7b923"></a>[Choosing to work as a VT420](../../dec-vt420/level/decscl-sixty-four-selects-level-four/README.md) | [`demo`](_tests-1.md#c-4ff01ee7b923) | Blocked · Required check was inconclusive at the time. The linked test now shows “Unsupported”. [Asking which terminal generation the terminal is imitating](#t-ecfc0469b5f6) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-level-decscl-sixty-four-selects-level-four) |
-| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Blocked · Required check was unsupported. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Blocked · Required check was unsupported. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Blocked · Required check was unsupported. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
-| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Blocked · Required check was unsupported. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 | <a id="t-ac9be9cb5e55"></a>[Erasing a block but keeping protected text](../../dec-vt420/rectangles/decsera-skips-protected-cells/README.md) | [`selective`](_tests-1.md#c-ac9be9cb5e55) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of the screen spares protected text](#t-effefdafe677) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-rectangles-decsera-skips-protected-cells) |
 | <a id="t-268df3828a0f"></a>[Erasing a block but keeping protected text](../../dec-vt420/rectangles/decsera-skips-protected-cells/README.md) | [`demo`](_tests-1.md#c-268df3828a0f) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of the screen spares protected text](#t-effefdafe677) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-rectangles-decsera-skips-protected-cells) |
 | <a id="t-0c77ffdb574f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`vt100-mode`](_tests-1.md#c-0c77ffdb574f) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Choosing a compatibility level also tidies up the terminal](#t-6e32341ecc05) | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) |
@@ -680,10 +676,14 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-excluded"></a>
 
-## Not applicable (3)
+## Not applicable (7)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
+| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Not applicable · The terminal reported that it does not recognise mode ?64 (DECRQM status 0). | [VT420](../../../results/tmux-in-xterm/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 | <a id="t-7df66c2d3ee5"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`cup`](_tests-1.md#c-7df66c2d3ee5) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 | <a id="t-f57748e0f289"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`cuf`](_tests-1.md#c-f57748e0f289) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |
 | <a id="t-740dcba960e5"></a>[The one-byte form of the command prefix works](../../dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md) | [`demo`](_tests-1.md#c-740dcba960e5) | Not applicable · requires eight-bit input; subject is configured for UTF-8 |  |

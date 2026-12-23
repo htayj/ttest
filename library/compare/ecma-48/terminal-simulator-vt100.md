@@ -1,6 +1,6 @@
 # VT100 (emulated) · ECMA-48
 
-**75 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/ecma-48.card.md)
+**75 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/ecma-48.card.md)
 
 [64 failed](#tests-failed) · [3 blocked](#tests-blocked) · [75 passed](#tests-passed)
 

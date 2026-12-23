@@ -1,6 +1,6 @@
 # WezTerm (kitty keys) · bracketed paste
 
-**6 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/bracketed-paste.card.md)
+**6 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/bracketed-paste.card.md)
 
 [6 passed](#tests-passed)
 

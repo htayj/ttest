@@ -1,6 +1,6 @@
 # kitty · VT220
 
-**331 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt220.card.md)
+**331 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt220.card.md)
 
 [95 failed](#tests-failed) · [8 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [19 blocked](#tests-blocked) · [331 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

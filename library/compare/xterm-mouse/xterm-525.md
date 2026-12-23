@@ -1,6 +1,6 @@
 # xterm VT525 · xterm mouse
 
-**30 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-mouse.card.md)
+**30 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-mouse.card.md)
 
 [30 passed](#tests-passed)
 

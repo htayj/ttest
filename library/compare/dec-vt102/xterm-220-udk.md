@@ -1,6 +1,6 @@
 # xterm VT220 (UDK) · VT102
 
-**366 of 380 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/dec-vt102.card.md)
+**366 of 380 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/dec-vt102.card.md)
 
 [8 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [366 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

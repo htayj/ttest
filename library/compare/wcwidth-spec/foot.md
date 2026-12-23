@@ -1,6 +1,6 @@
 # foot · wcwidth
 
-**279 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/wcwidth-spec.card.md)
+**279 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/wcwidth-spec.card.md)
 
 [19 failed](#tests-failed) · [279 passed](#tests-passed)
 

@@ -2,15 +2,15 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 20 behaviours: 7 pass, 6 fail, 1 unsupported, 4 unobservable, 2 not-applicable. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 23 behaviours: 7 pass, 7 fail, 1 unsupported, 4 unobservable, 4 not-applicable. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
 
-<sub>Verification of the rules themselves: 1 verified; 17 awaiting re-verification; 2 draft.</sub>
+<sub>Verification of the rules themselves: 1 verified; 18 awaiting re-verification; 4 draft.</sub>
 
 <sub>ttest scorecard · terminal `kitty` 0.50.0 · standard `dec-vt520`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 221 have not been run on kitty in an isolated X11 window for this card.
+This card covers 23 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 218 have not been run on kitty in an isolated X11 window for this card.
 
 ## Summary
 
@@ -24,6 +24,9 @@ This card covers 20 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](.
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ⏸️ blocked by another check | [Still identifying as a VT520 after switching to an older mode](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Switching the terminal into its VT520 (level 5) mode](#dec-vt520-level-decscl-sixty-five-selects-level-five) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
 | ✅ pass | [Asking the terminal for its model number and version](#dec-vt220-reports-da2-reply-shape) | Besides asking what kind of device the terminal is, a program can ask a second question: which model it is, which firmware version it runs and which options are fitted. |
+| ➖ not-applicable | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page) | A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. |
+| ➖ not-applicable | [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | A VT420 keeps several pages of text in its memory. |
+| ❌ fail | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
 | ➖ not-applicable | [Changing the colours of ordinary text (VT525)](#dec-vt520-colour-decac-assigns-normal-text-colours) | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. |
 | ➖ not-applicable | [Colours for bold, underlined or reverse text (VT525)](#dec-vt520-colour-decatc-assigns-attribute-colours) | Older terminals showed bold, underlined, blinking or reverse text in one colour. |
 | ❌ fail | [Asking for the standard cursor shape](#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | A program can choose how the cursor looks: a block or an underline, blinking or steady. |
@@ -55,9 +58,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T062555Z-7c7f`, primary cold run of a paired acquisition, recorded 2026-12-21T06:25:55Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 529f7c51094dfacdf08ad8fed81cce3b648878bce31ea607cd3ae5b134dcecf9.
+- Run `2026-12-23T050549Z-e22e`, primary cold run of a paired acquisition, recorded 2026-12-23T05:05:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 110ec224549568cf64ae5740cea197553133bacb46e9befb2f0708126d8253c1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -287,6 +290,84 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 - Run `2026-12-19T203613Z-4389`, single cold capture, recorded 2026-12-19T20:36:13Z.
 - Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
 - Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+
+</details>
+
+<a id="dec-vt420-pages-np-moves-to-home-of-next-page"></a>
+
+## ➖ Turning to the next page of the terminal's memory
+
+A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. Only terminals with page memory can do this, so it is optional.
+
+**What you should see:** The screen shows a page with just the line "Page 2: the terminal turned to a new, empty page." at the top. The explanation written on page 1 is no longer on the screen. If the terminal has no pages, that line is written over the top of the explanation instead, which stays visible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/dec-vt420/pages/np-moves-to-home-of-next-page/README.md)
+
+<sub>`dec-vt420/pages/np-moves-to-home-of-next-page` · status draft · tests `dec-vt420/pages/np-moves-to-home-of-next-page#demo` ➖, `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page` ➖</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-23T050549Z-e22e`, primary cold run of a paired acquisition, recorded 2026-12-23T05:05:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 110ec224549568cf64ae5740cea197553133bacb46e9befb2f0708126d8253c1.
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page`: detection: DECRQM says ?64 is not recognised (0)
+
+</details>
+
+<a id="dec-vt420-pages-pp-moves-to-home-of-preceding-page"></a>
+
+## ➖ Turning back to the previous page of the terminal's memory
+
+A VT420 keeps several pages of text in its memory. After turning forward, a program can turn back to the previous page, finding its text as it left it, with the cursor in the top-left corner. Only terminals with page memory can do this, so it is optional.
+
+**What you should see:** The screen shows page 1 again: the title and the explanation written there, with the line "Back on page 1" on row 10. Page 2 was used in between and its text, "This is page 2", is not on the screen. If the terminal has no pages, both texts are mixed on one screen.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md)
+
+<sub>`dec-vt420/pages/pp-moves-to-home-of-preceding-page` · status draft · tests `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo` ➖, `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page` ➖</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-23T050549Z-e22e`, primary cold run of a paired acquisition, recorded 2026-12-23T05:05:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 110ec224549568cf64ae5740cea197553133bacb46e9befb2f0708126d8253c1.
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page`: detection: DECRQM says ?64 is not recognised (0)
+
+</details>
+
+<a id="dec-vt420-reports-decxcpr-reports-page"></a>
+
+## ❌ Asking where the cursor is, including the page
+
+Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory.
+
+**What you should see:** The cursor was placed on row 5, column 10, and the terminal was asked for its extended position report. The line "Terminal answered:" must match the line "Correct answer:" above it, ESC \[ ? 5 ; 1 0 ; 1 R: row 5, column 10, page 1. A reply without the page number, or without the question mark, means the terminal sends a different form of the report.
+
+![Asking where the cursor is, including the page on kitty in an isolated X11 window (test demo)](../media/06/062e23daa2f807c4432e78671fca2eca8a6dbf084928027db8face4bb3050528.png)
+
+**What went wrong**
+
+- Test *position-and-page*: expected an answer like `ESC [ ? 5 ; 1 0 ; 1 R`; it answered `ESC [ ? 5 ; 1 0 R`
+- Test *demo*: expected an answer like `ESC [ ? 5 ; 1 0 ; 1 R`; it answered `ESC [ ? 5 ; 1 0 R`
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/dec-vt420/reports/decxcpr-reports-page/README.md)
+
+<sub>`dec-vt420/reports/decxcpr-reports-page` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/reports/decxcpr-reports-page#position-and-page` ❌, `dec-vt420/reports/decxcpr-reports-page#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-23T050549Z-e22e`, primary cold run of a paired acquisition, recorded 2026-12-23T05:05:49Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 110ec224549568cf64ae5740cea197553133bacb46e9befb2f0708126d8253c1.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -646,8 +727,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 50% (7/14) | 77.8% (14/18) | 20 | 7 | 6 | 0 | 1 | 4 | 2 | 0 |
+| dec-vt520 | 46.7% (7/15) | 78.9% (15/19) | 23 | 7 | 7 | 0 | 1 | 4 | 4 | 0 |
 | dec-vt520 (own) | — (2/8, n<10) | 72.7% (8/11) | 13 | 2 | 5 | 0 | 1 | 3 | 2 | 0 |
+| dec-vt420 (own) | — (0/1, n<10) | 100% (1/1) | 3 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -660,9 +742,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | — (2/6, n<10) | 85.7% (6/7) | 7 | 2 | 3 | 0 | 1 | 1 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (2/7, n<10) | 87.5% (7/8) | 10 | 2 | 4 | 0 | 1 | 1 | 2 | 0 |
 | L5 dec-vt520 (not claimed on the wire) | — (0/1, n<10) | 50% (1/2) | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
-| cumulative L1–L5 | 50% (7/14) | 77.8% (14/18) | 20 | 7 | 6 | 0 | 1 | 4 | 2 | 0 |
+| cumulative L1–L5 | 46.7% (7/15) | 78.9% (15/19) | 23 | 7 | 7 | 0 | 1 | 4 | 4 | 0 |
 
 ### Verified-only set
 
@@ -691,7 +773,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T062555Z-7c7f`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-23T050549Z-e22e`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-21T062555Z-7c7f`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

@@ -1,6 +1,6 @@
 # ECMA-35 · Test by test
 
-[Compare totals](../ecma-35.md) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
+[Compare totals](../ecma-35.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
 
 **✓** Passed · **×** Failed · **U** Unsupported · **?** Inconclusive · **B** Blocked · **–** Not applicable
 

@@ -1,6 +1,6 @@
 # VT100 (emulated) · xterm extensions
 
-**0 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm.card.md)
+**0 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm.card.md)
 
 [8 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [6 inconclusive](#tests-inconclusive)
 

@@ -1,6 +1,6 @@
 # Alacritty · kitty keyboard
 
-**203 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/kitty-keyboard-protocol.card.md)
+**203 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/kitty-keyboard-protocol.card.md)
 
 [117 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [203 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

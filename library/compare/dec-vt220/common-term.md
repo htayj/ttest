@@ -1,6 +1,6 @@
 # common-term (cross-check) · VT220
 
-**404 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt220.card.md)
+**404 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt220.card.md)
 
 [40 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [404 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # WezTerm · xterm mouse
 
-**21 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-mouse.card.md)
+**21 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-mouse.card.md)
 
 [9 failed](#tests-failed) · [21 passed](#tests-passed)
 

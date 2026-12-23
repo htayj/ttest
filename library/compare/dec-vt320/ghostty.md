@@ -1,6 +1,6 @@
 # Ghostty · VT320
 
-**381 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt320.card.md)
+**381 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt320.card.md)
 
 [77 failed](#tests-failed) · [32 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [25 blocked](#tests-blocked) · [381 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

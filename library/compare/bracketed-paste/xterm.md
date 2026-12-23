@@ -1,6 +1,6 @@
 # xterm · bracketed paste
 
-**6 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/bracketed-paste.card.md)
+**6 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/bracketed-paste.card.md)
 
 [6 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # rxvt-unicode · VT100
 
-**267 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/dec-vt100.card.md)
+**267 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/dec-vt100.card.md)
 
 [52 failed](#tests-failed) · [7 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [267 passed](#tests-passed)
 

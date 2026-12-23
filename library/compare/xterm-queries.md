@@ -1,4 +1,138 @@
-# Compare terminals · XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)
+# XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+These queries let a program ask a running terminal for its name, version, capabilities or current screen attributes.
+
+### History
+
+In 2000 xterm added a command called XTGETTCAP so an application could ask the terminal for information such as the number of colours it supports. Later additions included reports on the text attributes shared by a rectangle of cells and a version query, XTVERSION, in April 2020.
+
+### Why it matters
+
+A remote computer may have an old terminal description or none at all. Asking for the byte sequence assigned to a particular key can give an application a more useful answer than a name such as xterm-256color.
+
+### In use today
+
+The tests include an unknown capability as well as a known one. A negative reply tells the caller that the terminal understood the question and had no value to give.
+
+### References
+
+- [xterm change log](https://invisible-island.net/xterm/xterm.log.html)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 5 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-xterm-queries"></a>
+
+### Defined in XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)
+
+[Checksums](#from-xterm-queries-area-checksum) · [Queries](#from-xterm-queries-area-queries)
+
+<a id="from-xterm-queries-area-checksum"></a>
+
+#### Checksums
+
+<a id="b-xterm-queries-checksum-xtchecksum-bit-one-stops-negation"></a>
+
+##### [Switching how the screen checksum is worked out](../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md)
+
+A terminal can add up the character codes in a rectangle of the screen and report the total, a checksum that test programs use to check what is on the screen. By default xterm reports the total turned negative, as DEC's VT420 did; a program can ask for the plain total instead and switch back afterwards. Programs that compare checksums across terminals need to know which way the total is reported.
+
+**In practice.** A test program that adds up character codes itself can compare the total directly with xterm’s reply once it switches off the usual minus sign.
+
+**Expected result.** An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
+
+![Correct result for “Switching how the screen checksum is worked out”](../xterm-queries/checksum/xtchecksum-bit-one-stops-negation/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm-queries/_tests-1.md#c-15df344c3c3a)
+
+<a id="from-xterm-queries-area-queries"></a>
+
+#### Queries
+
+- [Asking the terminal for its name and version](#b-xterm-queries-queries-xtversion-reports-name-and-version)
+- [Asking the terminal for one of its capabilities by name](#b-xterm-queries-queries-xtgettcap-answers-known-capability)
+- [Being told plainly that a capability is unknown](#b-xterm-queries-queries-xtgettcap-rejects-unknown-capability)
+- [Asking which text styles a stretch of the screen has](#b-xterm-queries-queries-xtreportsgr-reports-common-attributes)
+
+<a id="b-xterm-queries-queries-xtversion-reports-name-and-version"></a>
+
+##### [Asking the terminal for its name and version](../xterm-queries/queries/xtversion-reports-name-and-version/README.md)
+
+A program can ask the terminal which program it is and which version it runs, and the terminal answers with a short coded reply that spells out its name, for example XTerm(412). Editors and terminal libraries use the answer to switch features on or to work around a bug in one particular version, which the older device-identification replies cannot tell apart.
+
+**In practice.** Over a remote connection where the environment variable says only a generic terminal type, a multiplexer asks the terminal for its exact program name and version number.
+
+**Expected result.** The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
+
+![Correct result for “Asking the terminal for its name and version”](../xterm-queries/queries/xtversion-reports-name-and-version/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-queries/_tests-1.md#c-3474498655b4)
+
+<a id="b-xterm-queries-queries-xtgettcap-answers-known-capability"></a>
+
+##### [Asking the terminal for one of its capabilities by name](../xterm-queries/queries/xtgettcap-answers-known-capability/README.md)
+
+Instead of trusting a database of terminal descriptions that may be out of date, a program can ask the terminal itself about a capability, such as how many colours it can show. The terminal answers with the capability's name and its value, both spelled as hexadecimal digits. Editors such as vim use this to learn what the terminal really supports.
+
+**In practice.** A remote editor can use the colour count to choose between a simple eight-colour theme and one with several shades of grey for comments.
+
+**Expected result.** The terminal was asked how many colours it has (the capability Co, sent as the hexadecimal digits 4 3 6 f). The line "Terminal answered:" must start like the line "Correct answer:" above it: ESC P 1 + r, the name 4 3 6 f again, then =. After the = comes the number of colours in hexadecimal digits; xterm with 256 colours sends 3 2 3 5 3 6, the digits of "256", and the reply ends with ESC \\. A reply starting ESC P 0 + r means the terminal claims not to know the name; "(no answer)" means it does not support the question.
+
+![Correct result for “Asking the terminal for one of its capabilities by name”](../xterm-queries/queries/xtgettcap-answers-known-capability/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-queries/_tests-1.md#c-c63bf6ff5468)
+
+<a id="b-xterm-queries-queries-xtgettcap-rejects-unknown-capability"></a>
+
+##### [Being told plainly that a capability is unknown](../xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md)
+
+When a program asks the terminal about a capability it does not know, the terminal should say so with a short "invalid" reply rather than stay silent. A program that gets no reply has to wait for a timeout before it can go on, so a clear refusal keeps start-up fast.
+
+**In practice.** Answering an unknown capability name promptly with a not-found reply lets a program send several capability questions at startup without waiting on a timeout.
+
+**Expected result.** The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
+
+![Correct result for “Being told plainly that a capability is unknown”](../xterm-queries/queries/xtgettcap-rejects-unknown-capability/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm-queries/_tests-1.md#c-44993203a015)
+
+<a id="b-xterm-queries-queries-xtreportsgr-reports-common-attributes"></a>
+
+##### [Asking which text styles a stretch of the screen has](../xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md)
+
+A program can ask the terminal which styles, such as bold or underline, are used by the text in a given rectangle of the screen. The answer lists only the styles that every character in the rectangle has in common. Test programs use it to check that text was drawn in the right style without looking at the screen.
+
+**In practice.** An automated display check asks which text styles apply across a heading row to confirm every letter is bold and underlined without taking a screenshot.
+
+**Expected result.** Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
+
+![Correct result for “Asking which text styles a stretch of the screen has”](../xterm-queries/queries/xtreportsgr-reports-common-attributes/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-queries/_tests-1.md#c-ca9e0ed601cc)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](xterm-queries/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +165,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

@@ -1,6 +1,6 @@
 # xterm VT525 · st
 
-**313 of 321 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/st.card.md)
+**313 of 321 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/st.card.md)
 
 [6 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [313 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

@@ -2,7 +2,7 @@
 
 foot running in a private headless sway display, with an 80-column, 24-row text area and fixed DejaVu Sans Mono fonts. Keys and primary-selection paste are delivered through Wayland; screenshots show the text area without window borders.
 
-The newest results recorded outcomes for 51 behaviours: 18 pass, 20 fail, 5 unsupported, 8 unobservable. Of the unobservable ones: 7 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 18 pass, 20 fail, 5 unsupported, 6 unobservable, 2 not-applicable. Of the unobservable ones: 5 blocked by another check, 1 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -51,6 +51,8 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Scrolling stays inside the margin box](#dec-vt420-margins-ind-scrolls-only-margin-box) | When the cursor moves down past the bottom margin, the terminal scrolls up only the text inside the box formed by the four margins; text to the left and right of the box stays where it is. |
 | ❌ fail | [Inserting and deleting characters stays inside the side margins](#dec-vt420-margins-ich-dch-stay-inside-margins) | When a program inserts or deletes characters in a line, the rest of the line shifts right or left, but only as far as the right margin: characters pushed past it are lost, gaps open at it, and text beyond it does not move. |
 | ❌ fail | [Inserting and deleting lines stays inside the side margins](#dec-vt420-margins-il-dl-stay-inside-margins) | When a program inserts or deletes a line, the lines below move down or up; with side margins set, only the part of each line between the margins moves and the text to the left and right stays put. |
+| ➖ not-applicable | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page) | A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. |
+| ➖ not-applicable | [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | A VT420 keeps several pages of text in its memory. |
 | ✅ pass | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
 | ✅ pass | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ✅ pass | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
@@ -60,7 +62,6 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ⏸️ blocked by another check | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | Not scored: it relies on [“Asking how much of the page is on view”](#dec-vt420-reports-decrqde-reports-displayed-extent), which came out unsupported on this terminal. |
 | 🚫 unsupported | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
-| ⏸️ blocked by another check | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page), [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | Not scored: they rely on [“Asking where the cursor is, including the page”](#dec-vt420-reports-decxcpr-reports-page), which came out unsupported on this terminal. |
 | ✅ pass | [Asking for the terminal's unit number](#dec-vt420-reports-da3-reports-unit-id) | Each VT420 carries a factory-set identification number, and a program can ask for it to tell terminals on a system apart. |
 | ❌ fail | [Stepping right, or scrolling sideways at the right margin](#dec-vt420-scroll-decfi-scrolls-left-at-right-margin) | This request moves the cursor one column to the right; when the cursor is already at the right margin, the text inside the margins slides one column to the left instead, so a program can scroll a wide document sideways through a window. |
 | ❌ fail | [Stepping left, or scrolling sideways at the left margin](#dec-vt420-scroll-decbi-scrolls-right-at-left-margin) | This request moves the cursor one column to the left; when the cursor is already at the left margin, the text inside the margins slides one column to the right instead, so a program can scroll a wide document sideways back through a window. |
@@ -176,9 +177,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T094012Z-7dbc`, primary cold run of a paired acquisition, recorded 2026-12-21T09:40:12Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 6e82175dd5e076e5e6fe9e0260367b12fcc95a90ff93985adba8270602dc4689.
+- Run `2026-12-23T045954Z-2c1f`, primary cold run of a paired acquisition, recorded 2026-12-23T04:59:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 5027c746dd88df2614e5f816461d089c0d17bead0c63e8afadcc430cf553e95d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1198,7 +1199,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt420-pages-np-moves-to-home-of-next-page"></a>
 
-## ⏸️ Turning to the next page of the terminal's memory
+## ➖ Turning to the next page of the terminal's memory
 
 A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. Only terminals with page memory can do this, so it is optional.
 
@@ -1206,25 +1207,23 @@ A VT420 keeps several screens' worth of text, called pages, in its memory, and a
 
 *No screenshot was captured for this behaviour in this run.*
 
-**Why this could not be scored**
-
-It depends on [“Asking where the cursor is, including the page”](#dec-vt420-reports-decxcpr-reports-page), which came out unsupported on this terminal, so its own checks could not be trusted and were not scored.
-
 [Compare with the original](../../library/dec-vt420/pages/np-moves-to-home-of-next-page/README.md)
 
-<sub>`dec-vt420/pages/np-moves-to-home-of-next-page` · status draft · tests `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page` ⏸️, `dec-vt420/pages/np-moves-to-home-of-next-page#demo` ⏸️</sub>
+<sub>`dec-vt420/pages/np-moves-to-home-of-next-page` · status draft · tests `dec-vt420/pages/np-moves-to-home-of-next-page#demo` ➖, `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page` ➖</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
+- Run `2026-12-23T045954Z-2c1f`, primary cold run of a paired acquisition, recorded 2026-12-23T04:59:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 5027c746dd88df2614e5f816461d089c0d17bead0c63e8afadcc430cf553e95d.
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page`: detection: DECRQM says ?64 is not recognised (0)
 
 </details>
 
 <a id="dec-vt420-pages-pp-moves-to-home-of-preceding-page"></a>
 
-## ⏸️ Turning back to the previous page of the terminal's memory
+## ➖ Turning back to the previous page of the terminal's memory
 
 A VT420 keeps several pages of text in its memory. After turning forward, a program can turn back to the previous page, finding its text as it left it, with the cursor in the top-left corner. Only terminals with page memory can do this, so it is optional.
 
@@ -1232,19 +1231,17 @@ A VT420 keeps several pages of text in its memory. After turning forward, a prog
 
 *No screenshot was captured for this behaviour in this run.*
 
-**Why this could not be scored**
-
-It depends on [“Asking where the cursor is, including the page”](#dec-vt420-reports-decxcpr-reports-page), which came out unsupported on this terminal, so its own checks could not be trusted and were not scored.
-
 [Compare with the original](../../library/dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md)
 
-<sub>`dec-vt420/pages/pp-moves-to-home-of-preceding-page` · status draft · tests `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page` ⏸️, `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo` ⏸️</sub>
+<sub>`dec-vt420/pages/pp-moves-to-home-of-preceding-page` · status draft · tests `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo` ➖, `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page` ➖</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
+- Run `2026-12-23T045954Z-2c1f`, primary cold run of a paired acquisition, recorded 2026-12-23T04:59:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 5027c746dd88df2614e5f816461d089c0d17bead0c63e8afadcc430cf553e95d.
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#demo`: detection: DECRQM says ?64 is not recognised (0)
+- Note from test `dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page`: detection: DECRQM says ?64 is not recognised (0)
 
 </details>
 
@@ -1588,8 +1585,6 @@ Besides the ordinary question "where is the cursor?", a VT420 answers an extende
 - Test *position-and-page*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 - Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
-2 behaviours on this card rely on this one and were not scored: [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page), [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/reports/decxcpr-reports-page/README.md)
@@ -1598,9 +1593,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110720Z-0267`, single session with resets between cases, recorded 2026-12-19T11:07:20Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
+- Run `2026-12-23T045954Z-2c1f`, primary cold run of a paired acquisition, recorded 2026-12-23T04:59:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `673dcf0121dbd3097e6c16f4b344d3bfdf67de51`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 5027c746dd88df2614e5f816461d089c0d17bead0c63e8afadcc430cf553e95d.
 - Note from test `dec-vt420/reports/decxcpr-reports-page#position-and-page`: no reply before the sentinel
 - Note from test `dec-vt420/reports/decxcpr-reports-page#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1724,8 +1719,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 41.9% (18/43) | 84.3% (43/51) | 51 | 18 | 20 | 0 | 5 | 8 | 0 | 0 |
-| dec-vt420 (own) | 20.7% (6/29) | 80.6% (29/36) | 36 | 6 | 18 | 0 | 5 | 7 | 0 | 0 |
+| dec-vt420 | 41.9% (18/43) | 87.8% (43/49) | 51 | 18 | 20 | 0 | 5 | 6 | 2 | 0 |
+| dec-vt420 (own) | 20.7% (6/29) | 85.3% (29/34) | 36 | 6 | 18 | 0 | 5 | 5 | 2 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1739,8 +1734,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 91.7% (11/12) | 100% (12/12) | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 100% (3/3) | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 21.4% (6/28) | 82.4% (28/34) | 34 | 6 | 17 | 0 | 5 | 6 | 0 | 0 |
-| cumulative L1–L4 | 41.9% (18/43) | 84.3% (43/51) | 51 | 18 | 20 | 0 | 5 | 8 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 21.4% (6/28) | 87.5% (28/32) | 34 | 6 | 17 | 0 | 5 | 4 | 2 | 0 |
+| cumulative L1–L4 | 41.9% (18/43) | 87.8% (43/49) | 51 | 18 | 20 | 0 | 5 | 6 | 2 | 0 |
 
 ### Verified-only set
 
@@ -1769,6 +1764,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-23T045954Z-2c1f`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T182709Z-4471`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
@@ -1839,7 +1850,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-21T094012Z-7dbc`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-21T094012Z-7dbc`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -1953,7 +1964,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 12 behaviours
+- Run `2026-12-19T110720Z-0267`: single session with resets between cases · no level limit · 9 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`

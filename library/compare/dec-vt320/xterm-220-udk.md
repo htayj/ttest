@@ -1,6 +1,6 @@
 # xterm VT220 (UDK) · VT320
 
-**466 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/dec-vt320.card.md)
+**466 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-udk/dec-vt320.card.md)
 
 [22 failed](#tests-failed) · [29 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [466 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 

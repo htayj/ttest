@@ -1,6 +1,6 @@
 # contour · VT220
 
-**395 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt220.card.md)
+**395 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt220.card.md)
 
 [61 failed](#tests-failed) · [14 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [395 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

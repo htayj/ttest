@@ -1,6 +1,6 @@
 # foot · sync output
 
-**6 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/synchronized-output-2026.card.md)
+**6 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/synchronized-output-2026.card.md)
 
 [6 passed](#tests-passed)
 

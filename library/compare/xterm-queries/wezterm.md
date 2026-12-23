@@ -1,6 +1,6 @@
 # WezTerm · xterm queries
 
-**5 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-queries.card.md)
+**5 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-queries.card.md)
 
 [3 failed](#tests-failed) · [5 unsupported](#tests-unsupported) · [5 passed](#tests-passed)
 

@@ -16,7 +16,7 @@ This card covers 3 of the 49 behaviours in [kitty, the terminal](../../library/m
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The test had no available reader for this report. It did not send a setting (DECRQSS) request.* |
+| ❔ not checked yet | [Turning off bold without turning off faint](#kitty-sgr-sgr-221-resets-only-bold) | Bold makes text heavier and faint makes it dimmer.<br>*The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.* |
 | 🚫 unsupported | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 
@@ -28,28 +28,28 @@ Bold makes text heavier and faint makes it dimmer. A program can combine the two
 
 **What you should see:** Row 5 shows a directly selected FAINT sample. Row 7 shows the same word after both styles were selected and only bold was removed. Both samples should look alike: dim but not heavy. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
 
-![Turning off bold without turning off faint on Genuine VT100 firmware (emulated) (test demo)](../media/b9/b96e9f3f0f9bed9078b3c0147fb0bae39191bfcc1f0d67ca3db328310bf25310.png)
+![Turning off bold without turning off faint on Genuine VT100 firmware (emulated) (test demo)](../media/10/104d7423ced0f85f5475f845383fa3edd62394c5e6059a55de97d2427b8f12b8.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
-- Test *demo*: The test had no available reader for this report. It did not send a setting (DECRQSS) request.
+- Test *demo*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
+- Test *scored*: The terminal answered the delivery check. No graphic rendition report (DECRQSS) arrived before that answer.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty/sgr/sgr-221-resets-only-bold/README.md)
 
-<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#scored` ❔, `kitty/sgr/sgr-221-resets-only-bold#demo` ❔</sub>
+<sub>`kitty/sgr/sgr-221-resets-only-bold` · status verified · tests `kitty/sgr/sgr-221-resets-only-bold#demo` ❔, `kitty/sgr/sgr-221-resets-only-bold#scored` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T071856Z-52a9`, single session with resets between cases, recorded 2026-12-20T07:18:56Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 4a72bee628f49b9900e0e786ed8186802650c580cf69309d9c0f6f28c66c2a98.
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: no route: needs one of :decrqss
-- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: no route: needs one of :decrqss
+- Run `2026-12-23T053406Z-96d3`, primary cold run of a paired acquisition, recorded 2026-12-23T05:34:06Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `262dc84cf689a4e3bf2042165757ed3085d2e481`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 6e00ac581b72a085d22e8da6abd07c4bf797454a86a577be730da2b76dea1219.
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: DECRQSS not answered
+- Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: DECRQSS not answered
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -160,7 +160,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T071856Z-52a9`: single session with resets between cases · no level limit · 3 behaviours
+- Run `2026-12-23T053406Z-96d3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T071856Z-52a9`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

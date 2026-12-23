@@ -1,6 +1,6 @@
 # foot · xterm keys
 
-**5 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm-modified-keys.card.md)
+**5 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm-modified-keys.card.md)
 
 [4 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [5 passed](#tests-passed)
 

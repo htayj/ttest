@@ -1,6 +1,6 @@
 # tmux in xterm · kitty protocols
 
-**109 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/kitty-terminal.card.md)
+**109 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/kitty-terminal.card.md)
 
 [193 failed](#tests-failed) · [38 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [109 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

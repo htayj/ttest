@@ -1,6 +1,6 @@
 # xterm · xterm extensions
 
-**20 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm.card.md)
+**20 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm.card.md)
 
 [20 passed](#tests-passed)
 

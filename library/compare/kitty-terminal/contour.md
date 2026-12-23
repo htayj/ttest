@@ -1,6 +1,6 @@
 # contour · kitty protocols
 
-**202 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-terminal.card.md)
+**202 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-terminal.card.md)
 
 [137 failed](#tests-failed) · [1 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [202 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

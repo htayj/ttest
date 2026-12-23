@@ -1,6 +1,6 @@
 # Ghostty · Unicode core
 
-**12 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/terminal-unicode-core.card.md)
+**12 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/terminal-unicode-core.card.md)
 
 [2 failed](#tests-failed) · [12 passed](#tests-passed)
 

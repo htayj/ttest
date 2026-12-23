@@ -1,8 +1,8 @@
 # contour · xterm (VT420)
 
-**625 of 766 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-terminal.card.md)
+**625 of 766 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-terminal.card.md)
 
-[109 failed](#tests-failed) · [11 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [625 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[109 failed](#tests-failed) · [13 unsupported](#tests-unsupported) · [17 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [625 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -124,10 +124,12 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (11)
+## Unsupported (13)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Unsupported · Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
+| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Unsupported · Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-cc1472e344b9"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`invalid`](_tests-1.md#c-cc1472e344b9) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [VT320](../../../results/contour/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 | <a id="t-1767e38c9860"></a>[Asking which risky features the user has allowed](../../xterm/queries/xtqallowed-lists-allowed-features/README.md) | [`disallowed`](_tests-2.md#c-1767e38c9860) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm extensions](../../../results/contour/xterm.card.md#xterm-queries-xtqallowed-lists-allowed-features) |
 | <a id="t-732ea40aeec9"></a>[Asking the keyboard to report Ctrl and Alt combinations in full](../../xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys/README.md) | [`set-and-query`](_tests-2.md#c-732ea40aeec9) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [xterm keys](../../../results/contour/xterm-modified-keys.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) |
@@ -142,12 +144,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (19)
+## Inconclusive (17)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
-| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |

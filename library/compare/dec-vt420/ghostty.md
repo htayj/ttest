@@ -1,6 +1,6 @@
 # Ghostty · VT420
 
-**437 of 633 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt420.card.md)
+**437 of 633 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt420.card.md)
 
 [111 failed](#tests-failed) · [37 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [29 blocked](#tests-blocked) · [437 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · VT102
 
-**302 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt102.card.md)
+**302 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt102.card.md)
 
 [47 failed](#tests-failed) · [21 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [302 passed](#tests-passed)
 

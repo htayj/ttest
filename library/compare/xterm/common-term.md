@@ -1,6 +1,6 @@
 # common-term (cross-check) · xterm extensions
 
-**6 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm.card.md)
+**6 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm.card.md)
 
 [8 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [6 passed](#tests-passed)
 

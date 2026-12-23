@@ -1,4 +1,108 @@
-# Compare terminals · Synchronized output (DEC private mode 2026)
+# Synchronized output (DEC private mode 2026)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+Synchronised output lets a program make several changes to the screen and show the finished result in one update. The number 2026 is the terminal mode that controls it.
+
+### History
+
+iTerm2 introduced commands to mark the beginning and end of a screen update. The Contour project documented a form that uses a private terminal mode, so applications can query support with an existing DEC command. iTerm2 also adopted this form.
+
+### Why it matters
+
+An editor may clear a pane, draw its border and then write the text. A display refresh between those steps can show a blank pane or a half-drawn frame. During a synchronised update, the terminal keeps processing commands while the previous picture stays visible.
+
+### In use today
+
+The tests check what the user sees during the hold and after release. A separate test asks for a reply during the hold to check that the terminal is still reading commands.
+
+### References
+
+- [Synchronized output](https://github.com/contour-terminal/vt-extensions/blob/master/synchronized-output.md)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 3 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-synchronized-output-2026"></a>
+
+### Defined in Synchronized output (DEC private mode 2026)
+
+[Modes](#from-synchronized-output-2026-area-modes) · [Rendering](#from-synchronized-output-2026-area-rendering) · [Reports](#from-synchronized-output-2026-area-reports)
+
+<a id="from-synchronized-output-2026-area-modes"></a>
+
+#### Modes
+
+<a id="b-synchronized-output-2026-modes-sync-mode-is-stored"></a>
+
+##### [Remembering the screen-update switch](../synchronized-output-2026/modes/sync-mode-is-stored/README.md)
+
+Programs can briefly hold visible updates while drawing. This example turns that switch on and off, then displays the reported off state.
+
+**In practice.** Before grouping several screen changes together, a program can check whether the terminal remembers that it was asked to hold the display.
+
+**Expected result.** The terminal answer should say the switch is reset (2), matching Correct answer. The scored check also asks while the switch is set.
+
+![Correct result for “Remembering the screen-update switch”](../../results/media/32/32d804ce84b03f97215edaa20753010eb824db4e7d005cf37a119feec2852511.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](synchronized-output-2026/_tests-1.md#c-4e26434c017c)
+
+<a id="from-synchronized-output-2026-area-rendering"></a>
+
+#### Rendering
+
+<a id="b-synchronized-output-2026-rendering-sync-holds-until-explicit-release"></a>
+
+##### [Hold keeps WAIT; explicit release shows DONE](../synchronized-output-2026/rendering/sync-holds-until-explicit-release/README.md)
+
+A program can finish drawing a replacement picture before showing it. This demo replaces a red WAIT patch with green DONE while a short hold is active, then explicitly releases the hold.
+
+**In practice.** Holding visible updates while an editor clears and redraws split panes prevents half-drawn borders or blank flashes from appearing between refreshes.
+
+**Expected result.** The red WAIT stays visible until the program clears mode 2026. The whole word changes to green DONE at once.
+
+```
+Before     WAIT
+On hold    WAIT
+Released   DONE
+```
+
+**Illustration.** Three views of the same four cells on row 5. The program writes DONE during the hold. You see the change when it releases the screen.
+
+[Compare terminals on 2 tests](synchronized-output-2026/_tests-1.md#c-bb7a112b7ce6)
+
+<a id="from-synchronized-output-2026-area-reports"></a>
+
+#### Reports
+
+<a id="b-synchronized-output-2026-reports-sync-keeps-parser-running"></a>
+
+##### [Drawing commands still run while updates are held](../synchronized-output-2026/reports/sync-keeps-parser-running/README.md)
+
+Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. Three letters advance the cursor three places before updates are released.
+
+**In practice.** An editor can ask for the cursor position while it is still laying out a screen. If the reply waited for the final update, each side could be waiting for the other.
+
+**Expected result.** ABC appears on row 5 after release. Terminal answered should report row 5, column 13; that answer was collected before the hold was released.
+
+![Correct result for “Drawing commands still run while updates are held”](../../results/media/20/2096e647170be9c1b755f282c92ad25124a6f706797e9753e31f8047da7e10cb.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](synchronized-output-2026/_tests-1.md#c-80dbd83fadfa)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](synchronized-output-2026/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +135,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the Synchronized output (DEC private mode 2026) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

@@ -1,6 +1,6 @@
 # Ghostty · in-band resize
 
-**10 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/in-band-resize-2048.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/in-band-resize-2048.card.md)
 
 [10 passed](#tests-passed)
 

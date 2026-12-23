@@ -1,6 +1,6 @@
 # st · VT100
 
-**231 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/dec-vt100.card.md)
+**231 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/dec-vt100.card.md)
 
 [66 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [13 inconclusive](#tests-inconclusive) · [15 blocked](#tests-blocked) · [231 passed](#tests-passed)
 

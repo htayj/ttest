@@ -1,6 +1,6 @@
 # xterm VT220 (German) · 256/true colour
 
-**10 of 10 applicable tests passed.** [Compare terminals on 256/true colour](../xterm-extended-sgr-color.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-extended-sgr-color.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on 256/true colour](../xterm-extended-sgr-color.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/xterm-extended-sgr-color.card.md)
 
 [10 passed](#tests-passed)
 

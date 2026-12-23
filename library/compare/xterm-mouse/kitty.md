@@ -1,6 +1,6 @@
 # kitty · xterm mouse
 
-**23 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/xterm-mouse.card.md)
+**23 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/xterm-mouse.card.md)
 
 [7 failed](#tests-failed) · [23 passed](#tests-passed)
 

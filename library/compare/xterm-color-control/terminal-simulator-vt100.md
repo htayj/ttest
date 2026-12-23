@@ -1,6 +1,6 @@
 # VT100 (emulated) · xterm colours
 
-**0 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-color-control.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-color-control.card.md)
 
 [10 unsupported](#tests-unsupported)
 

@@ -1,4 +1,112 @@
-# Compare terminals · XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
+# XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+A program can ask for a terminal window’s size in rows and columns or in pixels. It can also ask how much space one character cell occupies.
+
+### History
+
+The window controls trace back to SunView’s shelltool in 1986. An early version of xterm understood some of the same commands. After a gap, xterm reintroduced them in July 1996 using the Common Desktop Environment’s dtterm manuals and later added more queries.
+
+### Why it matters
+
+A program on the local computer can usually ask the operating system how many characters fit in the window. It may get no useful pixel dimensions. A program on a serial line may have no such connection to the local operating system at all.
+
+### In use today
+
+An image viewer can use the size of a cell to reserve enough rows for a picture. The tests distinguish the text area, the whole screen and the individual cell.
+
+### References
+
+- [xterm change log](https://invisible-island.net/xterm/xterm.log.html)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 4 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-xterm-winops"></a>
+
+### Defined in XTWINOPS window manipulation (CSI Ps;Ps;Ps t)
+
+- [Asking how many rows and columns the screen has](#b-xterm-winops-winops-xtwinops-18-reports-text-area-in-characters)
+- [Asking how much text would fit on the whole display](#b-xterm-winops-winops-xtwinops-19-reports-screen-in-characters)
+- [Asking how big the text area and one character are in pixels](#b-xterm-winops-winops-xtwinops-14-16-report-pixel-sizes)
+- [Asking whether the terminal window is open or minimised](#b-xterm-winops-winops-xtwinops-11-reports-window-state)
+
+<a id="b-xterm-winops-winops-xtwinops-18-reports-text-area-in-characters"></a>
+
+#### [Asking how many rows and columns the screen has](../xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/README.md)
+
+A program can ask the terminal how many rows and columns of text fit on the screen, and the terminal answers with the two numbers. Full-screen programs need the size to lay out their display, and this question works even where the operating system cannot tell them, for example over a serial line.
+
+**In practice.** A program using a serial connection may get a window size of zero from the operating system. It can ask the terminal directly before laying out a form.
+
+**Expected result.** The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The line "Terminal answered:" must read ESC \[ 8 ; 2 4 ; 8 0 t, like the line "Correct answer:" above it: 8 marks the kind of answer, then 24 rows and 80 columns. Other numbers mean the terminal reported the wrong size; "(no answer)" means it does not answer the question.
+
+![Correct result for “Asking how many rows and columns the screen has”](../xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm-winops/_tests-1.md#c-1fca98e2046a)
+
+<a id="b-xterm-winops-winops-xtwinops-19-reports-screen-in-characters"></a>
+
+#### [Asking how much text would fit on the whole display](../xterm-winops/winops/xtwinops-19-reports-screen-in-characters/README.md)
+
+A program can ask how many rows and columns of text would fit if the terminal window filled the whole display. Programs use it to decide how far they may grow the window, or to pick a layout before resizing.
+
+**In practice.** A log viewer can offer line wrapping for a 132-column report if even a maximised window would hold only 120 columns.
+
+**Expected result.** The terminal was asked how much text would fit on its whole display. The line "Terminal answered:" must have the shape of the line "Correct answer:" above it: ESC \[ 9 ;, a number of rows, ;, a number of columns, and t. The numbers depend on the display and font (for example, xterm on a 1280 by 1024 display answers 78 rows and 213 columns) and describe the display, not the window; a window can extend beyond the display. A reply that does not start with 9, or "(no answer)", is a failure.
+
+![Correct result for “Asking how much text would fit on the whole display”](../xterm-winops/winops/xtwinops-19-reports-screen-in-characters/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm-winops/_tests-1.md#c-9a1732f544f5)
+
+<a id="b-xterm-winops-winops-xtwinops-14-16-report-pixel-sizes"></a>
+
+#### [Asking how big the text area and one character are in pixels](../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/README.md)
+
+A program can ask how many pixels high and wide the text area is, and how big one character cell is. Programs that draw pictures in the terminal need these numbers to make an image line up with the text around it.
+
+**In practice.** An inline image viewer asks for the pixel size of the text area and of a single character cell so it can scale a photograph to an exact grid of rows and columns.
+
+**Expected result.** The terminal was asked two questions. For the size of the text area the line "Terminal answered:" must have the shape ESC \[ 4 ; height ; width t, and for the size of one character ESC \[ 6 ; height ; width t, as on the "Correct answer:" lines. The numbers depend on the font; for a 6 by 13 pixel font, such as xterm's fixed font, they are 312 by 480 and 13 by 6, and the text area is 24 rows times the character height and 80 columns times its width. A reply starting with another number, or "(no answer)", is a failure.
+
+![Correct result for “Asking how big the text area and one character are in pixels”](../xterm-winops/winops/xtwinops-14-16-report-pixel-sizes/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-winops/_tests-1.md#c-1ea92b94bb65)
+
+<a id="b-xterm-winops-winops-xtwinops-11-reports-window-state"></a>
+
+#### [Asking whether the terminal window is open or minimised](../xterm-winops/winops/xtwinops-11-reports-window-state/README.md)
+
+A program can ask whether the terminal's window is open on the screen or shrunk to an icon. A program can use the answer to avoid redrawing, or to stop showing animations, while nobody can see the window.
+
+**In practice.** A network monitor can keep collecting samples while its window is minimised and draw just the latest graph when the window reopens.
+
+**Expected result.** The terminal, whose window is open on the screen, was asked whether it is open or minimised. The line "Terminal answered:" must read ESC \[ 1 t, like the line "Correct answer:" above it; 1 means open. ESC \[ 2 t would claim the window is minimised, and "(no answer)" means the terminal does not answer the question.
+
+![Correct result for “Asking whether the terminal window is open or minimised”](../xterm-winops/winops/xtwinops-11-reports-window-state/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm-winops/_tests-1.md#c-97dca36ba33e)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](xterm-winops/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +139,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the XTWINOPS window manipulation (CSI Ps;Ps;Ps t) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

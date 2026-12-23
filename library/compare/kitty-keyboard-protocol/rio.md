@@ -1,6 +1,6 @@
 # rio · kitty keyboard
 
-**226 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/kitty-keyboard-protocol.card.md)
+**226 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/kitty-keyboard-protocol.card.md)
 
 [96 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [226 passed](#tests-passed)
 

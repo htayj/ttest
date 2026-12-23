@@ -1,6 +1,6 @@
 # contour · kitty graphics
 
-**4 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-graphics-protocol.card.md)
+**4 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-graphics-protocol.card.md)
 
 [12 failed](#tests-failed) · [4 passed](#tests-passed)
 

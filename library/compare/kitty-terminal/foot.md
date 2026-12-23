@@ -1,6 +1,6 @@
 # foot · kitty protocols
 
-**219 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-terminal.card.md)
+**219 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-terminal.card.md)
 
 [107 failed](#tests-failed) · [16 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [219 passed](#tests-passed)
 

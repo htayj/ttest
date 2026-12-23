@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · wcwidth
 
-**258 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/wcwidth-spec.card.md)
+**258 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/wcwidth-spec.card.md)
 
 [40 failed](#tests-failed) · [258 passed](#tests-passed)
 

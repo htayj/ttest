@@ -1,6 +1,6 @@
 # contour · urxvt
 
-**321 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/rxvt-unicode.card.md)
+**321 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/rxvt-unicode.card.md)
 
 [49 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [321 passed](#tests-passed)
 

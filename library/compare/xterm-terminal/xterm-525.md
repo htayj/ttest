@@ -1,6 +1,6 @@
 # xterm VT525 · xterm (VT420)
 
-**696 of 757 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-terminal.card.md)
+**696 of 757 applicable tests passed.** [Compare terminals on xterm (VT420)](../xterm-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/xterm-terminal.card.md)
 
 [29 failed](#tests-failed) · [14 unsupported](#tests-unsupported) · [18 inconclusive](#tests-inconclusive) · [696 passed](#tests-passed) · [12 not applicable](#tests-excluded)
 

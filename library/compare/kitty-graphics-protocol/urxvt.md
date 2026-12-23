@@ -1,6 +1,6 @@
 # rxvt-unicode · kitty graphics
 
-**0 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/kitty-graphics-protocol.card.md)
+**0 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/kitty-graphics-protocol.card.md)
 
 [16 unsupported](#tests-unsupported)
 

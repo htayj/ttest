@@ -1,6 +1,6 @@
 # contour · kitty keyboard
 
-**198 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-keyboard-protocol.card.md)
+**198 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/kitty-keyboard-protocol.card.md)
 
 [121 failed](#tests-failed) · [1 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [198 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

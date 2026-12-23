@@ -1,6 +1,6 @@
 # tmux in xterm · window ops
 
-**7 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-winops.card.md)
+**7 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-winops.card.md)
 
 [2 unsupported](#tests-unsupported) · [7 passed](#tests-passed)
 

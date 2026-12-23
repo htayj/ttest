@@ -1,6 +1,6 @@
 # st · titles
 
-**0 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-title.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-title.card.md)
 
 [9 unsupported](#tests-unsupported) · [1 inconclusive](#tests-inconclusive)
 

@@ -1,6 +1,6 @@
 # contour · xterm extensions
 
-**15 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm.card.md)
+**15 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm.card.md)
 
 [4 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [15 passed](#tests-passed)
 

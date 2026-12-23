@@ -1,6 +1,6 @@
 # rxvt-unicode · xterm mouse
 
-**22 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-mouse.card.md)
+**22 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-mouse.card.md)
 
 [8 failed](#tests-failed) · [22 passed](#tests-passed)
 

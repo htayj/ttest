@@ -1,6 +1,6 @@
 # st · xterm extensions
 
-**0 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm.card.md)
+**0 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm.card.md)
 
 [2 failed](#tests-failed) · [12 unsupported](#tests-unsupported) · [6 inconclusive](#tests-inconclusive)
 

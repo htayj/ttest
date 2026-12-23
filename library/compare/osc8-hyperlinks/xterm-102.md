@@ -1,6 +1,6 @@
 # xterm VT102 · hyperlinks
 
-**2 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/osc8-hyperlinks.card.md)
+**2 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/osc8-hyperlinks.card.md)
 
 [8 unsupported](#tests-unsupported) · [2 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # foot · xterm mouse
 
-**26 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm-mouse.card.md)
+**26 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm-mouse.card.md)
 
 [4 failed](#tests-failed) · [26 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # xterm VT525 · kitty protocols
 
-**98 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/kitty-terminal.card.md)
+**98 of 343 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/kitty-terminal.card.md)
 
 [183 failed](#tests-failed) · [38 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [98 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # xterm VT520 · kitty keyboard
 
-**98 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/kitty-keyboard-protocol.card.md)
+**98 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/kitty-keyboard-protocol.card.md)
 
 [179 failed](#tests-failed) · [22 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [98 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # GNU Telnet · Telnet NVT
 
-**4 of 4 applicable tests passed.** [Compare terminals on Telnet NVT](../telnet-nvt.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/inetutils-telnet/telnet-nvt.card.md)
+**4 of 4 applicable tests passed.** [Compare terminals on Telnet NVT](../telnet-nvt.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/inetutils-telnet/telnet-nvt.card.md)
 
 [4 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 

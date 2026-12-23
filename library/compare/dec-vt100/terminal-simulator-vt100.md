@@ -1,6 +1,6 @@
 # VT100 (emulated) · VT100
 
-**291 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt100.card.md)
+**291 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt100.card.md)
 
 [22 failed](#tests-failed) · [16 inconclusive](#tests-inconclusive) · [291 passed](#tests-passed)
 

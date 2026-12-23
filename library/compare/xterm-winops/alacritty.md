@@ -1,6 +1,6 @@
 # Alacritty · window ops
 
-**3 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/xterm-winops.card.md)
+**3 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/xterm-winops.card.md)
 
 [6 unsupported](#tests-unsupported) · [3 passed](#tests-passed)
 

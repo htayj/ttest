@@ -1,6 +1,6 @@
 # xterm keys · Test by test
 
-[Compare totals](../xterm-modified-keys.md) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
+[Compare totals](../xterm-modified-keys.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
 
 **✓** Passed · **×** Failed · **U** Unsupported · **?** Inconclusive · **B** Blocked · **–** Not applicable
 

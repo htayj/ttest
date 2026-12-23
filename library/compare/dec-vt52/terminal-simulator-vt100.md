@@ -1,6 +1,6 @@
 # VT100 (emulated) · VT52
 
-**30 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt52.card.md)
+**30 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt52.card.md)
 
 [30 passed](#tests-passed)
 

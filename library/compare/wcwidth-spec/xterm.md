@@ -1,6 +1,6 @@
 # xterm · wcwidth
 
-**260 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/wcwidth-spec.card.md)
+**260 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/wcwidth-spec.card.md)
 
 [38 failed](#tests-failed) · [260 passed](#tests-passed)
 

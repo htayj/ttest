@@ -1,6 +1,6 @@
 # foot · xterm extensions
 
-**11 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm.card.md)
+**11 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/xterm.card.md)
 
 [6 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [11 passed](#tests-passed)
 

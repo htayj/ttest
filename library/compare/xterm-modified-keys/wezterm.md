@@ -1,6 +1,6 @@
 # WezTerm · xterm keys
 
-**4 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-modified-keys.card.md)
+**4 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-modified-keys.card.md)
 
 [2 failed](#tests-failed) · [5 unsupported](#tests-unsupported) · [4 passed](#tests-passed)
 

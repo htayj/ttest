@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · VT220
 
-**346 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt220.card.md)
+**346 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt220.card.md)
 
 [74 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [25 inconclusive](#tests-inconclusive) · [21 blocked](#tests-blocked) · [346 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

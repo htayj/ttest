@@ -1,6 +1,6 @@
 # contour · VT52
 
-**16 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt52.card.md)
+**16 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt52.card.md)
 
 [14 failed](#tests-failed) · [16 passed](#tests-passed)
 

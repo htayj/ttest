@@ -1,4 +1,716 @@
-# Compare terminals · kitty comprehensive keyboard protocol (CSI u progressive enhancement)
+# kitty comprehensive keyboard protocol (CSI u progressive enhancement)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+A program using the kitty keyboard protocol can tell Tab from Ctrl+I, detect a key release and distinguish a held key from a second press.
+
+### History
+
+The protocol builds on the CSI u encoding proposed in fixterms. Kovid Goyal introduced it in kitty 0.20.0 in April 2021. Five independent flags let an application choose how much information it wants about each key event.
+
+### Why it matters
+
+Older terminals encode both Tab and Ctrl+I as byte 9. They also use Escape on its own and at the start of many longer sequences. An editor that receives Escape may have to wait to find out whether another byte is coming.
+
+### In use today
+
+An editor can save the current keyboard settings, ask for unambiguous reports and restore the settings when it returns control to the shell. The tests include nested changes and separate settings on the main and alternate screens.
+
+### References
+
+- [Comprehensive keyboard handling in terminals](https://sw.kovidgoyal.net/kitty/keyboard-protocol/)
+- [kitty change log](https://sw.kovidgoyal.net/kitty/changelog/)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 39 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-kitty-keyboard-protocol"></a>
+
+### Defined in kitty comprehensive keyboard protocol (CSI u progressive enhancement)
+
+- [Reporting a letter as a key rather than text](#b-kitty-keyboard-protocol-keyboard-all-keys-as-escape)
+- [Including a shifted shortcut identity](#b-kitty-keyboard-protocol-keyboard-alternate-key-identity)
+- [Including the typed letter inside a key report](#b-kitty-keyboard-protocol-keyboard-associated-text)
+- [A shortcut can report its US key position](#b-kitty-keyboard-protocol-keyboard-base-layout-alternate-key)
+- [Turning off selected keyboard settings](#b-kitty-keyboard-protocol-keyboard-clear-selected-flags)
+- [Does the terminal answer the keyboard question first?](#b-kitty-keyboard-protocol-keyboard-detect-before-da1)
+- [Distinguishing shortcuts from typed text](#b-kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords)
+- [Telling Control-I apart from Tab](#b-kitty-keyboard-protocol-keyboard-disambiguated-control-i)
+- [Telling Escape apart from the start of a command](#b-kitty-keyboard-protocol-keyboard-disambiguated-escape)
+- [When Enter, Tab and Backspace report releases](#b-kitty-keyboard-protocol-keyboard-editing-key-release-gated)
+- [Codes for keys that do not type text](#b-kitty-keyboard-protocol-keyboard-functional-key-codes)
+- [Keeping function-key endings distinct](#b-kitty-keyboard-protocol-keyboard-functional-key-table)
+- [Keeping main and alternate screen settings separate](#b-kitty-keyboard-protocol-keyboard-independent-screen-stacks)
+- [The number pad can report its own keys](#b-kitty-keyboard-protocol-keyboard-keypad-distinct-identity)
+- [Traditional Enter, Escape and Tab bytes](#b-kitty-keyboard-protocol-keyboard-legacy-c0-keys)
+- [Which bytes Control shortcuts send](#b-kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map)
+- [Arrow keys in application mode](#b-kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode)
+- [Keeping Enter usable with disambiguation](#b-kitty-keyboard-protocol-keyboard-legacy-enter-exception)
+- [Arrow keys in normal mode](#b-kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys)
+- [Traditional editing-key reports](#b-kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys)
+- [Traditional function-key reports](#b-kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12)
+- [Typing with the keypad in legacy mode](#b-kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence)
+- [Traditional shortcuts on printable keys](#b-kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix)
+- [Caps Lock and Num Lock in key reports](#b-kitty-keyboard-protocol-keyboard-lock-modifier-bits)
+- [When a modifier reports itself](#b-kitty-keyboard-protocol-keyboard-modifier-as-key)
+- [Combining Shift and Control in a key report](#b-kitty-keyboard-protocol-keyboard-modifier-mask)
+- [Restoring several saved settings at once](#b-kitty-keyboard-protocol-keyboard-multi-pop)
+- [Restoring nested keyboard settings in order](#b-kitty-keyboard-protocol-keyboard-nested-stack)
+- [Adding keyboard settings without clearing others](#b-kitty-keyboard-protocol-keyboard-or-flags)
+- [Restoring one saved keyboard setting](#b-kitty-keyboard-protocol-keyboard-pop-default-one)
+- [Saving settings with a temporary empty mask](#b-kitty-keyboard-protocol-keyboard-push-default-zero)
+- [Reading the current keyboard settings](#b-kitty-keyboard-protocol-keyboard-query-current-flags)
+- [Reporting when Escape is released](#b-kitty-keyboard-protocol-keyboard-release-event)
+- [Distinguishing a repeated key from its first press](#b-kitty-keyboard-protocol-keyboard-repeat-event)
+- [Replacing keyboard settings](#b-kitty-keyboard-protocol-keyboard-replace-flags)
+- [How Shift changes a shortcut report](#b-kitty-keyboard-protocol-keyboard-shifted-alternate-key)
+- [Which keyboard settings survive when the history fills up?](#b-kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest)
+- [Resetting settings after popping past saved levels](#b-kitty-keyboard-protocol-keyboard-stack-underflow)
+- [Separate bits for Super, Hyper and Meta](#b-kitty-keyboard-protocol-keyboard-super-hyper-meta-mask)
+
+<a id="b-kitty-keyboard-protocol-keyboard-all-keys-as-escape"></a>
+
+#### [Reporting a letter as a key rather than text](../kitty-keyboard-protocol/keyboard/all-keys-as-escape/README.md)
+
+Instead of receiving a typed letter, a program can ask to receive the identity of the key. The demo taps the A key without Shift; the expected report contains 97, the number for lowercase a.
+
+**In practice.** A game can use the same kind of key report for the arrow keys and for letters such as W, A, S and D.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Reporting a letter as a key rather than text”](../kitty-keyboard-protocol/keyboard/all-keys-as-escape/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-5e64513ed524)
+
+<a id="b-kitty-keyboard-protocol-keyboard-alternate-key-identity"></a>
+
+#### [Including a shifted shortcut identity](../kitty-keyboard-protocol/keyboard/alternate-key-identity/README.md)
+
+A shortcut can have both an ordinary and a shifted identity. The demo taps Control-Shift-I using the US keyboard layout; the report keeps lowercase i as 105 and may also include uppercase I as 73.
+
+**In practice.** Including both the unshifted and shifted letter codes in a Ctrl-Shift-I report lets an editor match a user shortcut written in either form.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
+
+![Correct result for “Including a shifted shortcut identity”](../kitty-keyboard-protocol/keyboard/alternate-key-identity/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-b005b2c0c357)
+
+<a id="b-kitty-keyboard-protocol-keyboard-associated-text"></a>
+
+#### [Including the typed letter inside a key report](../kitty-keyboard-protocol/keyboard/associated-text/README.md)
+
+A program can ask for both the key identity and the letter it would type in one report. The demo taps A without Shift; the expected report contains 97 twice, for the key and for lowercase a.
+
+**In practice.** Asking for typed text inside each key report lets an input box insert accented letters straight from the report while still spotting raw key shortcuts.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Including the typed letter inside a key report”](../kitty-keyboard-protocol/keyboard/associated-text/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-102e037a899a)
+
+<a id="b-kitty-keyboard-protocol-keyboard-base-layout-alternate-key"></a>
+
+#### [A shortcut can report its US key position](../kitty-keyboard-protocol/keyboard/base-layout-alternate-key/README.md)
+
+Changing the active layout changes which letter the key produces. The demo holds Ctrl and taps the US Y position while German is active. The report gives both letters, even though Shift is not held.
+
+**In practice.** A shortcut defined by the position of a key on a US keyboard can stay under the same finger when you switch to a Cyrillic layout.
+
+**Expected result.** The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
+
+![Correct result for “A shortcut can report its US key position”](../../results/media/db/db867be50ae54fcc3fee2781a6eee41f0621d23024b9436cf551e4211b4dc0a4.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-e4823daee5b5)
+
+<a id="b-kitty-keyboard-protocol-keyboard-clear-selected-flags"></a>
+
+#### [Turning off selected keyboard settings](../kitty-keyboard-protocol/keyboard/clear-selected-flags/README.md)
+
+A program can turn off selected keyboard features without disturbing the others. The demo enables all five features, then removes features 1 and 2; the remaining settings add up to 28.
+
+**In practice.** When leaving a drawing tool, a program turns off key-release reporting alone while keeping shortcut disambiguation switched on.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
+
+![Correct result for “Turning off selected keyboard settings”](../kitty-keyboard-protocol/keyboard/clear-selected-flags/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-a69b8482da6d)
+
+<a id="b-kitty-keyboard-protocol-keyboard-detect-before-da1"></a>
+
+#### [Does the terminal answer the keyboard question first?](../kitty-keyboard-protocol/keyboard/detect-before-da1/README.md)
+
+Two questions go out together. A terminal that understands the keyboard question should answer it before giving its identity. An identity alone means no keyboard answer was seen within the window.
+
+**In practice.** An editor can ask about keyboard support and then request a terminal identity. If only the identity comes back, it can keep using traditional key sequences.
+
+**Expected result.** The demo shows the two questions in words and the actual reply bytes. Look for a number followed by u before the identity ending in c. Zero is a valid answer.
+
+![Correct result for “Does the terminal answer the keyboard question first?”](../../results/media/70/7014556554ec4e9b4c9ca074efe66c6032a853c9daa9590509fa760da298893b.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-ae39a5a259e9)
+
+<a id="b-kitty-keyboard-protocol-keyboard-disambiguated-ascii-chords"></a>
+
+#### [Distinguishing shortcuts from typed text](../kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords/README.md)
+
+Disambiguation gives shortcuts and Escape explicit reports, so programs can distinguish them from characters with the same legacy bytes. Plain text and the default Enter, Tab and Backspace bytes stay unchanged. The demo uses one key tap: Tap Control+Space with disambiguation.
+
+**In practice.** A shortcut recorder can capture Ctrl-Space and Ctrl-Shift combinations separately while letting ordinary letters pass straight into a text field.
+
+**Expected result.** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Correct result for “Distinguishing shortcuts from typed text”](../../results/media/a2/a27399aea38d125f1883baca73f8352dec7137ee3299f5470a1b7b3ab7d64632.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 9 tests](kitty-keyboard-protocol/_tests-1.md#c-c1a8b0122a2e)
+
+<a id="b-kitty-keyboard-protocol-keyboard-disambiguated-control-i"></a>
+
+#### [Telling Control-I apart from Tab](../kitty-keyboard-protocol/keyboard/disambiguated-control-i/README.md)
+
+Control-I and Tab usually send the same character. The demo asks to tell them apart, then taps Control-I; the report should identify lowercase i as 105 and Control as 5.
+
+**In practice.** With disambiguation on, an editor can bind Ctrl-I to jump forward in navigation history while keeping the Tab key free for indentation or completion.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Telling Control-I apart from Tab”](../kitty-keyboard-protocol/keyboard/disambiguated-control-i/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-1e14a19ecf64)
+
+<a id="b-kitty-keyboard-protocol-keyboard-disambiguated-escape"></a>
+
+#### [Telling Escape apart from the start of a command](../kitty-keyboard-protocol/keyboard/disambiguated-escape/README.md)
+
+An Escape key can otherwise look like the beginning of a terminal command. The demo requests an unmistakable key report and taps Escape; the report should contain 27 instead of sending a lone escape byte.
+
+**In practice.** A modal editor can leave insert mode as soon as you press Escape. It no longer has to wait to see whether the byte starts an arrow-key sequence.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Telling Escape apart from the start of a command”](../kitty-keyboard-protocol/keyboard/disambiguated-escape/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-d82b518a94fc)
+
+<a id="b-kitty-keyboard-protocol-keyboard-editing-key-release-gated"></a>
+
+#### [When Enter, Tab and Backspace report releases](../kitty-keyboard-protocol/keyboard/editing-key-release-gated/README.md)
+
+Turning on event reporting alone does not make the editing keys report releases. They need both escape-code reporting for all keys and event reporting to send the extra release bytes. The demo uses one key tap: Tap and release Enter with both options on.
+
+**In practice.** An editor that asks for release events can still read ordinary Tab and Enter bytes. To follow a held Backspace all the way to release, it has to request reports for every key as well.
+
+**Expected result.** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Correct result for “When Enter, Tab and Backspace report releases”](../../results/media/30/30a2157f0096ef18a2fbd6fc60a12a3ace925b8792f230ce325b945cc36663d0.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 4 tests](kitty-keyboard-protocol/_tests-1.md#c-2176a1e803e8)
+
+<a id="b-kitty-keyboard-protocol-keyboard-functional-key-codes"></a>
+
+#### [Codes for keys that do not type text](../kitty-keyboard-protocol/keyboard/functional-key-codes/README.md)
+
+With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. The demo uses one key tap: Tap and release F6.
+
+**In practice.** A terminal music player binds Play, Pause, and Volume keys alongside high function keys using their dedicated key numbers.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 1 u`
+3. **Person presses and releases** F6
+4. **Terminal sends** `ESC [ 1 7 ~`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 66 tests](kitty-keyboard-protocol/_tests-1.md#c-264845667920)
+
+<a id="b-kitty-keyboard-protocol-keyboard-functional-key-table"></a>
+
+#### [Keeping function-key endings distinct](../kitty-keyboard-protocol/keyboard/functional-key-table/README.md)
+
+Not every key report ends in the letter u. The demo taps F3 with unambiguous reporting enabled; its report should contain 13 and end with a tilde.
+
+**In practice.** Using a tilde ending for F3 reports keeps modified F3 presses distinct from cursor-position replies, which end with capital R.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Keeping function-key endings distinct”](../kitty-keyboard-protocol/keyboard/functional-key-table/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-e9dbec9e6239)
+
+<a id="b-kitty-keyboard-protocol-keyboard-independent-screen-stacks"></a>
+
+#### [Keeping main and alternate screen settings separate](../kitty-keyboard-protocol/keyboard/independent-screen-stacks/README.md)
+
+A full-screen program has its own saved keyboard settings, separate from the normal screen. The demo temporarily switches screens and changes both settings, then returns and restores the normal screen setting to 1.
+
+**In practice.** A shell can use simple key reports on the main screen while a game saves several combinations on the alternate screen. Restoring one set of choices leaves the other alone.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Correct result for “Keeping main and alternate screen settings separate”](../kitty-keyboard-protocol/keyboard/independent-screen-stacks/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-0a214c1273d3)
+
+<a id="b-kitty-keyboard-protocol-keyboard-keypad-distinct-identity"></a>
+
+#### [The number pad can report its own keys](../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
+
+The same number-pad key can type a number or act as navigation. Reporting every key as an escape code keeps the keypad identity distinct at either Num Lock setting. The demo shows one gesture: Tap keypad 1 with Num Lock off.
+
+**In practice.** A 3D viewer or game binds number-pad keys 1, 3, and 7 to camera angles while top-row digits 1, 3, and 7 choose tools, regardless of Num Lock.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 8 u`
+3. **Person presses** keypad 1
+4. **Terminal sends** `ESC [ 5 7 4 2 4 u`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 19 tests](kitty-keyboard-protocol/_tests-1.md#c-9773fa8901ca)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-c0-keys"></a>
+
+#### [Traditional Enter, Escape and Tab bytes](../kitty-keyboard-protocol/keyboard/legacy-c0-keys/README.md)
+
+Enter, Escape, Backspace, Tab and Space can send a single byte rather than a named key report. The modifier combinations have their own legacy meanings. The demo uses one key tap: Tap Shift+Tab.
+
+**In practice.** At a plain login prompt, Tab and Enter still arrive as single bytes. The program can read them without a keyboard protocol parser.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** Shift + Tab
+4. **Terminal sends** `ESC [ Z`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 6 tests](kitty-keyboard-protocol/_tests-1.md#c-0ce0b6a95479)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map"></a>
+
+#### [Which bytes Control shortcuts send](../kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md)
+
+Control changes selected letters, punctuation and digits into control bytes. Some digits retain their printable byte. The demo uses one key tap: Tap Control+I.
+
+**In practice.** With extra keyboard features turned off, pressing Ctrl-C or Ctrl-I still sends the traditional single control byte that older programs and terminal drivers expect.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** Ctrl + I
+4. **Terminal sends** `0x09`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 47 tests](kitty-keyboard-protocol/_tests-1.md#c-e50e00bf52b0)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode"></a>
+
+#### [Arrow keys in application mode](../kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md)
+
+Application cursor mode changes the bytes of plain arrow, Home and End keys, but not their modified forms. The demo uses one key tap: Tap Up.
+
+**In practice.** An older menu can recognise the familiar three-byte arrow sequences after it switches the cursor keys to application mode.
+
+1. **Program sends** `ESC [ ? 1 h`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** Up
+4. **Terminal sends** `ESC O A`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 7 tests](kitty-keyboard-protocol/_tests-1.md#c-1f6702a456d8)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-enter-exception"></a>
+
+#### [Keeping Enter usable with disambiguation](../kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md)
+
+Making ambiguous shortcuts distinct should still let Enter submit a command. The demo taps Enter with that feature enabled; it should send the ordinary carriage-return byte, displayed as 0x0D.
+
+**In practice.** Keeping plain Enter, Tab, and Backspace as single bytes under basic disambiguation lets you type a command and press Enter normally if an editor crashes before cleaning up.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Keeping Enter usable with disambiguation”](../kitty-keyboard-protocol/keyboard/legacy-enter-exception/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-1.md#c-3ef9ebb6056d)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys"></a>
+
+#### [Arrow keys in normal mode](../kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md)
+
+Without enhanced key reporting, the arrow, Home and End keys send cursor commands. A modifier adds a number to that command. The demo uses one key tap: Tap Up.
+
+**In practice.** A command line can use Right to advance one letter and Ctrl-Right to skip a word, even with the newer key reports switched off.
+
+**Expected result.** The gesture is shown above two byte lines. The reference line gives Kitty's bytes and the captured line gives the actual bytes sent to the program. ESC names the escape byte; 0x-prefixed numbers are single bytes that cannot be printed as ordinary text.
+
+![Correct result for “Arrow keys in normal mode”](../../results/media/be/be15d8d77bf90d25ebce83fb9409e6c363814c76b57dfdf86c04584aee482639.png)
+
+*Passing demo on **Native xterm in an isolated X11 window**.*
+
+[Compare terminals on 7 tests](kitty-keyboard-protocol/_tests-1.md#c-6c34f1f2b0c8)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys"></a>
+
+#### [Traditional editing-key reports](../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md)
+
+Insert, Delete, Page Up, Page Down and Menu identify themselves with a number and a tilde. A modifier adds a second number. The demo uses one key tap: Tap Insert.
+
+**In practice.** At the default legacy setting, pressing Insert or Page Up still sends the familiar number-and-tilde report that pagers and shells look for.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** Insert
+4. **Terminal sends** `ESC [ 2 ~`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 6 tests](kitty-keyboard-protocol/_tests-1.md#c-14a047b54c75)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12"></a>
+
+#### [Traditional function-key reports](../kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md)
+
+The twelve function keys send short legacy reports. Depending on the key, the report ends in a letter or a tilde. The demo uses one key tap: Tap F3.
+
+**In practice.** An older file manager can still offer F1 for help and F5 for copy without negotiating a keyboard protocol first.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** F3
+4. **Terminal sends** `ESC O R`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 13 tests](kitty-keyboard-protocol/_tests-1.md#c-5d9ba7ec43e2)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence"></a>
+
+#### [Typing with the keypad in legacy mode](../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md)
+
+In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. With Num Lock off it acts like the left arrow instead.
+
+**In practice.** Typing figures on the number pad with Num Lock on in legacy mode produces the exact same digit characters as the number row at the top of the keyboard.
+
+**Expected result.** The demo names the Num Lock-on gesture, shows 4 on the reference line, then shows what the terminal actually sent on the captured line.
+
+![Correct result for “Typing with the keypad in legacy mode”](../../results/media/b4/b477c3cab589de4c768ab6365b9bb2575795db79c61a36c5ccc919c2481e5e82.png)
+
+*Passing demo on **Native xterm in an isolated X11 window**.*
+
+[Compare terminals on 19 tests](kitty-keyboard-protocol/_tests-1.md#c-2abdcd84d905)
+
+<a id="b-kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix"></a>
+
+#### [Traditional shortcuts on printable keys](../kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md)
+
+A modifier can turn a letter, digit or punctuation key into its shifted character, add an escape prefix, or send a control byte. Control and Shift together are checked as a contrast. The demo uses one key tap: Tap Shift+4.
+
+**In practice.** In legacy mode, pressing Alt with a letter still adds an escape byte in front so shell word-motion shortcuts work as usual.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 0 u`
+3. **Person presses and releases** Shift + 4
+4. **Terminal sends** `$`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 48 tests](kitty-keyboard-protocol/_tests-1.md#c-ce27ee79b631)
+
+<a id="b-kitty-keyboard-protocol-keyboard-lock-modifier-bits"></a>
+
+#### [Caps Lock and Num Lock in key reports](../kitty-keyboard-protocol/keyboard/lock-modifier-bits/README.md)
+
+An escape-code report can name the active locks. A regular text key can still type ordinary text with a lock on. Turning the locks on and off also tests the lock keys themselves. The demo shows one gesture: Tap A with both locks off.
+
+**In practice.** A password prompt reads the Caps Lock bit on incoming key reports to warn you straight away before you submit a mistyped passphrase.
+
+1. **Program sends** `ESC [ ? 1 l`
+2. **Program sends** `ESC [ = 8 u`
+3. **Person presses** A
+4. **Terminal sends** `ESC [ 9 7 u`
+
+**Illustration.** Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.
+
+[Compare terminals on 4 tests](kitty-keyboard-protocol/_tests-1.md#c-ac304c9a40fb)
+
+<a id="b-kitty-keyboard-protocol-keyboard-modifier-as-key"></a>
+
+#### [When a modifier reports itself](../kitty-keyboard-protocol/keyboard/modifier-as-key/README.md)
+
+Tapping a modifier is normally silent. Asking for every key as an escape code can report the modifier itself, and enabling event types can report its release too. The demo shows one gesture: Tap and release left Shift.
+
+**In practice.** A push-to-talk program can open the microphone when you press Left Shift on its own and mute it when you release the key.
+
+**Expected result.** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![Correct result for “When a modifier reports itself”](../../results/media/eb/eb50d62b9bc9939bf86d233fdfb49c6015c8d4c6f13d436c95c2ab7d62b42777.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 3 tests](kitty-keyboard-protocol/_tests-1.md#c-aec12695613f) · [Next 14 tests](kitty-keyboard-protocol/_tests-2.md#c-9882fc1aad12)
+
+<a id="b-kitty-keyboard-protocol-keyboard-modifier-mask"></a>
+
+#### [Combining Shift and Control in a key report](../kitty-keyboard-protocol/keyboard/modifier-mask/README.md)
+
+A key report can identify several held modifier keys together. The demo taps Control-Shift-I; it should identify lowercase i as 105 and the two held modifiers together as 6.
+
+**In practice.** Combining held modifier bits into one number lets an editor bind Ctrl-Shift-I to an inspector panel while keeping Ctrl-I for another action.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Combining Shift and Control in a key report”](../kitty-keyboard-protocol/keyboard/modifier-mask/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-708bc7b9322f)
+
+<a id="b-kitty-keyboard-protocol-keyboard-multi-pop"></a>
+
+#### [Restoring several saved settings at once](../kitty-keyboard-protocol/keyboard/multi-pop/README.md)
+
+A program can discard several temporary keyboard settings in one operation. The demo saves 1 and then 3, uses 9, and restores two levels at once; the answer should contain 1.
+
+**In practice.** Closing two nested pop-up panels at once restores the underlying editor's keyboard settings in a single two-level pop command.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Correct result for “Restoring several saved settings at once”](../kitty-keyboard-protocol/keyboard/multi-pop/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-71601690668d)
+
+<a id="b-kitty-keyboard-protocol-keyboard-nested-stack"></a>
+
+#### [Restoring nested keyboard settings in order](../kitty-keyboard-protocol/keyboard/nested-stack/README.md)
+
+Programs can save settings inside other temporary settings, like putting one bookmark inside another. The demo saves 1 and then 3, uses 9, and restores 3 followed by 1.
+
+**In practice.** A file manager can open an editor that wants different key reports. Closing the editor restores the file manager’s shortcuts.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Correct result for “Restoring nested keyboard settings in order”](../kitty-keyboard-protocol/keyboard/nested-stack/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-7c4924b85a08)
+
+<a id="b-kitty-keyboard-protocol-keyboard-or-flags"></a>
+
+#### [Adding keyboard settings without clearing others](../kitty-keyboard-protocol/keyboard/or-flags/README.md)
+
+A program can enable additional keyboard features without losing those already enabled. The demo starts with feature 1 and adds features 2 and 8; the answer should contain their combined value, 11.
+
+**In practice.** An embedded key-shortcut recorder adds release reporting on top of the active settings without switching off features the surrounding application already enabled.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
+
+![Correct result for “Adding keyboard settings without clearing others”](../kitty-keyboard-protocol/keyboard/or-flags/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-382dbde5d647)
+
+<a id="b-kitty-keyboard-protocol-keyboard-pop-default-one"></a>
+
+#### [Restoring one saved keyboard setting](../kitty-keyboard-protocol/keyboard/pop-default-one/README.md)
+
+A program can restore its last saved keyboard settings. The demo saves setting 1, temporarily uses 8, and restores one saved setting without specifying a count; the answer should contain 1.
+
+**In practice.** An editor that saved the keyboard settings once can omit the count when it asks for them back.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
+
+![Correct result for “Restoring one saved keyboard setting”](../kitty-keyboard-protocol/keyboard/pop-default-one/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-9f20fd883028)
+
+<a id="b-kitty-keyboard-protocol-keyboard-push-default-zero"></a>
+
+#### [Saving settings with a temporary empty mask](../kitty-keyboard-protocol/keyboard/push-default-zero/README.md)
+
+A program can save the current keyboard settings and temporarily turn all extra features off. The demo saves setting 9, checks that the temporary setting is 0, then restores 9.
+
+**In practice.** An editor can give an older utility traditional key sequences for the duration of one command, then return to its own shortcuts.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
+
+![Correct result for “Saving settings with a temporary empty mask”](../kitty-keyboard-protocol/keyboard/push-default-zero/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-67469439750d)
+
+<a id="b-kitty-keyboard-protocol-keyboard-query-current-flags"></a>
+
+#### [Reading the current keyboard settings](../kitty-keyboard-protocol/keyboard/query-current-flags/README.md)
+
+Programs can ask which keyboard features are enabled without changing them. The demo selects setting 9 and asks twice; the final answer should still contain 9.
+
+**In practice.** After asking for enhanced keyboard features, a library asks the terminal which settings are currently active to check what was accepted.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
+
+![Correct result for “Reading the current keyboard settings”](../kitty-keyboard-protocol/keyboard/query-current-flags/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-c92260f0e134)
+
+<a id="b-kitty-keyboard-protocol-keyboard-release-event"></a>
+
+#### [Reporting when Escape is released](../kitty-keyboard-protocol/keyboard/release-event/README.md)
+
+A program can ask when a key is released, not just when it is pressed. The demo taps Escape; the expected bytes contain a press report followed by a release report whose event number is 3.
+
+**In practice.** A game keeps a vehicle accelerating smoothly from the initial key-press report until the matching key-release report arrives.
+
+**Expected result.** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
+
+![Correct result for “Reporting when Escape is released”](../kitty-keyboard-protocol/keyboard/release-event/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-20eb7257f669)
+
+<a id="b-kitty-keyboard-protocol-keyboard-repeat-event"></a>
+
+#### [Distinguishing a repeated key from its first press](../kitty-keyboard-protocol/keyboard/repeat-event/README.md)
+
+Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
+
+**In practice.** An editor can let a held arrow key move through a line while treating a long press on Undo as a single edit.
+
+**Expected result.** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
+
+![Correct result for “Distinguishing a repeated key from its first press”](../../results/media/aa/aa40ecf435bed57bc3357fb23339adfcdb6d7e51e647a96c287975c930cc5dcb.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-a7a1416c5d7c)
+
+<a id="b-kitty-keyboard-protocol-keyboard-replace-flags"></a>
+
+#### [Replacing keyboard settings](../kitty-keyboard-protocol/keyboard/replace-flags/README.md)
+
+A program can replace its keyboard settings instead of adding to them. The demo tries several settings, including turning them all off, and finishes with setting 8; the answer should contain 8.
+
+**In practice.** A program switching between a text-entry box and a game canvas replaces its active keyboard settings in one step without growing the saved stack.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
+
+![Correct result for “Replacing keyboard settings”](../kitty-keyboard-protocol/keyboard/replace-flags/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-fd3a1c92f337)
+
+<a id="b-kitty-keyboard-protocol-keyboard-shifted-alternate-key"></a>
+
+#### [How Shift changes a shortcut report](../kitty-keyboard-protocol/keyboard/shifted-alternate-key/README.md)
+
+Kitty reports both lowercase i and uppercase I for Ctrl+Shift+I, but only lowercase i for Ctrl+I. Other terminals may omit the uppercase letter. The demo uses one key tap: Tap and release I while holding Ctrl and Shift.
+
+**In practice.** Reporting both the unshifted and shifted characters when Ctrl and Shift are held lets shortcuts such as Ctrl-Shift-I or Ctrl-Plus match reliably across layouts.
+
+**Expected result.** The gesture is shown above two byte lines. The reference line lists the bytes expected from Kitty, and the captured line lists the bytes the terminal sent. ESC names the escape byte.
+
+![Correct result for “How Shift changes a shortcut report”](../../results/media/38/38f719854e088c22b4b54c2a6078320ed6a472ec5f16f160065563418dce9de6.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-05944b5849f6)
+
+<a id="b-kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest"></a>
+
+#### [Which keyboard settings survive when the history fills up?](../kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest/README.md)
+
+Think of eight spaces for saved settings. Adding a ninth should keep the newest eight in order and forget the oldest. The test also checks ordinary restoration while there is still room.
+
+**In practice.** If a program keeps saving settings without restoring them, the most recent eight are still available. A caller several levels back may have to set its preferences again.
+
+**Expected result.** The demo labels the expected countdown. Each reply is checked on the way down from 9 to 2. The final line should show a zero instead of 1.
+
+![Correct result for “Which keyboard settings survive when the history fills up?”](../../results/media/3f/3f650eca3b0f0c84c811b68f47445e7879b1f5d3835aa135852ebb2a94193a98.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-c7a93a87e963)
+
+<a id="b-kitty-keyboard-protocol-keyboard-stack-underflow"></a>
+
+#### [Resetting settings after popping past saved levels](../kitty-keyboard-protocol/keyboard/stack-underflow/README.md)
+
+Restoring more saved keyboard settings than exist should turn all extra features off. The demo saves one level, restores two, and tries once more; both final answers should contain 0.
+
+**In practice.** A recovery script that pops far more levels than were saved leaves the keyboard cleanly reset to zero with all extra reporting turned off.
+
+**Expected result.** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
+
+![Correct result for “Resetting settings after popping past saved levels”](../kitty-keyboard-protocol/keyboard/stack-underflow/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty-keyboard-protocol/_tests-2.md#c-d3d7c329df8b)
+
+<a id="b-kitty-keyboard-protocol-keyboard-super-hyper-meta-mask"></a>
+
+#### [Separate bits for Super, Hyper and Meta](../kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md)
+
+Super, Hyper and Meta each have their own modifier bit. Pressing them together combines those bits, and reporting all keys also identifies the modifier keys themselves. The demo shows one gesture: Tap A while holding Super.
+
+**In practice.** A shortcut editor can assign Super-T, Hyper-T and Meta-T to three different commands if the desktop passes the keys through.
+
+**Expected result.** The gesture is followed by two byte lines. The reference line shows the bytes expected from Kitty. The captured line shows what the terminal actually sent. ESC names the escape byte.
+
+![Correct result for “Separate bits for Super, Hyper and Meta”](../../results/media/d2/d2680b45fadfbd74f0165f5fa4dddc28b6c4d35616bade18f4a28019a6d69a18.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 5 tests](kitty-keyboard-protocol/_tests-2.md#c-be3562e8dedc)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](kitty-keyboard-protocol/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -13,27 +725,27 @@
 | [kitty](kitty-keyboard-protocol/kitty.md) | [228/325](kitty-keyboard-protocol/kitty.md) | [95](kitty-keyboard-protocol/kitty.md#tests-failed) | 0 | 0 | [2](kitty-keyboard-protocol/kitty.md#tests-blocked) |
 | [rio](kitty-keyboard-protocol/rio.md) | [226/325](kitty-keyboard-protocol/rio.md) | [96](kitty-keyboard-protocol/rio.md#tests-failed) | 0 | [2](kitty-keyboard-protocol/rio.md#tests-inconclusive) | [1](kitty-keyboard-protocol/rio.md#tests-blocked) |
 | [st](kitty-keyboard-protocol/st.md) | [88/323](kitty-keyboard-protocol/st.md) | [202](kitty-keyboard-protocol/st.md#tests-failed) | [22](kitty-keyboard-protocol/st.md#tests-unsupported) | [10](kitty-keyboard-protocol/st.md#tests-inconclusive) | [1](kitty-keyboard-protocol/st.md#tests-blocked) |
-| [VT100 (emulated)](kitty-keyboard-protocol/terminal-simulator-vt100.md) | [48/323](kitty-keyboard-protocol/terminal-simulator-vt100.md) | [127](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-failed) | [22](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-unsupported) | [22](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-inconclusive) | [104](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-blocked) |
+| [VT100 (emulated)](kitty-keyboard-protocol/terminal-simulator-vt100.md) | [50/323](kitty-keyboard-protocol/terminal-simulator-vt100.md) | [131](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-failed) | [22](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-unsupported) | [22](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-inconclusive) | [98](kitty-keyboard-protocol/terminal-simulator-vt100.md#tests-blocked) |
 | [tmux in xterm](kitty-keyboard-protocol/tmux-in-xterm.md) | [109/323](kitty-keyboard-protocol/tmux-in-xterm.md) | [189](kitty-keyboard-protocol/tmux-in-xterm.md#tests-failed) | [22](kitty-keyboard-protocol/tmux-in-xterm.md#tests-unsupported) | [2](kitty-keyboard-protocol/tmux-in-xterm.md#tests-inconclusive) | [1](kitty-keyboard-protocol/tmux-in-xterm.md#tests-blocked) |
 | [rxvt-unicode](kitty-keyboard-protocol/urxvt.md) | [102/323](kitty-keyboard-protocol/urxvt.md) | [183](kitty-keyboard-protocol/urxvt.md#tests-failed) | [22](kitty-keyboard-protocol/urxvt.md#tests-unsupported) | [15](kitty-keyboard-protocol/urxvt.md#tests-inconclusive) | [1](kitty-keyboard-protocol/urxvt.md#tests-blocked) |
-| [WezTerm](kitty-keyboard-protocol/wezterm.md) | [93/323](kitty-keyboard-protocol/wezterm.md) | [186](kitty-keyboard-protocol/wezterm.md#tests-failed) | [22](kitty-keyboard-protocol/wezterm.md#tests-unsupported) | [21](kitty-keyboard-protocol/wezterm.md#tests-inconclusive) | [1](kitty-keyboard-protocol/wezterm.md#tests-blocked) |
-| [WezTerm (kitty keys)](kitty-keyboard-protocol/wezterm-kitty-keyboard.md) | [91/323](kitty-keyboard-protocol/wezterm-kitty-keyboard.md) | [229](kitty-keyboard-protocol/wezterm-kitty-keyboard.md#tests-failed) | 0 | [2](kitty-keyboard-protocol/wezterm-kitty-keyboard.md#tests-inconclusive) | [1](kitty-keyboard-protocol/wezterm-kitty-keyboard.md#tests-blocked) |
-| [xterm](kitty-keyboard-protocol/xterm.md) | [98/323](kitty-keyboard-protocol/xterm.md) | [179](kitty-keyboard-protocol/xterm.md#tests-failed) | [22](kitty-keyboard-protocol/xterm.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm.md#tests-blocked) |
-| [xterm VT102](kitty-keyboard-protocol/xterm-102.md) | [98/323](kitty-keyboard-protocol/xterm-102.md) | [179](kitty-keyboard-protocol/xterm-102.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-102.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-102.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-102.md#tests-blocked) |
-| [xterm VT220](kitty-keyboard-protocol/xterm-220.md) | [98/323](kitty-keyboard-protocol/xterm-220.md) | [179](kitty-keyboard-protocol/xterm-220.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-220.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220.md#tests-blocked) |
-| [xterm VT220 (8-bit)](kitty-keyboard-protocol/xterm-220-8bit.md) | [98/323](kitty-keyboard-protocol/xterm-220-8bit.md) | [179](kitty-keyboard-protocol/xterm-220-8bit.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-8bit.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-220-8bit.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220-8bit.md#tests-blocked) |
-| [xterm VT220 (German)](kitty-keyboard-protocol/xterm-220-nrcs.md) | [98/323](kitty-keyboard-protocol/xterm-220-nrcs.md) | [179](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-blocked) |
-| [xterm VT220 (UDK)](kitty-keyboard-protocol/xterm-220-udk.md) | [78/323](kitty-keyboard-protocol/xterm-220-udk.md) | [218](kitty-keyboard-protocol/xterm-220-udk.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-udk.md#tests-unsupported) | [4](kitty-keyboard-protocol/xterm-220-udk.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220-udk.md#tests-blocked) |
-| [xterm VT320](kitty-keyboard-protocol/xterm-320.md) | [98/323](kitty-keyboard-protocol/xterm-320.md) | [179](kitty-keyboard-protocol/xterm-320.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-320.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-320.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-320.md#tests-blocked) |
+| [WezTerm](kitty-keyboard-protocol/wezterm.md) | [107/323](kitty-keyboard-protocol/wezterm.md) | [192](kitty-keyboard-protocol/wezterm.md#tests-failed) | [22](kitty-keyboard-protocol/wezterm.md#tests-unsupported) | [1](kitty-keyboard-protocol/wezterm.md#tests-inconclusive) | [1](kitty-keyboard-protocol/wezterm.md#tests-blocked) |
+| [WezTerm (kitty keys)](kitty-keyboard-protocol/wezterm-kitty-keyboard.md) | [92/323](kitty-keyboard-protocol/wezterm-kitty-keyboard.md) | [230](kitty-keyboard-protocol/wezterm-kitty-keyboard.md#tests-failed) | 0 | 0 | [1](kitty-keyboard-protocol/wezterm-kitty-keyboard.md#tests-blocked) |
+| [xterm](kitty-keyboard-protocol/xterm.md) | [116/323](kitty-keyboard-protocol/xterm.md) | [183](kitty-keyboard-protocol/xterm.md#tests-failed) | [22](kitty-keyboard-protocol/xterm.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm.md#tests-blocked) |
+| [xterm VT102](kitty-keyboard-protocol/xterm-102.md) | [116/323](kitty-keyboard-protocol/xterm-102.md) | [183](kitty-keyboard-protocol/xterm-102.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-102.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm-102.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-102.md#tests-blocked) |
+| [xterm VT220](kitty-keyboard-protocol/xterm-220.md) | [116/323](kitty-keyboard-protocol/xterm-220.md) | [183](kitty-keyboard-protocol/xterm-220.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm-220.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220.md#tests-blocked) |
+| [xterm VT220 (8-bit)](kitty-keyboard-protocol/xterm-220-8bit.md) | [116/323](kitty-keyboard-protocol/xterm-220-8bit.md) | [183](kitty-keyboard-protocol/xterm-220-8bit.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-8bit.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm-220-8bit.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220-8bit.md#tests-blocked) |
+| [xterm VT220 (German)](kitty-keyboard-protocol/xterm-220-nrcs.md) | [116/323](kitty-keyboard-protocol/xterm-220-nrcs.md) | [183](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-220-nrcs.md#tests-blocked) |
+| [xterm VT220 (UDK)](kitty-keyboard-protocol/xterm-220-udk.md) | [78/323](kitty-keyboard-protocol/xterm-220-udk.md) | [222](kitty-keyboard-protocol/xterm-220-udk.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-220-udk.md#tests-unsupported) | 0 | [1](kitty-keyboard-protocol/xterm-220-udk.md#tests-blocked) |
+| [xterm VT320](kitty-keyboard-protocol/xterm-320.md) | [116/323](kitty-keyboard-protocol/xterm-320.md) | [183](kitty-keyboard-protocol/xterm-320.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-320.md#tests-unsupported) | [1](kitty-keyboard-protocol/xterm-320.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-320.md#tests-blocked) |
 | [xterm VT420](kitty-keyboard-protocol/xterm-420.md) | [98/323](kitty-keyboard-protocol/xterm-420.md) | [179](kitty-keyboard-protocol/xterm-420.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-420.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-420.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-420.md#tests-blocked) |
 | [xterm VT520](kitty-keyboard-protocol/xterm-520.md) | [98/323](kitty-keyboard-protocol/xterm-520.md) | [179](kitty-keyboard-protocol/xterm-520.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-520.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-520.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-520.md#tests-blocked) |
 | [xterm VT525](kitty-keyboard-protocol/xterm-525.md) | [98/323](kitty-keyboard-protocol/xterm-525.md) | [179](kitty-keyboard-protocol/xterm-525.md#tests-failed) | [22](kitty-keyboard-protocol/xterm-525.md#tests-unsupported) | [23](kitty-keyboard-protocol/xterm-525.md#tests-inconclusive) | [1](kitty-keyboard-protocol/xterm-525.md#tests-blocked) |
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the kitty comprehensive keyboard protocol (CSI u progressive enhancement) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 
@@ -59,10 +771,10 @@ Each row is one behaviour that the kitty comprehensive keyboard protocol (CSI u 
 | [Which bytes Control shortcuts send](../kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-ctrl-ascii-map) |
 | [Arrow keys in application mode](../kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❔ not every required step measured](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❔ not every required step measured](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) | [✅](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-cursor-key-mode) |
 | [Keeping Enter usable with disambiguation](../kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-enter-exception`</sub> | [✅](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | [✅](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) |
-| [Arrow keys in normal mode](../kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) |
+| [Arrow keys in normal mode](../kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [✅](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | [❔ not every required step measured](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) |
 | [Traditional editing-key reports](../kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❔ not every required step measured](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-editing-keys) |
 | [Traditional function-key reports](../kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12`</sub> | [❔ not every required step measured](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | [❔ not every required step measured](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) |
-| [Typing with the keypad in legacy mode](../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| [Typing with the keypad in legacy mode](../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [✅](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | [❔ not every required step measured](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
 | [Traditional shortcuts on printable keys](../kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) <sub>`kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) |
 | [Caps Lock and Num Lock in key reports](../kitty-keyboard-protocol/keyboard/lock-modifier-bits/README.md) <sub>`kitty-keyboard-protocol/keyboard/lock-modifier-bits`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-lock-modifier-bits) |
 | [When a modifier reports itself](../kitty-keyboard-protocol/keyboard/modifier-as-key/README.md) <sub>`kitty-keyboard-protocol/keyboard/modifier-as-key`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-as-key) |
@@ -74,13 +786,13 @@ Each row is one behaviour that the kitty comprehensive keyboard protocol (CSI u 
 | [Saving settings with a temporary empty mask](../kitty-keyboard-protocol/keyboard/push-default-zero/README.md) <sub>`kitty-keyboard-protocol/keyboard/push-default-zero`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) | [🚫](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-push-default-zero) |
 | [Reading the current keyboard settings](../kitty-keyboard-protocol/keyboard/query-current-flags/README.md) <sub>`kitty-keyboard-protocol/keyboard/query-current-flags`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) | [🚫](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-query-current-flags) |
 | [Reporting when Escape is released](../kitty-keyboard-protocol/keyboard/release-event/README.md) <sub>`kitty-keyboard-protocol/keyboard/release-event`</sub> | [✅](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❔ not checked yet](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-release-event) |
-| [Distinguishing a repeated key from its first press](../kitty-keyboard-protocol/keyboard/repeat-event/README.md) <sub>`kitty-keyboard-protocol/keyboard/repeat-event`</sub> | [✅](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❔ not checked yet](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |  | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❔ not checked yet](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
+| [Distinguishing a repeated key from its first press](../kitty-keyboard-protocol/keyboard/repeat-event/README.md) <sub>`kitty-keyboard-protocol/keyboard/repeat-event`</sub> | [✅](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❔ not checked yet](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |  | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event) |
 | [Replacing keyboard settings](../kitty-keyboard-protocol/keyboard/replace-flags/README.md) <sub>`kitty-keyboard-protocol/keyboard/replace-flags`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) | [🚫](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-replace-flags) |
 | [How Shift changes a shortcut report](../kitty-keyboard-protocol/keyboard/shifted-alternate-key/README.md) <sub>`kitty-keyboard-protocol/keyboard/shifted-alternate-key`</sub> | [✅](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [✅](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) |
 | [Which keyboard settings survive when the history fills up?](../kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest/README.md) <sub>`kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest`</sub> |  |  | [➖](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-full-evicts-oldest) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [Resetting settings after popping past saved levels](../kitty-keyboard-protocol/keyboard/stack-underflow/README.md) <sub>`kitty-keyboard-protocol/keyboard/stack-underflow`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [✅](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) | [🚫](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-stack-underflow) |
 | [Separate bits for Super, Hyper and Meta](../kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md) <sub>`kitty-keyboard-protocol/keyboard/super-hyper-meta-mask`</sub> | [❌](../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❔ not every required step measured](../../results/common-term/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❔ not every required step measured](../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/ghostty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❔ not every required step measured](../../results/ghostty-vt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [✅](../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/st/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/terminal-simulator-vt100/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/tmux-in-xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/urxvt/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/wezterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-102/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-220/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-220-8bit/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-220-nrcs/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-220-udk/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-320/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-420/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-520/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) | [❌](../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) |
-| gave a definite result | 37 of 39 | 19 of 39 | 37 of 38 | 22 of 39 | 38 of 39 | 22 of 39 | 38 of 39 | 37 of 39 | 37 of 39 | 33 of 39 | 37 of 39 | 34 of 39 | 37 of 39 | 38 of 39 | 35 of 39 | 35 of 39 | 35 of 39 | 35 of 39 | 35 of 39 | 38 of 39 | 35 of 39 | 35 of 39 | 35 of 39 | 35 of 39 |
+| gave a definite result | 37 of 39 | 19 of 39 | 37 of 38 | 22 of 39 | 38 of 39 | 22 of 39 | 38 of 39 | 37 of 39 | 37 of 39 | 34 of 39 | 37 of 39 | 34 of 39 | 37 of 39 | 38 of 39 | 37 of 39 | 37 of 39 | 37 of 39 | 37 of 39 | 37 of 39 | 38 of 39 | 37 of 39 | 35 of 39 | 35 of 39 | 35 of 39 |
 
 See also: [the behaviours of kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../README.md#kitty-keyboard-protocol) · [overview](../../README.md) · [test coverage](../coverage.md)
 

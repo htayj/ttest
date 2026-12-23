@@ -1,6 +1,6 @@
 # rxvt-unicode · sync output
 
-**0 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/synchronized-output-2026.card.md)
+**0 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/synchronized-output-2026.card.md)
 
 [6 failed](#tests-failed)
 

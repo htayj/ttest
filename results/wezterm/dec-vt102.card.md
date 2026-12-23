@@ -779,9 +779,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
+- Run `2026-12-23T074502Z-6394`, primary cold run of a paired acquisition, recorded 2026-12-23T07:45:02Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b0f6c1dd98c058c1cfb626bc51655d6d8eed45c67386ea90daed27782191fecc.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1769,21 +1769,29 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 ![Jumping past the edge of the screen stops at the edge on WezTerm in an isolated X11 window (test demo)](../media/54/548d8865c47fce46dd5ce4a6e55c98ae1717838fe418f6d443caa1cd2851fcc3.png)
 
+Screen measurements for test col-overflow <img src="../media/d0/d0f6978829c191f841603dc5c311f2b631bc7c40c11b5d6cb486e833fb4f9999.png" alt="right edge after a jump to column 999" width="240"> <img src="../media/28/287fce707f90044bc041b7ceb65cae0ef6975cf360439e51ed4069a3ddaa19f8.png" alt="right edge after writing Z" width="240"> <img src="../media/f4/f4a15be6fcea7d610a945c2263c2ddccecd6ca406840670b65030761557c6672.png" alt="cursor after a direct jump to column 80" width="240"> <img src="../media/5d/5ddaa0f0444777c4f667487be3c303c661e0dbf2176c303a8512d2daa2e07df8.png" alt="last visible cell compared with the Y and Z on row 8" width="240">
+
+Screen measurements for test both-overflow <img src="../media/cf/cf48fd2d1a6dc8acd91dcf3df7c042120329fceec9e88e0e39ada27a18bfdf8d.png" alt="right edge after a jump to column 999" width="240"> <img src="../media/4e/4e113d8df1af2f5380321ce1198885c3fbe2848d9a6189a4456563fd11bb7294.png" alt="right edge after writing Z" width="240"> <img src="../media/0e/0e225392a544d234b28de5daaff5fb3d94897cd48c25b5cfcd58faf439a9bcfe.png" alt="cursor after a direct jump to column 80" width="240"> <img src="../media/2f/2f8073bf55cf2309a21eedefe74cbf60ed1788cfab4868766db43c85b5e32a46.png" alt="last visible cell compared with the Y and Z on row 8" width="240">
+
 **What went wrong**
 
+- Test *col-overflow*: expected the terminal to report the cursor at row 1, column 80; it reported row 1, column 81
+- Test *both-overflow*: expected the terminal to report the cursor at row 24, column 80; it reported row 24, column 81
 - Test *demo*: expected the cell at row 1, column 80 to hold “R”; the cell at row 1, column 80 held an empty cell; expected the cell at row 24, column 80 to hold “C”; the cell at row 24, column 80 held an empty cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
-<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ❌</sub>
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ❌, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ❌, `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
+- Run `2026-12-23T074502Z-6394`, primary cold run of a paired acquisition, recorded 2026-12-23T07:45:02Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b0f6c1dd98c058c1cfb626bc51655d6d8eed45c67386ea90daed27782191fecc.
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#col-overflow`: After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2378,10 +2386,13 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
+Screen measurements for test decswl-restores <img src="../media/f8/f8aaff7ee572b00c7f5ae4900cb10ad88fdd87f6e3ad8918e7bf8d945d0a757b.png" alt="one cursor cell before changing the line width" width="240"> <img src="../media/17/174bd811ecc5bdf859d671b04925a4eed3fd47f6844bd671369c471f27d64ade.png" alt="two cursor cells before erasing the line" width="240"> <img src="../media/d0/d0f6978829c191f841603dc5c311f2b631bc7c40c11b5d6cb486e833fb4f9999.png" alt="right edge after a jump to column 999" width="240"> <img src="../media/28/287fce707f90044bc041b7ceb65cae0ef6975cf360439e51ed4069a3ddaa19f8.png" alt="right edge after writing Z" width="240"> <img src="../media/63/634135c2aa7fdb0caca1259eb8b12c174239bf1d9ff74b1bb3bbfdf1295a15ff.png" alt="cursor after a direct jump to column 80" width="240"> <img src="../media/0d/0d5a2ef8ab3cb36120b7099804276e310451a0b217bfc0730f8302d9edc53c29.png" alt="last visible cell compared with the Y and Z on row 8" width="240">
+
 ![Double-width lines hold half as many characters on WezTerm in an isolated X11 window (test demo)](../media/91/91dbe1ec664f60078ea31c37a4ed946f7c89735717a30e830a82a41858e1fe42.png)
 
 **What went wrong**
 
+- Test *decswl-restores*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 - Test *usable-width*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
 - Test *cursor-pulled-in*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 60
 - Test *demo*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
@@ -2392,13 +2403,14 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/lines/decdwl-halves-line-width/README.md)
 
-<sub>`dec-vt100/lines/decdwl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ✅, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
+<sub>`dec-vt100/lines/decdwl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ❌, `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-18T233856Z-ae5a`, primary cold run of a paired acquisition, recorded 2026-12-18T23:38:56Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
+- Run `2026-12-23T074502Z-6394`, primary cold run of a paired acquisition, recorded 2026-12-23T07:45:02Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b0f6c1dd98c058c1cfb626bc51655d6d8eed45c67386ea90daed27782191fecc.
+- Note from test `dec-vt100/lines/decdwl-halves-line-width#decswl-restores`: The line grew to double width and returned to single width. After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3961,7 +3973,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T205045Z-b8da`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-23T074502Z-6394`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T205045Z-b8da`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

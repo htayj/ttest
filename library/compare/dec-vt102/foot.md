@@ -1,6 +1,6 @@
 # foot · VT102
 
-**289 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt102.card.md)
+**289 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt102.card.md)
 
 [58 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [15 inconclusive](#tests-inconclusive) · [18 blocked](#tests-blocked) · [289 passed](#tests-passed)
 

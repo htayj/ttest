@@ -1,6 +1,6 @@
 # xterm · VT220
 
-**448 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/dec-vt220.card.md)
+**448 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/dec-vt220.card.md)
 
 [22 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [448 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

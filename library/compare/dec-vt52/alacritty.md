@@ -1,6 +1,6 @@
 # Alacritty · VT52
 
-**0 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/dec-vt52.card.md)
+**0 of 30 applicable tests passed.** [Compare terminals on VT52](../dec-vt52.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/dec-vt52.card.md)
 
 [25 failed](#tests-failed) · [5 blocked](#tests-blocked)
 

@@ -1,6 +1,6 @@
 # tmux in xterm · xterm colours
 
-**10 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-color-control.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-color-control.card.md)
 
 [10 passed](#tests-passed)
 

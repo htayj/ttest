@@ -1,6 +1,6 @@
 # xterm VT420 · VT320
 
-**496 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt320.card.md)
+**496 of 529 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt320.card.md)
 
 [31 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [496 passed](#tests-passed) · [8 not applicable](#tests-excluded)
 

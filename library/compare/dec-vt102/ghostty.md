@@ -1,6 +1,6 @@
 # Ghostty · VT102
 
-**301 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt102.card.md)
+**301 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt102.card.md)
 
 [54 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [301 passed](#tests-passed)
 

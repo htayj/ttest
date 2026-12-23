@@ -1,6 +1,6 @@
 # st · bracketed paste
 
-**4 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/bracketed-paste.card.md)
+**4 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/bracketed-paste.card.md)
 
 [2 inconclusive](#tests-inconclusive) · [4 passed](#tests-passed)
 

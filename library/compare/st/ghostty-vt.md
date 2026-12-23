@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · st
 
-**300 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/st.card.md)
+**300 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/st.card.md)
 
 [12 failed](#tests-failed) · [11 inconclusive](#tests-inconclusive) · [300 passed](#tests-passed)
 

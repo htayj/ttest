@@ -1,6 +1,6 @@
 # VT100 (emulated) · hyperlinks
 
-**0 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/osc8-hyperlinks.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on hyperlinks](../osc8-hyperlinks.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/osc8-hyperlinks.card.md)
 
 [2 failed](#tests-failed) · [8 unsupported](#tests-unsupported)
 

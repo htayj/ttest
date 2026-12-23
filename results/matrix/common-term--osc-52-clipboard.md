@@ -8,6 +8,6 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Copying to the clipboard from a program, and reading it back](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) · clipboard <sub>Awaiting re-verification (recorded: verified)</sub> | unobservable ×2 | the sentinel was not answered |  | [2026-12-19T174250Z-48f8](../common-term/pairs/2026-12-19T174250Z-48f8.tar.zst) |
-| primary <sub>Awaiting re-verification (recorded: verified)</sub> | unobservable ×2 | the sentinel was not answered |  | [2026-12-19T174250Z-48f8](../common-term/pairs/2026-12-19T174250Z-48f8.tar.zst) |
-| demo <sub>Awaiting re-verification (recorded: verified)</sub> | unobservable ×2 | the sentinel was not answered | <img src="../media/b4/b466350382718f82fb1712ed801a9db1d32586b26d26845d9b61b7a1fe28c23d.png" alt="Captured terminal output" width="240"> | [2026-12-19T174250Z-48f8](../common-term/pairs/2026-12-19T174250Z-48f8.tar.zst) |
+| [Copying to the clipboard from a program, and reading it back](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) · clipboard <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-12-23T072141Z-1409](../common-term/pairs/2026-12-23T072141Z-1409.tar.zst) |
+| primary <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel |  | [2026-12-23T072141Z-1409](../common-term/pairs/2026-12-23T072141Z-1409.tar.zst) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | unsupported ×2 | no reply before the sentinel | <img src="../media/62/62ad55f458c3556df107b294112e57c308bbcdc4f7c788f2ce9e6e00093eb24e.png" alt="Captured terminal output" width="240"> | [2026-12-23T072141Z-1409](../common-term/pairs/2026-12-23T072141Z-1409.tar.zst) |

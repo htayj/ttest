@@ -1,6 +1,6 @@
 # contour · wcwidth
 
-**275 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/wcwidth-spec.card.md)
+**275 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/wcwidth-spec.card.md)
 
 [23 failed](#tests-failed) · [275 passed](#tests-passed)
 

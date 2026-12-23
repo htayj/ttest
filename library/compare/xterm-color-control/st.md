@@ -1,6 +1,6 @@
 # st · xterm colours
 
-**1 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-color-control.card.md)
+**1 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-color-control.card.md)
 
 [9 failed](#tests-failed) · [1 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # tmux in xterm · alt screen
 
-**9 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-alt-screen.card.md)
+**9 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-alt-screen.card.md)
 
 [4 failed](#tests-failed) · [9 passed](#tests-passed)
 

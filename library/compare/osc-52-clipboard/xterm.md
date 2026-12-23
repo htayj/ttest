@@ -1,6 +1,6 @@
 # xterm · OSC 52 clipboard
 
-**3 of 3 applicable tests passed.** [Compare terminals on OSC 52 clipboard](../osc-52-clipboard.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/osc-52-clipboard.card.md)
+**3 of 3 applicable tests passed.** [Compare terminals on OSC 52 clipboard](../osc-52-clipboard.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/osc-52-clipboard.card.md)
 
 [3 passed](#tests-passed)
 

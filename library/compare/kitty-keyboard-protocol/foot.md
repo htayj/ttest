@@ -1,6 +1,6 @@
 # foot · kitty keyboard
 
-**219 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-keyboard-protocol.card.md)
+**219 of 325 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/kitty-keyboard-protocol.card.md)
 
 [103 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [219 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # WezTerm (kitty keys) · 256/true colour
 
-**0 of 10 applicable tests passed.** [Compare terminals on 256/true colour](../xterm-extended-sgr-color.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/xterm-extended-sgr-color.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on 256/true colour](../xterm-extended-sgr-color.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/xterm-extended-sgr-color.card.md)
 
 [10 unsupported](#tests-unsupported)
 

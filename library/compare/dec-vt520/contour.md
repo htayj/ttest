@@ -1,8 +1,8 @@
 # contour · VT520
 
-**577 of 692 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt520.card.md)
+**577 of 692 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/dec-vt520.card.md)
 
-[90 failed](#tests-failed) · [1 unsupported](#tests-unsupported) · [22 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [577 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[90 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [20 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [577 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -105,15 +105,17 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-unsupported"></a>
 
-## Unsupported (1)
+## Unsupported (3)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Unsupported · Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
+| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Unsupported · Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-cc1472e344b9"></a>[The first digit of a settings report says whether the question made sense](../../dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | [`invalid`](_tests-1.md#c-cc1472e344b9) | Unsupported · The terminal answered the delivery check. No matching reply to the test request arrived before it. | [VT320](../../../results/contour/dec-vt320.card.md#dec-vt320-reports-decrpss-valid-flag-is-zero) |
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (22)
+## Inconclusive (20)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -123,8 +125,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b47b4497e7f2"></a>[Colours for bold, underlined or reverse text (VT525)](../../dec-vt520/colour/decatc-assigns-attribute-colours/README.md) | [`demo`](_tests-1.md#c-b47b4497e7f2) | Inconclusive · The terminal answered the delivery check. No setting report (DECRQSS) arrived before that answer. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) |
 | <a id="t-65c1755f6988"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`scored`](_tests-1.md#c-65c1755f6988) | Inconclusive · The test needs matching measurements of the block and underline in two independent launches. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
 | <a id="t-3072105b0750"></a>[A block cursor and an underline cursor](../../dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | [`demo`](_tests-1.md#c-3072105b0750) | Inconclusive · The test needs matching measurements of the block and underline in two independent launches. | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt520-rendering-decscusr-selects-visible-shape) |
-| <a id="t-ecfc0469b5f6"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`level-three-seven-bit`](_tests-1.md#c-ecfc0469b5f6) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
-| <a id="t-716f378ec352"></a>[Asking which terminal generation the terminal is imitating](../../dec-vt320/reports/decrqss-reports-conformance-level/README.md) | [`demo`](_tests-1.md#c-716f378ec352) | Inconclusive · the terminal did not answer a question the test needed to check this | [VT520](../../../results/contour/dec-vt520.card.md#dec-vt320-reports-decrqss-reports-conformance-level) |
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-a48a97ac797f"></a>[Drawing a small downloaded hollow box](../../dec-vt220/rendering/decdld-loads-custom-glyph/README.md) | [`scored`](_tests-1.md#c-a48a97ac797f) | Inconclusive · The pictures did not establish whether the terminal drew the downloaded boxes. The test compares them with ordinary exclamation marks in two independent launches. | [VT220](../../../results/contour/dec-vt220.card.md#dec-vt220-rendering-decdld-loads-custom-glyph) |

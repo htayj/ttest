@@ -1,6 +1,6 @@
 # xterm · xterm queries
 
-**13 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-queries.card.md)
+**13 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-queries.card.md)
 
 [13 passed](#tests-passed)
 

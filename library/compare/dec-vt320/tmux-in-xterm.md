@@ -1,6 +1,6 @@
 # tmux in xterm · VT320
 
-**313 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt320.card.md)
+**313 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt320.card.md)
 
 [128 failed](#tests-failed) · [41 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [29 blocked](#tests-blocked) · [313 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

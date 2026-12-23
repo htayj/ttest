@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · xterm colours
 
-**10 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-color-control.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-color-control.card.md)
 
 [10 passed](#tests-passed)
 

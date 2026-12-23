@@ -1,6 +1,6 @@
 # rxvt-unicode · xterm extensions
 
-**8 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm.card.md)
+**8 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm.card.md)
 
 [9 unsupported](#tests-unsupported) · [3 inconclusive](#tests-inconclusive) · [8 passed](#tests-passed)
 

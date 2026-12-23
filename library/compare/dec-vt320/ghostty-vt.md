@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · VT320
 
-**357 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt320.card.md)
+**357 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/dec-vt320.card.md)
 
 [84 failed](#tests-failed) · [38 unsupported](#tests-unsupported) · [25 inconclusive](#tests-inconclusive) · [30 blocked](#tests-blocked) · [357 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

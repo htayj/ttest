@@ -1,6 +1,6 @@
 # VT100 (emulated) · VT220
 
-**308 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt220.card.md)
+**308 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt220.card.md)
 
 [105 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [19 blocked](#tests-blocked) · [308 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 

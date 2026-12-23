@@ -1,6 +1,6 @@
 # xterm VT520 · ECMA-35
 
-**20 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/ecma-35.card.md)
+**20 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/ecma-35.card.md)
 
 [20 passed](#tests-passed)
 

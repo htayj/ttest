@@ -1,6 +1,6 @@
 # tmux in xterm · xterm extensions
 
-**8 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm.card.md)
+**8 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm.card.md)
 
 [3 failed](#tests-failed) · [9 unsupported](#tests-unsupported) · [8 passed](#tests-passed)
 

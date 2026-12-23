@@ -1,6 +1,6 @@
 # rxvt-unicode · OSC 52 clipboard
 
-**0 of 3 applicable tests passed.** [Compare terminals on OSC 52 clipboard](../osc-52-clipboard.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/osc-52-clipboard.card.md)
+**0 of 3 applicable tests passed.** [Compare terminals on OSC 52 clipboard](../osc-52-clipboard.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/osc-52-clipboard.card.md)
 
 [3 unsupported](#tests-unsupported)
 

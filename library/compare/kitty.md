@@ -1,4 +1,77 @@
-# Compare terminals · kitty terminal protocol extensions
+# kitty terminal protocol extensions
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+kitty adds two text controls for switching off bold and faint independently. This comparison also includes its keyboard and graphics protocols.
+
+### History
+
+The older ECMA-48 text controls give bold and faint separate numbers for turning them on, but one number, 22, for clearing both. kitty extended the same family of commands with 221 to cancel bold and 222 to cancel faint.
+
+### Why it matters
+
+An editor might mark a word in bold inside a faint comment. At the end of the word it needs to turn off bold while the rest of the comment stays faint.
+
+### In use today
+
+The tests ask the terminal which attributes remain after each cancellation. That makes the result independent of how a particular font draws bold or faint text.
+
+### References
+
+- [kitty’s miscellaneous protocol extensions](https://sw.kovidgoyal.net/kitty/misc-protocol/)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 2 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-kitty"></a>
+
+### Defined in kitty terminal protocol extensions
+
+- [Turning off bold without turning off faint](#b-kitty-sgr-sgr-221-resets-only-bold)
+- [Turning off faint without turning off bold](#b-kitty-sgr-sgr-222-resets-only-faint)
+
+<a id="b-kitty-sgr-sgr-221-resets-only-bold"></a>
+
+#### [Turning off bold without turning off faint](../kitty/sgr/sgr-221-resets-only-bold/README.md)
+
+Bold makes text heavier and faint makes it dimmer. A program can combine the two. This kitty extension lets it remove just bold while keeping faint, instead of removing both styles together.
+
+**In practice.** A log viewer printing a bold error code inside a faint timestamp line turns off bold alone afterwards so the rest of the timestamp stays faint.
+
+**Expected result.** Row 5 shows a directly selected FAINT sample. Row 7 shows the same word after both styles were selected and only bold was removed. Both samples should look alike: dim but not heavy. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
+
+![Correct result for “Turning off bold without turning off faint”](../kitty/sgr/sgr-221-resets-only-bold/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty/_tests-1.md#c-a3e32b61d19e)
+
+<a id="b-kitty-sgr-sgr-222-resets-only-faint"></a>
+
+#### [Turning off faint without turning off bold](../kitty/sgr/sgr-222-resets-only-faint/README.md)
+
+Bold makes text heavier and faint makes it dimmer. A program can combine the two. This kitty extension lets it remove just faint while keeping bold, instead of removing both styles together.
+
+**In practice.** Inside a bold section heading, a viewer dims a bracketed revision number and cancels only the faintness afterwards so the closing words stay bold.
+
+**Expected result.** Row 5 shows a directly selected BOLD sample. Row 7 shows the same word after both styles were selected and only faint was removed. Both samples should look alike: heavy but not dim. Row 9 is a plain sample for comparison. The small coded reply near the bottom reports style state; it is not proof of the pixels.
+
+![Correct result for “Turning off faint without turning off bold”](../kitty/sgr/sgr-222-resets-only-faint/exemplar.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](kitty/_tests-1.md#c-2b1c4c0ab042)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](kitty/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +104,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the kitty terminal protocol extensions scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

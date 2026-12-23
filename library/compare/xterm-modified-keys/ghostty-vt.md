@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · xterm keys
 
-**0 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-modified-keys.card.md)
+**0 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/xterm-modified-keys.card.md)
 
 [6 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive)
 

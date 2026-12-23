@@ -1,6 +1,6 @@
 # Ghostty · wcwidth
 
-**270 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/wcwidth-spec.card.md)
+**270 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/wcwidth-spec.card.md)
 
 [28 failed](#tests-failed) · [270 passed](#tests-passed)
 

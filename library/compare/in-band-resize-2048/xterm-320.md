@@ -1,6 +1,6 @@
 # xterm VT320 · in-band resize
 
-**0 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/in-band-resize-2048.card.md)
+**0 of 10 applicable tests passed.** [Compare terminals on in-band resize](../in-band-resize-2048.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/in-band-resize-2048.card.md)
 
 [10 failed](#tests-failed)
 

@@ -1,6 +1,6 @@
 # tmux in xterm · xterm mouse
 
-**20 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-mouse.card.md)
+**20 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-mouse.card.md)
 
 [10 failed](#tests-failed) · [20 passed](#tests-passed)
 

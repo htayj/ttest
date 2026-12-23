@@ -1,6 +1,6 @@
 # WezTerm (kitty keys) · sync output
 
-**2 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/synchronized-output-2026.card.md)
+**2 of 6 applicable tests passed.** [Compare terminals on sync output](../synchronized-output-2026.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/synchronized-output-2026.card.md)
 
 [4 inconclusive](#tests-inconclusive) · [2 passed](#tests-passed)
 

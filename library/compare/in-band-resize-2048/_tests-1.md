@@ -1,6 +1,6 @@
 # in-band resize · Test by test
 
-[Compare totals](../in-band-resize-2048.md) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
+[Compare totals](../in-band-resize-2048.md#results) · [All targets](../../../README.md). Select a mark to open the exact result on that terminal.
 
 **✓** Passed · **×** Failed · **U** Unsupported · **?** Inconclusive · **B** Blocked · **–** Not applicable
 

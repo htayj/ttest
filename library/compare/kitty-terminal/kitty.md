@@ -1,6 +1,6 @@
 # kitty · kitty protocols
 
-**248 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/kitty-terminal.card.md)
+**248 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/kitty-terminal.card.md)
 
 [95 failed](#tests-failed) · [2 blocked](#tests-blocked) · [248 passed](#tests-passed)
 

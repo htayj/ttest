@@ -2,7 +2,7 @@
 
 common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
-The newest results recorded outcomes for 1 behaviour: 1 unobservable. Of the unobservable ones: 1 not checked yet.
+The newest results recorded outcomes for 1 behaviour: 1 unsupported.
 
 <sub>Verification of the rules themselves: 1 awaiting re-verification.</sub>
 
@@ -16,40 +16,38 @@ This card covers the only behaviour in [OSC 52 Manipulate Selection Data](../../
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ not checked yet | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard.<br>*The delivery check received no answer, so the test cannot tell whether the request was processed.* |
+| 🚫 unsupported | [Copying to the clipboard from a program, and reading it back](#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. |
 
 <a id="osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection"></a>
 
-## ❔ Copying to the clipboard from a program, and reading it back
+## 🚫 Copying to the clipboard from a program, and reading it back
 
 A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. A program can also ask what is on the clipboard. Because this lets programs read the clipboard, many terminals switch the reading half off by default.
 
 **What you should see:** The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
 
-![Copying to the clipboard from a program, and reading it back on common-term in an isolated X11 window (test demo)](../media/b4/b466350382718f82fb1712ed801a9db1d32586b26d26845d9b61b7a1fe28c23d.png)
+![Copying to the clipboard from a program, and reading it back on common-term in an isolated X11 window (test demo)](../media/62/62ad55f458c3556df107b294112e57c308bbcdc4f7c788f2ce9e6e00093eb24e.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *clipboard*: the delivery check received no answer, so the test cannot tell whether the request was processed
-- Test *primary*: the delivery check received no answer, so the test cannot tell whether the request was processed
-- Test *demo*: the delivery check received no answer, so the test cannot tell whether the request was processed
+- Test *clipboard*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *primary*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
+- Test *demo*: The terminal answered the delivery check. No matching reply to the test request arrived before it.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md)
 
-<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` ❔, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` ❔, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` ❔</sub>
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` 🚫, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` 🚫, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T174250Z-48f8`, primary cold run of a paired acquisition, recorded 2026-12-19T17:42:50Z.
-- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment f55169f5213c2bba9d2a2a2eaf0f27b89b4de6062e041086475db9df6ac76c27.
-- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard`: the sentinel was not answered
-- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary`: the sentinel was not answered
-- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`: the sentinel was not answered
+- Run `2026-12-23T072141Z-1409`, primary cold run of a paired acquisition, recorded 2026-12-23T07:21:41Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `12ddd1f5538baeec4db4b6473f15b4805f9d5d5f`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment bbfa6adc576a34fe6b3382ff0657b4035d5bb538069b913447f5fccb58713a9b.
+- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard`: no reply before the sentinel
+- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary`: no reply before the sentinel
+- Note from test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -74,8 +72,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc-52-clipboard | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| osc-52-clipboard (own) | — | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| osc-52-clipboard | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -92,7 +90,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T174250Z-48f8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-23T072141Z-1409`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

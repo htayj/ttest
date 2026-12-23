@@ -1,6 +1,6 @@
 # tmux in xterm · wcwidth
 
-**287 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/wcwidth-spec.card.md)
+**287 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/wcwidth-spec.card.md)
 
 [11 failed](#tests-failed) · [287 passed](#tests-passed)
 

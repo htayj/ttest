@@ -1,6 +1,6 @@
 # xterm VT520 · urxvt
 
-**368 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/rxvt-unicode.card.md)
+**368 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-520/rxvt-unicode.card.md)
 
 [12 failed](#tests-failed) · [368 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

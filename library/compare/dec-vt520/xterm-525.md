@@ -1,6 +1,6 @@
 # xterm VT525 · VT520
 
-**637 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/dec-vt520.card.md)
+**637 of 688 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/dec-vt520.card.md)
 
 [31 failed](#tests-failed) · [20 inconclusive](#tests-inconclusive) · [637 passed](#tests-passed) · [7 not applicable](#tests-excluded)
 

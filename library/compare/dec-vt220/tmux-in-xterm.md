@@ -1,6 +1,6 @@
 # tmux in xterm · VT220
 
-**302 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt220.card.md)
+**302 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt220.card.md)
 
 [117 failed](#tests-failed) · [8 unsupported](#tests-unsupported) · [23 inconclusive](#tests-inconclusive) · [22 blocked](#tests-blocked) · [302 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

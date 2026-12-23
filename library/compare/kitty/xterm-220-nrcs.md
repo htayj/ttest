@@ -1,6 +1,6 @@
 # xterm VT220 (German) · kitty extensions
 
-**0 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/kitty.card.md)
+**0 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/kitty.card.md)
 
 [4 failed](#tests-failed)
 

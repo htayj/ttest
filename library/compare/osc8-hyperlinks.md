@@ -1,4 +1,164 @@
-# Compare terminals · OSC 8 hyperlinks
+# OSC 8 hyperlinks
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+OSC 8 gives a word or a line of text a link destination. The words on the screen can be as short as “build log” even when the address is several lines long.
+
+### History
+
+GNOME Terminal and iTerm2 introduced explicit hyperlinks in the spring of 2017. In GNOME Terminal the work went into VTE, the component that handles terminal emulation. The opening command supplies the destination. A second command with an empty destination ends the link.
+
+### Why it matters
+
+A terminal that looks for addresses in visible text may lose part of a link at a line break. It also has no way to guess that a short issue number refers to a particular project. With OSC 8 the application supplies the full address.
+
+### In use today
+
+A compiler can link a file name to a source location. The tests check the destination stored on individual cells, including what happens when ordinary text replaces a linked character.
+
+### References
+
+- [Hyperlinks in terminal emulators](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 5 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-osc8-hyperlinks"></a>
+
+### Defined in OSC 8 hyperlinks
+
+[Hyperlinked cells](#from-osc8-hyperlinks-area-cells) · [Escape parsing](#from-osc8-hyperlinks-area-parser)
+
+<a id="from-osc8-hyperlinks-area-cells"></a>
+
+#### Hyperlinked cells
+
+- [Closing a link twice leaves ordinary text](#b-osc8-hyperlinks-cells-close-already-closed)
+- [Switching directly to a different link](#b-osc8-hyperlinks-cells-direct-switch-changes-target)
+- [A link stops before the next letter](#b-osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor)
+- [Replacing a letter removes its old link](#b-osc8-hyperlinks-cells-overwrite-clears-link)
+
+<a id="b-osc8-hyperlinks-cells-close-already-closed"></a>
+
+##### [Closing a link twice leaves ordinary text](../osc8-hyperlinks/cells/close-already-closed/README.md)
+
+The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
+
+**In practice.** A log formatter can end every row with the same close command. It needn’t remember whether that row contained a link.
+
+**Expected result.** The first cell on row 6 contains X and has no destination.
+
+```
+X → no link
+```
+
+**Illustration.** The test reads the destination stored with X, even when the terminal draws all letters in the same style.
+
+![Correct result for “Closing a link twice leaves ordinary text”](../../results/media/02/02622f529166d941cc75796e152c82ba3bcb165902add745d9fe8147f8495341.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](osc8-hyperlinks/_tests-1.md#c-7f91b9871d70)
+
+<a id="b-osc8-hyperlinks-cells-direct-switch-changes-target"></a>
+
+##### [Switching directly to a different link](../osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
+
+The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
+
+**In practice.** A file listing can give neighbouring names different destinations. Starting a link for the second name ends the first link.
+
+**Expected result.** Row 6 reads AB. The first cell keeps its original address and the second gets the new one.
+
+```
+A → https://example.invalid/a
+B → https://example.invalid/b
+```
+
+**Illustration.** The letters can look alike on screen. The test reads the address attached to each cell without opening either link.
+
+![Correct result for “Switching directly to a different link”](../../results/media/54/54f3709b1fe689c0c25d1c3df417fb426e368685d5f3ff35a8ad1eb78979f82d.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](osc8-hyperlinks/_tests-1.md#c-4b36aa55f8de)
+
+<a id="b-osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
+
+##### [A link stops before the next letter](../osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
+
+The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
+
+**In practice.** A compiler can make the file name clickable and leave the comma immediately after it as ordinary punctuation.
+
+**Expected result.** Row 6 reads AB. Only A carries a link.
+
+```
+A → https://example.invalid/a
+B → no link
+```
+
+**Illustration.** The arrow shows where the link leads. The test reads the two cells separately.
+
+![Correct result for “A link stops before the next letter”](../../results/media/87/87fbf3e4a042c20e2b9b1bdc3b541c62574a67345369ab7d3a7d5d53d44290a1.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](osc8-hyperlinks/_tests-1.md#c-e16fe92098bf)
+
+<a id="b-osc8-hyperlinks-cells-overwrite-clears-link"></a>
+
+##### [Replacing a letter removes its old link](../osc8-hyperlinks/cells/overwrite-clears-link/README.md)
+
+The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
+
+**In practice.** A build monitor replaces a link to the error log with “Build passed”. Clicking the new message should do nothing.
+
+**Expected result.** Row 6 now reads XB. B still leads to the original address.
+
+```
+X → no link
+B → https://example.invalid/a
+```
+
+**Illustration.** Both letters started with the same destination. Replacing A clears the link in that cell alone.
+
+![Correct result for “Replacing a letter removes its old link”](../../results/media/9f/9fa9f0451756598a58f8625988646578a30ec26e5fb0e11aa83bb39c9b34de37.png)
+
+*Passing demo on **kitty in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](osc8-hyperlinks/_tests-1.md#c-851c58aa7883)
+
+<a id="from-osc8-hyperlinks-area-parser"></a>
+
+#### Escape parsing
+
+<a id="b-osc8-hyperlinks-parser-st-keeps-control-text-invisible"></a>
+
+##### [Link instructions stay invisible](../osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
+
+The demo writes A, asks for a link on B, then closes the link setting and writes C. The address and the invisible instructions must not appear as extra text, even if the terminal ignores the link request.
+
+**In practice.** A compiler can keep a diagnostic legible on a terminal that understands the control string but offers no way to open a link. Only the file name should appear.
+
+**Expected result.** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
+
+![Correct result for “Link instructions stay invisible”](../../results/media/94/94979dd59264f4233629dc8488bff5995f6eae7f42b63a159047a11f3def43b0.png)
+
+*Passing demo on **Native xterm in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](osc8-hyperlinks/_tests-1.md#c-e30352e2d932)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](osc8-hyperlinks/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +191,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the OSC 8 hyperlinks scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

@@ -1,6 +1,6 @@
 # Ghostty · urxvt
 
-**301 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/rxvt-unicode.card.md)
+**301 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/rxvt-unicode.card.md)
 
 [54 failed](#tests-failed) · [15 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [301 passed](#tests-passed)
 

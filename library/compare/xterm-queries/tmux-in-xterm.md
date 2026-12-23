@@ -1,6 +1,6 @@
 # tmux in xterm · xterm queries
 
-**3 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-queries.card.md)
+**3 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/xterm-queries.card.md)
 
 [10 unsupported](#tests-unsupported) · [3 passed](#tests-passed)
 

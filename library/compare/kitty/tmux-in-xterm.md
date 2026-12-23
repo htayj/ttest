@@ -1,6 +1,6 @@
 # tmux in xterm · kitty extensions
 
-**0 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/kitty.card.md)
+**0 of 4 applicable tests passed.** [Compare terminals on kitty extensions](../kitty.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/kitty.card.md)
 
 [4 failed](#tests-failed)
 

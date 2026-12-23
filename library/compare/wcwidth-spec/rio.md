@@ -1,6 +1,6 @@
 # rio · wcwidth
 
-**259 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/wcwidth-spec.card.md)
+**259 of 298 applicable tests passed.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/wcwidth-spec.card.md)
 
 [39 failed](#tests-failed) · [259 passed](#tests-passed)
 

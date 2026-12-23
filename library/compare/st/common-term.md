@@ -1,6 +1,6 @@
 # common-term (cross-check) · st
 
-**302 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/st.card.md)
+**302 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/st.card.md)
 
 [15 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [302 passed](#tests-passed)
 

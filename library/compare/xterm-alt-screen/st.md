@@ -1,6 +1,6 @@
 # st · alt screen
 
-**10 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-alt-screen.card.md)
+**10 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/xterm-alt-screen.card.md)
 
 [2 failed](#tests-failed) · [1 inconclusive](#tests-inconclusive) · [10 passed](#tests-passed)
 

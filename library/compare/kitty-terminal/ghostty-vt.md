@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · kitty protocols
 
-**204 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-terminal.card.md)
+**204 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-terminal.card.md)
 
 [64 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [50 inconclusive](#tests-inconclusive) · [25 blocked](#tests-blocked) · [204 passed](#tests-passed)
 

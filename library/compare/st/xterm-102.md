@@ -1,6 +1,6 @@
 # xterm VT102 · st
 
-**309 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/st.card.md)
+**309 of 323 applicable tests passed.** [Compare terminals on st](../st.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/st.card.md)
 
 [14 failed](#tests-failed) · [309 passed](#tests-passed)
 
@@ -295,10 +295,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-35b80f7a4407"></a>[Erasing from the start of the row to the cursor](../../ecma-48/erase/el-one-erases-from-start-of-line/README.md) | [`demo`](_tests-1.md#c-35b80f7a4407) | Passed | [ECMA-48](../../../results/xterm-102/ecma-48.card.md#ecma-48-erase-el-one-erases-from-start-of-line) |
 | <a id="t-dd9a07b68140"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`erases-line`](_tests-1.md#c-dd9a07b68140) | Passed | [ECMA-48](../../../results/xterm-102/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
 | <a id="t-30d15def8f9c"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`demo`](_tests-1.md#c-30d15def8f9c) | Passed | [ECMA-48](../../../results/xterm-102/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
-| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-1.md#c-1b369e36860f) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-1.md#c-b9330606c8cb) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-1.md#c-6aed803d0a48) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-1.md#c-b212e866da3e) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-1.md#c-1b369e36860f) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-1.md#c-b9330606c8cb) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-1.md#c-6aed803d0a48) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-1.md#c-b212e866da3e) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
 | <a id="t-1f00584f0828"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`no-parameter`](_tests-1.md#c-1f00584f0828) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-7e5e455a617d"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`zero-parameter`](_tests-1.md#c-7e5e455a617d) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-391772ccdddb"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`demo`](_tests-1.md#c-391772ccdddb) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#ecma-48-reports-da-request-answered) |

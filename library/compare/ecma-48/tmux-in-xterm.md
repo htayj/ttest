@@ -1,6 +1,6 @@
 # tmux in xterm · ECMA-48
 
-**133 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/ecma-48.card.md)
+**133 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/ecma-48.card.md)
 
 [9 failed](#tests-failed) · [133 passed](#tests-passed)
 

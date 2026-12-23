@@ -1,6 +1,6 @@
 # xterm · titles
 
-**10 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-title.card.md)
+**10 of 10 applicable tests passed.** [Compare terminals on titles](../xterm-title.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm/xterm-title.card.md)
 
 [10 passed](#tests-passed)
 

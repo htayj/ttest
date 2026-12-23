@@ -1,6 +1,6 @@
 # Ghostty · kitty protocols
 
-**220 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/kitty-terminal.card.md)
+**220 of 345 applicable tests passed.** [Compare terminals on kitty protocols](../kitty-terminal.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/kitty-terminal.card.md)
 
 [120 failed](#tests-failed) · [1 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [220 passed](#tests-passed)
 

@@ -1,14 +1,14 @@
 # WezTerm (kitty keys) · kitty keyboard
 
-**91 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md)
+**92 of 323 applicable tests passed.** [Compare terminals on kitty keyboard](../kitty-keyboard-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md)
 
-[229 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [1 blocked](#tests-blocked) · [91 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[230 failed](#tests-failed) · [1 blocked](#tests-blocked) · [92 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (229)
+## Failed (230)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -95,6 +95,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-a0114ec654ad"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-2`](_tests-1.md#c-a0114ec654ad) | Failed · expected the terminal to send `ESC [ B`; it sent `ESC [ 5 7 4 2 0 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
 | <a id="t-23b03d314828"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-3`](_tests-1.md#c-23b03d314828) | Failed · expected the terminal to send `ESC [ 6 ~`; it sent `ESC [ 5 7 4 2 2 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
 | <a id="t-8d775caf30db"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-4`](_tests-1.md#c-8d775caf30db) | Failed · expected the terminal to send `ESC [ D`; it sent `ESC [ 5 7 4 1 7 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
+| <a id="t-f6fe09d23df0"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-5`](_tests-1.md#c-f6fe09d23df0) | Failed · expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 5 7 4 0 4 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 ; 1 u + ESC [ E + ESC [ 5 7 3 6 0 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
 | <a id="t-a95585cee0ab"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-6`](_tests-1.md#c-a95585cee0ab) | Failed · expected the terminal to send `ESC [ C`; it sent `ESC [ 5 7 4 1 8 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
 | <a id="t-08ba6f99642f"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-7`](_tests-1.md#c-08ba6f99642f) | Failed · expected the terminal to send `ESC [ H` or `ESC [ 7 ~`; it sent `ESC [ 5 7 4 2 3 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
 | <a id="t-f31a34b24d3f"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-8`](_tests-1.md#c-f31a34b24d3f) | Failed · expected the terminal to send `ESC [ A`; it sent `ESC [ 5 7 4 1 9 ; 1 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
@@ -242,15 +243,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-479048600199"></a>[Separate bits for Super, Hyper and Meta](../../kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md) | [`super-and-hyper-and-meta`](_tests-2.md#c-479048600199) | Failed · expected the terminal to send `ESC [ 9 7 u`; it sent `a` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) |
 | <a id="t-2565b8171270"></a>[Separate bits for Super, Hyper and Meta](../../kitty-keyboard-protocol/keyboard/super-hyper-meta-mask/README.md) | [`demo`](_tests-2.md#c-2565b8171270) | Failed · expected the terminal to send `ESC [ 5 7 4 4 4 ; 9 u + ESC [ 9 7 ; 9 u`; it sent `ESC [ 5 7 4 4 4 ; 1 u + ESC [ 9 7 ; 9 u` | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-super-hyper-meta-mask) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-f6fe09d23df0"></a>[The number pad can report its own keys](../../kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md) | [`kp-5`](_tests-1.md#c-f6fe09d23df0) | Inconclusive · The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference. | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) |
-| <a id="t-f0d3da952e10"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-5`](_tests-1.md#c-f0d3da952e10) | Inconclusive · The first key matched its input sequence. The recording stopped there because the original check had no normal-mode reference. | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
-
 <a id="tests-blocked"></a>
 
 ## Blocked (1)
@@ -261,7 +253,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (91)
+## Passed (92)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -327,14 +319,15 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-9dbf4757539d"></a>[Which bytes Control shortcuts send](../../kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) | [`demo`](_tests-1.md#c-9dbf4757539d) | Passed | kitty keyboard `2026-11-27T112036Z-ae19` |
 | <a id="t-3ef9ebb6056d"></a>[Keeping Enter usable with disambiguation](../../kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md) | [`scored`](_tests-1.md#c-3ef9ebb6056d) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) |
 | <a id="t-4c5f542cf890"></a>[Keeping Enter usable with disambiguation](../../kitty-keyboard-protocol/keyboard/legacy-enter-exception/README.md) | [`demo`](_tests-1.md#c-4c5f542cf890) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-enter-exception) |
-| <a id="t-fcf2778684f5"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-divide`](_tests-1.md#c-fcf2778684f5) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-0591dd5fbd6c"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-multiply`](_tests-1.md#c-0591dd5fbd6c) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-ea2230be7871"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-subtract`](_tests-1.md#c-ea2230be7871) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-0b7cc5149c39"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-add`](_tests-1.md#c-0b7cc5149c39) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-44e8a0068367"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-enter`](_tests-1.md#c-44e8a0068367) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-488e24c83303"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-equal`](_tests-1.md#c-488e24c83303) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
-| <a id="t-8ed488de22b5"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-separator`](_tests-1.md#c-8ed488de22b5) | Passed | kitty keyboard `2026-12-20T082727Z-a6d4` |
-| <a id="t-1af3fa6c73c1"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`demo`](_tests-1.md#c-1af3fa6c73c1) | Passed | kitty keyboard `2026-11-27T151323Z-cb92` |
+| <a id="t-f0d3da952e10"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-5`](_tests-1.md#c-f0d3da952e10) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-fcf2778684f5"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-divide`](_tests-1.md#c-fcf2778684f5) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-0591dd5fbd6c"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-multiply`](_tests-1.md#c-0591dd5fbd6c) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-ea2230be7871"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-subtract`](_tests-1.md#c-ea2230be7871) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-0b7cc5149c39"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-add`](_tests-1.md#c-0b7cc5149c39) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-44e8a0068367"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-enter`](_tests-1.md#c-44e8a0068367) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-488e24c83303"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-equal`](_tests-1.md#c-488e24c83303) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-8ed488de22b5"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`kp-separator`](_tests-1.md#c-8ed488de22b5) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
+| <a id="t-1af3fa6c73c1"></a>[Typing with the keypad in legacy mode](../../kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence/README.md) | [`demo`](_tests-1.md#c-1af3fa6c73c1) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) |
 | <a id="t-f079823b828a"></a>[Traditional shortcuts on printable keys](../../kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) | [`demo`](_tests-1.md#c-f079823b828a) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-text-modifier-matrix) |
 | <a id="t-708bc7b9322f"></a>[Combining Shift and Control in a key report](../../kitty-keyboard-protocol/keyboard/modifier-mask/README.md) | [`scored`](_tests-2.md#c-708bc7b9322f) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-mask) |
 | <a id="t-d4a22ecddd13"></a>[Combining Shift and Control in a key report](../../kitty-keyboard-protocol/keyboard/modifier-mask/README.md) | [`demo`](_tests-2.md#c-d4a22ecddd13) | Passed | [kitty keyboard](../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-modifier-mask) |

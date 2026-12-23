@@ -1,6 +1,6 @@
 # xterm VT525 · urxvt
 
-**362 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/rxvt-unicode.card.md)
+**362 of 380 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-525/rxvt-unicode.card.md)
 
 [12 failed](#tests-failed) · [6 inconclusive](#tests-inconclusive) · [362 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 

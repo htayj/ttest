@@ -1,6 +1,6 @@
 # xterm VT220 (8-bit) · wcwidth
 
-**No applicable tests.** [Compare terminals on wcwidth](../wcwidth-spec.md) · [All targets](../../../README.md)
+**No applicable tests.** [Compare terminals on wcwidth](../wcwidth-spec.md#results) · [All targets](../../../README.md)
 
 [298 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # contour · xterm mouse
 
-**19 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-mouse.card.md)
+**19 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-mouse.card.md)
 
 [11 failed](#tests-failed) · [19 passed](#tests-passed)
 

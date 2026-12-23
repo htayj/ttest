@@ -1,6 +1,6 @@
 # VT100 (emulated) · bracketed paste
 
-**0 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/bracketed-paste.card.md)
+**0 of 6 applicable tests passed.** [Compare terminals on bracketed paste](../bracketed-paste.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/bracketed-paste.card.md)
 
 [2 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked)
 

@@ -1,6 +1,6 @@
 # kitty · VT320
 
-**345 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt320.card.md)
+**345 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt320.card.md)
 
 [110 failed](#tests-failed) · [34 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [26 blocked](#tests-blocked) · [345 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

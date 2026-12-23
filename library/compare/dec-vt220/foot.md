@@ -1,6 +1,6 @@
 # foot · VT220
 
-**335 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt220.card.md)
+**335 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/foot/dec-vt220.card.md)
 
 [81 failed](#tests-failed) · [8 unsupported](#tests-unsupported) · [19 inconclusive](#tests-inconclusive) · [29 blocked](#tests-blocked) · [335 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

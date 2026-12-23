@@ -1,6 +1,6 @@
 # kitty · xterm queries
 
-**8 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/xterm-queries.card.md)
+**8 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/xterm-queries.card.md)
 
 [5 unsupported](#tests-unsupported) · [8 passed](#tests-passed)
 

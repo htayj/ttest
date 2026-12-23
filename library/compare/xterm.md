@@ -1,4 +1,178 @@
-# Compare terminals · XTerm extensions (xterm-originated control functions, modes and protocols)
+# XTerm extensions (xterm-originated control functions, modes and protocols)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+This comparison covers extensions that xterm added to the DEC command set. It includes identification replies, saved settings, text attributes and the way backspace works across a wrapped line.
+
+### History
+
+xterm began as a terminal emulator for the X Window System in the 1980s. As it gained features, its maintainers documented additional commands alongside the older DEC sequences. Many of their names start with XT.
+
+### Why it matters
+
+A short-lived helper might turn on mouse tracking or colour part of a prompt. Resetting everything on exit would lose the settings of the program that called it. xterm offers commands to save selected modes and text attributes for later restoration.
+
+### In use today
+
+Use this comparison to look at the extensions on their own. The xterm terminal profile also includes the underlying VT420 behaviour.
+
+### References
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)
+- [xterm FAQ](https://invisible-island.net/xterm/xterm.faq.html)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 7 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-xterm"></a>
+
+### Defined in XTerm extensions (xterm-originated control functions, modes and protocols)
+
+[Modes](#from-xterm-area-modes) · [Queries](#from-xterm-area-queries) · [Text styles](#from-xterm-area-sgr) · [Line wrapping](#from-xterm-area-wrap)
+
+<a id="from-xterm-area-modes"></a>
+
+#### Modes
+
+<a id="b-xterm-modes-xtsave-xtrestore-private-modes"></a>
+
+##### [Saving terminal settings and putting them back later](../xterm/modes/xtsave-xtrestore-private-modes/README.md)
+
+A program can save the current value of particular terminal settings, change them for its own needs, and put the saved values back when it is done, without knowing what they were. For example, a program can save whether lines wrap at the right edge, switch wrapping off while it draws, and restore it afterwards.
+
+**In practice.** A file picker opened at the command prompt can save the current mouse and wrap settings, use its own and restore both before returning to the shell.
+
+**Expected result.** Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
+
+![Correct result for “Saving terminal settings and putting them back later”](../xterm/modes/xtsave-xtrestore-private-modes/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-445fb669db53)
+
+<a id="from-xterm-area-queries"></a>
+
+#### Queries
+
+- [Three numbers in xterm's model and version answer](#b-xterm-queries-da2-has-three-parameters)
+- [xterm's unit number is eight zeros](#b-xterm-queries-da3-uses-zero-unit-id)
+- [Asking how many colours are available for pictures](#b-xterm-queries-xtsmgraphics-answers-in-same-form)
+- [Asking which risky features the user has allowed](#b-xterm-queries-xtqallowed-lists-allowed-features)
+
+<a id="b-xterm-queries-da2-has-three-parameters"></a>
+
+##### [Three numbers in xterm's model and version answer](../xterm/queries/da2-has-three-parameters/README.md)
+
+A program can ask xterm which model it is imitating and which version it runs. xterm's answer contains three numbers. This checks the number of fields, not whether the model number proves that every feature of that model works.
+
+**In practice.** A program asking xterm for its model and version reads the middle number of the three-field reply to check which release is running.
+
+**Expected result.** The page asks for model and version information. Expected shows ESC \[ &gt; followed by three numbers separated by semicolons and a final c. Observed shows the actual coded reply on row 7. The numbers may differ from the labels, but there must be exactly three.
+
+![Correct result for “Three numbers in xterm's model and version answer”](../xterm/queries/da2-has-three-parameters/exemplar.png)
+
+*Passing demo on **Native xterm in an isolated X11 window**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-b1a9e53034aa)
+
+<a id="b-xterm-queries-da3-uses-zero-unit-id"></a>
+
+##### [xterm's unit number is eight zeros](../xterm/queries/da3-uses-zero-unit-id/README.md)
+
+A physical terminal can have a factory identification number. xterm does not invent a unique serial number for this question: it answers with eight zeros. Programs must not use that answer to distinguish xterm windows.
+
+**In practice.** A script polling connected terminals for their factory unit number receives eight zeros from an xterm window, showing that no hardware serial number is attached.
+
+**Expected result.** Expected shows ESC P ! | followed by eight zeros and ESC backslash. Observed on row 7 should show the same coded answer. A different unit number or no answer does not match xterm's documented policy.
+
+![Correct result for “xterm's unit number is eight zeros”](../xterm/queries/da3-uses-zero-unit-id/exemplar.png)
+
+*Passing demo on **Native xterm in an isolated X11 window**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-99423c8c96d3)
+
+<a id="b-xterm-queries-xtsmgraphics-answers-in-same-form"></a>
+
+##### [Asking how many colours are available for pictures](../xterm/queries/xtsmgraphics-answers-in-same-form/README.md)
+
+Terminals that can show pictures inside the text keep a set of colour slots for them. A program that wants to draw a picture can ask how many slots there are, or whether pictures are available at all, and a terminal that supports this question answers either way. A terminal with picture support built in but switched off still answers that pictures are unavailable.
+
+**In practice.** An image previewer asks the terminal how many picture colour slots are available before reducing a photograph's palette to fit.
+
+**Expected result.** The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
+
+![Correct result for “Asking how many colours are available for pictures”](../xterm/queries/xtsmgraphics-answers-in-same-form/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-24274fcf74df)
+
+<a id="b-xterm-queries-xtqallowed-lists-allowed-features"></a>
+
+##### [Asking which risky features the user has allowed](../xterm/queries/xtqallowed-lists-allowed-features/README.md)
+
+Some terminal features, such as reading the clipboard or the window title, can be misused, so users can switch them off. A program can ask which of these feature groups are allowed instead of trying each and waiting for answers that never come.
+
+**In practice.** An editor starting up asks which restricted feature groups the user permits so it can skip clipboard or window-title queries right away when they are disallowed.
+
+**Expected result.** The terminal was asked which feature groups are allowed. The line "Terminal answered:" (it may run over several lines) must start ESC \] 6 0 ; and continue with names separated by commas, such as a l l o w W i n d o w O p s, ending with ESC \\. xterm set up for ttest allows six groups. "(no answer)" means the terminal does not support the question.
+
+![Correct result for “Asking which risky features the user has allowed”](../xterm/queries/xtqallowed-lists-allowed-features/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-e1adaf4b5be4)
+
+<a id="from-xterm-area-sgr"></a>
+
+#### Text styles
+
+<a id="b-xterm-sgr-xtpushsgr-xtpopsgr-restore-attributes"></a>
+
+##### [Saving the text style and getting it back later](../xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes/README.md)
+
+A program can save the current text style, such as bold or underlined, change it to write something, and then return to exactly the style it had, without having to remember what that style was. This helps when one piece of a program writes inside text styled by another, such as a status line inside a coloured prompt.
+
+**In practice.** A spellchecker can underline a word halfway through a coloured line. Restoring the saved style removes the underline and preserves the colour.
+
+**Expected result.** Row 6 shows three words written one after another: "bold" in bold letters, then "underlined-reverse" still bold but also underlined and in reverse colours, then "bold-again" in bold only, because the style was saved before the middle word and restored after it. If "bold-again" is underlined or reversed, the saved style was not restored. Below, the terminal was asked for its current style after the restore; the line "Terminal answered:" must match the line "Correct answer:" above it.
+
+![Correct result for “Saving the text style and getting it back later”](../xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm/_tests-1.md#c-4c4db92e608d)
+
+<a id="from-xterm-area-wrap"></a>
+
+#### Line wrapping
+
+<a id="b-xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line"></a>
+
+##### [Backspacing from the start of a line into the line above](../xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/README.md)
+
+When a long command wraps onto a second line, deleting characters with backspace must be able to go back up into the first line. With this setting on, backspacing from the first column moves the cursor to the end of the line above, so line editors in shells can erase across the wrap.
+
+**In practice.** When you rub out a 120-character command that wrapped onto a second row, the host sends backspace bytes that step from column 1 back onto column 80 of the row above.
+
+**Expected result.** Row 6 was filled with dots ending in a | in the last column, and an x after it wrapped to the start of row 7. Two backspaces were then sent and a # written. The # must have replaced the | at the end of row 6, with the cursor waiting there, and the x must still be at the start of row 7. If the # sits at the start of row 7 instead of the x, the backspace stopped at the edge.
+
+![Correct result for “Backspacing from the start of a line into the line above”](../xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 2 tests](xterm/_tests-1.md#c-27dc024affc0)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](xterm/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +205,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the XTerm extensions (xterm-originated control functions, modes and protocols) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

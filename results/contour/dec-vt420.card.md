@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 41 pass, 7 fail, 3 unobservable. Of the unobservable ones: 2 blocked by another check, 1 not checked yet.
+The newest results recorded outcomes for 51 behaviours: 41 pass, 7 fail, 1 unsupported, 2 unobservable. Of the unobservable ones: 2 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -33,7 +33,7 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | ✅ pass | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ❌ fail | [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl) | A VT420 can run programs written for older terminals without concealing which terminal it really is. |
-| ❔ not checked yet | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them.<br>*The terminal did not answer a question the test needed to check this.* |
+| 🚫 unsupported | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. |
 | ✅ pass | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. |
 | ✅ pass | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number. |
 | ✅ pass | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes. |
@@ -174,9 +174,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -221,11 +221,11 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/61/61fc232e6c87fa005aa67c3cad5e8373cf89259aa989060a5af5cf2b41a0c72e.png)
 
-Screen measurements for test relative-line <img src="../media/27/276584f9b04f597afcc3d20e75ef394c27a2d118f3feaa467ebfc2e18d91b170.png" alt="cursor on a space" width="240"> <img src="../media/ec/ec473019535ad2b9b9a8758f4835bf175d059cc995fc9a166a74d6c1c0e351da.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
+Screen measurements for test relative-line <img src="../media/da/da2be97fe0932a4ab51435a7493b1e9919be5e394b516c4dda104a98c9a78017.png" alt="cursor on a space" width="240"> <img src="../media/b0/b0b038fed56d002e1743372cfe561f721a9a0d621ef3552defdbe4c59c9d7d4c.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-Screen measurements for test clamped-to-region <img src="../media/f9/f990520303e54e50cb062109d2c39845c568d7969cbf3c867ac5d2adf7af32fd.png" alt="cursor on a space" width="240"> <img src="../media/34/3400ebc43797fc41c9ef19c6b53377a429481e5f950152d3c9c1dd2637a08127.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="before reading the screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="after reading the screen" width="240">
+Screen measurements for test clamped-to-region <img src="../media/a7/a70577f47953d7a86dca08202cb5b92f5b9f09ba66221c18f7886d977c973e84.png" alt="cursor on a space" width="240"> <img src="../media/99/99044fce35d53a997aed1201b4aaccef1e46b38246de506ef770ed406d5550e1.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="before reading the screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/f0/f0b80170ac4f9a5ccb3373607ed78786ee3aa407e86ed428704806d023544715.png" alt="cursor on a space" width="240"> <img src="../media/23/23a8ac2bae3b6392eefad6629fd0b3c0b47578b1fed79e04fb2d854e2341dadd.png" alt="cursor on A" width="240"> <img src="../media/03/0378de63cec7a6d6bb95ed7e508bb6ed420ef25ef35787434e3b389bd96f9e20.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/ba/bae69a35dd86f4505868e7cfb13b1b5892929049c8a3be1526a737708220a42f.png" alt="cursor on a space" width="240"> <img src="../media/0b/0b6bd8fbd24ecc73ba59912e671fd7cc36d118dce24ed714e1d66a979d6d32b1.png" alt="cursor on A" width="240"> <img src="../media/23/23f0290cd7ccf952f22fe0498eb9df95d5d291bc73e72759d2e19097abeb8751.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240">
 
 **What went wrong**
 
@@ -240,9 +240,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: Measured on two matching screen images without a cursor report
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Measured on two matching screen images without a cursor report
@@ -260,13 +260,13 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/ed/ed3b162ed158ef58f32d3cb90a46fe53ecfa2647af259187ded9497b1af799f3.png)
 
-Screen measurements for test home-of-region <img src="../media/f1/f19f5075801fb4fbdf6be5dead6a98ce6d25648c3a2ba302fe357d8f338ba2f7.png" alt="cursor on a space" width="240"> <img src="../media/16/16846b09c204b43f1f0c573250c6baa04602fa6ae620b5e44d29d237d4e2993d.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+Screen measurements for test home-of-region <img src="../media/55/5590b0bcef9419a695e9e0a25612e382f00ffc26e6a27ee9dee2b2f54f5d05f8.png" alt="cursor on a space" width="240"> <img src="../media/18/189734d1bc03dd8dae55c8f25543ab960c6293b847a4b59de3df6a16fb65522d.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
 
-Screen measurements for test after-relative-motion <img src="../media/b4/b47eba50677de9098f045a60340245043c5ea08fd227b34f53676738cdfed234.png" alt="cursor on a space" width="240"> <img src="../media/39/39731a3326e9ced56ccd5df7fccc8e14ca63f5d9b6c65b5bf70d52057a926fe0.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+Screen measurements for test after-relative-motion <img src="../media/97/97d6b701f8ca703ff6cb95953da473ce0582c1b1bf2782d6fc2ae7f2fec9a765.png" alt="cursor on a space" width="240"> <img src="../media/ba/ba77f89d1fb44f8bc6bf54ff778dabca9ee4f5096a9a56bec4e13d66fd4d5228.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
 
-Screen measurements for test after-margin-clamp <img src="../media/41/41c3e41de4d1b530940c5e51a7046844a408cb71bb57c51ace64d4f74890958a.png" alt="cursor on a space" width="240"> <img src="../media/38/382b837282f831db75857d4f30c7325bd6899b576a7001b5dc5359042a0e95f0.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+Screen measurements for test after-margin-clamp <img src="../media/22/22ffcb4264657da5832fca80be8d9266950483303f5fa74fb6c80f20c66c64b1.png" alt="cursor on a space" width="240"> <img src="../media/68/6826dfbcc33fe711ff2fd750fe96b5a394be7e63852cacef5af906f3fa9d0543.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/3f/3fd82667f21a6b4cadf691bc4b75bed742f50a942477ca4d816c9edbf8306681.png" alt="cursor on a space" width="240"> <img src="../media/f9/f9a38132487e4af2b934bfa8ed16b9daf5f14abdf3a932fb5cb4e674a14a1a19.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="before reading the screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/2c/2c512b2b42f9f7be6e4a8e264ac0d9aecf74971f1201004c3bd6a28a40d02bb0.png" alt="cursor on a space" width="240"> <img src="../media/f0/f0738fd4eb1e1cf17cf7e34e251a4a248d123950b6e3ff90c70affbaeb5af3af.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="before reading the screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="after reading the screen" width="240">
 
 **What went wrong**
 
@@ -284,9 +284,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -525,9 +525,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
@@ -571,7 +571,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-decrqss-reports-conformance-level"></a>
 
-## ❔ Asking which terminal generation the terminal is imitating
+## 🚫 Asking which terminal generation the terminal is imitating
 
 A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. Asking which one is in force tells the program which features it can use right now, because the answer to "what kind of terminal are you" names only the newest generation the terminal is capable of.
 
@@ -579,26 +579,24 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 
 ![Asking which terminal generation the terminal is imitating on Contour in an isolated X11 window (test demo)](../media/5b/5b804340cf8eece68f2a4efd9abe79ca2f1bdc3626ff05e6571e06a704ff30c8.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *level-three-seven-bit*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *level-three-seven-bit*: Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown.
+- Test *demo*: Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ❔, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` 🚫, `dec-vt320/reports/decrqss-reports-conformance-level#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
-- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit`: DECRQSS not answered; reprobed after DECSCL: level 5
-- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#demo`: DECRQSS not answered; reprobed after DECSCL: level 5
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
+- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit`: Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown.
+- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#demo`: Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -885,9 +883,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-23T032606Z-0e94`, primary cold run of a paired acquisition, recorded 2026-12-23T03:26:06Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a027573ac735a996dbc2aab22bdfefefeca899f4`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment a3af7a9fc185134fed824734b06f6a8decb370bec224a7990ef3cc127904b307.
+- Run `2026-12-23T072422Z-f18b`, primary cold run of a paired acquisition, recorded 2026-12-23T07:24:22Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eac84a737ec9e659268c8cad148b1428e9f4243c`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 714bcf9334e21bd73bdbd1f053ac55516fa3e52dfc81f3429a509b4d2d3bf104.
 - Note from test `dec-vt420/level/decscl-sixty-four-selects-level-four#demo`: reprobed after DECSCL: level 5; This window reported levels 5, 4 and 5 in sequence before the test. The level 3 report remains unavailable.
 - Note from test `dec-vt420/level/decscl-sixty-four-selects-level-four#level-four`: reprobed after DECSCL: level 5; This window reported levels 5, 4 and 5 in sequence before the test. The level 3 report remains unavailable.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -1606,9 +1604,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 85.4% (41/48) | 94.1% (48/51) | 51 | 41 | 7 | 0 | 0 | 3 | 0 | 0 |
+| dec-vt420 | 83.7% (41/49) | 96.1% (49/51) | 51 | 41 | 7 | 0 | 1 | 2 | 0 | 0 |
 | dec-vt420 (own) | 85.3% (29/34) | 94.4% (34/36) | 36 | 29 | 5 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt320 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | dec-vt220 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (4/6, n<10) | 100% (6/6) | 6 | 4 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -1620,9 +1618,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 75% (9/12) | 100% (12/12) | 12 | 9 | 3 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L3 dec-vt320 | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| L3 dec-vt320 | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
 | L4 dec-vt420 | 90.6% (29/32) | 94.1% (32/34) | 34 | 29 | 3 | 0 | 0 | 2 | 0 | 0 |
-| cumulative L1–L4 | 85.4% (41/48) | 94.1% (48/51) | 51 | 41 | 7 | 0 | 0 | 3 | 0 | 0 |
+| cumulative L1–L4 | 83.7% (41/49) | 96.1% (49/51) | 51 | 41 | 7 | 0 | 1 | 2 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1651,7 +1649,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-23T032606Z-0e94`: primary cold run of a paired acquisition · no level limit · 6 behaviours
+- Run `2026-12-23T072422Z-f18b`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

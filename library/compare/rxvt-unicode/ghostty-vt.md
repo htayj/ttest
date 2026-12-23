@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · urxvt
 
-**302 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/rxvt-unicode.card.md)
+**302 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/rxvt-unicode.card.md)
 
 [47 failed](#tests-failed) · [21 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [302 passed](#tests-passed)
 

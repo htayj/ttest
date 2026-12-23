@@ -1,6 +1,6 @@
 # common-term (cross-check) · xterm colours
 
-**9 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-color-control.card.md)
+**9 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-color-control.card.md)
 
 [1 failed](#tests-failed) · [9 passed](#tests-passed)
 

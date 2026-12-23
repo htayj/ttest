@@ -1,6 +1,6 @@
 # WezTerm · alt screen
 
-**10 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-alt-screen.card.md)
+**10 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/xterm-alt-screen.card.md)
 
 [3 failed](#tests-failed) · [10 passed](#tests-passed)
 

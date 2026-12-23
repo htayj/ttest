@@ -1,6 +1,6 @@
 # common-term (cross-check) · VT102
 
-**357 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt102.card.md)
+**357 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt102.card.md)
 
 [15 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [357 passed](#tests-passed)
 

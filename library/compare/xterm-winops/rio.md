@@ -1,6 +1,6 @@
 # rio · window ops
 
-**5 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm-winops.card.md)
+**5 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm-winops.card.md)
 
 [4 unsupported](#tests-unsupported) · [5 passed](#tests-passed)
 

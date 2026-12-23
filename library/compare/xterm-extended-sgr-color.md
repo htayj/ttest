@@ -1,4 +1,97 @@
-# Compare terminals · Indexed (88/256) and direct-colour SGR 38/48
+# Indexed (88/256) and direct-colour SGR 38/48
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+An application can choose a colour by its position in a palette or specify the red, green and blue components directly. The controls apply separately to text and background.
+
+### History
+
+Todd Larason contributed 256-colour support to xterm in July 1999. The new sequences used semicolons between parameters. Konsole helped spread a similar spelling for direct RGB colour. The formal syntax in ECMA-48 and ITU-T T.416 uses colons within a colour specification.
+
+xterm added direct rendering of RGB colours in December 2017. Earlier versions could approximate them with colours in the palette.
+
+### Why it matters
+
+A graph may need several shades of the same colour to show a trend. With an indexed colour the result depends on the palette. Direct colour lets a plotting program specify the shade it wants.
+
+### In use today
+
+Applications in circulation use both spellings. The tests check whether the terminal reads each colour as a unit, since interpreting a component as a separate styling command can turn on an unrelated effect such as underline.
+
+### References
+
+- [xterm FAQ](https://invisible-island.net/xterm/xterm.faq.html)
+- [xterm change log](https://invisible-island.net/xterm/xterm.log.html)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 3 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-xterm-extended-sgr-color"></a>
+
+### Defined in Indexed (88/256) and direct-colour SGR 38/48
+
+- [Picking text and background colours from a 256-colour palette](#b-xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour)
+- [Picking any colour by its red, green and blue amounts](#b-xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour)
+- [Picking colours with the standard colon spelling](#b-xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours)
+
+<a id="b-xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour"></a>
+
+#### [Picking text and background colours from a 256-colour palette](../xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour/README.md)
+
+The original colour codes offer only eight colours. Most terminals also have a palette of 256 colours that a program can pick from by number, for text and for the background behind it. Editors, prompts and listing programs use it for their colour themes.
+
+**In practice.** A status bar or syntax theme picks muted greys and accent shades by number from the 256-colour palette for both text and backgrounds.
+
+**Expected result.** Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
+
+![Correct result for “Picking text and background colours from a 256-colour palette”](../xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-extended-sgr-color/_tests-1.md#c-fdb5e1c23008)
+
+<a id="b-xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour"></a>
+
+#### [Picking any colour by its red, green and blue amounts](../xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour/README.md)
+
+Beyond a palette of fixed colours, a program can ask for any of about sixteen million colours by giving the amounts of red, green and blue, each from 0 to 255. Modern colour themes and image previews in the terminal rely on this. This spelling, with semicolons between the numbers, is the one most programs send.
+
+**In practice.** A colour picker can preview a particular shade by sending its three components, even when the current palette has no exact match.
+
+**Expected result.** Three blocks are painted with colours given as red, green and blue amounts: orange on row 5, teal on row 6 and purple on row 7, each after a label naming the colour. A missing or grey block, or one in a clearly different colour, means the amounts were not understood. Below, the terminal was asked for its current text colour after choosing orange; the line "Terminal answered:" must match the line "Correct answer:" above it (the colons in the answer are another spelling of the same colour).
+
+![Correct result for “Picking any colour by its red, green and blue amounts”](../xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 3 tests](xterm-extended-sgr-color/_tests-1.md#c-cd1d334c6f2c)
+
+<a id="b-xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours"></a>
+
+#### [Picking colours with the standard colon spelling](../xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours/README.md)
+
+The international standard that defines the extended colour codes separates their numbers with colons rather than semicolons, so that a terminal can never mistake a colour amount for a separate style code. Newer programs send this spelling, and a terminal that does not understand it shows their text in the wrong colours or with stray styles.
+
+**In practice.** In a colour such as red 4, green 5 and blue 80, the first two numbers also mean underline and blink. Colons tell the parser that all three belong to the colour.
+
+**Expected result.** Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
+
+![Correct result for “Picking colours with the standard colon spelling”](../xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours/exemplar.png)
+
+*Passing demo on **xterm acting as a VT420**.*
+
+[Compare terminals on 4 tests](xterm-extended-sgr-color/_tests-1.md#c-955da26a8a3e)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](xterm-extended-sgr-color/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +124,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the Indexed (88/256) and direct-colour SGR 38/48 scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

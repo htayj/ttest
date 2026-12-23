@@ -1,6 +1,6 @@
 # VT100 (emulated) · Unicode core
 
-**No applicable tests.** [Compare terminals on Unicode core](../terminal-unicode-core.md) · [All targets](../../../README.md)
+**No applicable tests.** [Compare terminals on Unicode core](../terminal-unicode-core.md#results) · [All targets](../../../README.md)
 
 [14 not applicable](#tests-excluded)
 

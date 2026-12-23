@@ -1,6 +1,6 @@
 # xterm VT320 · xterm queries
 
-**11 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/xterm-queries.card.md)
+**11 of 13 applicable tests passed.** [Compare terminals on xterm queries](../xterm-queries.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/xterm-queries.card.md)
 
 [2 unsupported](#tests-unsupported) · [11 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # Alacritty · xterm extensions
 
-**3 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/xterm.card.md)
+**3 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/xterm.card.md)
 
 [5 failed](#tests-failed) · [9 unsupported](#tests-unsupported) · [3 inconclusive](#tests-inconclusive) · [3 passed](#tests-passed)
 

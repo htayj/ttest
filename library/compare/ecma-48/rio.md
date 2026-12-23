@@ -1,6 +1,6 @@
 # rio · ECMA-48
 
-**132 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/ecma-48.card.md)
+**132 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/ecma-48.card.md)
 
 [10 inconclusive](#tests-inconclusive) · [132 passed](#tests-passed)
 

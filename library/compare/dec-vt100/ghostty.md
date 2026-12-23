@@ -1,6 +1,6 @@
 # Ghostty · VT100
 
-**258 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt100.card.md)
+**258 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty/dec-vt100.card.md)
 
 [48 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [7 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [258 passed](#tests-passed)
 

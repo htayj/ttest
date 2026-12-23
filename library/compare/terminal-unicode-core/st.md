@@ -1,6 +1,6 @@
 # st · Unicode core
 
-**0 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/terminal-unicode-core.card.md)
+**0 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/terminal-unicode-core.card.md)
 
 [14 inconclusive](#tests-inconclusive)
 

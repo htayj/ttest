@@ -1,6 +1,6 @@
 # common-term (cross-check) · VT520
 
-**481 of 684 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt520.card.md)
+**481 of 684 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt520.card.md)
 
 [122 failed](#tests-failed) · [42 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [29 blocked](#tests-blocked) · [481 passed](#tests-passed) · [11 not applicable](#tests-excluded)
 

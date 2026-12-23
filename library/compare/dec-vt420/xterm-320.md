@@ -1,8 +1,8 @@
 # xterm VT320 · VT420
 
-**522 of 632 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/dec-vt420.card.md)
+**522 of 628 applicable tests passed.** [Compare terminals on VT420](../dec-vt420.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-320/dec-vt420.card.md)
 
-[93 failed](#tests-failed) · [11 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [4 blocked](#tests-blocked) · [522 passed](#tests-passed) · [8 not applicable](#tests-excluded)
+[93 failed](#tests-failed) · [11 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [522 passed](#tests-passed) · [12 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -132,17 +132,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 |---|---|---|---|
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [VT320](../../../results/xterm-320/dec-vt320.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
-
-<a id="tests-blocked"></a>
-
-## Blocked (4)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
-| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
-| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Blocked · Required check failed. [Asking where the cursor is, including the page](#t-6198e8db6aef) | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 
 <a id="tests-passed"></a>
 
@@ -675,10 +664,14 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-excluded"></a>
 
-## Not applicable (8)
+## Not applicable (12)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
+| <a id="t-24495e92011b"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`home-of-next-page`](_tests-1.md#c-24495e92011b) | Not applicable · The terminal reported that mode ?64 is permanently off (DECRQM status 4). | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-b1a7006803a6"></a>[Turning to the next page of the terminal's memory](../../dec-vt420/pages/np-moves-to-home-of-next-page/README.md) | [`demo`](_tests-1.md#c-b1a7006803a6) | Not applicable · The terminal reported that mode ?64 is permanently off (DECRQM status 4). | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) |
+| <a id="t-29847964353f"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`home-of-preceding-page`](_tests-1.md#c-29847964353f) | Not applicable · The terminal reported that mode ?64 is permanently off (DECRQM status 4). | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
+| <a id="t-69cc84d3e27d"></a>[Turning back to the previous page of the terminal's memory](../../dec-vt420/pages/pp-moves-to-home-of-preceding-page/README.md) | [`demo`](_tests-1.md#c-69cc84d3e27d) | Not applicable · The terminal reported that mode ?64 is permanently off (DECRQM status 4). | [VT420](../../../results/xterm-320/dec-vt420.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) |
 | <a id="t-0c77ffdb574f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`vt100-mode`](_tests-1.md#c-0c77ffdb574f) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt320 |  |
 | <a id="t-afde6ce1745f"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`back-to-level-three`](_tests-1.md#c-afde6ce1745f) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt320 |  |
 | <a id="t-58759efb765a"></a>[An older operating mode does not change the VT420's identity](../../dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | [`demo`](_tests-1.md#c-58759efb765a) | Not applicable · identity assertion is for dec-vt420; subject is configured to identify as dec-vt320 |  |

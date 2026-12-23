@@ -1,6 +1,6 @@
 # common-term (cross-check) · VT320
 
-**422 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt320.card.md)
+**422 of 534 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/dec-vt320.card.md)
 
 [51 failed](#tests-failed) · [30 unsupported](#tests-unsupported) · [10 inconclusive](#tests-inconclusive) · [21 blocked](#tests-blocked) · [422 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 

@@ -1,6 +1,6 @@
 # VT100 (emulated) · window ops
 
-**0 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-winops.card.md)
+**0 of 9 applicable tests passed.** [Compare terminals on window ops](../xterm-winops.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/xterm-winops.card.md)
 
 [9 unsupported](#tests-unsupported)
 

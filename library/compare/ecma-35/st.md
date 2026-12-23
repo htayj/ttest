@@ -1,6 +1,6 @@
 # st · ECMA-35
 
-**16 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/ecma-35.card.md)
+**16 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/ecma-35.card.md)
 
 [4 failed](#tests-failed) · [16 passed](#tests-passed)
 

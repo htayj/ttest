@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · kitty graphics
 
-**12 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-graphics-protocol.card.md)
+**12 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/kitty-graphics-protocol.card.md)
 
 [2 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [12 passed](#tests-passed)
 

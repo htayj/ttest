@@ -1,6 +1,6 @@
 # kitty · VT102
 
-**286 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt102.card.md)
+**286 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/kitty/dec-vt102.card.md)
 
 [71 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [15 inconclusive](#tests-inconclusive) · [8 blocked](#tests-blocked) · [286 passed](#tests-passed)
 

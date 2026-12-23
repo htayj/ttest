@@ -1,6 +1,6 @@
 # contour · xterm keys
 
-**2 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-modified-keys.card.md)
+**2 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-modified-keys.card.md)
 
 [4 failed](#tests-failed) · [3 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [2 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # libghostty-vt (engine) · ECMA-48
 
-**140 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/ecma-48.card.md)
+**140 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/ghostty-vt/ecma-48.card.md)
 
 [2 failed](#tests-failed) · [140 passed](#tests-passed)
 

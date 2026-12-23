@@ -1,6 +1,6 @@
 # Alacritty · ECMA-48
 
-**134 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/ecma-48.card.md)
+**134 of 142 applicable tests passed.** [Compare terminals on ECMA-48](../ecma-48.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/ecma-48.card.md)
 
 [8 failed](#tests-failed) · [134 passed](#tests-passed)
 

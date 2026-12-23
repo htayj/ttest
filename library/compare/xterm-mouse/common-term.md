@@ -1,6 +1,6 @@
 # common-term (cross-check) · xterm mouse
 
-**4 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-mouse.card.md)
+**4 of 30 applicable tests passed.** [Compare terminals on xterm mouse](../xterm-mouse.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/xterm-mouse.card.md)
 
 [26 failed](#tests-failed) · [4 passed](#tests-passed)
 

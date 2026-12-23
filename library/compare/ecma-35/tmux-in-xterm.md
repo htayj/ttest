@@ -1,6 +1,6 @@
 # tmux in xterm · ECMA-35
 
-**12 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/ecma-35.card.md)
+**12 of 20 applicable tests passed.** [Compare terminals on ECMA-35](../ecma-35.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/ecma-35.card.md)
 
 [8 failed](#tests-failed) · [12 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # xterm VT220 (8-bit) · VT320
 
-**467 of 532 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt320.card.md)
+**467 of 532 applicable tests passed.** [Compare terminals on VT320](../dec-vt320.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-8bit/dec-vt320.card.md)
 
 [32 failed](#tests-failed) · [29 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive) · [2 blocked](#tests-blocked) · [467 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 

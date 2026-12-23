@@ -1,6 +1,6 @@
 # rio · xterm extensions
 
-**6 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm.card.md)
+**6 of 20 applicable tests passed.** [Compare terminals on xterm extensions](../xterm.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/rio/xterm.card.md)
 
 [5 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [3 inconclusive](#tests-inconclusive) · [6 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # rxvt-unicode · xterm colours
 
-**6 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-color-control.card.md)
+**6 of 10 applicable tests passed.** [Compare terminals on xterm colours](../xterm-color-control.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/xterm-color-control.card.md)
 
 [4 failed](#tests-failed) · [6 passed](#tests-passed)
 

@@ -1,4 +1,191 @@
-# Compare terminals · Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+# Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+
+[About](#about) · [Behaviours](#behaviours) · [Results for 24 terminals](#results)
+
+<a id="about"></a>
+
+## About
+
+Terminal Unicode Core proposes a way for programs and terminals to agree on the width of a group of characters. A program can ask for this behaviour by enabling mode 2027.
+
+### History
+
+The proposal grew out of work on the Contour terminal. It applies Unicode’s rules for extended grapheme clusters to a screen made of cells. A cluster can be as simple as a letter followed by a combining accent.
+
+### Why it matters
+
+Counting the parts of a joined emoji separately can make a program and a terminal disagree about the next cursor position. Replacing a letter can also leave its old accent behind. The tests check both movement and what remains on screen.
+
+### In use today
+
+A program can query mode 2027 before relying on cluster widths. The opt-in setting lets older applications keep their existing width calculations. For the width tests, look at the cursor readings. A missing character may appear as a box.
+
+### References
+
+- [Terminal Unicode Core](https://github.com/contour-terminal/terminal-unicode-core)
+- [Grapheme clusters in terminals](https://mitchellh.com/writing/grapheme-clusters-in-terminals)
+
+<a id="behaviours"></a>
+
+## Tested behaviours
+
+The tests cover 7 behaviours. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged.
+
+<a id="from-terminal-unicode-core"></a>
+
+### Defined in Terminal Unicode Core (DEC mode 2027 grapheme clustering)
+
+- [Adding accents does not advance the cursor](#b-terminal-unicode-core-width-clusters)
+- [The cluster switch reports off after disabling](#b-terminal-unicode-core-width-disable)
+- [The cluster switch reports on after enabling](#b-terminal-unicode-core-width-enable)
+- [Moving back replaces a cluster instead of extending it](#b-terminal-unicode-core-width-overwrite)
+- [Text presentation does not narrow a wide watch](#b-terminal-unicode-core-width-vs15)
+- [Emoji presentation expands a heart to two cells](#b-terminal-unicode-core-width-vs16)
+- [A joined emoji stays two cells wide](#b-terminal-unicode-core-width-zwj)
+
+<a id="b-terminal-unicode-core-width-clusters"></a>
+
+#### [Adding accents does not advance the cursor](../terminal-unicode-core/width/clusters/README.md)
+
+With mode 2027 on, the program prints a lower-case a followed by an acute accent and a diaeresis (U+0061 U+0301 U+0308).
+
+**In practice.** An editor can place the next letter after an accented character without counting each of three stacked accents as a separate column.
+
+**Expected result.** The cursor advances 1 cell to column 11.
+
+```
+Before  [10] 11  12
+After    10 [11] 12
+```
+
+**Illustration.** Brackets mark the two cursor readings on row 10. The program then moves the cursor to print the result.
+
+![Correct result for “Adding accents does not advance the cursor”](../../results/media/c0/c0497186e8b27cf211dd0367ac8d7c8a069670de1a2296f76f1b5c95d1bf4bc4.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-af940565ff2a)
+
+<a id="b-terminal-unicode-core-width-disable"></a>
+
+#### [The cluster switch reports off after disabling](../terminal-unicode-core/width/disable/README.md)
+
+The program changes the cluster switch, asks the terminal for its state, and displays the answer. This tests the switch report, not any text-rendering promise while the switch is off.
+
+**In practice.** Before handing the screen to a program that measures one code point at a time, an editor can check that cluster mode is off.
+
+**Expected result.** The Observed state line should say ?2027 is reset (2).
+
+![Correct result for “The cluster switch reports off after disabling”](../../results/media/af/af9df4c4d76a3580ad058fcd6a9b37affbb74f5cd2f8c5d76f4a210d0e7b515c.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-0623a40b6c1b)
+
+<a id="b-terminal-unicode-core-width-enable"></a>
+
+#### [The cluster switch reports on after enabling](../terminal-unicode-core/width/enable/README.md)
+
+The program changes the cluster switch, asks the terminal for its state, and displays the answer. This tests the switch report, not any text-rendering promise while the switch is off.
+
+**In practice.** A table formatter can check that the terminal accepted cluster mode before relying on it to line up names containing emoji.
+
+**Expected result.** The Observed state line should say ?2027 is set (1).
+
+![Correct result for “The cluster switch reports on after enabling”](../../results/media/b4/b449b393df7f62b69cc5eaf59e6877e870b76ccd82c211072eb5199e5119a11a.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-50bb3fcf221e)
+
+<a id="b-terminal-unicode-core-width-overwrite"></a>
+
+#### [Moving back replaces a cluster instead of extending it](../terminal-unicode-core/width/overwrite/README.md)
+
+With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. Printing B must replace that cluster rather than adding B to the old cluster. The scored check reads the stored cell, not just the cursor advance.
+
+**In practice.** Correcting an accented letter to a plain B in a name should remove the accent too. Otherwise the new letter inherits a mark from the old one.
+
+**Expected result.** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
+
+![Correct result for “Moving back replaces a cluster instead of extending it”](../../results/media/be/bef3d57191cdcfe8005130f293e2bf1480d2d132fd102c7691aca22030b5d346.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-8e88a2f89701)
+
+<a id="b-terminal-unicode-core-width-vs15"></a>
+
+#### [Text presentation does not narrow a wide watch](../terminal-unicode-core/width/vs15/README.md)
+
+With mode 2027 on, the program prints a watch with a selector requesting text presentation (U+231A U+FE0E).
+
+**In practice.** A clock in a status bar must reserve two cells for a watch symbol even when it requests the text version. Reserving one would put the next field in the middle of the symbol.
+
+**Expected result.** The cursor advances 2 cells to column 12.
+
+```
+Before  [10] 11  12
+After    10  11 [12]
+```
+
+**Illustration.** Brackets mark the two cursor readings on row 10. The program then moves the cursor to print the result.
+
+![Correct result for “Text presentation does not narrow a wide watch”](../../results/media/0c/0c22c823ee46848bbf21be9c3e386ad3955078fb047701d2b490c9b47c1c5df1.png)
+
+*Passing demo on **Contour in an isolated X11 window**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-69799aa4634e)
+
+<a id="b-terminal-unicode-core-width-vs16"></a>
+
+#### [Emoji presentation expands a heart to two cells](../terminal-unicode-core/width/vs16/README.md)
+
+With mode 2027 on, the program prints a heart with a selector requesting emoji presentation (U+2764 U+FE0F).
+
+**In practice.** In a chat message, asking for the emoji version of a heart makes it two cells wide. The next word must start beyond both cells.
+
+**Expected result.** The cursor advances 2 cells to column 12.
+
+```
+Before  [10] 11  12
+After    10  11 [12]
+```
+
+**Illustration.** Brackets mark the two cursor readings on row 10. The program then moves the cursor to print the result.
+
+![Correct result for “Emoji presentation expands a heart to two cells”](../../results/media/8e/8e05c59e57ce92be0b070038ce4d74c5df7aca8ee2bf43c7c4f11c7ad521b60c.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-49dccb410082)
+
+<a id="b-terminal-unicode-core-width-zwj"></a>
+
+#### [A joined emoji stays two cells wide](../terminal-unicode-core/width/zwj/README.md)
+
+With mode 2027 on, the program prints a woman and a laptop linked by a zero-width joiner (U+1F469 U+200D U+1F4BB).
+
+**In practice.** A chat client can put the time beside a joined family emoji without leaving a gap for each family member.
+
+**Expected result.** The cursor advances 2 cells to column 12.
+
+```
+Before  [10] 11  12
+After    10  11 [12]
+```
+
+**Illustration.** Brackets mark the two cursor readings on row 10. The program then moves the cursor to print the result.
+
+![Correct result for “A joined emoji stays two cells wide”](../../results/media/b1/b14d2695c6742967827ae6cc29d9dbca1d8253d03a76e5d25a19917ea435fed0.png)
+
+*Passing demo on **foot on an isolated Wayland display**.*
+
+[Compare terminals on 2 tests](terminal-unicode-core/_tests-1.md#c-b40191677bb9)
+
+<a id="results"></a>
+
+## Results
 
 **[Compare individual tests](terminal-unicode-core/_tests-1.md)** · [All targets](../../README.md). Select a terminal for its results or a count to see those tests.
 
@@ -31,9 +218,9 @@
 
 The total includes unsupported, blocked and inconclusive tests. Unsupported applies to the requested feature or report. A blocked test lacked a prerequisite, confirmed input or a usable run. An inconclusive test ran without enough evidence for a verdict. Tests that do not apply to a configuration are excluded.
 
-<details><summary>Behaviour scorecards for direct runs</summary>
+<details><summary>Compare whole behaviours from direct runs</summary>
 
-One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets.
+A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards.
 
 Each row is one behaviour that the Terminal Unicode Core (DEC mode 2027 grapheme clustering) scorecard counts, and each column is a terminal with its own scorecard for it, in the order of the [overview](../../README.md). A mark opens that terminal's scorecard at the behaviour; the behaviour's name opens its page in the [behaviour library](../README.md). Every cell comes from that column's own scorecard; nothing is taken from another terminal or another standard.
 

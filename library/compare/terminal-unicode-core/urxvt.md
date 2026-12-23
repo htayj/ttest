@@ -1,6 +1,6 @@
 # rxvt-unicode · Unicode core
 
-**0 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/terminal-unicode-core.card.md)
+**0 of 14 applicable tests passed.** [Compare terminals on Unicode core](../terminal-unicode-core.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/terminal-unicode-core.card.md)
 
 [4 failed](#tests-failed) · [10 unsupported](#tests-unsupported)
 

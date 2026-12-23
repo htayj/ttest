@@ -1,6 +1,6 @@
 # xterm VT420 · xterm keys
 
-**11 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/xterm-modified-keys.card.md)
+**11 of 11 applicable tests passed.** [Compare terminals on xterm keys](../xterm-modified-keys.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/xterm-modified-keys.card.md)
 
 [11 passed](#tests-passed)
 

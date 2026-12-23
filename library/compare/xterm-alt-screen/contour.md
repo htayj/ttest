@@ -1,6 +1,6 @@
 # contour · alt screen
 
-**11 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-alt-screen.card.md)
+**11 of 13 applicable tests passed.** [Compare terminals on alt screen](../xterm-alt-screen.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/contour/xterm-alt-screen.card.md)
 
 [2 failed](#tests-failed) · [11 passed](#tests-passed)
 

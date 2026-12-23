@@ -1,6 +1,6 @@
 # common-term (cross-check) · kitty graphics
 
-**0 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/kitty-graphics-protocol.card.md)
+**0 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/kitty-graphics-protocol.card.md)
 
 [14 unsupported](#tests-unsupported) · [2 inconclusive](#tests-inconclusive)
 

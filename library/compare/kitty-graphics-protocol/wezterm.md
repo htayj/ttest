@@ -1,6 +1,6 @@
 # WezTerm · kitty graphics
 
-**4 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/kitty-graphics-protocol.card.md)
+**4 of 16 applicable tests passed.** [Compare terminals on kitty graphics](../kitty-graphics-protocol.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/wezterm/kitty-graphics-protocol.card.md)
 
 [12 unsupported](#tests-unsupported) · [4 passed](#tests-passed)
 

@@ -1,6 +1,6 @@
 # common-term (cross-check) · urxvt
 
-**357 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/rxvt-unicode.card.md)
+**357 of 382 applicable tests passed.** [Compare terminals on urxvt](../rxvt-unicode.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/common-term/rxvt-unicode.card.md)
 
 [15 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [357 passed](#tests-passed)
 

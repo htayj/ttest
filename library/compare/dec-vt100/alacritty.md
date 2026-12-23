@@ -1,6 +1,6 @@
 # Alacritty · VT100
 
-**220 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/dec-vt100.card.md)
+**220 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md#results) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/alacritty/dec-vt100.card.md)
 
 [84 failed](#tests-failed) · [4 unsupported](#tests-unsupported) · [7 inconclusive](#tests-inconclusive) · [14 blocked](#tests-blocked) · [220 passed](#tests-passed)
 
