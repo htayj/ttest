@@ -241,6 +241,21 @@
                    (and (eq :stable (getf request :settle))
                         (e2e-vt100-cursor-phase (getf request :name)))))
 
+(defparameter *vt100-serial-refusal* "The VT100 serial tap is not in this case")
+
+(defun e2e-vt100-serial-key (case)
+  ;; A partial selection must not grant access to a serial control key.
+  (let* ((stimuli (getf case :key-stimuli)) (key (caar stimuli))
+         (id (getf case :id)))
+    (when (member key '(:q :s))
+      (flet ((matches (name modifiers)
+               (and (equal id (format nil "kitty-keyboard-protocol/keyboard/~A#~(~A~)" name key))
+                    (equal stimuli (loop for mods in modifiers collect (list key mods nil))))))
+        (when (or (matches "legacy-ctrl-ascii-map" '((:control)))
+                  (matches "legacy-text-modifier-matrix"
+                           '((:shift) (:alt) (:control) (:shift :alt) (:control :alt) (:control :shift))))
+          key)))))
+
 (defmethod e2e-press-problem ((adapter (eql :vt100)) action)
   (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))
       ;; vt100/main.c sets Caps Lock to 0x7e unless -C is requested.
@@ -283,9 +298,10 @@
      (let ((mods (getf action :mods))
            (problem (e2e-press-problem adapter action)))
        (when (and (vt100-flow-key-p (getf action :key) mods)
-                  (not (and context (member (list (getf action :key) mods nil)
-                                            (e2e-context-value context :x11-case-stimuli) :test #'equal))))
-         (setf problem "The VT100 serial tap is not in this case"))
+                  (not (and context (eq (getf action :key) (e2e-context-value context :vt100-serial-key))
+                            (member (list (getf action :key) mods nil)
+                                    (e2e-context-value context :x11-case-stimuli) :test #'equal))))
+         (setf problem *vt100-serial-refusal*))
        (if problem
            (list :status :unavailable :observed nil :reason problem)
            ;; SDL sends its own Escape prefix for Alt or GUI and waits

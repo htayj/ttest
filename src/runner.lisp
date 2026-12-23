@@ -1657,10 +1657,10 @@
         (vt100-flow-tap-byte action)))))
 
 (defun perform-input-block (session steps env)
-  (let ((transport (session-transport session)))
-    (when (and (typep transport 'tty-transport) (tty-transport-flow-control transport)
-               (loop for (kind key . options) in steps
-                     thereis (and (eq kind :press) (vt100-flow-key-p key (getf options :mods)))))
+  (when (loop for (kind key . options) in steps
+              thereis (and (eq kind :press) (vt100-flow-key-p key (getf options :mods))))
+    (when (let ((transport (session-transport session)))
+            (and (typep transport 'tty-transport) (tty-transport-flow-control transport)))
       (let ((byte (and *vt100-flow-taps* *record-row-checks* (vt100-single-flow-tap steps))))
         (unless byte
           (let ((reason "The VT100 serial line reserves Ctrl+S and Ctrl+Q for flow control"))

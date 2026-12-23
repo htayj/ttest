@@ -290,7 +290,7 @@
    :sha256 "110cd93e89a291398070ed04ae4830532a40cdef309a9919f1163ebc891f9983"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/vt100.lisp"
-   :sha256 "28428098f71dc7dc9cbbb858d230c864fa51892c4580268ecdc9b9273d6c30d7"
+   :sha256 "94bba9aadc634effff6ad2d7ce459e237446db5985f4ab5133f418bb6a36f107"
    :class :explicit :routes ("dump:m4-glyph" "vt100:flat"))
   ("src/e2e/adapters/wezterm.lisp"
    :sha256 "f063c7ad9b5d793e1e0e0a01ed7c1db2f96fdbbc0bb0aeca7900ad664f84d803"
@@ -332,10 +332,10 @@
    :sha256 "55222221b1c2386f2efffcb966ad62276df81641494047e161df8de458edb6f3"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/harness.lisp"
-   :sha256 "ddbc18772ff0db1b45045a113c16415c330fed66d23b1e37a37a0880315b1c56"
+   :sha256 "454840e481e479085f98f78a960f3a51914d9bcca4f3df03cf8afcc45c95b0d9"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "foot" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/e2e/keyboard.lisp"
-   :sha256 "9b86bed2164e001be2e751fbdabdbae4d6fd474a0c2104c56bd0b06dc3fffcd0"
+   :sha256 "aaf9d766214a7f64ad05569ebe8a227d2f3c8b7391cce5c098d9e07d44c02436"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "x11:static-union"))
   ("src/e2e/preflight.lisp"
    :sha256 "e3daa832eb962d0cd5a80a9a679a2a78fd3fb497e61f0180e221f298d5e4fbc9"
@@ -392,7 +392,7 @@
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "e7c3be6e9b7921e7a695be14f7efea25ec9363f7ca6b6637391bd0ce31dde02d"
+   :sha256 "be515ff5425b68c10cce0d675ca25240d0e6092d39f626d9f834f7b7dccb77cd"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

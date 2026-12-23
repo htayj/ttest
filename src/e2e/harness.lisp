@@ -554,6 +554,7 @@
                                                          (some (lambda (item) (getf item :native-text))
                                                                (or (getf case :members) (list case)))))
                                    :escape-hold (e2e-escape-hold-p adapter case)
+                                   :vt100-serial-key (and (eq adapter :vt100) (e2e-vt100-serial-key case))
                                    :x11-case-stimuli (getf case :key-stimuli)
                                    :keyboard-baseline (merge-pathnames "keyboard-baseline.lisp" (getf job :work))))
          (options (getf job :options))

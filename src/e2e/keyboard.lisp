@@ -67,7 +67,10 @@
     (loop for (key modifiers locks event) in (or (getf case :key-stimuli)
                                                 (getf case :extended-key-stimuli))
           for action = (list :kind :press :key key :mods modifiers :locks locks :event (or event :tap))
-          for problem = (e2e-press-problem adapter action)
+          for problem = (if (and (eq adapter :vt100) (vt100-flow-key-p key modifiers)
+                                 (not (eq key (e2e-vt100-serial-key case))))
+                            *vt100-serial-refusal*
+                            (e2e-press-problem adapter action))
           when (and problem
                     (not (and (eq adapter :foot) (e2e-escape-hold-p adapter case)
                               (member event '(:hold-on :hold-off))))
