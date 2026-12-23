@@ -1,9 +1,8 @@
-;; Drawings of the correct result for behaviours that have no picture of a
-;; terminal passing the test. :screen gives the rows of a screen, where a row
-;; can start with its row number and mix text with (:class TEXT). :exchange gives who acts and what is sent.
-;; :caption says what to notice. :see replaces the catalog's description when
-;; that describes a recording. Keyboard tests are drawn from the tests
-;; themselves and need no entry here.
+;; Authored screen and wire-exchange illustrations for behaviours without a
+;; passing terminal capture. :screen lists numbered rows of a display transcript
+;; and :exchange lists actor, bytes, and explanation triples. :caption explains
+;; what to look for, and :see overrides :you-should-see when the catalogue text
+;; refers to a live recording.
 
 (illustration "synchronized-output-2026/rendering/sync-holds-until-explicit-release"
   :screen (("Before     " (:sync-wait "WAIT"))
@@ -19,29 +18,29 @@
            (10 "A <- A covers this dot: row 24 inside the region is row 10")
            (15 "Correct answer:      row 6, column 2")
            (16 "Terminal answered:   row 6, column 2"))
-  :caption "The numbers on the left are screen rows, with empty rows left out. The A is on row 10 because the region and its relative positions are still in force.")
+  :caption "Left-hand numbers mark screen rows and omit blank rows. Level 1 ignores DECSTR, keeping the rows 5-to-10 scrolling region and origin mode active so row 24 clamps onto screen row 10.")
 
 (illustration "dec-vt220/rendering/decdld-loads-custom-glyph"
   :screen ((1 "Drawing a small downloaded hollow box")
            (6 "ASCII: !!!")
            (8 "Custom: ▯▯▯")
            (10 "Back to ASCII: !!!"))
-  :caption "The numbers on the left are screen rows, with empty rows left out. The program sends !!! each time, and row 8 uses the downloaded set in which that character is a hollow box.")
+  :caption "Left-hand numbers mark screen rows and omit blank rows. Each sample transmits !!!, while row 8 designates the DECDLD soft font mapping exclamation marks to a 7-by-10 hollow rectangle.")
 
 (illustration "dec-vt220/reset/decstr-turns-autowrap-off"
   :screen ((1 "A soft reset turns automatic wrapping off")
            (3 "Wrapping was on; after a soft reset ABCDE was written from column 77.")
            (5 "With wrapping off this row ends ABCE, at the far right ->                   ABCE")
            (6 ". <- this dot stays: E must not wrap onto this row"))
-  :caption "The numbers on the left are screen rows, with empty rows left out. D was written in column 80 and E then replaced it there.")
+  :caption "Left-hand numbers mark screen rows and omit blank rows. DECSTR disables auto-wrap, placing D in column 80 and overwriting column 80 with E.")
 
 (illustration "dec-vt320/reports/decrpss-valid-flag-is-zero"
-  :exchange (("Program sends" "ESC P $ q m ESC \\" "Asks for the text style")
-             ("Terminal answers" "ESC P 0 $ r 0 m ESC \\" "0 means the question was understood")
-             ("Program sends" "ESC P $ q z ESC \\" "Asks for a setting that does not exist")
-             ("Terminal answers" "ESC P 1 $ r ESC \\" "1 means it was not understood"))
-  :caption "These are the digits the VT320 manuals give. Later DEC documents and xterm swap them."
-  :see "The first answer starts with ESC P 0 and the second is exactly ESC P 1 $ r ESC \\.")
+  :exchange (("Program sends" "ESC P $ q m ESC \\" "Queries the active SGR text rendition")
+             ("Terminal answers" "ESC P 0 $ r 0 m ESC \\" "Leading 0 marks a recognised request on a VT320")
+             ("Program sends" "ESC P $ q z ESC \\" "Queries an unassigned setting descriptor z")
+             ("Terminal answers" "ESC P 1 $ r ESC \\" "Leading 1 with no payload marks an unrecognised request"))
+  :caption "The VT320 and VT510 manuals assign 0 to valid requests and 1 to invalid ones, while DEC STD 070, the VT420 hardware, and xterm swap those two digits."
+  :see "The SGR reply starts with ESC P 0 $ r and the unknown-descriptor reply is ESC P 1 $ r ESC \\.")
 
 (illustration "dec-vt520/colour/decac-assigns-normal-text-colours"
   :screen ((1 "Changing the colours of ordinary text (VT525)")
@@ -50,35 +49,35 @@
            (6 "Correct answer:      DECRQSS \"1,|\" answered \"1;3;4,|\"")
            (7 "Terminal answered:   DECRQSS \"1,|\" answered \"1;3;4,|\"")
            (9 (:yellow-on-blue "This line was written after the change and should be yellow on blue.")))
-  :caption "The numbers on the left are screen rows, with empty rows left out. The exact shades vary between terminals.")
+  :caption "Left-hand numbers mark screen rows and omit blank rows. Exact yellow and blue shades follow the emulator's 16-colour palette.")
 
 (illustration "dumb/output/auto-margin-wraps"
   :screen ((1 "A0123456789012345678901234567890123456789012345678901234567890123456789012345678")
            (2 "9012345678901234567890123456789012345678901234567890123456789"))
-  :caption "The program sent one line of 141 characters with no line break. An 80-column display continues it on the next row."
-  :see "Text that reaches the right edge carries on at the start of the next row.")
+  :caption "One 141-byte ruler arrives without a newline, and an 80-column display folds column 81 onto row 2."
+  :see "Characters past column 80 continue at column 1 of row 2 with no line feed added to the byte stream.")
 
 (illustration "dumb/output/unknown-controls-have-no-effect"
-  :exchange (("Program sends" "A ESC [ 1 D B" "A, a request to move the cursor left, then B")
-             ("Expected" nil "The cursor does not move back, so B does not replace A"))
-  :caption "A terminal that obeyed the request would show only B. How the ignored bytes themselves appear is not defined."
-  :see "A stays on the screen and B comes after it.")
+  :exchange (("Program sends" "A ESC [ 1 D B" "Prints A, sends a CSI cursor-left escape, then prints B")
+             ("Expected" nil "Cursor-left leaves the cursor unmoved, keeping A visible ahead of B"))
+  :caption "A VT terminal would step back and overwrite A with B. How a dumb display renders the uninterpreted escape bytes themselves is left open."
+  :see "A remains on the row and B appears after it.")
 
 (illustration "telnet-nvt/negotiation/refuses-unsupported-option"
-  :exchange (("Server sends" "FF FD 63" "DO 99 asks the client to use option 99")
-             ("Client answers" "FF FC 63" "WONT 99 declines the same option"))
-  :caption "Bytes are in hexadecimal. FF starts every Telnet command and 63 is the number 99.")
+  :exchange (("Server sends" "FF FD 63" "IAC DO 99 asks the client to enable option 99")
+             ("Client answers" "FF FC 63" "IAC WONT 99 declines the unsupported option"))
+  :caption "Octets appear in hexadecimal, where FF is IAC and 63 is decimal 99.")
 
 (illustration "telnet-nvt/input/return-sends-nvt-newline"
-  :exchange (("Person types" nil "Some text, Return, then more text")
-             ("Client sends" "text 0D 0A text" "Carriage return and line feed stand between the two pieces"))
-  :caption "The two bytes of the line break are shown in hexadecimal.")
+  :exchange (("Person types" nil "Characters, Return, then further characters")
+             ("Client sends" "text 0D 0A text" "Separates the two lines with the two-byte NVT CR LF newline"))
+  :caption "The carriage-return and line-feed octets appear in hexadecimal as 0D and 0A.")
 
 (illustration "telnet-nvt/input/doubles-iac-in-binary-data"
-  :exchange (("Client receives as input" "text FF text" "One data byte with the value 255")
-             ("Client sends" "text FF FF text" "The byte is doubled")
-             ("Server reads" "text FF text" "The pair is turned back into one byte"))
-  :caption "Bytes are in hexadecimal. A single FF would start a Telnet command.")
+  :exchange (("Client receives as input" "text FF text" "Input contains a single data byte 255")
+             ("Client sends" "text FF FF text" "Doubles FF on the wire so it travels as data")
+             ("Server reads" "text FF text" "Collapses the FF FF pair back into one byte 255"))
+  :caption "Octets appear in hexadecimal. A lone FF byte on the wire introduces a Telnet command.")
 
 (illustration "wcwidth-spec/width/vs15"
   :screen ((1 "Text-style selectors can narrow eligible symbols")
@@ -86,41 +85,41 @@
            (5 "Expected advance: 1 cells; expected cursor: row 10 col 11")
            (9 "         0123456789ABCDEF")
            (10 "         " (:one-cell "⌚︎") (:cursor " ")))
-  :caption "The numbers on the left are screen rows, with empty rows left out. The light block is the cursor. It stands under the 1 of the ruler because the watch symbol took one cell."
-  :see "The cursor stands one cell to the right of where the sample started. The symbol itself may be drawn wider than its cell or as a box.")
+  :caption "Left-hand numbers mark screen rows and omit blank rows. Variation Selector 15 narrows U+231A WATCH to a single column, placing the light cursor block under digit 1 of the ruler."
+  :see "The cursor rests one column right of the sample's start, even if the font draws an overflowing watch glyph or a fallback box.")
 
 (illustration "kitty-keyboard-protocol/keyboard/detect-before-da1"
-  :exchange (("Program sends" "ESC [ ? u" "Asks for the keyboard settings")
-             ("Program sends" "ESC [ c" "Asks what the terminal is, which nearly every terminal answers")
-             ("Terminal answers" "ESC [ ? 0 u" "The keyboard answer comes first, so the protocol is available")
-             ("Terminal answers" "ESC [ ? 6 2 c" "The second answer ends the wait"))
-  :caption "The numbers in the last answer differ between terminals. A terminal without the protocol sends only that answer."
-  :see "The keyboard answer arrives before the terminal's identity. Zero is a valid keyboard answer.")
+  :exchange (("Program sends" "ESC [ ? u" "Queries active kitty keyboard flags")
+             ("Program sends" "ESC [ c" "Follows immediately with a universal DA1 identity query")
+             ("Terminal answers" "ESC [ ? 0 u" "Keyboard report arrives first, confirming support")
+             ("Terminal answers" "ESC [ ? 6 2 c" "Trailing DA1 reply ends the probe"))
+  :caption "DA1 parameter digits vary across terminals. A terminal without kitty keyboard support answers DA1 alone, ending detection immediately without a timeout."
+  :see "A CSI ? flags u reply arrives ahead of the DA1 identity report, with 0 indicating all enhancement flags currently off.")
 
 (illustration "dec-vt320/reports/decrqss-unknown-request-has-no-data"
-  :exchange (("Program sends" "ESC P $ q z ESC \\" "Asks for a setting named z, which does not exist")
-             ("Terminal answers" "ESC P n $ r ESC \\" "The report is empty"))
-  :caption "The digit n says whether the request was understood. Manuals disagree about which digit means that, and this check accepts either."
-  :see "The terminal answers with a report that holds no setting.")
+  :exchange (("Program sends" "ESC P $ q z ESC \\" "Queries an unassigned DECRQSS descriptor z")
+             ("Terminal answers" "ESC P n $ r ESC \\" "Answers with status digit n and an empty data field"))
+  :caption "DEC manuals and xterm disagree on whether an unrecognised descriptor sets status digit n to 1 or 0, and this behaviour accepts either digit provided the payload stays empty."
+  :see "The DECRPSS reply carries no setting text between $ r and ESC \\.")
 
 (illustration "dec-vt420/checksum/decrqcra-echoes-request-id"
-  :exchange (("Program sends" "ESC [ 1 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Request 11 asks about row 8, columns 1 to 12, on page 1")
-             ("Terminal answers" "ESC P 1 1 ! ~ N N N N ESC \\" "The answer carries the same number 11"))
-  :caption "N N N N stands for the checksum in four hexadecimal digits. Any value passes this check."
-  :see "The terminal's answer carries the number 11 from the request.")
+  :exchange (("Program sends" "ESC [ 1 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Tags a page 1, row 8, columns 1-to-12 checksum query with ID 11")
+             ("Terminal answers" "ESC P 1 1 ! ~ N N N N ESC \\" "Echoes request ID 11 ahead of the four-digit hex checksum"))
+  :caption "N N N N stands for four hexadecimal checksum digits. Any four hexadecimal digits satisfy this request-tag check."
+  :see "The DECCKSR reply echoes request identifier 11 immediately before ! ~.")
 
 (illustration "dec-vt420/checksum/decrqcra-same-text-same-sum"
-  :exchange (("Program sends" "ESC [ 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Asks about row 8, which reads Hello, world")
+  :exchange (("Program sends" "ESC [ 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Queries row 8, columns 1 to 12, containing Hello, world")
              ("Terminal answers" "ESC P 1 ! ~ N N N N ESC \\" nil)
-             ("Program sends" "ESC [ 2 ; 1 ; 1 0 ; 1 ; 1 0 ; 1 2 * y" "Asks about row 10, which has the same text")
-             ("Terminal answers" "ESC P 2 ! ~ N N N N ESC \\" "The same value comes back"))
-  :caption "N N N N stands for the checksum in four hexadecimal digits. The request numbers 1 and 2 are examples."
-  :see "The checksums of two rows with the same text are equal.")
+             ("Program sends" "ESC [ 2 ; 1 ; 1 0 ; 1 ; 1 0 ; 1 2 * y" "Queries row 10, columns 1 to 12, containing identical text")
+             ("Terminal answers" "ESC P 2 ! ~ N N N N ESC \\" "Returns the matching four-digit hex checksum"))
+  :caption "N N N N stands for the four-digit hexadecimal checksum, and request IDs 1 and 2 distinguish the two queries."
+  :see "Two rows holding identical characters and attributes produce equal four-digit hexadecimal checksums.")
 
 (illustration "dec-vt420/checksum/decrqcra-one-cell-changes-sum"
-  :exchange (("Program sends" "ESC [ 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Asks about row 8, which reads Hello, world")
+  :exchange (("Program sends" "ESC [ 1 ; 1 ; 8 ; 1 ; 8 ; 1 2 * y" "Queries row 8, columns 1 to 12, containing Hello, world")
              ("Terminal answers" "ESC P 1 ! ~ N N N N ESC \\" nil)
-             ("Program sends" "ESC [ 2 ; 1 ; 1 0 ; 1 ; 1 0 ; 1 2 * y" "Asks about row 10, which reads Hello, World")
-             ("Terminal answers" "ESC P 2 ! ~ M M M M ESC \\" "A different value comes back"))
-  :caption "N N N N and M M M M stand for two different checksums. The request numbers 1 and 2 are examples."
-  :see "The capital W in row 10 gives it a different checksum from row 8.")
+             ("Program sends" "ESC [ 2 ; 1 ; 1 0 ; 1 ; 1 0 ; 1 2 * y" "Queries row 10, columns 1 to 12, containing Hello, World")
+             ("Terminal answers" "ESC P 2 ! ~ M M M M ESC \\" "Returns a distinct four-digit hex checksum"))
+  :caption "N N N N and M M M M stand for two unequal four-digit hexadecimal checksums."
+  :see "Changing lowercase w to uppercase W on row 10 yields a different checksum from row 8.")

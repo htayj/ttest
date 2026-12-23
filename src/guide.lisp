@@ -132,12 +132,12 @@
           :key #'car)))
 
 (defparameter *guide-area-names*
-  '(("sgr" . "Text styles") ("winops" . "Window") ("charset" . "Character sets") ("alt-screen" . "Alternate screen")
-    ("edit" . "Inserting and deleting") ("erase" . "Erasing") ("wrap" . "Line wrapping") ("scroll" . "Scrolling")
-    ("rendering" . "Appearance") ("level" . "Operating level") ("designation" . "Choosing character sets")
-    ("invocation" . "Switching character sets") ("lines" . "Line size") ("tabs" . "Tab stops")
-    ("controls" . "Basic controls") ("parser" . "Reading commands") ("width" . "Character width")
-    ("cells" . "Linked text") ("geometry" . "Page and screen size") ("printer" . "Printing")
+  '(("sgr" . "Text styles") ("winops" . "Window operations") ("charset" . "Character sets") ("alt-screen" . "Alternate screen")
+    ("edit" . "Editing") ("erase" . "Erasing") ("wrap" . "Line wrapping") ("scroll" . "Scrolling")
+    ("rendering" . "Rendering") ("level" . "Conformance level") ("designation" . "Designating character sets")
+    ("invocation" . "Invoking character sets") ("lines" . "Line size") ("tabs" . "Tab stops")
+    ("controls" . "Control characters") ("parser" . "Escape parsing") ("width" . "Cell width")
+    ("cells" . "Hyperlinked cells") ("geometry" . "Page and screen size") ("printer" . "Printer port")
     ("rectangles" . "Rectangular areas") ("checksum" . "Checksums")))
 
 (defun guide-area-name (area)
@@ -259,11 +259,11 @@ requests them. Never complete a partial series with another recording."
 
 (defun guide-capture-caption (item name &optional stand-in)
   (inlines (if (eq :svg (getf item :kind))
-               "Drawn by ttest from the screen contents of "
-               "Captured on ")
+               "Rendered from the recorded screen cells of "
+               "Captured from ")
            (list :strong name)
-           (and stand-in ", standing in for the original system")
-           ". This terminal passed the test."))
+           (and stand-in ", used here as the reference stand-in")
+           " on a passing test run."))
 
 (defun guide-display-discrepancy-p (subject id)
   ;; Each declaration documents a VT100 cursor check that passes even
@@ -515,7 +515,7 @@ requests them. Never complete a partial series with another recording."
       (list :exchange (tidy-exchange rows (or (resolved-you-should-see resolved)
                                              (resolved-explain resolved) (compare-row-title resolved)))
             (inlines '(:strong "Illustration.")
-                     " Drawn from the test. ESC stands for the escape byte, and spaces separate the bytes for reading.")))))
+                     " Generated from the test steps. ESC denotes byte 0x1B, with spaces separating bytes for legibility.")))))
 
 (defun guide-pictures (catalog cards resolved library-directory)
   "Return a list of picture blocks and the text describing the correct result."
@@ -548,8 +548,8 @@ requests them. Never complete a partial series with another recording."
        (list (list :heading 4 (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
                    :id (guide-behaviour-anchor resolved)))
        (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
-       (when use (list (list :paragraph (inlines '(:strong "Why programs use it.") " " use))))
-       (when see (list (list :paragraph (inlines '(:strong "Correct result.") " " see))))
+       (when use (list (list :paragraph (inlines '(:strong "In practice.") " " use))))
+       (when see (list (list :paragraph (inlines '(:strong "Expected result.") " " see))))
        blocks))))
 
 (defun guide-group-blocks (catalog cards standard-id group library-directory pictures)
@@ -562,11 +562,11 @@ requests them. Never complete a partial series with another recording."
            (index (guide-index-block members (lambda (resolved)
                                                (concatenate 'string "#" (guide-behaviour-anchor resolved))))))
       (if own
-          (list* (list :heading 3 (inlines (format nil "Defined by ~A" name)) :id anchor) index details)
+          (list* (list :heading 3 (inlines (format nil "Defined in ~A" name)) :id anchor) index details)
           (list (list :disclosure (inlines (format nil "From ~A · ~D behaviour~:P" name (length members)))
                       (list* (list :paragraph
-                                   (inlines "These behaviours come from " (list :strong name)
-                                            " and are part of this target too.")
+                                   (inlines "Inherited from " (list :strong name)
+                                            " and scored as part of this target.")
                                    :id anchor)
                              index details)))))))
 
@@ -578,11 +578,11 @@ requests them. Never complete a partial series with another recording."
        (paragraphs (list (getf guide :lede)))
        (list (list :heading 3 (inlines "History")))
        (paragraphs (getf guide :history))
-       (list (list :heading 3 (inlines "The problem it solves")))
+       (list (list :heading 3 (inlines "Problem solved")))
        (paragraphs (getf guide :problem))
-       (list (list :heading 3 (inlines "Where it is used today")))
+       (list (list :heading 3 (inlines "In use today")))
        (paragraphs (list (getf guide :today)))
-       (list (list :heading 3 (inlines "Further reading"))
+       (list (list :heading 3 (inlines "References"))
              (list :list (loop for (title url) in (getf guide :further)
                                collect (inlines (list :link url title)))))))))
 
@@ -590,9 +590,9 @@ requests them. Never complete a partial series with another recording."
   (when behaviours
     (let ((groups (guide-groups catalog standard-id behaviours)))
       (append
-       (list (list :heading 2 (inlines "What is tested") :id "behaviours")
+       (list (list :heading 2 (inlines "Tested behaviours") :id "behaviours")
              (list :paragraph
-                   (inlines (format nil "The tests cover ~D behaviour~:P. Each entry explains the behaviour, why programs use it and what a correct result looks like. Pictures labelled as captures come from a terminal that passed the test. Those labelled as illustrations were drawn to show the expected result and are not test evidence."
+                   (inlines (format nil "This target covers ~D tested behaviour~:P. Each entry pairs the rule under test with a concrete software use and the expected outcome. Captures show a live terminal passing the test, while dashed-border illustrations depict the expected screen or wire exchange when no passing capture is recorded."
                                     (length behaviours)))))
        (when (rest groups)
          (list (list :list
@@ -605,9 +605,9 @@ requests them. Never complete a partial series with another recording."
 
 (defun guide-excluded-blocks (guide excluded)
   (when excluded
-    (list (list :heading 3 (inlines "Inherited but not tested here") :id "not-tested")
+    (list (list :heading 3 (inlines "Unscored inherited behaviours") :id "not-tested")
           (list :paragraph
-                (inlines (format nil "~D more behaviour~:P belong~:*~[~;s~:;~] to this target but appl~:*~[~;ies~:;y~] to none of the configurations compared below. The totals leave ~:*~[~;it~:;them~] out."
+                (inlines (format nil "~D inherited behaviour~:P belong~:*~[~;s~:;~] to this target outside every configuration compared below, so the totals omit ~:*~[~;it~:;them~]."
                                  (length excluded))
                          (when (getf guide :excluded) (inlines " " (getf guide :excluded)))))
           (guide-index-block excluded #'guide-behaviour-target))))
@@ -615,5 +615,5 @@ requests them. Never complete a partial series with another recording."
 (defun guide-navigation-block (guide behaviours)
   (list :navigation "On this page"
         (append (when guide (list '(:link "#about" "About")))
-                (when behaviours (list '(:link "#behaviours" "What is tested")))
+                (when behaviours (list '(:link "#behaviours" "Tested behaviours")))
                 (list '(:link "#results" "Results")))))

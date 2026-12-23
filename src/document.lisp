@@ -446,7 +446,7 @@
                          x1 y x1 (+ y 4) number)))
              (incf y (if state 24 26)))
     (with-output-to-string (stream)
-      (format stream "<svg viewBox=\"0 0 ~D ~D\" role=\"img\" aria-label=\"Diagram of the numbered steps that follow\">" width y)
+      (format stream "<svg viewBox=\"0 0 ~D ~D\" role=\"img\" aria-label=\"Sequence diagram for the numbered steps below\">" width y)
       (loop for x in lanes
             for name in (if network '("Person" "Client" "Server") '("Person" "Terminal" "Program"))
             when x
