@@ -3106,11 +3106,12 @@
            (list :paragraph
                  (inlines "Each score counts individual tests, including drafts and demos. Unsupported, blocked and inconclusive tests stay in the total and appear separately from failures. "
                           '(:em "n/a") " means no tests apply. A test can count for several targets when the terminal, test, setup and prerequisites match. "
-                          "A cross-check does not imply a claim of compatibility. "
-                          '(:link (:coverage "case-coverage") "Check test coverage")
+                          "A cross-check does not imply a claim of compatibility."))
+           (list :paragraph
+                 (inlines '(:link (:coverage "case-coverage") "Check test coverage")
                           (when (some (lambda (row) (plusp (+ (matrix-undecided row) (matrix-open-count row)))) survey)
-                            (inlines " · " '(:link (:coverage "case-gaps") "Why cases have no verdict")))
-                          "."))
+                            (inlines " " '(:link (:coverage "case-gaps") "Why cases have no verdict"))))
+                 :id "coverage-links")
            (list :paragraph
                  (inlines "Unsupported applies to the feature or report the test requested. For example, a terminal can draw underlined text even if it cannot report the text style."))))))
 

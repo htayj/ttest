@@ -314,6 +314,8 @@ table.matrix { border-collapse: separate; border-spacing: 0; font-size: 0.9rem; 
 .test-results .test-passed { color: var(--pass-fg); }
 .test-results .test-failed { color: var(--fail-fg); }
 .test-results .test-unsupported { color: var(--warn-fg); }
+#coverage-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+#coverage-links a { padding-block: 0.25rem; overflow-wrap: anywhere; }
 .case-coverage-wrap { max-height: min(76vh, 44rem); }
 .case-coverage { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .case-coverage thead th { position: sticky; top: 0; z-index: 2; }

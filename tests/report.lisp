@@ -1065,6 +1065,10 @@
             (true (search "[n/a](library/compare/dec-vt102/tmux-in-xterm.md)" readme))
             (true (search "Unsupported, blocked and inconclusive tests stay in the total" readme))
             (true (search "library/coverage.md#case-gaps" readme))
+            (true (search (concatenate 'string
+                                       "<p id=\"coverage-links\"><a href=\"library/coverage.html#case-coverage\">Check test coverage</a> "
+                                       "<a href=\"library/coverage.html#case-gaps\">Why cases have no verdict</a></p>")
+                          (t::render-html-body home nil)))
             (true (search "Unsupported applies to the requested feature or report" compare))
             (let* ((excluded (record "no-page-memory" :not-applicable :not-applicable (t::absent-mode-note 64 4)))
                    (message (t::test-detail-inlines row excluded nil)))

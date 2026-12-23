@@ -160,6 +160,7 @@
              (anchor "<tr id=\"measured-own\"><td>xterm (own)</td>")
              (coverage (site-page-text pages "library/coverage.html")))
         (is = 2 (site-count-substrings "<table class=\"matrix\">" index))
+        (true (search "#coverage-links { display: flex; flex-wrap: wrap;" t::*site-css*))
         (true (scorecard-before-p index "<h3>Can it stand in for these terminals?</h3>" "<h3>Which standards does it follow?</h3>"))
         (true (search "cards/xterm-102/xterm.html#measured-own" index))
         (true (search "cards/xterm-102/xterm.html#measured-own" coverage))
