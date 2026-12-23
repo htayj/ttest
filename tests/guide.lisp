@@ -216,6 +216,27 @@
               while start
               do (true (search "loading=\"lazy\"" page :start2 start :end2 (position #\> page :start start))))))))
 
+(define-test guide-keeps-markdown-results-in-place
+  :parent "guide"
+  (with-results-directory (root)
+    (let ((catalog (report-catalog)))
+      (site-fixture root catalog)
+      (guide-fixture-data catalog)
+      (let* ((resolved (resolved-entry catalog "ecma-48" "ecma-48/cursor/cup"))
+             (location '("library" "compare"))
+             (blocks (t::guide-group-blocks catalog nil "ecma-48" (list "ecma-48" resolved)
+                                            (merge-pathnames "library/" root)
+                                            (t::make-id-table) (t::make-id-table)))
+             (doc (t::make-document :blocks (append blocks '((:heading 2 ("Results") :id "results")))))
+             (html (t::render-html-body doc location))
+             (markdown (t::render-markdown doc location)))
+        (true (apply #'< (guide-positions markdown "<a id=\"from-ecma-48\"></a>"
+                                          "<details><summary>ECMA-48 · 1 behaviour with examples</summary>"
+                                          "id=\"b-ecma-48-cursor-cup\"" "exemplar.png" "</details>" "id=\"results\"")))
+        (false (search "<details" html))
+        (true (apply #'< (guide-positions html "<h3 id=\"from-ecma-48\">Defined in "
+                                          "id=\"b-ecma-48-cursor-cup\"" "exemplar.png" "id=\"results\"")))))))
+
 (define-test guide-uses-only-captures-that-passed
   :parent "guide"
   (with-results-directory (root)

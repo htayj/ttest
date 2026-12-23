@@ -138,7 +138,7 @@ Use the first command below to see every scheduled batch, and the second to get 
 
 The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.
 
-Select a standard in the column headings to open its guide. For example, the [VT52 guide](../library/compare/dec-vt52.md) describes the terminal and shows how programs use its cursor and editing commands. Open the groups for earlier standards to see any inherited behaviours. Each example identifies its source. A labelled illustration shows the expected result and carries no score.
+Select a standard in the column headings to open its guide. For example, the [VT52 guide](../library/compare/dec-vt52.md) describes the terminal and shows how programs use its cursor and editing commands. In a repository preview, expand the standard’s name under **Tested behaviours** to see its pictures. The scorecard site shows them straight away. Open the groups for earlier standards to see any inherited behaviours. Each example identifies its source. A labelled illustration shows the expected result and carries no score.
 
 Use **Results** to jump to the tables at the end of the guide. Select **Compare individual tests** to see how the terminals handled the same test. Each mark links to that result.
 

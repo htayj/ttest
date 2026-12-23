@@ -279,7 +279,8 @@
            (format nil "<details><summary>~A</summary>~%~%~{- ~A~%~}~%</details>~%"
                    (text summary) (mapcar #'text items))))
         (:disclosure
-         (destructuring-bind (summary blocks &key id) arguments
+         (destructuring-bind (summary blocks &key id site-heading) arguments
+           (declare (ignore site-heading))
            ;; Some repository viewers cannot navigate to a hidden anchor.
            (format nil "~@[<a id=\"~A\"></a>~%~%~]<details><summary>~A</summary>~%~%~{~A~^~%~}~%</details>~%"
                    id (text summary) (mapcar (lambda (child) (render-markdown-block child resolver)) blocks))))
@@ -550,11 +551,14 @@
            (format nil "<details class=\"about\"><summary>~A</summary>~%<ul>~%~{<li>~A</li>~%~}</ul>~%</details>~%"
                    (text summary) (mapcar #'text items))))
         (:disclosure
-         (destructuring-bind (summary blocks &key id) arguments
-           (format nil "<details~A><summary>~A</summary>~%~{~A~}</details>~%"
-                   (html-id-attribute id)
-                   (if id (format nil "<h3>~A</h3>" (text summary)) (text summary))
-                   (mapcar (lambda (child) (render-html-block child resolver)) blocks))))
+         (destructuring-bind (summary blocks &key id site-heading) arguments
+           (let ((body (mapcar (lambda (child) (render-html-block child resolver)) blocks)))
+             (if site-heading
+                 (format nil "<h3~A>~A</h3>~%~{~A~}" (html-id-attribute id) (text site-heading) body)
+                 (format nil "<details~A><summary>~A</summary>~%~{~A~}</details>~%"
+                         (html-id-attribute id)
+                         (if id (format nil "<h3>~A</h3>" (text summary)) (text summary))
+                         body)))))
         (:navigation
          (destructuring-bind (label links &key context) arguments
            (format nil "<nav class=\"page-nav\" aria-label=\"~A\">~@[<strong>~A</strong>~]<ul>~{<li>~A</li>~}</ul></nav>~%"

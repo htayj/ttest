@@ -657,11 +657,15 @@ requests them. Never complete a partial series with another recording."
                                                            (guide-area-name area)))
                                        " · "))))
                         (loop for area in areas append (contents area)))))
-          (if own
-              (cons (list :heading 3 (inlines (format nil "Defined in ~A" name)) :id anchor) blocks)
-              (list (list :disclosure (inlines (format nil "From ~A · ~D behaviour~:P" (comparison-target-name origin)
-                                                        (length members)))
-                          blocks :id anchor))))))))
+          ;; Repository previews give pictures no initial height. Keep the
+          ;; group closed there so loading it cannot move a #results jump.
+          ;; The site reserves the space and shows the standard's own group.
+          (let ((site-heading (when own (inlines (format nil "Defined in ~A" name)))))
+            (if (and own (not (find :image blocks :key #'first)))
+                (cons (list :heading 3 site-heading :id anchor) blocks)
+                (let ((summary (format nil (if own "~A · ~D behaviour~:P with examples" "From ~A · ~D behaviour~:P")
+                                       (comparison-target-name origin) (length members))))
+                  (list (list :disclosure (inlines summary) blocks :id anchor :site-heading site-heading))))))))))
 
 (defun guide-about-blocks (guide)
   (when guide
