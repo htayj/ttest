@@ -3977,24 +3977,16 @@
          (eql level (da1-level (getf probe :da1-pp)))
          (direct-report-query-p :decrqss (make-step-env :probe probe) "\"p"))))
 
-(defun blocked-level-report-p (entry probe assumed outcome)
-  ;; A failed DECSCL reset prevents checking the selected level. A
-  ;; terminal can still explicitly refuse the DECSCL status request,
-  ;; or identify at a lower level and never supply this report.
-  ;; This exception applies only to the report test, never the later
-  ;; tests of level selection which use the report as their observer.
+(defun level-report-test-p (entry)
+  ;; Only the direct request for the VT320 setting, never a test
+  ;; that uses this report as an observer of some other operation.
   (let* ((rule (resolved-behaviour entry))
          (test (first (resolved-tests entry)))
          (steps (and test (ttest-case-steps test))))
-    (and (member outcome '(:fail :unsupported :deviant))
-         (equal assumed "dec-vt220/level/decscl-performs-soft-reset")
+    (and (equal (behaviour-assumes rule) '("dec-vt220/level/decscl-performs-soft-reset"))
          (equal (behaviour-id rule) "dec-vt320/reports/decrqss-reports-conformance-level")
          (eq t (behaviour-required rule)) (eq :none (behaviour-detection rule))
          (null (resolved-context entry)) (null (rest (resolved-tests entry)))
-         (null (getf probe :max-level)) (getf probe :geometry)
-         (member (getf probe :level) '(1 2 3 4 5))
-         (or (and (eq :answered (getf probe :decrqss)) (control-strings-allowed-p probe))
-             (low-level-status-request-p probe))
          (equal (first steps) '(:send (:csi "63;1\"" #\p)))
          (null (ttest-case-setup test))
          (equal (ttest-case-restore test) '((:send (:decscl :probed))))
@@ -4009,6 +4001,46 @@
                                (every (lambda (c) (or (digit-char-p c) (char= c #\;))) (second form))))))
              (:show-observation t)
              (:snapshot (null args)))))))
+
+(defun blocked-level-report-p (entry probe assumed outcome)
+  ;; A failed DECSCL reset prevents checking the selected level. A
+  ;; terminal can still explicitly refuse or lack this report.
+  (and (member outcome '(:fail :unsupported :deviant))
+       (equal assumed "dec-vt220/level/decscl-performs-soft-reset")
+       (level-report-test-p entry)
+       (null (getf probe :max-level)) (getf probe :geometry)
+       (member (getf probe :level) '(1 2 3 4 5))
+       (or (and (eq :answered (getf probe :decrqss)) (control-strings-allowed-p probe))
+           (low-level-status-request-p probe))))
+
+(defparameter *contour-level-three-da1* "?65;1;3;4;6;7;8;9;15;18;21;22;28;29;32;52;314c")
+
+(defun gated-level-report (entry probe subject environment config e2e)
+  ;; Both builds answer the startup request for margins. The level
+  ;; selector has a narrower scope. Do not infer this from silence.
+  (when (and (level-report-test-p entry) (not (getf probe :max-level))
+             (control-strings-allowed-p probe)
+             (eq :answered (getf probe :decrqss)) (eq :answered (getf probe :decrqm))
+             (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+             (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+             (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf (getf e2e :startup) :geometry)))
+    (cond
+      ;; xterm 412 charproc.c CASE_DECSCL ignores level changes on a
+      ;; VT102. misc.c do_dcs breaks out for "p below level 2.
+      ((and (equal "xterm-102" subject) (equal "?6c" (getf probe :da1))
+            (eql 1 (getf probe :level)) (eql 6 (getf probe :da1-pp))
+            (eq :unanswered (getf probe :decrqpsr)) (equal "XTerm(412)" (getf probe :xtversion))
+            (eq :xterm (getf environment :terminal)) (eq :xterm (getf config :terminal))
+            (let ((pin (second (assoc :xterm *link-pins*))))
+              (and pin (equal pin (getf environment :package-store))
+                   (equal pin (getf (getf (getf config :render-policy) :terminal-package) :store)))))
+       :xterm-102)
+      ;; Contour 0.8.0.9335 vt/Functions.hpp assigns DECRQSS to VT420.
+      ;; SupportedSequences::reset removes it after DECSCL 63.
+      ((and (equal "contour" subject) (eql 65 (getf probe :da1-pp))
+            (eq :answered (getf probe :decrqpsr))
+            (contour-address-control-p probe environment config e2e))
+       :contour))))
 
 (defparameter *rejected-level-report-note*
   "The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.")
@@ -4025,13 +4057,29 @@
        (equal (getf after :da1) (getf probe :da1))
        (equalp (encode-form '(:dcs "0$r")) (fenced-report-bytes result probe '(:dcs "$q\"p")))))
 
-(defun verified-level-reprobe-p (result probe after)
+(defun matching-calibration-checksums-p (request bytes)
+  ;; The checksum probe can send several requests at once. Require one
+  ;; complete reply per rectangle, with the same identifiers in order.
+  (let ((queries (feed-parser (make-reply-parser) request))
+        (replies (feed-parser (make-reply-parser) bytes)))
+    (and queries (= (length queries) (length replies))
+         (equalp request (join-octets (mapcar #'control-raw queries)))
+         (equalp bytes (join-octets (mapcar #'control-raw replies)))
+         (loop for q in queries for r in replies
+               always (and (eq :csi (control-kind q)) (eql #\y (control-final q))
+                           (equal "*" (control-intermediate q)) (equal "" (control-private q))
+                           (= 6 (length (control-params q))) (every #'integerp (control-params q))
+                           (checksum-reply-value r)
+                           (equal (control-params r) (list (first (control-params q)))))))))
+
+(defun verified-level-reprobe-p (result probe after &optional gate)
   ;; Restore, reset and probe identity in that order. The identity probe
   ;; uses CPR as its sentinel, the other way round from a cursor query.
   ;; Account for all subsequent bytes, including the optional print
   ;; calibration, so a late DCS cannot count as an absent report.
   (let* ((level (getf probe :level))
          (id (concatenate 'vector #(27 91) (map 'vector #'char-code (getf probe :da1))))
+         (margins (and gate (encode-form '(:dcs "1$r1;24r"))))
          (events (loop for event in (result-io result)
                        when (and (getf event :cleanup)
                                  (not (and (eq :control (getf event :direction))
@@ -4046,12 +4094,29 @@
                  (setf events tail)
                  (equalp bytes #())))
              (fence (&optional reply)
-               (and (sent *da1-request*) (received (or reply #()) id))))
+               (and (sent *da1-request*) (received (or reply #()) id)))
+             (policy (selector code key)
+               (let ((items (getf (getf after :policy) key)))
+                 (and (sent (list :osc selector))
+                      (fence (when items
+                               (encode-form (list :osc (format nil "~D;~{~A~^,~}" code items))))))))
+             (calibrations ()
+               (loop with previous while events for (direction bytes) = (pop events)
+                     always (and (eq direction :tx)
+                                 (if (equalp bytes (encode-form *da1-request*))
+                                     (multiple-value-bind (reply tail) (reply-before-marker events id)
+                                       (setf events tail)
+                                       (prog1 (and reply
+                                                   (if (eq gate :contour)
+                                                       (and previous (matching-calibration-checksums-p previous reply))
+                                                       (zerop (length reply))))
+                                         (setf previous nil)))
+                                     (setf previous bytes))))))
       (and (every (lambda (key) (equal (getf probe key) (getf after key)))
                   '(:da1 :da1-pp :level :max-level :geometry :decrqm :decrqss :decrqpsr))
-           (eq :unanswered (getf probe :decrqpsr))
+           (eq (if (eq gate :contour) :answered :unanswered) (getf probe :decrqpsr))
            (member (getf probe :decrqm) '(:answered :unanswered))
-           (or (= level 1) (sent '(:csi "62;1\"" #\p)))
+           (or (= level 1) (sent (list :csi (format nil "~D;1\"" (+ 60 level)) #\p)))
            (fence)
            (or (= level 1) (sent '(:csi "!" #\p) '(:csi "0\"" #\q)))
            (apply #'sent *reset-forms*)
@@ -4060,31 +4125,36 @@
            (sent '(:csi "1;1" #\H))
            (or (not (reset-report-allowed-p probe :decrqm))
                (and (sent (mode-request-form '(:dec 6))) (fence (encode-form '(:csi "?6;2$" #\y)))))
+           (or (not gate) (and (sent '(:dcs "$qr")) (fence margins)))
            (sent *da1-request*) (sent *cpr-request*) (received id (encode-form '(:csi "1;1" #\R)))
            (sent (mode-request-form '(:dec 7)))
            (fence (when (reset-report-allowed-p probe :decrqm) (encode-form '(:csi "?7;1$" #\y))))
-           (or (not (control-strings-allowed-p probe)) (and (sent '(:dcs "$qr")) (fence)))
-           (sent '(:csi "1$" #\w)) (fence)
-           (loop while events always
-             (if (equalp (first events) (wire-event :tx *da1-request*))
-                 (fence)
-                 (eq :tx (first (pop events)))))))))
+           (or (not (control-strings-allowed-p probe)) (and (sent '(:dcs "$qr")) (fence margins)))
+           (sent '(:csi "1$" #\w))
+           (fence (and (eq gate :contour) (encode-form '(:dcs "1$u1;1;1;@;@;@;0;2;@;BBBB"))))
+           (or (not gate) (and (equal (getf probe :policy) (getf after :policy))
+                               (equal (getf probe :decrqcra) (getf after :decrqcra))
+                               (policy "60" 60 :allowed)
+                               (policy "61;allowWindowOps" 61 :disallowed-window-ops)))
+           (calibrations)))))
 
-(defun absent-level-report-p (result probe after)
+(defun absent-level-report-p (result probe after &optional gate)
   (and (eq :unobservable (result-outcome result)) (not (result-leaked result))
        (null (result-observed result))
        (equal (result-expected result) '(:status "\"p" :params (63 1)))
-       (low-level-status-request-p probe)
+       (or gate (low-level-status-request-p probe))
        (equal (result-note result)
               (join-notes (list "DECRQSS not answered"
                                 (format nil "reprobed after DECSCL: level ~D" (getf probe :level)))))
        (let ((events (case-wire-events result)))
          (and (equalp (first events) (wire-event :tx '(:csi "63;1\"" #\p)))
               (equalp (second events) (wire-event :tx *da1-request*))))
-       (equalp #() (fenced-report-bytes result probe '(:dcs "$q\"p")))
-       (verified-level-reprobe-p result probe after)))
+       (equalp #() (fenced-report-bytes result (if (eq gate :contour)
+                                                   (list* :da1 *contour-level-three-da1* probe) probe)
+                                        '(:dcs "$q\"p")))
+       (verified-level-reprobe-p result probe after gate)))
 
-(defun check-blocked-report (session entry probe assumed outcome)
+(defun check-blocked-report (session entry probe assumed outcome &optional gate)
   ;; Exercise the authored request on a fresh instance, including its
   ;; ordinary reset and DA1 checks. Never pass a blocked case here.
   (multiple-value-bind (result after)
@@ -4104,7 +4174,7 @@
           ((rejected-level-report-p result probe after)
            (setf (result-note result) *rejected-level-report-note*))
           ((and (blocked-level-report-p entry probe assumed outcome)
-                (absent-level-report-p result probe after))
+                (absent-level-report-p result probe after gate))
            (setf result
                  (apply-report-verdict
                   result '(:unsupported (:no-reply :da1)
@@ -4163,7 +4233,12 @@
                                      '((:csi "?7$" #\p) (:expect-no-reply)))))
            61)
           ((and (equal assumes (list report))
-                (eq (gethash report outcomes) (ecase level (2 :fail) (5 :unobservable))))
+                (ecase level
+                  (2 (eq :fail (gethash report outcomes)))
+                  ;; The level 3 selector may have been positively
+                  ;; identified as unavailable. Both routes still
+                  ;; require the live 5, 4, 5 calibration below.
+                  (5 (member (gethash report outcomes) '(:unobservable :unsupported)))))
            (cond
              ((and (equal id "dec-vt420/level/decscl-sixty-four-selects-level-four")
                    (member slug '(:level-four :demo))
@@ -4713,6 +4788,9 @@
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
+           (report-gate
+             (and (not initial-probe) (not max-level) (not *delivery-mutation*) (session-controller session)
+                  (gated-level-report entry probe subject-id environment semantic-config e2e)))
            (*level-check*
              (and unmet (not initial-probe) (not max-level) (not *delivery-mutation*)
                   (session-controller session)
@@ -4735,8 +4813,17 @@
              (and line-reader
                   (selected-cursor-view session entry max-level probe environment semantic-config e2e nil t)))
            (results (cond ((not unmet)
-                           (run-behaviour session entry probe outcomes
-                                          (resolve-subject-version catalog subject) subject))
+                           (multiple-value-bind (measured after)
+                               (run-behaviour session entry probe outcomes
+                                              (resolve-subject-version catalog subject) subject)
+                             (if (and (eq report-gate :contour) (= 1 (length measured))
+                                      (eq :pass (gethash "dec-vt220/level/decscl-performs-soft-reset" outcomes))
+                                      (absent-level-report-p (first measured) probe after report-gate))
+                                 (list (apply-report-verdict
+                                        (first measured)
+                                        '(:unsupported (:no-reply :da1)
+                                          "Contour answered the identity checks after DECSCL 63 but sent no level report. This build enables DECRQSS from level 4. The selected level remains unknown.")))
+                                 measured)))
                           (*level-check* (check-selected-level session entry probe unmet (gethash unmet outcomes)))
                           (*wezterm-edge-view*
                            (list (reset-then-run-case session (first (resolved-tests entry)) probe t nil)))
@@ -4751,7 +4838,8 @@
                                 (or (blocked-cursor-report-p entry probe unmet (gethash unmet outcomes))
                                     (blocked-da2-report-p entry probe unmet (gethash unmet outcomes))
                                     (blocked-level-report-p entry probe unmet (gethash unmet outcomes))))
-                           (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
+                           (check-blocked-report session entry probe unmet (gethash unmet outcomes)
+                                                 (and (eq report-gate :xterm-102) report-gate)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
         (when *wezterm-edge-view*
