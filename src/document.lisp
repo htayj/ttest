@@ -457,14 +457,16 @@
                        state (- middle (/ box 2)) (- top 2) box (+ 8 (* 17 (length lines)))))
              (loop for line in lines for offset from 1
                    do (format body "<text x=\"~,1F\" y=\"~D\">~A</text>" middle (- (+ top (* 17 offset)) 2) (html-escape line)))
+             ;; Match the numbers in the step list even when the step
+             ;; shows local data on one lane and has no outgoing arrow.
+             (incf y (if state 19 14))
              (unless state
-               (incf y 14)
                (let ((tip (if (< x1 x2) (- x2 2) (+ x2 2))) (back (if (< x1 x2) (- x2 11) (+ x2 11))))
                  (format body "<line class=\"arrow\" x1=\"~D\" y1=\"~D\" x2=\"~D\" y2=\"~D\"/><path class=\"head\" d=\"M~D ~D L~D ~D L~D ~D Z\"/>"
-                         x1 y back y tip y back (- y 5) back (+ y 5))
-                 (format body "<circle cx=\"~D\" cy=\"~D\" r=\"9\"/><text class=\"number\" x=\"~D\" y=\"~D\">~D</text>"
-                         x1 y x1 (+ y 4) number)))
-             (incf y (if state 24 26)))
+                         x1 y back y tip y back (- y 5) back (+ y 5))))
+             (format body "<circle cx=\"~D\" cy=\"~D\" r=\"9\"/><text class=\"number\" x=\"~D\" y=\"~D\">~D</text>"
+                     x1 y x1 (+ y 4) number)
+             (incf y 26))
     (with-output-to-string (stream)
       (format stream "<svg viewBox=\"0 0 ~D ~D\" aria-hidden=\"true\">" width y)
       (loop for x in lanes
