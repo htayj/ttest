@@ -658,6 +658,10 @@
                       ((numbered "cursor-grid-line-normal-") :line-normal)
                       ((numbered "cursor-grid-line-wide-") :line-wide)
                       ((numbered "cursor-grid-line-edge-") :line-edge)
+                      ((numbered "cursor-grid-edge-jump-") :edge-jump)
+                      ((numbered "cursor-grid-edge-write-") :edge-write)
+                      ((numbered "cursor-grid-edge-bound-") :edge-bound)
+                      ((numbered "cursor-grid-edge-check-") :edge-check)
                       ((numbered "cursor-grid-wrap-reference-") :wrap-reference)
                       ((numbered "cursor-grid-wrap-waiting-") :wrap-waiting)
                       ((numbered "cursor-grid-wrap-advanced-") :wrap-advanced)
@@ -1655,6 +1659,7 @@ instance, a reference, or a repeat for keyboard row proofs."
                                                  (when (or (and (member adapter '(:vt100 :kitty :wezterm :foot :common-term
                                                                                  :alacritty :rio :contour :ghostty))
                                                                 (native-text-case-p entry case adapter))
+                                                           (and (eq adapter :wezterm) (wezterm-edge-row case))
                                                            (and (eq adapter :ghostty)
                                                                 (member (behaviour-id behaviour) *link-cases* :test #'equal))
                                                            (native-sgr-case-p entry case adapter))

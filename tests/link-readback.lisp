@@ -591,6 +591,18 @@
         (false (search "private" (prin1-to-string info)))
         (false (search "/dev/pts" (prin1-to-string info))))
       (fail (parse valid 2) t::grid-readback-error)
+      ;; A cursor outside the display can only be evidence of a failed
+      ;; placement. It must never become a position in a normal grid.
+      (loop for x in '(80 81)
+            for i = (search "\"cursor_x\":3" valid)
+            for raw = (concatenate 'string (subseq valid 0 i) (format nil "\"cursor_x\":~D" x)
+                                   (subseq valid (+ i 12)))
+            do (fail (parse raw) t::grid-readback-error)
+               (flet ((check (matches)
+                        (t::parse-wezterm-cursor raw 3 (constantly matches) :allow-past-edge t)))
+                 (fail (check nil) t::grid-readback-error)
+                 (if (= x 80) (is = 80 (getf (check t) :cursor-x))
+                     (fail (check t) t::grid-readback-error))))
       (dolist (bad '("[]" "{}" "[3]" "[null]" "[{}]" " " "{" "[[[]]]"))
         (fail (parse bad) t::grid-readback-error))
       (dolist (change '(("true" "false") ("false" "true") ("false" "null")

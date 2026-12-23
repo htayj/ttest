@@ -1038,23 +1038,27 @@
     (grid-readback-fail "unterminated character set screen print"))
   (parse-selection-text-dump (subseq raw 0 (1- (length raw))) *print-text-graphics*))
 
-(defun parse-wezterm-text-dump (raw &optional extra)
+(defun wezterm-text-lines (raw &optional extra)
   ;; get_text.rs prints Line::as_str plus LF once per physical row.
   ;; Unlike the link reader this mode has no SGR or charset escapes.
   (let* ((text (native-text-characters raw extra))
          (lines (readback-split text #\Newline)))
     (unless (and (= 25 (length lines)) (equal "" (car (last lines))))
       (grid-readback-fail "expected 24 terminated WezTerm rows"))
-    (let ((rows (make-array 24)))
-      (loop for row below 24 for line in lines do
-        ;; After CUP 999 WezTerm can retain one off-screen cell past
-        ;; the verified right edge. Never move that cell to column 80.
-        (unless (and (<= (length line) 81) (every (lambda (c) (native-text-character-p c extra)) line))
-          (grid-readback-fail "unexpected WezTerm screen row ~D" (1+ row)))
-        (let ((cells (make-array 80 :initial-element " ")))
-          (loop for i below (min 80 (length line)) do (setf (svref cells i) (string (char line i))))
-          (setf (svref rows row) cells)))
-      (make-grid :rows rows))))
+    (loop for line in lines for row below 24
+          unless (and (<= (length line) 81) (every (lambda (c) (native-text-character-p c extra)) line))
+            do (grid-readback-fail "unexpected WezTerm screen row ~D" (1+ row))
+          collect line)))
+
+(defun parse-wezterm-text-dump (raw &optional extra)
+  ;; After CUP 999 WezTerm can retain one off-screen cell past
+  ;; the verified right edge. Never move that cell to column 80.
+  (let ((rows (make-array 24)))
+    (loop for row below 24 for line in (wezterm-text-lines raw extra)
+          for cells = (make-array 80 :initial-element " ") do
+      (loop for i below (min 80 (length line)) do (setf (svref cells i) (string (char line i))))
+      (setf (svref rows row) cells))
+    (make-grid :rows rows)))
 
 (defun requested-screen-columns (session terminal phase extra)
   ;; DECCOLM can change the display inside a fixed 80-column PTY.
@@ -1108,7 +1112,7 @@
         (and (sb-unix:unix-ioctl (tty-open-fd transport) #x80045432 (sb-sys:vector-sap dev))
              (= (aref dev 0) (sb-posix:stat-rdev (sb-posix:stat path))))))))
 
-(defun parse-wezterm-cursor (raw id tty-matches-p)
+(defun parse-wezterm-cursor (raw id tty-matches-p &key allow-past-edge)
   ;; The stock CLI subtracts physical_top, not the scrolling margin.
   ;; Keep just the fields used in the check. Titles, cwd and tty names
   ;; from the private socket must not become part of a public run.
@@ -1120,17 +1124,19 @@
                  (eq t (gethash "is_active" pane)) (eq nil (gethash "is_zoomed" pane :absent))
                  (eql 0 (gethash "left_col" pane)) (eql 0 (gethash "top_row" pane))
                  (eql 24 (gethash "rows" size)) (eql 80 (gethash "cols" size))
-                 (typep (gethash "cursor_x" pane) '(integer 0 79))
+                 (or (typep (gethash "cursor_x" pane) '(integer 0 79))
+                     (and allow-past-edge (eql 80 (gethash "cursor_x" pane))))
                  (typep (gethash "cursor_y" pane) '(integer 0 23))
                  (funcall tty-matches-p (gethash "tty_name" pane)))
       (grid-readback-fail "no unique matching WezTerm pane with a visible screen position"))
     (list :pane-id id :rows 24 :cols 80 :active t :zoomed nil :offset '(0 0) :tty-matched t
           :cursor-x (gethash "cursor_x" pane) :cursor-y (gethash "cursor_y" pane))))
 
-(defun wezterm-cursor-receipt (session)
+(defun wezterm-cursor-receipt (session &key allow-past-edge)
   (let ((raw (native-link-dump session (list :wezterm (second *selected-text-observer*) :cursor))))
     (parse-wezterm-cursor raw (parse-integer (uiop:getenv "WEZTERM_PANE"))
-                          (lambda (path) (wezterm-tty-matches-p (session-transport session) path)))))
+                          (lambda (path) (wezterm-tty-matches-p (session-transport session) path))
+                          :allow-past-edge allow-past-edge)))
 
 (defun native-absolute-fence (session)
   ;; A delayed answer to a DSR 6 here could pass a later authored query.

@@ -6,10 +6,11 @@
 ;; The cursor image can independently establish an absolute position
 ;; on a calibrated screen without writing to that screen.
 (defstruct cursor-view session case-id size crop epoch reference problem frames (serial 0) firmware-p patterns tab-adapter neighbours
-            ascii-grid letters)
+            ascii-grid letters edge-row)
 (defvar *cursor-view* nil)
 (defvar *screen-origin* nil)
 (defvar *line-erase-view* nil)
+(defvar *wezterm-edge-view* nil)
 (defvar *wrap-view* nil)
 (defvar *placement-view* nil)
 
@@ -391,14 +392,14 @@
            (:contour (and (equal "contour 0.8.0" (getf probe :xtversion))
                           (equal "contour-0.8.0.9335" (getf environment :version)) :contour))))))
 
-(defun line-erase-frame-p (image phase demo)
+(defun line-erase-frame-p (image phase demo &optional (cursor '(255 255 255 255)))
   ;; All three readings use the very same empty cell background and
   ;; solid cursor colours. The example writes a caption after the erase.
   (let ((size '(10 19)))
     (flet ((solid (r c end-row end-col &optional filled)
              (background-only-p
               (cell-window-pixels image (list :cells r c end-row end-col) size)
-              (if filled '(255 255 255 255) '(0 0 0 255)))))
+              (if filled cursor '(0 0 0 255)))))
       (and (glyph-grid-image-p image '(24 80) size)
            (solid 6 1 24 80)
            (if (and demo (eq phase :line-edge)) (solid 2 1 2 80) (solid 1 1 4 80))
@@ -407,12 +408,98 @@
              (:line-wide (and (solid 5 1 5 2 t) (solid 5 3 5 80)))
              (:line-edge (and (solid 5 (if demo 15 1) 5 79) (solid 5 80 5 80 t))))))))
 
+(defparameter *wezterm-block-rgba* '(82 173 112 255))
+
 (defun read-line-erase-frame (view phase demo)
   (multiple-value-bind (ok reason)
       (call-with-native-readback
-       (lambda () (line-erase-frame-p (cursor-view-snapshot view phase) phase demo)))
+       (lambda () (line-erase-frame-p (cursor-view-snapshot view phase) phase demo
+                                      (if (cursor-view-edge-row view) *wezterm-block-rgba* '(255 255 255 255)))))
     (if ok (push phase (cursor-view-reference view))
         (setf (cursor-view-problem view) (or reason phase)))))
+
+;; The pinned WezTerm can report column 80 when its insertion point is
+;; already beyond the screen. Only check cases which assert that actual
+;; destination. An editing test needing a valid starting cell stays gated.
+(defun wezterm-edge-row (test)
+  (let ((steps (case-steps test)))
+    (when (and (null (ttest-case-setup test)) (null (ttest-case-restore test)))
+      (cond ((line-erase-test-p test) 5)
+            ((and (equal (case-behaviour-id test) "dec-vt100/lines/decdwl-halves-line-width")
+                  (eq (ttest-case-slug test) :decswl-restores)
+                  (equal steps '((:send (:csi "5;1" #\H) (:esc "#6") (:esc "#5") (:csi "5;999" #\H))
+                                 (:expect-cursor 5 (:cols))))) 5)
+            ((equal (case-behaviour-id test) *cup-clamp-behaviour*)
+             (case (ttest-case-slug test)
+               (:col-overflow
+                (and (equal steps '((:send (:csi "1;999" #\H)) (:expect-cursor 1 (:cols)))) 1))
+               (:both-overflow
+                (and (equal steps '((:send (:text "m") (:csi "999;999" #\H))
+                                    (:expect-cursor (:rows) (:cols))
+                                    (:expect-grid (:cell 1 1 "m") (:cursor (:rows) (:cols))))) 24))))))))
+
+(defun wezterm-edge-cell-p (image row phase demo)
+  (let ((size '(10 19)) (black '(0 0 0 255)))
+    (flet ((tile (r c) (cell-window-pixels image (list :cells r c r c) size)))
+      (and (glyph-grid-image-p image '(24 80) size)
+           (background-only-p (cell-window-pixels image (list :cells row (if demo 15 1) row 79) size) black)
+           (let ((last (tile row 80)))
+             (ecase phase
+               ((:edge-jump :edge-write) (background-only-p last black))
+               (:edge-bound (background-only-p last *wezterm-block-rgba*))
+               (:edge-check
+                (let ((y (tile 8 1)) (z (tile 8 2)))
+                  (and (not (background-only-p y black)) (not (background-only-p z black))
+                       (not (equalp (pixel-image-rgba y) (pixel-image-rgba z)))
+                       (equalp (pixel-image-rgba last) (pixel-image-rgba y)))))))))))
+
+(defun wezterm-edge-sample (view phase demo)
+  ;; Read a single, active, tty-matched pane on each side of the
+  ;; capture. Keep only the coordinates and the two marker positions.
+  (let* ((session (cursor-view-session view)) (row (cursor-view-edge-row view))
+         (jump (eq phase :edge-jump)) (check (eq phase :edge-check))
+         (bound (eq phase :edge-bound))
+         (*selected-text-observer* (list :wezterm *wezterm-store* :text)))
+    (native-absolute-fence session)
+    (let* ((before (wezterm-cursor-receipt session :allow-past-edge jump))
+           (lines (wezterm-text-lines (native-link-dump session *selected-text-observer*)))
+           (line (nth (1- row) lines))
+           (image (cursor-view-snapshot view phase))
+           (after (wezterm-cursor-receipt session :allow-past-edge jump))
+           (position (list (1+ (getf before :cursor-y)) (1+ (getf before :cursor-x))))
+           (prefix (if demo "ordinary again" ""))
+           (last (cond (jump " ") (check "YZ") (t " Z"))))
+      (unless (and (equal before after)
+                   (equal position (cond (jump (list row 81)) (bound (list row 80))
+                                         (check '(8 3)) (t '(8 1))))
+                   (equal line (format nil "~79A~A" prefix last))
+                   (loop for text in lines for n from 1 always (or (= n row) (<= (length text) 80)))
+                   (or (/= row 24) (equal "m" (string-right-trim " " (first lines))))
+                   (equal (if check "YZ" "") (string-right-trim " " (nth 7 lines)))
+                   (wezterm-edge-cell-p image row phase demo))
+        (grid-readback-fail "unconfirmed WezTerm position at ~A" phase))
+      (session-observe-io session :control :data
+                          (list :wezterm-edge phase :cursor position :row row :from-column-80 last) nil)
+      (push phase (cursor-view-reference view)))))
+
+(defun check-wezterm-edge (view phase demo)
+  (unless (cursor-view-problem view)
+    (multiple-value-bind (ok reason)
+        (call-with-native-readback (lambda () (wezterm-edge-sample view phase demo)))
+      (unless ok (setf (cursor-view-problem view) (or reason phase)))
+      ok)))
+
+(defun confirm-wezterm-edge (view demo)
+  ;; The demo has already written Z and taken its picture. Supply that
+  ;; marker for the scored cases only after all assertions have finished.
+  (when (and (not (cursor-view-problem view)) (eq :edge-jump (first (cursor-view-reference view))))
+    (let ((session (cursor-view-session view)))
+      (unless demo (session-send session '(:text "Z") '(:csi "8;1" #\H)))
+      (when (check-wezterm-edge view :edge-write demo)
+        (session-send session (list :csi (format nil "~D;80" (cursor-view-edge-row view)) #\H))
+        (when (check-wezterm-edge view :edge-bound demo)
+          (session-send session '(:text "Y") '(:csi "8;1" #\H) '(:text "YZ"))
+          (check-wezterm-edge view :edge-check demo))))))
 
 ;; A cursor report at the right edge can disagree with what is on
 ;; screen. For tests that need a pending wrap, first demonstrate one

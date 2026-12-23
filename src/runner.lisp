@@ -2819,15 +2819,47 @@
               (equalp #() (fenced-report-bytes (make-result :io (nthcdr (1+ start) io))
                                                 (env-probe env) query))))))
 
+(defun selected-wezterm-edge (entry outcomes)
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (cpr "ecma-48/reports/cpr-reply") (width "dec-vt100/lines/decdwl-halves-line-width")
+         (row (and test (wezterm-edge-row test))))
+    (when (and row (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (eq :none (behaviour-detection rule)) (eq :pass (gethash cpr outcomes))
+               (equal (behaviour-id rule) (case-behaviour-id test))
+               ;; A selected run receives just its direct prerequisites.
+               ;; For erase, measure the change of width in this window.
+               (let ((requires (behaviour-assumes rule)))
+                 (cond ((/= row 5) (equal requires (list cpr)))
+                       ((line-erase-test-p test)
+                        (and (equal requires (list cpr width))
+                             (member (gethash width outcomes) '(:fail :unobservable))))
+                       (t (and (equal requires (list cpr *cup-clamp-behaviour*))
+                               (eq :fail (gethash *cup-clamp-behaviour* outcomes)))))))
+      row)))
+
+(defun perform-edge-report (session step env view demo)
+  ;; Keep this CPR separate from later queries by a grid assertion.
+  (let ((offset (length (session-ordered-io session))) (row (cursor-view-edge-row view)))
+    (multiple-value-bind (outcome seen expected note tier route) (perform-step session step env)
+      (when (and (eq outcome :pass) (equal expected (list :cursor row 80)) (equal seen expected)
+                 (equal (cursor-view-reference view) (when (= 5 row) '(:line-wide :line-normal)))
+                 (equalp (encode-form (list :csi (format nil "~D;80" row) #\R))
+                         (fenced-report-bytes (make-result :io (nthcdr offset (session-ordered-io session)))
+                                              (env-probe env) *cpr-request*)))
+        (check-wezterm-edge view :edge-jump demo))
+      (values outcome seen expected note tier route))))
+
 (defun perform-line-erase-step (session step env view demo)
-  ;; Split the authored send only at command boundaries. The observer
-  ;; asks for DA1, never an extra cursor report or cursor movement.
+  ;; Split the authored send only at command boundaries. These readings
+  ;; never move the cursor. The marker control runs after the last step.
   (cond ((and (eq (first step) :send) (equal (third step) '(:esc "#6")))
          (perform-step session (list :send (second step)) env)
          (read-line-erase-frame view :line-normal demo)
          (perform-step session (list :send (third step)) env)
          (read-line-erase-frame view :line-wide demo)
          (perform-step session (cons :send (cdddr step)) env))
+        ((and (eq (first step) :expect-cursor) (cursor-view-edge-row view))
+         (perform-edge-report session step env view demo))
         ((eq (first step) :expect-cursor)
          (multiple-value-prog1 (perform-step session step env)
            (read-line-erase-frame view :line-edge demo)))
@@ -2921,8 +2953,9 @@
                           (cond (*origin-check* (perform-origin-check session test-step env *origin-check*))
                                 (*scroll-check* (perform-scroll-check session test-step env *scroll-check*))
                                 (*reset-position* (perform-reset-position-step session test-step env *reset-position*))
-                                (*line-erase-view*
-                                 (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case)))
+                                ((or *line-erase-view* *wezterm-edge-view*)
+                                 (perform-line-erase-step session test-step env (or *line-erase-view* *wezterm-edge-view*)
+                                                          (demo-case-p case)))
                                 ((and *column-control* (eq :expect-cursor (first test-step)))
                                  (measure-column-report session test-step env))
                                 (t (perform-step session test-step env)))
@@ -2965,6 +2998,10 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
+    (when (and *wezterm-edge-view* case (eq outcome :pass) conformance-p
+               (not (or skipped decided capture-notes deferred-snapshot))
+               (or (not (demo-case-p case)) (= 1 (length evidence))))
+      (confirm-wezterm-edge *wezterm-edge-view* (demo-case-p case)))
     ;; A mismatch with a known reference refutes the conjunction. A
     ;; missing comparison can never turn into a pass or a complete row.
     (when missing-tap
@@ -4086,6 +4123,35 @@
                  (result-note result) (assumption-note assumed outcome))))
     (values (list result) after)))
 
+(defun wezterm-edge-confirmed-p (view)
+  (and (not (cursor-view-problem view))
+       (equal (cursor-view-reference view)
+              (append '(:edge-check :edge-bound :edge-write :edge-jump)
+                      (when (= 5 (cursor-view-edge-row view)) '(:line-wide :line-normal))))))
+
+(defun wezterm-edge-verdict (view result assumed prior)
+  ;; The direct CUP case needs no substitution. A dependent case needs
+  ;; all evidence in this instance, including the change to double width.
+  (let ((row (cursor-view-edge-row view)))
+    (cond ((or (result-leaked result) (eq :error (result-outcome result))))
+          ((and (eq :pass (result-outcome result)) (wezterm-edge-confirmed-p view))
+           (setf (result-outcome result) :fail (result-tier result) 2
+                 (result-conformance result) '(:outcome :fail :tier 2)
+                 (result-observed result) (list :cursor row 81)
+                 (result-expected result) (list :cursor row 80)
+                 (result-note result)
+                 (concatenate 'string
+                              (when (= row 5) "The line grew to double width and returned to single width. ")
+                              "After the jump to column 999 the terminal reported column 80. It put Z in column 81, outside the screen. A direct jump to column 80 put Y in the last visible cell.")))
+          ((or assumed (eq :pass (result-outcome result)))
+           (setf (result-outcome result) :unobservable (result-tier result) 1
+                 (result-conformance result) '(:outcome :unobservable :tier 1)
+                 (result-unobservable-reason result) (when assumed (blocked-reason assumed prior))
+                 (result-expected result) nil (result-observed result) nil
+                 (result-note result) (if assumed (assumption-note assumed prior)
+                                          "The report did not independently establish the last visible column.")))))
+  result)
+
 (defun line-erase-verdict (view result probe assumed)
   (let ((seen (result-observed result)))
     (cond ((or (result-leaked result) (eq :error (result-outcome result))))
@@ -4506,6 +4572,13 @@
              (and unmet (not initial-probe) (not max-level) (not *delivery-mutation*)
                   (session-controller session)
                   (selected-level-check entry outcomes probe environment semantic-config e2e)))
+           (*wezterm-edge-view*
+             (and *selected-wezterm-reports* (not initial-probe) (not max-level)
+                  (not *delivery-mutation*) (not *cursor-view*) (session-controller session)
+                  (typep (session-transport session) 'tty-transport)
+                  (let* ((row (selected-wezterm-edge entry outcomes))
+                         (view (and row (selected-movement-view session entry probe environment semantic-config e2e))))
+                    (when view (setf (cursor-view-edge-row view) row) view))))
            (line-reader
              (and (equal unmet "dec-vt100/lines/decdwl-halves-line-width")
                   (eq :fail (gethash unmet outcomes))
@@ -4520,6 +4593,8 @@
                            (run-behaviour session entry probe outcomes
                                           (resolve-subject-version catalog subject) subject))
                           (*level-check* (check-selected-level session entry probe unmet (gethash unmet outcomes)))
+                          (*wezterm-edge-view*
+                           (list (reset-then-run-case session (first (resolved-tests entry)) probe t nil)))
                           (*line-erase-view*
                            (list (line-erase-verdict *line-erase-view*
                                                      (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
@@ -4534,6 +4609,8 @@
                            (check-blocked-report session entry probe unmet (gethash unmet outcomes)))
                           (t (run-blocked-behaviour session entry probe unmet (gethash unmet outcomes) :selected t)))))
       (dolist (result results)
+        (when *wezterm-edge-view*
+          (wezterm-edge-verdict *wezterm-edge-view* result unmet (gethash unmet outcomes)))
         (when (and *rendition-reset-reader* (member (result-outcome result) '(:pass :fail)))
           (setf (result-note result) (join-notes (list (result-note result) *rendition-reset-note*))))
         (when *kitty-erase-read*
@@ -4640,6 +4717,7 @@
       (let ((frames (cond (*cursor-view* (reverse (cursor-view-frames *cursor-view*)))
                           (*wrap-view* (reverse (cursor-view-frames *wrap-view*)))
                           (*placement-view* (reverse (cursor-view-frames *placement-view*)))
+                          (*wezterm-edge-view* (reverse (cursor-view-frames *wezterm-edge-view*)))
                           (*line-erase-view* (reverse (cursor-view-frames *line-erase-view*)))
                           (*link-hint-view* (reverse (cursor-view-frames *link-hint-view*)))
                           (*style-chart-view* (reverse (cursor-view-frames *style-chart-view*)))
@@ -4697,6 +4775,9 @@
                                  (list :column-margins *column-region*))
                                (when (and *placement-view* (cursor-view-reference *placement-view*))
                                  '(:cursor-placement :screen))
+                               (when (and *wezterm-edge-view* (wezterm-edge-confirmed-p *wezterm-edge-view*)
+                                          (eq :fail (result-outcome (first results))))
+                                 '(:cursor-placement :wezterm-edge))
                                (when *native-absolute-cursor* (list :absolute-cursor *native-absolute-cursor*))
                                (when (and *cursor-view* (cursor-view-reference *cursor-view*))
                                  (cond ((rgb-placement-case-p case-id) '(:absolute-cursor :graphics))
