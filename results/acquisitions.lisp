@@ -8129,3 +8129,5 @@
 ("xterm-220-udk/pairs/2026-12-23T034341Z-afe0/run.lisp" :pair :cross-check)
 ("xterm-220-udk/pairs/2026-12-23T034550Z-adf2/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-23T034828Z-77a1/run.lisp" :pair :cross-check)
+("foot/pairs/2026-12-23T035643Z-64fb/run.lisp" :pair :cross-check)
+("rio/pairs/2026-12-23T035804Z-776b/run.lisp" :pair :cross-check)
