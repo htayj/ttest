@@ -24,7 +24,7 @@
   ("scs-uk-set-shows-pound" "An invoice program running over a 7-bit link selects the British character set so byte 35 prints pound signs beside sterling totals."))
 
 (uses "dec-vt100/cursor/"
-  ("cup-clamps-to-screen" "A program with no other way to find the screen size can ask for row 999, column 999 and read back the actual position. On an 80-column VT100 it gets row 24, column 80.")
+  ("cup-clamps-to-screen" "A file viewer can use the last row number to decide how much text fits above its prompt. On a 24-line screen it shows 23 lines at a time.")
   ("cup-zero-parameter-means-one" "An editor can use a zero row number to return to the top of a particular column, for instance to rewrite a table heading.")
   ("cup-honours-origin-mode" "A form viewer that pins a two-row header above a scrolling work area turns on origin mode so its drawing routine can address the work area starting at row 1.")
   ("cuu-stops-at-top-margin" "An editor can move up 99 lines to reach the first line of its text area. The title above that area stays out of reach.")
@@ -82,7 +82,7 @@
 
 (uses "dec-vt100/scroll/"
   ("decstbm-homes-cursor" "An editor that changes the margins to make room for a help line must then move the cursor back to the insertion point.")
-  ("decstbm-homes-cursor-in-origin-mode" "Setting a scrolling region while origin mode is on places the cursor straight on the first cell of the new band, ready to write its top line.")
+  ("decstbm-homes-cursor-in-origin-mode" "A mail reader using origin mode can set aside rows 6 to 20 for a message and start writing the first sentence on row 6 without another cursor move.")
   ("decstbm-rejects-single-line-region" "When a split pane shrinks to one row, the editor must handle scrolling itself. An attempt to set equal margins leaves the old region in force.")
   ("decstbm-defaults-to-full-screen" "Before exiting, a pager sends the margin command with no row numbers to restore full-screen scrolling regardless of how tall the window is.")
   ("ind-moves-down-one-line" "A box-drawing routine can print a vertical bar character, step back one column with backspace, and move straight down the same column with an index command.")
@@ -119,7 +119,7 @@
   ("cuu-moves-cursor-up" "A multi-line build display climbs up five rows in one move to rewrite five parallel progress bars in place.")
   ("cud-moves-cursor-down" "A screen library steps straight down three rows in column 40 with a single cursor-down command when nothing in between needs changing.")
   ("cuf-moves-cursor-right" "When you change the quantity and price on an invoice, the program can skip over the unchanged item description between them.")
-  ("cub-moves-cursor-left" "When you move left across an edited command line, the shell sends a cursor-left command to back the cursor up over existing text without reprinting the row.")
+  ("cub-moves-cursor-left" "A shell can take the cursor back over a mistyped file name so you can correct the first letter without retyping the rest.")
   ("hvp-moves-cursor-to-line-and-column" "A viewer opening a saved text drawing may find both forms of the cursor jump in the file. Missing one can put a whole border in the wrong place.")
   ("cha-moves-cursor-to-column" "A directory listing or build log jumps straight to column 48 on the current row so right-hand timestamps line up regardless of filename length.")
   ("hpa-moves-cursor-to-column" "A print preview can start each amount at the same column, however long its label is.")
@@ -150,7 +150,7 @@
 (uses "ecma-48/reports/"
   ("cpr-reply" "Before printing a fresh prompt, a shell asks where the cursor sits so a column past 1 reveals a previous command whose output lacked a final newline.")
   ("da-request-answered" "A program can follow an optional query with an identity request. When the identity reply arrives, it knows it can stop waiting for the earlier answer.")
-  ("dsr-five-answered-with-status" "A serial line monitor asks the terminal whether it is ready and waits for the working-order reply before sending a login screen."))
+  ("dsr-five-answered-with-status" "A host can check a serial terminal before sending a login screen. If the reply reports a fault, the host can alert the operator."))
 
 (uses "ecma-48/scroll/"
   ("nel-moves-to-start-of-next-line" "A program displaying one record per line can finish each record with a single control. The next record starts against the left margin.")
@@ -162,7 +162,7 @@
 (uses "ecma-48/sgr/"
   ("sgr-one-selects-bold" "A manual page turns bold on for section headings and command flags so key terms stand out on monochrome and colour screens alike.")
   ("sgr-four-selects-underline" "A compiler diagnostic underlines the offending variable name directly inside the quoted line of source code.")
-  ("sgr-five-selects-blink" "An operator alarm board turns blinking on sparingly for unacknowledged fault rows that demand immediate attention.")
+  ("sgr-five-selects-blink" "A control panel can flash a pump number until the operator acknowledges the fault. The number then stays visible while the pump is out of service.")
   ("sgr-seven-selects-negative-image" "A file viewer can highlight a search result by exchanging the text and background colours, even on a display with only two colours.")
   ("sgr-zero-cancels-all-renditions" "A shell ends every coloured prompt with a full style reset so commands you type afterwards appear in plain default text.")
   ("sgr-cancel-codes-clear-one-rendition" "Inside a bold heading, a document viewer can underline one linked phrase and switch off the underline alone while keeping the rest of the heading bold."))
@@ -192,7 +192,7 @@
   ("il-dl-move-cursor-to-column-one" "An editor can insert a line from the middle of a paragraph. It can then send the new text straight away because the cursor is already at the left edge.")
   ("il-stays-inside-scrolling-region" "Opening a blank line inside the upper pane of a horizontal split shifts only that pane's rows down while the lower pane stays still.")
   ("dl-stays-inside-scrolling-region" "Deleting an item in a mail reader's top message list pulls the remaining subject lines up inside that band while leaving the message preview below untouched.")
-  ("il-dl-ignored-outside-scrolling-region" "If a stray insert-line or delete-line code arrives while a program is updating a fixed top title bar outside the scrolling region, nothing on screen shifts.")
+  ("il-dl-ignored-outside-scrolling-region" "A spreadsheet must move the cursor off the frozen heading and into the data before it can open a gap for a new row.")
   ("irm-drops-characters-past-right-edge" "When you insert a digit into a full row, the figure at the far right falls off the screen. An editor must save it if it belongs on the next row.")
   ("irm-cursor-advances-as-in-replace" "A line editor can turn insert mode on, send a five-letter word into the middle of a line, and advance its own column count by five without asking where the cursor moved."))
 
@@ -271,7 +271,7 @@
   ("decscl-sixty-one-drops-vt300-reports" "Staying silent on newer mode and cursor queries while imitating a VT100 stops unexpected reply bytes from spilling into an older program's input field."))
 
 (uses "dec-vt320/reports/"
-  ("decrqm-ansi-mode-reports-set-or-reset" "An embedded input prompt asks whether insert mode is on so it can switch insert mode off while drawing and restore the caller's setting afterwards.")
+  ("decrqm-ansi-mode-reports-set-or-reset" "A search prompt can check the editor’s typing mode before it overwrites a line. On closing, it knows whether to turn insertion back on.")
   ("decrqm-dec-mode-reports-set-or-reset" "A wide-table viewer asks whether automatic line wrapping is on before turning wrapping off, letting it restore the user's original setting on exit.")
   ("decrqm-unknown-mode-answers-zero" "When a terminal answers 0, an editor can skip the optional feature immediately and carry on starting up.")
   ("decrqm-hem-answers-permanently-reset" "A settings panel can offer to turn on a mode that reports 2. If it reports 4 the control should stay disabled.")
@@ -429,15 +429,15 @@
 (uses "xterm-queries/"
   ("checksum/xtchecksum-bit-one-stops-negation" "A test program that adds up character codes itself can compare the total directly with xterm’s reply once it switches off the usual minus sign.")
   ("queries/xtversion-reports-name-and-version" "Over a remote connection where the environment variable says only a generic terminal type, a multiplexer asks the terminal for its exact program name and version number.")
-  ("queries/xtgettcap-answers-known-capability" "An editor running on a remote host can ask how many colours the terminal supports, even if the host’s terminal database is out of date.")
+  ("queries/xtgettcap-answers-known-capability" "A remote editor can use the colour count to choose between a simple eight-colour theme and one with several shades of grey for comments.")
   ("queries/xtgettcap-rejects-unknown-capability" "Answering an unknown capability name promptly with a not-found reply lets a program send several capability questions at startup without waiting on a timeout.")
   ("queries/xtreportsgr-reports-common-attributes" "An automated display check asks which text styles apply across a heading row to confirm every letter is bold and underlined without taking a screenshot."))
 
 (uses "xterm-winops/winops/"
   ("xtwinops-18-reports-text-area-in-characters" "A program using a serial connection may get a window size of zero from the operating system. It can ask the terminal directly before laying out a form.")
-  ("xtwinops-19-reports-screen-in-characters" "Before asking to widen a window, a dashboard asks how many rows and columns of text would fit across the user's whole monitor.")
+  ("xtwinops-19-reports-screen-in-characters" "A log viewer can offer line wrapping for a 132-column report if even a maximised window would hold only 120 columns.")
   ("xtwinops-14-16-report-pixel-sizes" "An inline image viewer asks for the pixel size of the text area and of a single character cell so it can scale a photograph to an exact grid of rows and columns.")
-  ("xtwinops-11-reports-window-state" "A live chart monitor asks whether the terminal window is open or minimised so it can pause heavy redraws while nobody can see the window."))
+  ("xtwinops-11-reports-window-state" "A network monitor can keep collecting samples while its window is minimised and draw just the latest graph when the window reopens."))
 
 (uses "kitty/sgr/"
   ("sgr-221-resets-only-bold" "A log viewer printing a bold error code inside a faint timestamp line turns off bold alone afterwards so the rest of the timestamp stays faint.")
