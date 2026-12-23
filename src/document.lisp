@@ -279,12 +279,13 @@
            (format nil "<details><summary>~A</summary>~%~%~{- ~A~%~}~%</details>~%"
                    (text summary) (mapcar #'text items))))
         (:disclosure
-         (destructuring-bind (summary blocks) arguments
-           (format nil "<details><summary>~A</summary>~%~%~{~A~^~%~}~%</details>~%"
-                   (text summary) (mapcar (lambda (child) (render-markdown-block child resolver)) blocks))))
+         (destructuring-bind (summary blocks &key id) arguments
+           ;; Some repository viewers cannot navigate to a hidden anchor.
+           (format nil "~@[<a id=\"~A\"></a>~%~%~]<details><summary>~A</summary>~%~%~{~A~^~%~}~%</details>~%"
+                   id (text summary) (mapcar (lambda (child) (render-markdown-block child resolver)) blocks))))
         (:navigation
-         (destructuring-bind (label links) arguments
-           (declare (ignore label))
+         (destructuring-bind (label links &key context) arguments
+           (declare (ignore label context))
            (format nil "~A~%" (text (join-inlines links " · ")))))
         (:screen
          (destructuring-bind (rows caption) arguments
@@ -528,13 +529,15 @@
            (format nil "<details class=\"about\"><summary>~A</summary>~%<ul>~%~{<li>~A</li>~%~}</ul>~%</details>~%"
                    (text summary) (mapcar #'text items))))
         (:disclosure
-         (destructuring-bind (summary blocks) arguments
-           (format nil "<details><summary>~A</summary>~%~{~A~}</details>~%"
-                   (text summary) (mapcar (lambda (child) (render-html-block child resolver)) blocks))))
+         (destructuring-bind (summary blocks &key id) arguments
+           (format nil "<details~A><summary>~A</summary>~%~{~A~}</details>~%"
+                   (html-id-attribute id)
+                   (if id (format nil "<h3>~A</h3>" (text summary)) (text summary))
+                   (mapcar (lambda (child) (render-html-block child resolver)) blocks))))
         (:navigation
-         (destructuring-bind (label links) arguments
-           (format nil "<nav class=\"page-nav\" aria-label=\"~A\"><ul>~{<li>~A</li>~}</ul></nav>~%"
-                   (html-escape label) (mapcar #'text links))))
+         (destructuring-bind (label links &key context) arguments
+           (format nil "<nav class=\"page-nav\" aria-label=\"~A\">~@[<strong>~A</strong>~]<ul>~{<li>~A</li>~}</ul></nav>~%"
+                   (html-escape label) (and context (html-escape context)) (mapcar #'text links))))
         (:screen
          (destructuring-bind (rows caption) arguments
            (format nil "<figure class=\"illustration\"><pre class=\"screen\" tabindex=\"0\">~{~A~%~}</pre><figcaption>~A</figcaption></figure>~%"

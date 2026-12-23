@@ -1111,7 +1111,7 @@
             (true (search "[Compare individual tests](dec-vt102/_tests-1.md)" compare))
             (true (search "[2](dec-vt102/xterm-102.md#tests-inconclusive)" compare))
             (true (search "[1](dec-vt102/xterm-102.md#tests-blocked)" compare))
-            (true (search "<details><summary>Behaviour scorecards for direct runs" compare))
+            (true (search "<details><summary>Compare whole behaviours from direct runs" compare))
             (is = 4 (length pages))
             (true (search "1 of 6 applicable tests passed" (second page)))
             (true (search "Failed · expected row 3, received row 1" (second page)))

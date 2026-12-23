@@ -393,17 +393,51 @@ main:has(.test-chart) { max-width: 74rem; }
   position: sticky;
   top: 0;
   z-index: 4;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
-.page-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+.page-nav strong { color: var(--muted); }
+.page-nav ul { display: flex; flex: 1; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
 .page-nav li { margin: 0; }
+.page-nav li:last-child { margin-inline-start: auto; font-weight: 600; }
 .page-nav a { display: inline-block; padding: 0.5rem 0; }
-main:has(.page-nav) [id] { scroll-margin-top: 3.5rem; }
-main:has(.page-nav) details > p[id] { scroll-margin-top: 6.5rem; }
-main:has(.page-nav) h4 { font-size: 1rem; line-height: 1.35; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-main:has(.page-nav) h4:target { box-shadow: inset 0.25rem 0 var(--focus); padding-left: 0.75rem; }
+main:has(.page-nav) :is([id], a, summary) { scroll-margin-top: 3.5rem; }
+main:has(.page-nav) #about { margin-top: 1.25rem; padding: 0; border: 0; }
+main:has(.page-nav) #about + p { font-size: 1.1rem; }
+main:has(.page-nav) h4 { font-size: 1.15rem; line-height: 1.35; margin: 2rem 0 0.5rem; }
+main:has(.page-nav) [id^=\"b-\"] {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 2.25rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+main:has(.page-nav) :is(h4, h5):target { box-shadow: inset 0.25rem 0 var(--focus); padding-left: 0.75rem; }
 main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
+details[id^=\"from-\"] { padding: 0 1rem; }
+details[id^=\"from-\"]:target { border-color: var(--focus); }
+details[id^=\"from-\"] > summary {
+  margin-inline: -1rem;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  background: var(--surface);
+}
+details[id^=\"from-\"] > summary h3 { display: inline; font-size: 1rem; }
+@media screen and (min-width: 42rem) and (min-height: 28rem) {
+  details[id^=\"from-\"][open] > summary { position: sticky; top: calc(2.6rem + 1px); z-index: 3; }
+  main:has(.page-nav) details[id^=\"from-\"] :is([id], a) { scroll-margin-top: 6.75rem; }
+}
+@media (max-width: 42rem) {
+  .page-nav strong { display: none; }
+  .page-nav ul { gap: 0 0.75rem; }
+  details[id^=\"from-\"] { padding: 0 0.5rem; }
+  details[id^=\"from-\"] > summary { margin-inline: -0.5rem; padding-inline: 0.5rem; }
+}
+@media (max-width: 27rem) { .page-nav .terminal-count { display: none; } }
+@media (max-width: 19rem), (max-height: 19rem) { .page-nav { position: static; } }
 .illustration { max-width: 46rem; padding: 0.75rem; border: 2px dashed var(--muted); border-radius: 6px; }
 .illustration pre.screen { margin: 0; }
 .illustration .row-number { color: #9a9aa6; user-select: none; }

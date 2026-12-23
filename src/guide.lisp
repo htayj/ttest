@@ -565,7 +565,7 @@ requests them. Never complete a partial series with another recording."
                      (gethash id links))))
     links))
 
-(defun guide-behaviour-blocks (catalog cards resolved library-directory pictures chart-links)
+(defun guide-behaviour-blocks (catalog cards resolved library-directory pictures chart-links level)
   (let* ((id (behaviour-id (resolved-behaviour resolved)))
          (in (resolved-overridden-in resolved))
          (use (behaviour-use catalog id in))
@@ -575,7 +575,7 @@ requests them. Never complete a partial series with another recording."
             (setf (gethash (cons id in) pictures)
                   (multiple-value-list (guide-pictures catalog cards resolved library-directory))))
       (append
-       (list (list :heading 4 (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
+       (list (list :heading level (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
                    :id (guide-behaviour-anchor resolved)))
        (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
        (when use (list (list :paragraph (inlines '(:strong "In practice.") " " use))))
@@ -588,18 +588,36 @@ requests them. Never complete a partial series with another recording."
     (let* ((own (equal origin standard-id))
            (name (standard-display-name catalog origin))
            (anchor (guide-group-anchor origin))
-           (details (loop for resolved in members
-                          append (guide-behaviour-blocks catalog cards resolved library-directory pictures chart-links)))
-           (index (guide-index-block members (lambda (resolved)
-                                               (concatenate 'string "#" (guide-behaviour-anchor resolved))))))
-      (if own
-          (list* (list :heading 3 (inlines (format nil "Defined in ~A" name)) :id anchor) index details)
-          (list (list :disclosure (inlines (format nil "From ~A · ~D behaviour~:P" name (length members)))
-                      (list* (list :paragraph
-                                   (inlines "Inherited from " (list :strong name)
-                                            " and scored as part of this target.")
-                                   :id anchor)
-                             index details)))))))
+           (areas (remove-duplicates (mapcar #'guide-behaviour-area members) :test #'equal :from-end t))
+           (grouped (rest areas)))
+      (labels ((area-id (area) (format nil "~A-area-~A" anchor area))
+               (contents (area)
+                 (let ((entries (remove-if-not (lambda (entry) (equal area (guide-behaviour-area entry))) members)))
+                   (append
+                    (when grouped
+                      (list (list :heading 4 (inlines (guide-area-name area)) :id (area-id area))))
+                    (when (rest entries)
+                      (list (list :list
+                                  (loop for entry in entries
+                                        collect (inlines (list :link (format nil "#~A" (guide-behaviour-anchor entry))
+                                                               (compare-row-title entry)))))))
+                    (loop for resolved in entries
+                          append (guide-behaviour-blocks catalog cards resolved library-directory pictures chart-links
+                                                         (if grouped 5 4)))))))
+        (let ((blocks
+                (append (when grouped
+                          (list (list :paragraph
+                                      (join-inlines
+                                       (loop for area in areas
+                                             collect (list :link (format nil "#~A" (area-id area))
+                                                           (guide-area-name area)))
+                                       " · "))))
+                        (loop for area in areas append (contents area)))))
+          (if own
+              (cons (list :heading 3 (inlines (format nil "Defined in ~A" name)) :id anchor) blocks)
+              (list (list :disclosure (inlines (format nil "From ~A · ~D behaviour~:P" (comparison-target-name origin)
+                                                        (length members)))
+                          blocks :id anchor))))))))
 
 (defun guide-about-blocks (guide name)
   (when guide
@@ -624,28 +642,35 @@ requests them. Never complete a partial series with another recording."
       (append
        (list (list :heading 2 (inlines "Tested behaviours") :id "behaviours")
              (list :paragraph
-                   (inlines (format nil "This target covers ~D tested behaviour~:P. Each entry pairs the rule under test with a concrete software use and the expected outcome. Captures show a live terminal passing the test, while dashed-border illustrations depict the expected screen or wire exchange when no passing capture is recorded."
+                   (inlines (format nil "The tests cover ~D behaviour~:P. Captures come from passing runs. Illustrations show the expected screen or the messages exchanged."
                                     (length behaviours)))))
-       (when (rest groups)
-         (list (list :list
-                     (loop for (origin . members) in groups
-                           collect (inlines (list :link (format nil "#~A" (guide-group-anchor origin))
-                                                  (standard-display-name catalog origin))
-                                            (format nil " · ~D behaviour~:P" (length members)))))))
+       ;; A composite profile already starts with its collapsed groups.
+       ;; Offer shortcuts when readers would otherwise scroll past the
+       ;; standard's own behaviours to reach the inherited groups.
+       (when (and (rest groups) (equal standard-id (caar groups)))
+         (list (list :paragraph
+                     (inlines "This standard also includes tests from "
+                              (join-inlines
+                               (loop for (origin) in (rest groups)
+                                     collect (list :link (format nil "#~A" (guide-group-anchor origin))
+                                                   (comparison-target-name origin)))
+                               ", ") "."))))
        (loop for group in groups
              append (guide-group-blocks catalog cards standard-id group library-directory pictures chart-links))))))
 
 (defun guide-excluded-blocks (guide excluded)
   (when excluded
-    (list (list :heading 3 (inlines "Unscored inherited behaviours") :id "not-tested")
+    (list (list :heading 3 (inlines "Inherited behaviours outside the test") :id "not-tested")
           (list :paragraph
-                (inlines (format nil "~D inherited behaviour~:P belong~:*~[~;s~:;~] to this target outside every configuration compared below, so the totals omit ~:*~[~;it~:;them~]."
-                                 (length excluded))
-                         (when (getf guide :excluded) (inlines " " (getf guide :excluded)))))
+                (inlines (or (getf guide :excluded) "These behaviours do not apply to any of the configurations below.")))
           (guide-index-block excluded #'guide-behaviour-target))))
 
-(defun guide-navigation-block (guide behaviours)
+(defun guide-navigation-block (guide behaviours standard-id tests)
   (list :navigation "On this page"
         (append (when guide (list '(:link "#about" "About")))
-                (when behaviours (list '(:link "#behaviours" "Tested behaviours")))
-                (list '(:link "#results" "Results")))))
+                (when behaviours (list '(:link "#behaviours" "Behaviours")))
+                (list (if tests
+                          (list :link "#results" "Results"
+                                (list :span '(:class "terminal-count") (format nil " for ~D terminal~:P" (length tests))))
+                          '(:link "#results" "Results"))))
+        :context (comparison-target-name standard-id)))

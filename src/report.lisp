@@ -4457,7 +4457,7 @@
        :blocks
        (append
         (list (list :heading 1 (inlines name))
-              (guide-navigation-block guide behaviours))
+              (guide-navigation-block guide behaviours standard-id tests))
         (guide-about-blocks guide name)
         (guide-behaviours-blocks catalog cards standard-id behaviours library-directory pictures tests)
         (guide-excluded-blocks guide excluded)
@@ -4465,9 +4465,9 @@
         (compare-test-blocks tests)
         (cond ((not tests) scorecards)
               (scorecards
-               (list (list :disclosure (inlines "Behaviour scorecards for direct runs")
+               (list (list :disclosure (inlines "Compare whole behaviours from direct runs")
                            (cons (list :paragraph
-                                       (inlines "One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets."))
+                                       (inlines "A behaviour can involve several tests. This table groups them by behaviour and shows runs made for this standard. The totals above also count identical tests that the same terminal ran for other standards."))
                                  scorecards))))))))))
 
 (defun compare-documents (catalog cards compared &key library-directory)
