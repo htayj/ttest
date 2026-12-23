@@ -464,12 +464,47 @@ requests them. Never complete a partial series with another recording."
                                (cons (intern (subseq (symbol-name (first step)) (length "EXPECT-")) :keyword)
                                      (rest step)))))))))
 
-(defun guide-width-rows (catalog step)
-  (let* ((sample (find-width-sample catalog (getf (rest step) :sample)))
-         (profile (getf (rest step) :profile :wcwidth-spec))
-         (width (getf (width-profile-sample sample profile) :expected)))
-    (list (list "Program sends" nil (format nil "~{U+~4,'0X~^ ~}" (getf sample :codepoints)))
-          (list "Expected" nil (format nil "The cursor advances ~D cell~:P to column ~D." width (+ 10 width))))))
+(defun guide-width-sample-name (id)
+  (case id
+    (:u0000ad "a soft hyphen")
+    (:u001100-001161-0011a8 "a Hangul syllable written as three separate letters")
+    (:u000915-00094d-000937 "two Devanagari consonants joined by a virama")
+    (:u000061-000301-000308 "a lower-case a followed by an acute accent and a diaeresis")
+    (:u01f44d-01f3fb "a thumbs-up sign with a light skin tone")
+    (:u000041 "a capital A")
+    (:u01f1e6-01f1e7 "the regional indicator letters A and B")
+    (:u00093b "a Devanagari vowel sign on its own")
+    (:u00231a-00fe0e "a watch with a selector requesting text presentation")
+    (:u002764-00fe0f "a heart with a selector requesting emoji presentation")
+    (:u00ff21 "a fullwidth capital A")
+    (:u01f469-00200d-01f4bb "a woman and a laptop linked by a zero-width joiner")))
+
+(defun guide-width-illustration (catalog demo)
+  ;; MEASURE-SAMPLE-WIDTH reads the position twice, then moves the cursor to
+  ;; write the measurement. The cursor visible in the capture has moved on.
+  (let* ((steps (and demo (case-steps demo)))
+         (step (find :expect-width steps :key #'first)))
+    (when step
+      (let* ((id (getf (rest step) :sample))
+             (sample (find-width-sample catalog id))
+             (profile (getf (rest step) :profile :wcwidth-spec))
+             (width (getf (width-profile-sample sample profile) :expected))
+             (rightmost (max 12 (+ 10 width)))
+             (cluster (member '(:expect-mode (:dec 2027) :set) steps :test #'equal)))
+        (flet ((ruler (label column)
+                 (cons label
+                       (loop for n from 10 to rightmost
+                             collect (if (= n column)
+                                         (list :cursor (format nil "[~D]" n))
+                                         (format nil " ~D~:[ ~;~]" n (= n rightmost)))))))
+          (list :legend t
+                :screen (list (ruler "Before  " 10) (ruler "After   " (+ 10 width)))
+                :caption "Brackets mark the two cursor readings on row 10. The program then moves the cursor to print the result."
+                :explain (format nil "~:[The program prints~;With mode 2027 on, the program prints~] ~A (~{U+~4,'0X~^ ~})."
+                                 cluster (or (guide-width-sample-name id) "the sample") (getf sample :codepoints))
+                :see (if (zerop width)
+                         "The cursor stays in column 10."
+                         (format nil "The cursor advances ~D cell~:P to column ~D." width (+ 10 width)))))))))
 
 (defun exchange-setup-p (row next)
   (or (member (second row) '("ESC [ ? 2 5 l" "ESC [ ? 2 5 h") :test #'equal)
@@ -508,11 +543,7 @@ requests them. Never complete a partial series with another recording."
 
 (defun guide-test-illustration (catalog resolved)
   (let* ((test (guide-demo-test catalog resolved))
-         (rows (when test
-                 (loop for step in (case-steps test)
-                       append (if (eq :expect-width (first step))
-                                  (guide-width-rows catalog step)
-                                  (guide-step-rows step))))))
+         (rows (when test (loop for step in (case-steps test) append (guide-step-rows step)))))
     (when rows
       ;; Keep the middle of the exchange. For resize tests this is the only
       ;; point where the terminal reports the new size before it is restored.
@@ -529,10 +560,12 @@ requests them. Never complete a partial series with another recording."
          (exemplar (guide-exemplar-picture catalog resolved library-directory alt))
          (capture (if exemplar (list exemplar)
                       (guide-terminal-pictures catalog cards resolved alt library-directory)))
-         (illustration (gethash (behaviour-id (resolved-behaviour resolved))
-                                (guide-data-illustrations (catalog-guide-data catalog)))))
+         (illustration (or (guide-width-illustration catalog (guide-demo-test catalog resolved))
+                           (gethash (behaviour-id (resolved-behaviour resolved))
+                                    (guide-data-illustrations (catalog-guide-data catalog))))))
     (cond ((getf illustration :legend)
-           (values (cons (guide-authored-illustration illustration) capture) (or (getf illustration :see) see)))
+           (values (cons (guide-authored-illustration illustration) capture) (or (getf illustration :see) see)
+                   (getf illustration :explain)))
           (capture (values capture see))
           (illustration (values (list (guide-authored-illustration illustration)) (or (getf illustration :see) see)))
           (t (let ((drawn (guide-test-illustration catalog resolved)))
@@ -570,14 +603,15 @@ requests them. Never complete a partial series with another recording."
          (in (resolved-overridden-in resolved))
          (use (behaviour-use catalog id in))
          (links (gethash (guide-behaviour-anchor resolved) chart-links)))
-    (destructuring-bind (blocks see)
+    (destructuring-bind (blocks see &optional description)
         (or (gethash (cons id in) pictures)
             (setf (gethash (cons id in) pictures)
                   (multiple-value-list (guide-pictures catalog cards resolved library-directory))))
       (append
        (list (list :heading level (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
                    :id (guide-behaviour-anchor resolved)))
-       (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
+       (let ((explanation (or description (resolved-explain resolved))))
+         (when explanation (list (list :paragraph (inlines explanation)))))
        (when use (list (list :paragraph (inlines '(:strong "In practice.") " " use))))
        (when see (list (list :paragraph (inlines '(:strong "Expected result.") " " see))))
        blocks

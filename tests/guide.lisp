@@ -68,12 +68,40 @@
         (is equal (sort (copy-list positions) #'<) positions))
       (let ((text (illustration "kitty-keyboard-protocol" "keyboard/stack-full-evicts-oldest")))
         (true (search "ESC [ ? 9 u" text))
-        (true (search "ESC [ ? 3 u" text)))
-      (dolist (standard '("wcwidth-spec" "terminal-unicode-core"))
-        (let ((text (illustration standard "width/vs15")))
-          (true (search "U+231A U+FE0E" text))
-          (true (search (if (equal standard "wcwidth-spec") "1 cell to column 11" "2 cells to column 12")
-                        text)))))))
+        (true (search "ESC [ ? 3 u" text))))))
+
+(define-test guide-width-rulers-show-the-measured-position
+  :parent "guide"
+  (let ((catalog (t::load-catalog)) (covered 0))
+    (dolist (standard '("wcwidth-spec" "terminal-unicode-core"))
+      (dolist (entry (t::effective-behaviours catalog standard))
+        (let* ((demo (t::guide-demo-test catalog entry))
+               (step (and demo (find :expect-width (t::case-steps demo) :key #'first))))
+          (when step
+            (incf covered)
+            (multiple-value-bind (pictures see description) (t::guide-pictures catalog nil entry nil)
+              (let* ((screen (first pictures))
+                     (text (t::render-markdown-block screen #'identity))
+                     (html (t::render-html-block screen #'identity))
+                     (sample (getf (rest step) :sample)))
+                (is eq :screen (first screen))
+                (true (t::guide-width-sample-name sample))
+                (false (search (format nil " ~%") text))
+                (true (search "Before  [10]" text))
+                (true (search "class=\"cursor\">[10]" html))
+                (is eq (equal standard "terminal-unicode-core") (not (null (search "mode 2027 on" description))))
+                (case sample
+                  (:u00231a-00fe0e
+                   (true (search "U+231A U+FE0E" description))
+                   (if (equal standard "wcwidth-spec")
+                       (progn (true (search "1 cell to column 11" see))
+                              (true (search "After    10 [11]" text)))
+                       (progn (true (search "2 cells to column 12" see))
+                              (true (search "After    10  11 [12]" text)))))
+                  (:u00093b
+                   (true (search "stays in column 10" see))
+                   (true (search "After   [10]" text))))))))))
+    (is = 16 covered)))
 
 (define-test guide-exchanges-keep-their-directions-and-bytes
   :parent "guide"
@@ -328,17 +356,15 @@
 
 (define-test guide-draws-every-behaviour-without-a-capture
   :parent "guide"
-  (let* ((catalog (t::load-catalog)) (seen (make-hash-table :test 'equal))
-         (authored (t::guide-data-illustrations (t::catalog-guide-data catalog))))
+  (let ((catalog (t::load-catalog)) (seen (make-hash-table :test 'equal)))
     (dolist (target (loop for (nil . ids) in t::*comparison-sections* append ids))
       (dolist (resolved (t::effective-behaviours catalog target))
         (let ((id (t::behaviour-id (t::resolved-behaviour resolved))))
           (unless (gethash id seen)
             (setf (gethash id seen) t)
-            (let* ((block (if (gethash id authored)
-                              (t::guide-authored-illustration (gethash id authored))
-                              (t::guide-test-illustration catalog resolved)))
+            (let* ((block (first (t::guide-pictures catalog nil resolved nil)))
                    (html (and block (t::render-html-block block #'identity))))
+              (true (member (first block) '(:screen :exchange)) "~A has a drawing without evidence" id)
               (true block "~A can be drawn" id)
               (when (eq :exchange (first block))
                 (true (search "<svg " html) "~A" id)

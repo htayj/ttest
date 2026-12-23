@@ -444,7 +444,6 @@ details[id^=\"from-\"] > summary h3 { display: inline; font-size: 1rem; }
 .illustration .cursor { background: var(--screen-fg); color: var(--screen-bg); }
 .illustration .sync-wait { color: white; background: #ad2222; }
 .illustration .sync-done { color: black; background: #5ebc54; }
-.illustration .one-cell { display: inline-block; width: 1ch; white-space: nowrap; }
 .illustration :is(.red, .green, .blue) { display: inline-block; vertical-align: top; }
 .illustration :is(.red, .green, .blue)::before {
   content: \"\";

@@ -87,15 +87,6 @@
              ("Server reads" "text FF text" "Collapses the FF FF pair back into one byte 255"))
   :caption "Octets appear in hexadecimal. A lone FF byte on the wire introduces a Telnet command.")
 
-(illustration "wcwidth-spec/width/vs15"
-  :screen ((1 "Text-style selectors can narrow eligible symbols")
-           (3 "U+231A U+FE0E")
-           (5 "Expected advance: 1 cells; expected cursor: row 10 col 11")
-           (9 "         0123456789ABCDEF")
-           (10 "         " (:one-cell "⌚︎") (:cursor " ")))
-  :caption "Left-hand numbers mark screen rows and omit blank rows. Variation Selector 15 narrows U+231A WATCH to a single column, placing the light cursor block under digit 1 of the ruler."
-  :see "The cursor rests one column right of the sample's start, even if the font draws an overflowing watch glyph or a fallback box.")
-
 (illustration "kitty-keyboard-protocol/keyboard/detect-before-da1"
   :exchange (("Program sends" "ESC [ ? u" "Queries active kitty keyboard flags")
              ("Program sends" "ESC [ c" "Follows immediately with a universal DA1 identity query")

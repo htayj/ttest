@@ -119,7 +119,7 @@
   :lede "A program drawing a table needs to know how many columns each string will occupy. These tests use the width rules published by the Python wcwidth project."
   :history ("POSIX defines wcwidth for a single wide character. Markus Kuhn’s Unicode implementation helped spread the use of lookup tables for terminal widths. The Python project also documents rules for strings, including combining marks, variation selectors and emoji sequences.")
   :problem ("One character can span two columns, and adding a combining mark may use no extra columns at all. An application that counts the letters in a file name can easily put the next column of the listing in the wrong place.")
-  :today "The tests write a sample and check how far the cursor moves. Compare the watch symbol with a text presentation selector here and in Terminal Unicode Core. The two specifications assign it different widths."
+  :today "The tests measure cursor movement. A font can show a box for a missing character and still give the right reading. Compare the watch symbol with a text presentation selector here and in Terminal Unicode Core. The two specifications assign it different widths."
   :further (("wcwidth specification" "https://wcwidth.readthedocs.io/en/latest/specs.html")
             ("Markus Kuhn’s wcwidth" "https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c")))
 
@@ -127,7 +127,7 @@
   :lede "Terminal Unicode Core proposes a way for programs and terminals to agree on the width of a group of characters. A program can ask for this behaviour by enabling mode 2027."
   :history ("The proposal grew out of work on the Contour terminal. It applies Unicode’s rules for extended grapheme clusters to a screen made of cells. A cluster can be as simple as a letter followed by a combining accent.")
   :problem ("Counting the parts of a joined emoji separately can make a program and a terminal disagree about the next cursor position. Replacing a letter can also leave its old accent behind. The tests check both movement and what remains on screen.")
-  :today "A program can query mode 2027 before relying on cluster widths. The opt-in setting lets older applications continue using their existing width calculations."
+  :today "A program can query mode 2027 before relying on cluster widths. The opt-in setting lets older applications keep their existing width calculations. For the width tests, look at the cursor readings. A missing character may appear as a box."
   :further (("Terminal Unicode Core" "https://github.com/contour-terminal/terminal-unicode-core")
             ("Grapheme clusters in terminals" "https://mitchellh.com/writing/grapheme-clusters-in-terminals")))
 
