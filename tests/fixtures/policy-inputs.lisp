@@ -239,7 +239,7 @@
    :sha256 "a8f87ddc126d6c3176a07cbdc04a795a01cdb56385011ad42ab43fd2c9b2679b"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/control.lisp"
-   :sha256 "6865fb5d03e1b181ffd3d0eeefc7806a07bc986ecb98ec824808432a569b6bc9"
+   :sha256 "5b30d861fa53fd896fc270952db0de5c7964716a1d4eff9551778d88d0d38707"
    :class :explicit :routes ("bell:9term" "bell:acme" "bitmap-cpu" "dump:bell-transcript" "dump:bell-typed" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "foot" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "vt100:flat" "x11:static-union"))
   ("src/e2e/adapter.lisp"
    :sha256 "07944411a43e8f519e6872986e56911a46752262a6c6caf18d8e9b26fbbe43d4"
@@ -260,10 +260,10 @@
    :sha256 "905679c147bba1197e04fb9cff778ba03db17ec1793ab6b66eec54c6c632ce22"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "foot"))
   ("src/e2e/adapters/ghostty.lisp"
-   :sha256 "62f99a81f1b5da8c5786c3fad004e6d82411ad79395f78f89ef18c85b08b7361"
+   :sha256 "07a4b1efd7e9b81e2a76007aad570cc2308b35a4f7e4fcfec16725d8f4af1247"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/kitty.lisp"
-   :sha256 "47a01670b9ec6c10f27ab4e1cf99f650789db7333d0ce9289383a0f729761537"
+   :sha256 "dbf36082049a9284e20d6082aafb9ca35c20fc130725c096fb1e033c5aabf5df"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/mame.lisp"
    :sha256 "fa552fbd76a491553f3edaa9016bb0621a378008b5276e2869cb817e9b1cee5a"
@@ -296,7 +296,7 @@
    :sha256 "f063c7ad9b5d793e1e0e0a01ed7c1db2f96fdbbc0bb0aeca7900ad664f84d803"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/xterm.lisp"
-   :sha256 "d063a305cb629e32745bf6280c3344f6dd1d454891359c8111c7f4da18260a19"
+   :sha256 "d9566e7934120b67d06c4e73b6d7537b17b160aaa114a3f52133a518dcd7a91c"
    :class :explicit :routes ("bell:9term" "bell:acme" "bitmap-cpu" "dump:bell-transcript" "dump:bell-typed" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/e2e/bell-admission.lisp"
    :sha256 "60f8e7a1ffc68b9e465df4557233a70f0c853122c7cd8ab7b974e3cd9023bae0"
@@ -335,7 +335,7 @@
    :sha256 "7d73dd56afb14f005c8c2b850c51dc870592e3e02e9a96a010d640a231f82e2b"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "foot" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/e2e/keyboard.lisp"
-   :sha256 "89bb4a97e7f77774c0715e99ab64946324cfc3c1184784fe013bb1fc677d7141"
+   :sha256 "3cd25de146adca81c666a27d29d9a5fc4e65cfa25dab83c306df47a45d656d9d"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "x11:static-union"))
   ("src/e2e/preflight.lisp"
    :sha256 "33d71692f44daf7bfa58aea2bf96fc7fe586238004c2388efcfb3f5f1e5dc75c"

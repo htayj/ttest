@@ -17,13 +17,14 @@
 
 (defun e2e-isolated-shortcut-key (adapter item)
   ;; A selected case must contain the complete sequence and just
-  ;; one known local action. Enter and F2 have two more taps afterward.
+  ;; one known local action. Enter, Escape and F2 have two more taps afterward.
   (let* ((stimuli (getf item :key-stimuli))
          (key (caar stimuli)))
-    (when (and (eq adapter :kitty) (member key '(:enter :f2))
+    (when (and (eq adapter :kitty) (member key '(:enter :escape :f2))
                (equal (getf item :id)
                       (ecase key
                         (:enter "kitty-keyboard-protocol/keyboard/legacy-c0-keys#enter")
+                        (:escape "kitty-keyboard-protocol/keyboard/legacy-c0-keys#escape")
                         (:f2 "kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2")))
                (equal stimuli (loop for mods in '(nil (:control) (:alt) (:shift) (:control :shift)
                                                     (:shift :alt) (:control :alt))
@@ -44,6 +45,7 @@
   (case key
     ((nil) nil)
     ((:comma :f2) :editor-witness)
+    (:escape :kitty-shell)
     (:m :check-mapping)
     (otherwise :foreground-witness)))
 
