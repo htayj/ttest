@@ -903,11 +903,30 @@
     (sb-sys:enable-interrupt signal #'abort-on-signal))
   (main argv))
 
+(defun call-with-e2e-gc-budget (thunk)
+  ;; Both the controller and each fresh runner load the catalog. With
+  ;; a large dynamic space the default nursery retains hundreds of MiB of
+  ;; temporary data in each while the terminal runs. Collect it earlier,
+  ;; without changing the heap limit or the settings for other commands.
+  (let ((prior (sb-ext:bytes-consed-between-gcs)) (limit (ash 64 20)))
+    (when (<= prior limit)
+      (return-from call-with-e2e-gc-budget (funcall thunk)))
+    ;; SBCL lowers the pending allocation trigger when this setting
+    ;; shrinks, but leaves it untouched when the setting grows. Start
+    ;; a fresh interval so repeated calls cannot subtract twice from
+    ;; the same trigger.
+    (sb-ext:gc)
+    (unwind-protect
+         (progn
+           (setf (sb-ext:bytes-consed-between-gcs) limit)
+           (funcall thunk))
+      (setf (sb-ext:bytes-consed-between-gcs) prior))))
+
 (defun command-e2e-child (options)
   (with-trace-marks ((merge-pathnames "child-timing.lisp" (user-pathname (getf options :out))))
     (trace-mark :entry :ancestry (process-ancestry (sb-posix:getpid)))
     (handler-bind ((error (lambda (condition) (trace-mark :failure :reason (princ-to-string condition)))))
-      (command-e2e-child-traced options))))
+      (call-with-e2e-gc-budget (lambda () (command-e2e-child-traced options))))))
 
 (defun command-e2e-child-traced (options)
   (let* ((path (user-pathname (getf options :e2e-plan)))
@@ -1030,7 +1049,7 @@
                                (equal (uiop:getenv "DISPLAY")
                                       (string-trim '(#\Newline) (uiop:read-file-string display-file)))))))
           (usage-fail "internal E2E job requires its owned display and pinned plan"))
-        (e2e-run-job job)
+        (call-with-e2e-gc-budget (lambda () (e2e-run-job job)))
         (return-from command-e2e 0)))
     (let* ((adapter (option-keyword (required-option options :terminal)))
            (standard (catalog-id (required-option options :standard)))

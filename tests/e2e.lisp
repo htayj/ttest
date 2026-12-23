@@ -3,6 +3,24 @@
 (define-test e2e)
 (define-test e2e-evidence-finalization :parent e2e)
 
+(define-test e2e-gc-budget :parent e2e
+  (let ((saved (sb-ext:bytes-consed-between-gcs)))
+    (unwind-protect
+         (dolist (initial '(32 64 128 256 256))
+           (sb-ext:gc)
+           (setf (sb-ext:bytes-consed-between-gcs) (ash initial 20))
+           (is equal (list (ash (min initial 64) 20) :returned)
+               (multiple-value-list
+                (t::call-with-e2e-gc-budget
+                 (lambda () (values (sb-ext:bytes-consed-between-gcs) :returned)))))
+           (is = (ash initial 20) (sb-ext:bytes-consed-between-gcs))
+           (fail (t::call-with-e2e-gc-budget
+                  (lambda () (error "Interrupted E2E child"))) simple-error)
+           (is = (ash initial 20) (sb-ext:bytes-consed-between-gcs)))
+      (sb-ext:gc)
+      (setf (sb-ext:bytes-consed-between-gcs) saved)
+      (sb-ext:gc))))
+
 (defparameter *policy-input-manifest* "tests/fixtures/policy-inputs.lisp")
 
 (defun source-string-literals (file)
