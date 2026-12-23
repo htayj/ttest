@@ -105,10 +105,43 @@
                                   :evidence ((:kind :png :path "exemplar.png"))))
                                exemplar)
           (false (equal :exemplar (first (second (picture)))) "a failed exemplar is not shown as correct")
+          (dolist (extra '((:test "ecma-48/cursor/cup#positions")
+                           (:test "ecma-48/cursor/cup#demo" :override-in :dec-vt102)
+                           (:test "ecma-48/cursor/cup#demo" :behaviour "ecma-48/reports/cpr-reply")))
+            (t::write-data-forms
+             (list (append '(t::exemplar :system :xterm-102 :run "r" :outcome :pass)
+                           extra (unless (getf extra :behaviour) '(:behaviour "ecma-48/cursor/cup"))
+                           '(:evidence ((:kind :png :path "exemplar.png")))))
+             exemplar)
+            (false (equal :exemplar (first (second (picture)))) "the passing case must match the caption"))
           (delete-file exemplar)
           (let ((drawn (t::guide-test-illustration catalog resolved)))
             (is eq :exchange (first drawn))
             (is equal '(:strong "Illustration.") (first (third drawn)))))))))
+
+(define-test guide-passing-demo-from-original-run
+  :parent "guide"
+  (let* ((catalog (report-catalog))
+         (id "ecma-48/cursor/cup")
+         (resolved (resolved-entry catalog "dec-vt102" id))
+         (demo (t::make-result :test-id "ecma-48/cursor/cup#demo" :behaviour-id id :outcome :pass
+                               :evidence '((:kind :png :path "demo.png"))))
+         (positions (t::make-result :test-id "ecma-48/cursor/cup#positions" :behaviour-id id :outcome :pass
+                                    :evidence '((:kind :png :path "positions.png"))))
+         (entry (list :id id :results (list positions demo) :status :verified :outcome :pass
+                      :source (list :case-sources (list (cons (t::result-test-id demo)
+                                                              '(:directory "results/earlier/"))))))
+         (run (t::make-run :subject "xterm-102" :backend :tty))
+         (scored (list :score (list :behaviours (list entry)) :run run :directory "results/newer/"))
+         (cards (list (list :rows (list (cons id scored))))))
+    (flet ((picture () (t::guide-terminal-picture catalog cards resolved "A box" nil)))
+      (is equal '(:evidence "results/earlier/" "demo.png") (second (picture)))
+      (setf (t::result-outcome demo) :fail)
+      (false (picture))
+      (setf (t::result-outcome demo) :pass (getf entry :outcome) :unobservable)
+      (false (picture))
+      (setf (getf entry :outcome) :pass (t::run-backend run) :common-term-engine)
+      (false (picture)))))
 
 (define-test guide-separates-behaviours-that-apply-nowhere
   :parent "guide"

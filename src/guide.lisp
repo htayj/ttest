@@ -234,7 +234,12 @@
          (spec (getf (plain-fields behaviour (guide-behaviour-override catalog resolved)) :exemplar))
          (provenance (and library-directory (not (getf spec :gap))
                           (read-exemplar-provenance library-directory id in)))
+         ;; A different passing case may draw just one glyph while the
+         ;; demonstration and its caption describe several rows.
          (item (and (eq :pass (getf provenance :outcome))
+                    (equal id (getf provenance :behaviour))
+                    (equal in (and (getf provenance :override-in) (catalog-id (getf provenance :override-in))))
+                    (member (getf provenance :test) (guide-picture-test-ids catalog resolved) :test #'equal)
                     (equal (exemplar-system-id spec) (exemplar-system-id provenance))
                     (guide-picture-item (getf provenance :evidence) (guide-needs-animation-p catalog resolved)))))
     (when item

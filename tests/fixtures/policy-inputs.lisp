@@ -527,7 +527,7 @@
    :sha256 "c8f64eca5861d41ca010227e175718710025263ef4880fbaf8507e05d2296834"
    :class :explicit :routes ("serve:supdup.lisp" "serve:telnet.lisp"))
   ("ttest.asd"
-   :sha256 "a5f2349f7bd67e088d10c6aed58d1ae1219c07de69b15ac12b8bbc7f3c55c9af"
+   :sha256 "3643f2b865a20842615a69b4bb529a43c6967dd2262615e4836e61822fb3e39f"
    :class :explicit :routes ("c11:ghostty-vt" "c11:tmux-in-xterm" "cadr:live_files" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp")))
  :not-pinned
  (
