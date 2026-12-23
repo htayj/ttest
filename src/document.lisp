@@ -405,18 +405,30 @@
 (defun exchange-route (who)
   "The lanes an arrow joins. Lane 0 is the person, 1 the terminal and 2 the program."
   (flet ((starts (prefix) (uiop:string-prefix-p prefix who)))
-    (cond ((or (starts "Person") (starts "Client receives")) (values 0 1))
+    (cond ((starts "Person") (values 0 1))
+          ((starts "Client receives") (values 1 1))
           ((or (starts "Program") (starts "Server sends")) (values 2 1))
           ((starts "Server reads") (values 2 2))
           ((or (starts "Terminal") (starts "Client")) (values 1 2))
           (t (values 1 1)))))
 
+(defun compact-parameter-digits (text)
+  ;; Spaces delimit bytes in the printed CSI notation, including digits
+  ;; within a parameter. Never join hex octets or literal input text.
+  (if (uiop:string-prefix-p "ESC [ " text)
+      (with-output-to-string (out)
+        (loop for ch across text for i from 0
+              unless (and (char= ch #\Space) (< 0 i (1- (length text)))
+                          (digit-char-p (char text (1- i))) (digit-char-p (char text (1+ i))))
+                do (write-char ch out)))
+      text))
+
 (defun exchange-svg (rows)
   (let* ((routes (mapcar (lambda (row) (multiple-value-list (exchange-route (first row)))) rows))
          (network (some (lambda (row) (or (search "Client" (first row)) (search "Server" (first row)))) rows))
          (person (find 0 routes :key #'first))
-         (width 400)
-         (lanes (if person '(45 200 355) '(nil 70 330)))
+         (width 360)
+         (lanes (if person '(45 180 315) '(nil 90 270)))
          (y 44)
          (body (make-string-output-stream)))
     (loop for row in rows
@@ -425,18 +437,25 @@
           for x1 = (nth from lanes)
           for x2 = (nth to lanes)
           for state = (= from to)
-          for lines = (wrap-words (or (second row) (third row) "") (cond (state 46) (person 18) (t 30)) 4)
-          for box = (+ 14 (* 7.3 (reduce #'max lines :key #'length)))
-          for middle = (if state
-                           (max (+ 2 (/ box 2)) (min x1 (- width 2 (/ box 2))))
-                           (/ (+ x1 x2) 2))
+          ;; Keep every state centred on its actor. Group digits in long
+          ;; commands for the drawing. The list keeps the individual bytes.
+          for label = (or (second row) (third row) "")
+          for room = (if state
+                         (floor (- (* 2 (min x1 (- width x1))) 18) 8.5)
+                         (if person 20 32))
+          for lines = (wrap-words (if (and (second row) (> (length label) room))
+                                      (compact-parameter-digits label)
+                                      label)
+                                  room 5)
+          for box = (+ 14 (* 8.5 (reduce #'max lines :key #'length)))
+          for middle = (/ (+ x1 x2) 2)
           for top = y
-          do (incf y (* 15 (length lines)))
+          do (incf y (* 17 (length lines)))
              (when (or state (= from 0))
                (format body "<rect class=\"~:[key~;state~]\" x=\"~,1F\" y=\"~D\" width=\"~,1F\" height=\"~D\" rx=\"5\"/>"
-                       state (- middle (/ box 2)) (- top 2) box (+ 8 (* 15 (length lines)))))
+                       state (- middle (/ box 2)) (- top 2) box (+ 8 (* 17 (length lines)))))
              (loop for line in lines for offset from 1
-                   do (format body "<text x=\"~,1F\" y=\"~D\">~A</text>" middle (- (+ top (* 15 offset)) 2) (html-escape line)))
+                   do (format body "<text x=\"~,1F\" y=\"~D\">~A</text>" middle (- (+ top (* 17 offset)) 2) (html-escape line)))
              (unless state
                (incf y 14)
                (let ((tip (if (< x1 x2) (- x2 2) (+ x2 2))) (back (if (< x1 x2) (- x2 11) (+ x2 11))))
@@ -446,7 +465,7 @@
                          x1 y x1 (+ y 4) number)))
              (incf y (if state 24 26)))
     (with-output-to-string (stream)
-      (format stream "<svg viewBox=\"0 0 ~D ~D\" role=\"img\" aria-label=\"Sequence diagram for the numbered steps below\">" width y)
+      (format stream "<svg viewBox=\"0 0 ~D ~D\" aria-hidden=\"true\">" width y)
       (loop for x in lanes
             for name in (if network '("Person" "Client" "Server") '("Person" "Terminal" "Program"))
             when x
@@ -488,8 +507,8 @@
            (let ((source (html-escape (funcall resolver target)))
                  (size (format nil "~@[ width=\"~D\"~]~@[ height=\"~D\"~]" (first size) (second size))))
              (if poster
-                 (format nil "<figure><style>.motion-play{display:none}@media print,(prefers-reduced-motion:reduce){.motion{display:none}.motion-poster{display:block!important}}@media not print and (prefers-reduced-motion:reduce){.motion-play{display:block}}</style><img class=\"motion\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><img class=\"motion-poster\" style=\"display:none\" src=\"~A\" alt=\"Animation poster\"~A loading=\"lazy\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
-                         source (html-escape alt) size (html-escape (funcall resolver poster)) size
+                 (format nil "<figure><img class=\"motion\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><img class=\"motion-poster\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
+                         source (html-escape alt) size (html-escape (funcall resolver poster)) (html-escape alt) size
                          source (html-escape alt) size
                          (and caption (text caption)))
                  (format nil "<figure><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\">~@[<figcaption>~A</figcaption>~]</figure>~%"

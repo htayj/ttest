@@ -75,6 +75,23 @@
           (true (search (if (equal standard "wcwidth-spec") "1 cell to column 11" "2 cells to column 12")
                         text)))))))
 
+(define-test guide-exchanges-keep-their-directions-and-bytes
+  :parent "guide"
+  (let ((diagram (t::exchange-svg '(("Client receives as input" "FF" nil)
+                                    ("Client sends" "FF FF" nil)
+                                    ("Server reads" "FF" nil)))))
+    (false (search ">Person<" diagram))
+    (true (search ">Client<" diagram))
+    (true (search ">Server<" diagram))
+    (true (search "aria-hidden=\"true\"" diagram)))
+  (let* ((sequence "ESC [ ? 2 0 4 8 ; 1 ; 2 u")
+         (row (list "Terminal sends" sequence nil))
+         (picture (t::exchange-svg (list '("Person presses" nil "Enter") row))))
+    (true (search "ESC [ ? 2048 ; 1 ; 2 u" (t::compact-parameter-digits sequence)))
+    (true (search "2048" picture))
+    (is equal sequence (t::inline-text (t::exchange-row-inlines row)))
+    (is equal "FF 1 0" (t::compact-parameter-digits "FF 1 0"))))
+
 (define-test guide-page-order-and-links
   :parent "guide"
   (with-results-directory (root)

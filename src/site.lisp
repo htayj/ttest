@@ -404,20 +404,21 @@ main:has(.page-nav) details > p[id] { scroll-margin-top: 6.5rem; }
 main:has(.page-nav) h4 { font-size: 1rem; line-height: 1.35; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 main:has(.page-nav) h4:target { box-shadow: inset 0.25rem 0 var(--focus); padding-left: 0.75rem; }
 main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
-.illustration { max-width: 46rem; padding: 0.75rem; border: 2px dashed var(--border); border-radius: 6px; }
+.illustration { max-width: 46rem; padding: 0.75rem; border: 2px dashed var(--muted); border-radius: 6px; }
 .illustration pre.screen { margin: 0; }
 .illustration .row-number { color: #9a9aa6; user-select: none; }
-.illustration .cursor { background: var(--screen-fg); }
+.illustration .cursor { background: var(--screen-fg); color: var(--screen-bg); }
 .illustration .sync-wait { color: white; background: #ad2222; }
 .illustration .sync-done { color: black; background: #5ebc54; }
 .illustration .one-cell { display: inline-block; width: 1ch; white-space: nowrap; }
 .exchange { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
-.exchange svg { flex: 1 1 18rem; max-width: 26rem; height: auto; }
-.exchange ol { flex: 1 1 14rem; margin: 0; padding-left: 1.5rem; }
+.exchange svg { flex: 1 1 20rem; max-width: min(100%, 26rem); height: auto; }
+.exchange ol { flex: 1 1 15rem; min-width: 0; margin: 0; padding-left: 1.5rem; }
 .exchange li { margin: 0.4rem 0; }
-.exchange text { fill: var(--fg); font: 12px ui-monospace, Menlo, Consolas, \"DejaVu Sans Mono\", monospace; text-anchor: middle; }
-.exchange .name { font: 600 13px system-ui, sans-serif; }
-.exchange .number { font: 600 11px system-ui, sans-serif; }
+.exchange code { display: inline-block; max-width: 100%; text-wrap: balance; }
+.exchange text { fill: var(--fg); font: 14px ui-monospace, Menlo, Consolas, \"DejaVu Sans Mono\", monospace; text-anchor: middle; }
+.exchange .name { font: 600 14px system-ui, sans-serif; }
+.exchange .number { font: 600 13px system-ui, sans-serif; }
 .exchange rect, .exchange circle { fill: var(--bg); stroke: var(--muted); }
 .exchange .actor { fill: var(--surface); }
 .exchange .state { fill: var(--pass-bg); }
@@ -425,6 +426,18 @@ main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
 .exchange .lane { stroke: var(--border); stroke-dasharray: 4 4; }
 .exchange .arrow { stroke: var(--link); stroke-width: 2; }
 .exchange .head { fill: var(--link); }
+@media (max-width: 30rem) {
+  .illustration { padding: 0.5rem; }
+  .exchange { gap: 0.5rem; }
+}
+.motion-play, .motion-poster { display: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  .motion { display: none; }
+  .motion-poster { display: block; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .motion-play { display: block; }
+}
 .yellow-on-blue { background: #0000c0; color: #ffff55; }
 @media print { .page-nav { position: static; } }
 figure { margin: 1rem 0; }
