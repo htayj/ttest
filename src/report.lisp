@@ -3551,7 +3551,7 @@
                     (when (plusp (+ inconclusive blocked))
                       (format nil " The remaining cases were inconclusive (~:D) or blocked (~:D)." inconclusive blocked)))))))
 
-(defun matrix-gap-reason (test)
+(defun matrix-gap-reason (test &optional subject)
   ;; Only subdivide an inconclusive observation when the recorded reason
   ;; identifies the missing measurement. Never infer support from silence.
   (let* ((state (matrix-test-state test)) (record (matrix-test-observation test)))
@@ -3559,7 +3559,8 @@
           ((eq :executed state)
            (case (matrix-execution-category (matrix-observation-outcome record))
              (:refused :refused)
-             (:visual :visual)
+             (:visual (if (equal (matrix-observation-reason record) (second *library-display-reason*))
+                          :no-display :visual))
              (:unobservable
               (let ((reason (matrix-observation-reason record))
                     (limit (matrix-observation-limit record)))
@@ -3571,7 +3572,10 @@
                       ((eq limit :no-screen-readback) :screen)
                       ((eq limit :incomplete-timing) :timing)
                       ((equal reason "the sentinel was not answered") :sentinel)
-                      ((equal reason (second *library-display-reason*)) :no-display)
+                      ((or (equal reason (second *library-display-reason*))
+                           (and (equal subject "ghostty-vt")
+                                (equal reason "no route: :glyph-scaled needs controller screenshots, not a grid")))
+                       :no-display)
                       ((equal reason "Graphics query did not return the expected identified reply") :graphics)
                       ((and (stringp reason)
                             (member (first (note-parts reason)) '("DECRQM not answered" "DECRQSS not answered")
@@ -3595,7 +3599,7 @@
         (when (plusp expected)
           (let ((n 0))
             (dolist (test (getf row :tests))
-              (let ((reason (matrix-gap-reason test)))
+              (let ((reason (matrix-gap-reason test (getf row :subject))))
                 (when reason
                   (incf n)
                   (incf (gethash (list reason role) counts 0))

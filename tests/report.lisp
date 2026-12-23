@@ -957,11 +957,12 @@
 
 (define-test matrix-readback-limits
   :parent "report"
-  (flet ((reason (limit &optional note)
+  (flet ((reason (limit &optional note subject (outcome :unobservable))
            (t::matrix-gap-reason
             (t::matrix-test "example/area/read#demo" "group" nil :executed nil
-                            (t::make-matrix-observation :state :executed :outcome :unobservable
-                                                        :reason note :limit limit)))))
+                            (t::make-matrix-observation :state :executed :outcome outcome
+                                                        :reason note :limit limit))
+            subject)))
     (is eq :incomplete-keys (reason :incomplete-keys))
     (is eq :terminfo (reason :no-terminfo))
     (is eq :timing (reason :incomplete-timing))
@@ -972,6 +973,11 @@
     (is eq :printer (reason :no-report-route "printer byte observation is unavailable"))
     (is eq :sentinel (reason :reply-silent "the sentinel was not answered"))
     (is eq :no-display (reason :by-design (second t::*library-display-reason*)))
+    (is eq :no-display (reason :by-design (second t::*library-display-reason*) "ghostty-vt" :visual-unconfirmed))
+    (is eq :visual (reason nil nil "xterm" :visual-unconfirmed))
+    (let ((note "no route: :glyph-scaled needs controller screenshots, not a grid"))
+      (is eq :no-display (reason :no-glyph-observer note "ghostty-vt"))
+      (is eq :scaled (reason :no-glyph-observer note "other")))
     (is eq :graphics (reason :no-approved-comparison "Graphics query did not return the expected identified reply"))
     (is eq :other (reason :by-design))))
 
