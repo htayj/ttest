@@ -2446,17 +2446,17 @@
                   documents)
           #'string< :key #'first)))
 
-(defun library-pages (catalog root library-directory &key (encode #'identity))
-  (let ((cards (current-scorecards catalog root :history t)))
-    (merge 'list
-           (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards)
-                 collect (cons relative (funcall encode (render-markdown document location))))
-           (sort (map-test-results cards
-                                   (lambda (target location document)
-                                     (cons (subseq (target-path target :markdown) (length "library/"))
-                                           (funcall encode (render-markdown document location)))))
-                 #'string< :key #'car)
-           #'string< :key #'car)))
+(defun library-pages (catalog root library-directory &key (encode #'identity)
+                                                       (cards (current-scorecards catalog root :history t)))
+  (merge 'list
+         (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards)
+               collect (cons relative (funcall encode (render-markdown document location))))
+         (sort (map-test-results cards
+                                 (lambda (target location document)
+                                   (cons (subseq (target-path target :markdown) (length "library/"))
+                                         (funcall encode (render-markdown document location)))))
+               #'string< :key #'car)
+         #'string< :key #'car))
 
 (defun existing-markdown-pages (library-directory)
   (mapcar (lambda (path) (root-relative path library-directory))
@@ -2509,10 +2509,10 @@
            (with-open-file (stream target :direction :output :if-exists :supersede :element-type 'octet)
              (write-sequence bytes stream))))
 
-(defun write-library (catalog root library-directory)
+(defun write-library (catalog root library-directory &key (cards (current-scorecards catalog root :history t)))
   ;; Finish rendering before replacing any files. Keep only the UTF-8
   ;; bytes of each completed page while the rest of the matrix is built.
-  (let ((pages (library-pages catalog root library-directory :encode #'utf8-octets)))
+  (let ((pages (library-pages catalog root library-directory :cards cards :encode #'utf8-octets)))
     (write-rendered-pages library-directory pages)
     (values (mapcar #'car pages)
             (sort (set-difference (existing-markdown-pages library-directory) (mapcar #'car pages)
@@ -3187,9 +3187,9 @@
     (when repository
       (list (list :heading 2 (inlines "Regenerating these pages"))
             (list :paragraph
-                  (inlines "After a run, or after changing the catalog or a known file, refresh the generated pages and commit them ("
-                           '(:code "bin/ttest report") " also rewrites every scorecard):"))
-            (list :code-block (format nil "bin/ttest library~%bin/ttest report~%"))
+                  (inlines "After a run or a change to the catalog or known results, regenerate the library, overview and scorecards together. "
+                           "This command selects the recordings once for all three. Commit the generated pages with the change."))
+            (list :code-block (format nil "bin/ttest report --with-library~%"))
             (list :paragraph
                   (inlines "Use " '(:code "bin/ttest verify --stale")
                            " to list unresolved references separately from historical runs with valid replacements."))
@@ -3557,7 +3557,7 @@
                       ((and (stringp reason)
                             (member (first (note-parts reason)) '("DECRQM not answered" "DECRQSS not answered")
                                     :test #'equal)) :report)
-                      ((eq limit :no-report-route) :no-report)
+                      ((member limit '(:no-report-route :skipped-report)) :no-report)
                       ((and (stringp reason) (uiop:string-prefix-p "no route: :glyph-scaled " reason)) :scaled)
                       (t :other)))))))))
 

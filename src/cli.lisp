@@ -25,7 +25,8 @@
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]
        ttest library [--out DIR] [--import-exemplars RUN-PATH --site DIR]
-       ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)
+       ttest report [--out PATH] [--with-library]
+                 (rewrites scorecards beside PATH and optionally regenerates library/ there)
        ttest prune-runs [--delete] (dry run by default)
        ttest site [--out DIR]     (the public HTML scorecard site; default _site/)")
 
@@ -507,6 +508,16 @@
 (defun import-exit-code (imports)
   (if (or (some #'import-problem-p imports) (zerop (imported-count imports))) 1 0))
 
+(defun generate-library (catalog root out cards)
+  (multiple-value-bind (written stale) (write-library catalog root out :cards cards)
+    (format t "~A: ~D page~:P written~%" (uiop:native-namestring out) (length written))
+    (dolist (page stale)
+      (format t "stale: ~A is no longer generated~%" page)))
+  (let ((missing (missing-media catalog root out)))
+    (dolist (path missing)
+      (format t "missing: ~A is referenced but not on disk~%" path))
+    (null missing)))
+
 (defun command-library (arguments)
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :options '("out" "import-exemplars" "site"))
@@ -525,14 +536,9 @@
                           (user-pathname (required-option options :site))))))
       (when importing
         (print-imports imports *standard-output*))
-      (multiple-value-bind (written stale) (write-library catalog root out)
-        (format t "~A: ~D page~:P written~%" (uiop:native-namestring out) (length written))
-        (dolist (page stale)
-          (format t "stale: ~A is no longer generated~%" page)))
-      (let ((missing (missing-media catalog root out)))
-        (dolist (path missing)
-          (format t "missing: ~A is referenced but not on disk~%" path))
-        (if (or missing (and importing (= 1 (import-exit-code imports)))) 1 0)))))
+      (if (and (generate-library catalog root out (current-scorecards catalog root :history t))
+               (not (and importing (= 1 (import-exit-code imports)))))
+          0 1))))
 
 (defun parse-golden-region (text)
   (let ((coordinates (mapcar (lambda (part)
@@ -703,25 +709,31 @@
                                                      :card-directory (uiop:pathname-directory-pathname card)))
         collect card))
 
+(defun generate-report (catalog root out &key with-library)
+  ;; Keep one selection across all generated pages. Rechecking media and
+  ;; known results should not retain another complete set of transcripts.
+  (let* ((*retain-run-snapshots* nil)
+         (directory (uiop:pathname-directory-pathname out))
+         (cards (current-scorecards catalog root :history with-library)))
+    (when with-library
+      (let ((library (truename (ensure-directories-exist (merge-pathnames "library/" directory)))))
+        (unless (generate-library catalog root library cards)
+          (return-from generate-report 1))))
+    (write-acquisition-cards catalog root directory)
+    (write-text-file out (readme-text catalog root cards))
+    (format t "~A written~%" (uiop:native-namestring out))
+    (format t "~D scorecard~:P rewritten~%" (length (rewrite-cards catalog root directory cards)))
+    0))
+
 (defun command-report (arguments)
-  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :flags '("with-library") :options '("out"))
     (expect-positionals positionals 0 "report")
     (let* ((root (system-root))
            (out (if (getf options :out)
                     (user-pathname (getf options :out))
                     (merge-pathnames "README.md" root))))
-      ;; The selected cards already hold their projections. Revisiting
-      ;; recordings for the known-result checks must not pin another
-      ;; complete set of transcripts until the last card is written.
-      (let* ((*retain-run-snapshots* nil)
-             (catalog (load-catalog root))
-             (cards (current-scorecards catalog root)))
-        (write-acquisition-cards catalog root (uiop:pathname-directory-pathname out))
-        (write-text-file out (readme-text catalog root cards))
-        (format t "~A written~%" (uiop:native-namestring out))
-        (format t "~D scorecard~:P rewritten~%"
-                (length (rewrite-cards catalog root (uiop:pathname-directory-pathname out) cards))))
-      0)))
+      (generate-report (load-catalog root) root out :with-library (getf options :with-library)))))
 
 (defun command-site (arguments)
   (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))

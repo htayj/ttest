@@ -32,8 +32,7 @@
       # The site holds scorecards and comparisons together for size checks.
       # The report keeps the selected cards while printing their evidence.
       pageCommand = command:
-        let heap = if command == "library" then "3456" else "4352";
-        in ''sbcl --noinform --dynamic-space-size ${heap} --core "$TTEST_CORE" "$PWD/" ${command}'';
+        ''sbcl --noinform --dynamic-space-size 4352 --core "$TTEST_CORE" "$PWD/" ${command}'';
       lockFile = ./flake.lock;
       lock = builtins.fromJSON (builtins.readFile lockFile);
       commonTerm = pkgs: pkgs.callPackage ./nix/common-term.nix {
@@ -366,12 +365,10 @@
                 cp -r library/. "$generated/library/"
                 while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
-              ${pageCommand "library"} --out "$generated/library" > "$TMPDIR/library.txt" || {
-                echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
-                cat "$TMPDIR/library.txt" >&2
+              ${pageCommand "report"} --with-library --out "$generated/README.md" > "$TMPDIR/report.txt" || {
+                cat "$TMPDIR/report.txt" >&2
                 exit 1
               }
-              ${pageCommand "report"} --out "$generated/README.md" > /dev/null
               bash bin/ttest validate > "$TMPDIR/validate.txt" || {
                 cat "$TMPDIR/validate.txt" >&2
                 exit 1
@@ -384,7 +381,7 @@
                 [ -e "$generated/$page" ] || stale+=("$page")
               done < <(rg --files library results -g '*.md' -g '!**/pairs/**' -g '!**/references/**' 2>/dev/null | sort)
               if [ "''${#stale[@]}" -gt 0 ]; then
-                echo "Generated pages are out of date; run bin/ttest library && bin/ttest report and commit:" >&2
+                echo "Regenerate the outdated pages below with bin/ttest report --with-library and commit them." >&2
                 for page in "''${stale[@]}"; do
                   if [ ! -e "$page" ]; then
                     echo "  $page (missing from the repository)" >&2
