@@ -461,6 +461,7 @@ details[id^=\"from-\"] > summary h3 { display: inline; font-size: 1rem; }
 .exchange ol { flex: 1 1 15rem; min-width: 0; margin: 0; padding-left: 1.5rem; }
 .exchange li { margin: 0.4rem 0; }
 .exchange code { display: inline-block; max-width: 100%; text-wrap: balance; }
+.exchange .meaning { display: block; }
 .exchange text { fill: var(--fg); font: 14px ui-monospace, Menlo, Consolas, \"DejaVu Sans Mono\", monospace; text-anchor: middle; }
 .exchange .name { font: 600 14px system-ui, sans-serif; }
 .exchange .number { font: 600 13px system-ui, sans-serif; }

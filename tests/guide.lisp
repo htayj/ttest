@@ -90,6 +90,11 @@
     (true (search "ESC [ ? 2048 ; 1 ; 2 u" (t::compact-parameter-digits sequence)))
     (true (search "2048" picture))
     (is equal sequence (t::inline-text (t::exchange-row-inlines row)))
+    (let ((answer '("Terminal answers" "ESC [ ? 0 u" "The keyboard flags are clear.")))
+      (is equal "ESC [ ? 0 u. The keyboard flags are clear."
+          (t::inline-text (t::exchange-row-inlines answer)))
+      (is equal '((:code "ESC [ ? 0 u") " " (:span (:class "meaning") "The keyboard flags are clear."))
+          (t::exchange-row-inlines answer :html t)))
     (is equal "FF 1 0" (t::compact-parameter-digits "FF 1 0"))))
 
 (define-test guide-page-order-and-links
@@ -114,6 +119,7 @@
         (true (search "<details id=\"from-ecma-48\"><summary><h3>From ECMA-48" page))
         (true (search (format nil "<a id=\"from-ecma-48\"></a>~%~%<details>") markdown))
         (true (search "<strong>VT102</strong><ul>" page))
+        (true (search "<h2 id=\"about\">About</h2>" page))
         (true (search "id=\"b-ecma-48-cursor-cup\"" page))
         (true (search "Fixture use." page))
         (true (search "href=\"https://example.org/manual\"" page))

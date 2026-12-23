@@ -619,15 +619,15 @@ requests them. Never complete a partial series with another recording."
                                                         (length members)))
                           blocks :id anchor))))))))
 
-(defun guide-about-blocks (guide name)
+(defun guide-about-blocks (guide)
   (when guide
     (flet ((paragraphs (texts) (mapcar (lambda (text) (list :paragraph (inlines text))) texts)))
       (append
-       (list (list :heading 2 (inlines "About " name) :id "about"))
+       (list (list :heading 2 (inlines "About") :id "about"))
        (paragraphs (list (getf guide :lede)))
        (list (list :heading 3 (inlines "History")))
        (paragraphs (getf guide :history))
-       (list (list :heading 3 (inlines "Problem solved")))
+       (list (list :heading 3 (inlines "Why it matters")))
        (paragraphs (getf guide :problem))
        (list (list :heading 3 (inlines "In use today")))
        (paragraphs (list (getf guide :today)))

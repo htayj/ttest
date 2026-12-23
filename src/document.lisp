@@ -475,10 +475,12 @@
       (write-string (get-output-stream-string body) stream)
       (write-string "</svg>" stream))))
 
-(defun exchange-row-inlines (row)
+(defun exchange-row-inlines (row &key html)
   (destructuring-bind (who bytes meaning) row
     (declare (ignore who))
-    (inlines (and bytes (list :code bytes)) (and bytes meaning ". ") meaning)))
+    (if (and html bytes meaning)
+        (inlines (list :code bytes) " " (list :span '(:class "meaning") meaning))
+        (inlines (and bytes (list :code bytes)) (and bytes meaning ". ") meaning))))
 
 (defun render-html-block (block resolver)
   (destructuring-bind (kind &rest arguments) block
@@ -546,7 +548,7 @@
          (destructuring-bind (rows caption) arguments
            (format nil "<figure class=\"illustration\"><div class=\"exchange\">~A<ol>~:{<li><strong>~A</strong> ~A</li>~}</ol></div><figcaption>~A</figcaption></figure>~%"
                    (exchange-svg rows)
-                   (loop for row in rows collect (list (html-escape (first row)) (text (exchange-row-inlines row))))
+                   (loop for row in rows collect (list (html-escape (first row)) (text (exchange-row-inlines row :html t))))
                    (text caption))))
         (:code-block
          (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))

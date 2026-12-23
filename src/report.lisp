@@ -4458,7 +4458,7 @@
        (append
         (list (list :heading 1 (inlines name))
               (guide-navigation-block guide behaviours standard-id tests))
-        (guide-about-blocks guide name)
+        (guide-about-blocks guide)
         (guide-behaviours-blocks catalog cards standard-id behaviours library-directory pictures tests)
         (guide-excluded-blocks guide excluded)
         (list (list :heading 2 (inlines "Results") :id "results"))
