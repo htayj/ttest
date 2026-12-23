@@ -264,6 +264,8 @@ Original VT100 firmware can print the payload of a status request. The planner g
 
 On the VT100 simulator, the runner leaves the serial line quiet for ten seconds after a full reset (RIS) before asking for device attributes. The VT100 User Guide, section 3.2, specifies this delay for hosts that do not wait for XON. A query sent during self-test can lose its first bytes and leave text on the reset screen. The separate RIS timing diagnostic sends its own requests on the schedule in the test.
 
+At 9600 baud, a screenful of explanatory text can still be arriving when the runner asks for the terminal’s identity after a reset. The simulator gets up to a second to answer before the runner repeats the request. The three-second limit for resynchronisation stays the same.
+
 For plain ASCII grid checks, Kitty and WezTerm can supply their own screen contents through private sockets. Foot can send the visible screen through `pipe-visible` in a private runtime. The packaged common-term observer can copy its cells after a cursor query. Alacritty and Rio can copy a rectangular selection on the private X11 display. The controller verifies that the selection starts empty, acquires a new owner and is released after the read.
 
 A demo can print the terminal’s cursor answer before copying the screen. The reader accepts a printable ASCII label and the runner’s formatted cursor position. For tests that switch to VT52 mode, the runner waits until the test has returned to ANSI and requested its original conformance level. A fresh cursor reply must arrive before the screen copy.

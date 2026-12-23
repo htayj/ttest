@@ -2383,6 +2383,26 @@
             (progn (setf (symbol-function ',name) ,replacement) ,@body)
          (setf (symbol-function ',name) ,original)))))
 
+(define-test vt100-serial-reset-probe
+  :parent runner
+  (let* ((catalog (t::load-catalog))
+         (entry (t::selected-case-entry catalog "dec-vt220" "dec-vt220/level/decscl-performs-soft-reset#demo"
+                                        :include-draft t))
+         (outcomes (make-hash-table :test 'equal))
+         (t::*reset-resync-interval* 0.1)
+         (t::*reset-resync-timeout* 3.0)
+         (limits nil))
+    (dolist (dep (t::behaviour-assumes (t::resolved-behaviour entry))) (setf (gethash dep outcomes) :pass))
+    (with-test-function
+        (t::run-cases
+         (lambda (s e p d)
+           (declare (ignore s e p d))
+           (push (list t::*reset-resync-interval* t::*reset-resync-timeout*) limits) nil))
+      (dolist (id '("terminal-simulator-vt100" "xterm-102"))
+        (t::run-behaviour (make-fake-session) entry *runner-probe* outcomes nil (t::find-subject catalog id))))
+    (is equal '((0.1 3.0) (1.0 3.0)) limits)
+    (is = 0.1 t::*reset-resync-interval*)))
+
 (define-test unanswered-mode-before-resize
   :parent runner
   (let ((id "in-band-resize-2048/reports/resize-completion-notifies#notification")

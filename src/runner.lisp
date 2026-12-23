@@ -4494,7 +4494,12 @@
          (required (behaviour-required behaviour))
          (detection (behaviour-detection behaviour))
          (inapplicable (subject-applicability-note entry subject version))
-         (*ris-quiet-seconds* (and (vt100-firmware-p subject) 10))
+         (firmware (vt100-firmware-p subject))
+         (*ris-quiet-seconds* (and firmware 10))
+         ;; The VT100's 9600-baud line can still be sending the demo
+         ;; when the first DA1 is queued. Avoid piling up six identical
+         ;; identity requests while it drains. Keep the overall deadline.
+         (*reset-resync-interval* (if firmware (max 1.0 *reset-resync-interval*) *reset-resync-interval*))
          (*kitty-tap-origin* (and subject (equal "kitty" (subject-id subject)))))
     (multiple-value-bind (results probe-after)
         (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
