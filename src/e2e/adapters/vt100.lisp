@@ -35,7 +35,7 @@
                   (member key '(:space :backspace :tab :enter :escape :delete
                                 :left :right :up :down :f1 :f2 :f3 :f4
                                 :kp-0 :kp-1 :kp-2 :kp-3 :kp-4 :kp-5 :kp-6 :kp-7 :kp-8 :kp-9
-                                :kp-enter :kp-decimal :kp-subtract
+                                :kp-enter :kp-decimal :kp-subtract :kp-separator
                                 :shift-left :shift-right :control-left :control-right
                                 :alt-left :alt-right :super-left :super-right))))
          "No corresponding key on the admitted VT100 simulator keyboard")))
@@ -240,8 +240,14 @@
 
 (defmethod e2e-press-problem ((adapter (eql :vt100)) action)
   (or (e2e-vt100-key-problem (getf action :key) (getf action :mods))
-      (when (or (not (eq :tap (getf action :event :tap))) (getf action :locks))
-        "The VT100 simulator admits taps without keyboard locks")))
+      ;; vt100/main.c sets Caps Lock to 0x7e unless -C is requested.
+      ;; keyboard.c maps KP_COMMA to 0x61. No scan code maps Num Lock.
+      (cond ((not (eq :tap (getf action :event :tap)))
+             "The VT100 simulator admits only key taps")
+            ((member :num-lock (getf action :locks))
+             "The VT100 simulator keyboard has no Num Lock key")
+            ((and (getf action :locks) (not (equal '(:caps-lock) (getf action :locks))))
+             "The VT100 simulator has no mapping for this lock gesture"))))
 
 (defmethod e2e-action ((adapter (eql :vt100)) context action)
   (case (getf action :kind)
@@ -262,7 +268,7 @@
            ;; Give those modifiers time to register before the tap and keep
            ;; them down through the scan that observes the key release.
            (let ((*e2e-x11-modifier-settle-ms*
-                   (when (intersection mods '(:control :shift))
+                   (when (or (getf action :locks) (intersection mods '(:control :shift)))
                      (getf *e2e-vt100-input-policy* :modifier-settle-ms)))
                  (*e2e-x11-tap-hold-ms*
                    (+ (getf *e2e-vt100-input-policy* :tap-hold-ms)

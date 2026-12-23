@@ -319,7 +319,7 @@
                            '(:status :ok)))
       (loop for (key mods) in '((:a nil) (:slash (:control)) (:f4 (:shift :alt))
                                 (:kp-0 (:super)) (:control-right (:control))
-                                (:digit-2 (:control :shift)) (:digit-6 (:control)))
+                                (:digit-2 (:control :shift)) (:digit-6 (:control)) (:kp-separator nil))
             do (true (t::e2e-extended-key-mapped-p :vt100 key mods))
                (is eq :ok (getf (t::e2e-action :vt100 nil (list :kind :press :key key :mods mods :event :tap))
                                 :status)))
@@ -329,11 +329,17 @@
                (is eq :unavailable
                    (getf (t::e2e-action :vt100 nil (list :kind :press :key key :mods mods)) :status)))
       (is eq :unavailable (getf (t::e2e-action :vt100 nil '(:kind :press :key :x :event :repeat)) :status))
+      (is eq :ok (getf (t::e2e-action :vt100 nil '(:kind :press :key :a :event :tap :locks (:caps-lock))) :status))
+      (dolist (locks '((:num-lock) (:caps-lock :num-lock) (:caps-lock :caps-lock) (:other)))
+        (is eq :unavailable
+            (getf (t::e2e-action :vt100 nil (list :kind :press :key :kp-separator :event :tap :locks locks)) :status)))
       (is equal '((:vt100 :a nil :tap 100 nil) (:vt100 :slash (:control) :tap 100 50)
                   (:vt100 :f4 (:shift :alt) :tap 150 50) (:vt100 :kp-0 (:super) :tap 150 nil)
                   (:vt100 :control-right (:control) :tap 100 50)
                   (:vt100 :digit-2 (:control :shift) :tap 100 50)
-                  (:vt100 :digit-6 (:control) :tap 100 50))
+                  (:vt100 :digit-6 (:control) :tap 100 50)
+                  (:vt100 :kp-separator nil :tap 100 nil)
+                  (:vt100 :a nil :tap 100 50))
           (nreverse taps)))
     (false t::*e2e-x11-tap-hold-ms*)
     (false t::*e2e-x11-modifier-settle-ms*))
@@ -977,8 +983,9 @@
 
 (define-test (x11-input unsupported-fixture-routes-do-not-inject)
   (dolist (adapter '(:foot :vt100))
-    (dolist (action '((:kind :press :key :a :event :tap :locks (:caps-lock))
-                      (:kind :keyboard-fixture :name :second-group)))
+    (dolist (action (list (list :kind :press :key :a :event :tap
+                                :locks (if (eq adapter :vt100) '(:num-lock) '(:caps-lock)))
+                          '(:kind :keyboard-fixture :name :second-group)))
       (is eq :unavailable (getf (t::e2e-action adapter nil action) :status)))))
 
 #+linux
@@ -1063,7 +1070,7 @@
     (flet ((blocked (adapter)
              (mapcar (lambda (gap) (getf gap :key)) (t::e2e-key-stimulus-problems adapter plan))))
       (is equal '(:escape :n) (blocked :foot))
-      (is equal '(:escape :a) (blocked :vt100))
+      (is equal '(:escape) (blocked :vt100))
       (is equal '(:n) (blocked :wezterm))
       (false (blocked :xterm)))))
 

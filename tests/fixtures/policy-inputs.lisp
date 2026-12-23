@@ -290,7 +290,7 @@
    :sha256 "110cd93e89a291398070ed04ae4830532a40cdef309a9919f1163ebc891f9983"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/vt100.lisp"
-   :sha256 "85c1ee24101e91a6a99b8b2abb7ba0f0483aa9351fb3c8b4e62db56b82e36985"
+   :sha256 "3308112142ad325e117f6cc140e93082d474f9ccb79d0caae7f057bad7d687d2"
    :class :explicit :routes ("dump:m4-glyph" "vt100:flat"))
   ("src/e2e/adapters/wezterm.lisp"
    :sha256 "f063c7ad9b5d793e1e0e0a01ed7c1db2f96fdbbc0bb0aeca7900ad664f84d803"
@@ -350,7 +350,7 @@
    :sha256 "7f863839485008043837f17bf596a4e430346a0fcff414ec05b0ab060214003e"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "foot"))
   ("src/e2e/x11-input.lisp"
-   :sha256 "ebcc234a27c3fe0f91f48162db2eb3bea9bf04e1e586c70adc1cf369d1070265"
+   :sha256 "58b225012da6759cfd98f3eab7562fbab9c556120c2e40a728c893bdb1182d2c"
    :class :explicit :routes ("bell:9term" "bell:acme" "bitmap-cpu" "dump:bell-transcript" "dump:bell-typed" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "vt100:flat" "x11:static-union"))
   ("src/encoding.lisp"
    :sha256 "5cfb0d4c9c4d7473708d733ec0cf8781a88478f1b7a03a154a255d0ab175d225"

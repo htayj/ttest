@@ -376,7 +376,9 @@
           (when (and *e2e-x11-modifier-settle-ms* (eq role :key) (eq event :down))
             (sleep (/ *e2e-x11-modifier-settle-ms* 1000)))
           (e2e-x11-keycode-device context keycode (eq event :down))
-          (when (eq role :key)
+          ;; On a scanned keyboard the two lock taps surrounding the
+          ;; main key need the same down time and release gap as the key.
+          (when (member role '(:key :lock))
             (let ((delay (if (eq event :down) *e2e-x11-tap-hold-ms* *e2e-x11-modifier-settle-ms*)))
               (when delay (sleep (/ delay 1000)))))
           (if (eq event :down)
