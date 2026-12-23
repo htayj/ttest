@@ -1096,7 +1096,8 @@
         (let ((ordered (e2e-selected-cases cases (getf options :case))))
           (when (getf options :session)
             (e2e-check-session-selection catalog subject standard adapter ordered replays profile))
-          (e2e-check-key-stimuli adapter ordered work :record-gaps t)))
+          (e2e-check-key-stimuli adapter ordered work :record-gaps t
+                                 :isolated-shortcut (e2e-isolated-shortcut-job-p adapter options replays profile ordered))))
       (ensure-directories-exist work)
       (let* ((job-path (merge-pathnames "job.lisp" work))
              (job (list :schema 1 :run run-id :adapter adapter :catalog-root (namestring root)

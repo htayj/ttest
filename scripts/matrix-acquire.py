@@ -272,9 +272,12 @@ def plan(rows, limit=64, distinct=False, coverage=None, survey=False, unrecorded
         if distinct and owners[key] != standard and route != 'library' and key not in local_probes:
             gaps.append((subject, standard, case, 'shared-selection', owners[key]))
             continue
-        batches[subject, standard, row['adapter']][route][row['behaviour']].append(case)
+        # The private child or editor belongs only to the named case.
+        # Never launch ordinary keyboard rows under that configuration.
+        private = case if row['isolation'] == 'isolated-shortcut' else None
+        batches[subject, standard, row['adapter']][route, private][row['behaviour']].append(case)
     for (subject, standard, adapter), groups in batches.items():
-        for route, families in groups.items():
+        for (route, _), families in groups.items():
             size = None if route in ('library', 'telnet') else limit
             for batch in batch_cases(families, dependencies[subject, standard, adapter], size):
                 jobs.append(Job(subject, standard, adapter, route, batch, profiles[subject, standard, adapter]))

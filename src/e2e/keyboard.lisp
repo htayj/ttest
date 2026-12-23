@@ -15,7 +15,50 @@
         ;; A local shortcut with verified cleanup is still measurable.
         (t (nth-value 1 (e2e-shortcut-restore adapter action)))))
 
-(defun e2e-key-stimulus-problems (adapter cases)
+(defun e2e-isolated-shortcut-key (adapter item)
+  ;; A selected case must contain the complete sequence and just
+  ;; one known local action. Enter and F2 have two more taps afterward.
+  (let* ((stimuli (getf item :key-stimuli))
+         (key (caar stimuli)))
+    (when (and (eq adapter :kitty) (member key '(:enter :f2))
+               (equal (getf item :id)
+                      (ecase key
+                        (:enter "kitty-keyboard-protocol/keyboard/legacy-c0-keys#enter")
+                        (:f2 "kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2")))
+               (equal stimuli (loop for mods in '(nil (:control) (:alt) (:shift) (:control :shift)
+                                                    (:shift :alt) (:control :alt))
+                                    collect (list key mods nil))))
+      (return-from e2e-isolated-shortcut-key key))
+    (when (and (member key (case adapter
+                             (:kitty '(:n :t)) (:wezterm '(:m :n :t))
+                             (:ghostty '(:e :n :o :t)) (:rio '(:d :r :comma)) (:contour '(:e))))
+               (equal (getf item :id)
+                      (format nil "kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#~(~A~)" key))
+               (equal stimuli
+                      (loop for mods in '((:shift) (:alt) (:control) (:shift :alt)
+                                          (:control :alt) (:control :shift))
+                            collect (list key mods nil))))
+      key)))
+
+(defun e2e-shortcut-policy (key)
+  (case key
+    ((nil) nil)
+    ((:comma :f2) :editor-witness)
+    (:m :check-mapping)
+    (otherwise :foreground-witness)))
+
+(defun e2e-isolated-shortcut-job-p (adapter options replays profile ordered)
+  (and (eq :m3-static profile) (eql replays 2)
+       (not (getf options :session)) (not (getf options :max-level))
+       (getf options :case)
+       (member (getf options :standard) '("kitty-keyboard-protocol" "kitty-terminal") :test #'equal)
+       ;; Every instance in a publishable pair must use the same policy.
+       (let ((policy (e2e-shortcut-policy (e2e-isolated-shortcut-key adapter (first ordered)))))
+         (and policy (every (lambda (item)
+                              (eq policy (e2e-shortcut-policy (e2e-isolated-shortcut-key adapter item))))
+                            (rest ordered))))))
+
+(defun e2e-key-stimulus-problems (adapter cases &key isolated-shortcut)
   (loop for case in cases append
     ;; Current selectors include every key with its lock state and event.
     ;; Older selections carried only the extended keys and modifiers.
@@ -23,12 +66,16 @@
                                                 (getf case :extended-key-stimuli))
           for action = (list :kind :press :key key :mods modifiers :locks locks :event (or event :tap))
           for problem = (e2e-press-problem adapter action)
-          when problem
+          when (and problem
+                    (not (and isolated-shortcut (eq key (e2e-isolated-shortcut-key adapter case))
+                              (e2e-x11-shortcut-p action '(:control :shift))
+                              (equal problem (nth-value 1 (e2e-shortcut-restore adapter action)))
+                              (e2e-extended-key-mapped-p adapter key modifiers))))
             collect (list :status :not-executed :case (getf case :id) :adapter adapter
                           :reason problem :key key :modifiers modifiers))))
 
-(defun e2e-check-key-stimuli (adapter cases work &key record-gaps)
-  (let ((problems (e2e-key-stimulus-problems adapter cases)))
+(defun e2e-check-key-stimuli (adapter cases work &key record-gaps isolated-shortcut)
+  (let ((problems (e2e-key-stimulus-problems adapter cases :isolated-shortcut isolated-shortcut)))
     (when problems
       ;; VT adapters report :unavailable at the action itself. Preserve
       ;; that real result and the rest of the selection in an acquisition.

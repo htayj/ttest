@@ -21,6 +21,17 @@ def case(name, behaviour='family', **overrides):
 
 
 class MatrixTests(unittest.TestCase):
+    def test_shortcut_pairs_keep_their_own_configuration(self):
+        rows = [case('normal', acquisition='pair'),
+                case('launch', isolation='isolated-shortcut', acquisition='pair'),
+                case('editor', isolation='isolated-shortcut', acquisition='pair'),
+                case('ordinary', acquisition='pair')]
+        for survey in (False, True):
+            jobs, gaps = plan(rows, survey=survey)
+            self.assertEqual(gaps, [])
+            self.assertEqual([(j.route, j.cases) for j in jobs],
+                             [('pair', ('normal', 'ordinary')), ('pair', ('launch',)), ('pair', ('editor',))])
+
     def test_only_unrecorded_does_not_retry_blockers(self):
         states = ('unobserved', 'prerequisite', 'missing', 'error')
         rows = [case(state) for state in states]

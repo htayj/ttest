@@ -86,11 +86,11 @@
    (fd :initform nil :accessor tty-transport-fd)
    (saved-termios :initform nil :accessor tty-transport-saved-termios)))
 
-(defmethod transport-dimensions ((transport tty-transport))
+(defun tty-fd-dimensions (fd)
   (let ((size (make-array 8 :element-type '(unsigned-byte 8) :initial-element 0)))
     (sb-sys:with-pinned-objects (size)
       (multiple-value-bind (ok errno)
-          (sb-unix:unix-ioctl (tty-open-fd transport) #x5413 (sb-sys:vector-sap size))
+          (sb-unix:unix-ioctl fd #x5413 (sb-sys:vector-sap size))
         (unless ok
           (transport-failure "TIOCGWINSZ failed: ~A" (sb-int:strerror errno)))))
     (flet ((word (offset) (+ (aref size offset) (ash (aref size (1+ offset)) 8))))
@@ -114,6 +114,9 @@
           (aref control-characters sb-posix:vtime) 0
           (sb-posix:termios-cc termios) control-characters))
   termios)
+
+(defmethod transport-dimensions ((transport tty-transport))
+  (tty-fd-dimensions (tty-open-fd transport)))
 
 (defun tty-open-fd (transport)
   (or (tty-transport-fd transport)

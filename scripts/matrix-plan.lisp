@@ -25,8 +25,11 @@
                  (plan (list :id test :key-stimuli keys
                              :escape-hold (some (lambda (key) (member (fourth key) '(:hold-on :hold-off))) keys)
                              :extended-key-stimuli (case-extended-key-stimuli case)))
-                 (key-gap (and controller (first (e2e-key-stimulus-problems adapter (list plan)))))
-                 (isolation (e2e-session-isolation case behaviour plan adapter)))
+                 (isolation (e2e-session-isolation case behaviour plan adapter))
+                 (key-gap (and controller
+                               (first (e2e-key-stimulus-problems
+                                       adapter (list plan)
+                                       :isolated-shortcut (eq isolation :isolated-shortcut))))))
             (when (gethash test seen)
               (error "Duplicate case ~A on ~A ~A" test (subject-id subject) id))
             (setf (gethash test seen) t)

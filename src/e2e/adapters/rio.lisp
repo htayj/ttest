@@ -11,6 +11,10 @@
       (with-output-to-string (out)
         (format out "confirm-before-quit = false~%shell-integration = false~%enable-scroll-bar = false~%")
         (format out "scrollback-history-limit = 0~%margin = [0]~%")
+        (when (eq :comma (e2e-context-value context :isolated-shortcut))
+          (let ((child (e2e-shortcut-child-command context)))
+            (format out "[editor]~%program = ~S~%args = [~{~S~^, ~}]~%"
+                    (first child) (append (rest child) '("--editor" "rio")))))
         (format out "[window]~%columns = ~D~%rows = ~D~%mode = \"Windowed\"~%decorations = \"Disabled\"~%" cols rows)
         (format out "[navigation]~%mode = \"Plain\"~%[renderer]~%backend = \"Vulkan\"~%[bell]~%audio = false~%")
         (format out "[panel]~%margin = [0]~%padding = [0]~%border-width = 0~%")

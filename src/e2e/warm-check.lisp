@@ -49,6 +49,10 @@
                (not (member (ttest-case-geometry case) '((:probe) (24 80)) :test #'equal)))
            :geometry)
           ((and (eq adapter :kitty) (e2e-kitty-reset-case-p case)) :terminal-reset)
+          ((and (member adapter '(:kitty :ghostty :wezterm :contour :rio))
+                (e2e-isolated-shortcut-key adapter (list :id (ttest-case-id case)
+                                                     :key-stimuli (case-key-stimuli case))))
+           :isolated-shortcut)
           (startup :startup)
           (escape-hold :escape-hold))))
 

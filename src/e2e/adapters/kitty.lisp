@@ -13,6 +13,11 @@
   (let* ((observer (e2e-context-value context :native-readback))
          (file (e2e-x11-config-file context "kitty.conf"
                 (with-output-to-string (out)
+                  (let ((child (e2e-shortcut-child-command context)))
+                    (when child
+                      (if (eq :f2 (e2e-context-value context :isolated-shortcut))
+                          (format out "editor ~{~A~^ ~} --editor kitty~%" child)
+                          (format out "shell ~{~A~^ ~}~%" child))))
                   (format out "font_family DejaVu Sans Mono~%bold_font DejaVu Sans Mono Bold~%italic_font DejaVu Sans Mono Oblique~%bold_italic_font DejaVu Sans Mono Bold Oblique~%font_size ~D~%disable_ligatures always~%cursor_blink_interval 0~%initial_window_width ~Dc~%initial_window_height ~Dc~%remember_window_size no~%window_padding_width 0~%window_border_width 0~%linux_display_server x11~%enable_audio_bell no~%shell_integration disabled~%allow_remote_control ~A~%~:[~;listen_on unix:${XDG_RUNTIME_DIR}/osc8-{kitty_pid}.sock~%~]background #~A~%foreground #~A~%"
                           (e2e-policy-value context :font-size 12)
                           (second (e2e-policy-value context :geometry '(24 80)))

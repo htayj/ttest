@@ -160,7 +160,7 @@
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
                        "animation" "capture" "window" "released" "selection" "target" "stimulus" "delivery" "fixture"
-                       "challenge" "frames"))
+                       "challenge" "frames" "shortcut_child"))
   (maphash
    (lambda (key value)
      (cond
@@ -185,6 +185,25 @@
         (unless (and (stringp value) (= 32 (length value)) (every (lambda (c) (digit-char-p c 16)) value))
           (control-fail "Invalid fence challenge observation")))
        ((equal key "frames") (control-json-integer value 1 64))
+       ((equal key "shortcut_child")
+        (let ((ids '("pid" "tty" "original_pid" "original_tty"))
+              (focus '("focused_before" "focused_after_tap" "refocused"))
+              (window (gethash "window" object))
+              (delivery (gethash "delivery" object)))
+          (control-json-keys value (append ids focus '("nonce")) nil)
+          (dolist (id ids) (control-json-integer (gethash id value) 1 most-positive-fixnum))
+          (dolist (name focus)
+            (unless (member (gethash name value) '(t nil)) (control-fail "Invalid shortcut focus")))
+          (let ((nonce (gethash "nonce" value)))
+            (unless (and (stringp nonce) (= 64 (length nonce)) (every (lambda (c) (digit-char-p c 16)) nonce)
+                         (hash-table-p window) (hash-table-p delivery) (gethash "stimulus" object)
+                         (eq t (gethash "focused_before" value)) (eq t (gethash "focus" object))
+                         (eq t (gethash "proved" delivery)) (eq t (gethash "complete" delivery))
+                         (eql (gethash "id" window) (gethash "window" delivery))
+                         (integerp (gethash "pid" window))
+                         (/= (gethash "pid" value) (gethash "original_pid" value) (gethash "pid" window))
+                         (/= (gethash "tty" value) (gethash "original_tty" value)))
+              (control-fail "Invalid shortcut child proof")))))
        ((equal key "input_source") (control-json-enum value '("gui" "library-api")))
        ((equal key "selection") (control-json-enum value '("primary" "clipboard")))
        ((equal key "target") (control-json-enum value '("text/html")))
@@ -627,9 +646,12 @@
   (let ((object (make-hash-table :test #'equal)))
     (loop for (key value) on plist by #'cddr do
       (setf (gethash (control-wire-name key) object)
-            (cond ((eq value t) t) ((null value) (unless (member key '(:focus :delivered :released)) 'null))
+            (cond ((eq value t) t)
+                  ((null value) (unless (member key '(:focus :delivered :released :focused-before
+                                                       :focused-after-tap :refocused)) 'null))
                   ((keywordp value) (control-enum-name value))
-                  ((and (listp value) (member key '(:action :observed :animation :capture :window :stimulus :delivery :fixture)))
+                  ((and (listp value) (member key '(:action :observed :animation :capture :window
+                                                   :stimulus :delivery :fixture :shortcut-child)))
                    (control-plist-json value))
                   ((listp value) (map 'vector (lambda (item) (if (listp item) (map 'vector (lambda (v) (if (null v) 'null v)) item) item)) value)) (t value))))
     object))

@@ -529,6 +529,8 @@
                                    :render-profile (getf job :render-profile)
                                    :reference-grid (getf job :reference-grid)
                                    :copy-hyperlink (getf job :copy-hyperlink)
+                                   :isolated-shortcut (and (getf job :isolated-shortcut)
+                                                        (e2e-isolated-shortcut-key adapter case))
                                    :native-text (and (native-text-profile-p adapter (getf job :render-profile))
                                                      (or (getf job :batch-text-reader)
                                                          (some (lambda (item) (getf item :native-text))
@@ -558,7 +560,9 @@
                                      "--out" (namestring shard-path))
                                (when (getf options :include-draft) '("--include-draft"))
                                (when (getf options :max-level) (list "--max-level" (princ-to-string (getf options :max-level))))))
-                  (spec (e2e-launch-spec adapter subject context argv)))
+                  (child (e2e-shortcut-child-command context))
+                  (spec (e2e-launch-spec adapter subject context
+                                         (if child (append child (list "--initial") argv) argv))))
              (setf (getf plan :catalog-root) (getf job :catalog-root)
                    (getf plan :admission-file) (namestring (merge-pathnames "admission.lisp" work))
                    (getf plan :adapter) adapter
@@ -896,7 +900,10 @@
          (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject :selected (getf options :case)
                                   :include-draft (getf options :include-draft) :max-level (getf options :max-level)))
          (ordered (e2e-selected-cases cases (getf options :case)))
-         (job (e2e-cold-job-policy job ordered))
+         (job (list* :isolated-shortcut
+                     (e2e-isolated-shortcut-job-p (getf job :adapter) options (getf job :replays)
+                                               (getf job :render-profile) ordered)
+                     (e2e-cold-job-policy job ordered)))
          (receipts nil) (primary nil) (repeated nil))
     (unless (equal (getf job :pins) (e2e-catalog-pins catalog subject (getf options :standard) options))
       (control-fail "Catalog changed after E2E planning"))

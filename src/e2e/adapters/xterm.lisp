@@ -279,18 +279,21 @@
         (e2e-x11-observe-events context))
     id))
 
+(defun e2e-x11-owned-windows (context pid name)
+  (remove-if-not
+   (lambda (id) (and (ignore-errors (= pid (e2e-x11-window-pid context id)))
+                     (ignore-errors (e2e-x11-class-p context id name))))
+   (e2e-x11-lines (e2e-x11-command
+                   (list "xdotool" "search" "--onlyvisible" "--pid" (princ-to-string pid))
+                   :ignore-error-status t))))
+
 (defun e2e-x11-discover (context &key (observe-events t) verify-owner)
   (let ((deadline (deadline-after 15))
         (pid (e2e-context-value context :pid))
         (name (or (e2e-context-value context :x11-class)
                   (e2e-x11-safe-name (e2e-context-value context :window-class)))))
     (loop
-      (let ((ids (remove-if-not
-                  (lambda (id) (and (ignore-errors (= pid (e2e-x11-window-pid context id)))
-                                    (ignore-errors (e2e-x11-class-p context id name))))
-                  (e2e-x11-lines (e2e-x11-command
-                                 (list "xdotool" "search" "--onlyvisible" "--pid" (princ-to-string pid))
-                                 :ignore-error-status t)))))
+      (let ((ids (e2e-x11-owned-windows context pid name)))
         (when (> (length ids) 1) (control-fail "Multiple owned X11 windows match"))
         (when ids
           (let* ((id (first ids)) (geometry (e2e-x11-window-geometry context id))
@@ -712,6 +715,10 @@
           (control-fail "Could not verify ~A shortcut cleanup" adapter))))
     (setf (e2e-context-value context :shortcut-restores) nil))
   (multiple-value-bind (restore refusal) (e2e-shortcut-restore adapter action)
+    (when (and refusal (not (member (e2e-context-value context :isolated-shortcut) '(nil :m)))
+               (eq (getf action :key) (e2e-context-value context :isolated-shortcut))
+               (e2e-x11-shortcut-p action '(:control :shift)))
+      (return-from e2e-x11-shortcut-action (e2e-x11-child-action adapter context action)))
     (if refusal
         (list :status :unavailable :observed nil :reason refusal)
         (let ((ack (e2e-x11-action adapter context action)))
@@ -1398,6 +1405,9 @@
 
 (defun e2e-x11-terminal-flags (adapter subject context)
   (let ((flags (copy-list (e2e-x11-template-policy adapter subject))))
+    (let ((policy (e2e-shortcut-policy (e2e-context-value context :isolated-shortcut))))
+      (when policy
+        (setf (getf flags (if (eq policy :check-mapping) :shortcut-window :shortcut-child)) policy)))
     (when (and (eq adapter :kitty) (e2e-context-value context :native-readback))
       (setf (getf flags :remote-control) :socket-only))
     (when (and (eq adapter :urxvt) (e2e-context-value context :native-text))
@@ -1531,7 +1541,9 @@
 
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
-           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
+           (append (when (member adapter '(:kitty :ghostty :wezterm :rio :contour))
+                     '("scripts/e2e-shortcut.py" "src/e2e/keyboard.lisp"))
+                   (when (member adapter '(:kitty :wezterm :xterm :st :urxvt :alacritty :rio :tmux :contour :ghostty))
                      '("src/link-readback.lisp" "src/cursor-readback.lisp"))
                    (when (eq adapter :xterm) '("src/xterm-print.lisp"))
                    (when (member adapter '(:st :rio)) '("src/native-sgr.lisp" "src/style-chart.lisp"))

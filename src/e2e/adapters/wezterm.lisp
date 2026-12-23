@@ -19,6 +19,8 @@
                   (loop for color in (subseq (e2e-policy-value context :palette *e2e-x11-palette*) 8) for n from 0 do
                     (format out "~A'#~A'" (if (zerop n) "" ",") color))
                   (write-string "}}" out)
+                  (let ((child (e2e-shortcut-child-command context)))
+                    (when child (format out ",default_prog={~{'~A'~^,~}}" child)))
                   (when (e2e-glyph-profile-p context)
                     (write-string ",freetype_load_target='Mono'" out))
                   (format out "}~%")))))
@@ -58,7 +60,41 @@
              (sleep 0.02))
     (setf (e2e-context-value context :x11-font-change) nil)))
 
+(defun wezterm-check-mapped-window (context)
+  ;; Xvfb has no window manager to act on a minimization request.
+  ;; Check the live mapping and focus before any cleanup could restore it.
+  (unless (and (e2e-context-value context :admitted) (e2e-context-value context :xgeometry-process)
+               (not (e2e-context-value context :geometry-token)))
+    (control-fail "WezTerm shortcut needs the admitted display and geometry receiver"))
+  (e2e-xgeometry-boundary context nil)
+  (let* ((window (e2e-context-value context :window))
+         (id (e2e-x11-check-window context))
+         (geometry (e2e-x11-window-geometry context id)))
+    (unless (and (e2e-x11-focused-p context)
+                 (equal (list id) (e2e-x11-owned-windows context (getf window :pid) (getf window :class)))
+                 (equal (e2e-context-value context :text-rectangle)
+                        (getf (e2e-x11-measure-geometry :wezterm context) :rectangle)))
+      (control-fail "WezTerm shortcut changed the window, focus or text rectangle"))
+    (list id (getf window :pid) geometry)))
+
+(defun wezterm-mapped-shortcut (context action)
+  (let* ((window (e2e-x11-window-number context))
+         (before (wezterm-check-mapped-window context))
+         (ack (e2e-x11-verified-shortcut-tap :wezterm context action window)))
+    (unless (and (getf (getf ack :observed) :focus)
+                 (equal before (wezterm-check-mapped-window context)))
+      (control-fail "WezTerm hid or moved the measured window"))
+    (setf (e2e-context-value context :shortcut-window) before
+          (getf (getf ack :observed) :window) (list :id window :pid (second before)))
+    ack))
+
 (defmethod e2e-action ((adapter (eql :wezterm)) context action)
+  (when (and (eq :m (e2e-context-value context :isolated-shortcut)) (eq :m (getf action :key))
+             (e2e-x11-shortcut-p action '(:control :shift)))
+    (return-from e2e-action (wezterm-mapped-shortcut context action)))
+  (when (and (eq :finish-case (getf action :kind)) (e2e-context-value context :shortcut-window))
+    (unless (equal (e2e-context-value context :shortcut-window) (wezterm-check-mapped-window context))
+      (control-fail "WezTerm window changed before case cleanup")))
   ;; WezTerm resizes the X window when its font changes. Drain the
   ;; observer before the key and check the exact starting rectangle
   ;; again after Ctrl+0. Ordinary resizes still need a geometry token.

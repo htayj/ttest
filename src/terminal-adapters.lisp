@@ -49,6 +49,6 @@
                 (and (eq adapter :xterm) (xterm-eight-bit-p subject-id) entry
                      (native-text-graphics adapter case) (native-text-case-p entry case adapter)))
             :glyph)
-           ((eq (adapter-acquisition adapter) :pair) :pair)
+           ((or (eq (adapter-acquisition adapter) :pair) (eq isolation :isolated-shortcut)) :pair)
            (isolation :single)
            (t :session)))))
