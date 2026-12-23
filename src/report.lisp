@@ -2932,6 +2932,12 @@
 (defun test-page-target (row &optional anchor)
   (list :tests (getf row :standard) (getf row :subject) anchor))
 
+(defun comparison-test-key (test)
+  (list (matrix-test-id test) (matrix-test-group test)))
+
+(defun comparison-test-suffix (key)
+  (subseq (scope-digest key) 0 12))
+
 (defun comparison-subject-name (id)
   (cond ((equal id "wezterm-kitty-keyboard") "WezTerm (kitty keys)")
         ((equal id "ghostty-vt") "libghostty-vt (engine)")
@@ -3095,7 +3101,10 @@
                  (inlines "Each score counts individual tests, including drafts and demos. Unsupported, blocked and inconclusive tests stay in the total and appear separately from failures. "
                           '(:em "n/a") " means no tests apply. A test can count for several targets when the terminal, test, setup and prerequisites match. "
                           "A cross-check does not imply a claim of compatibility. "
-                          '(:link (:coverage "case-coverage") "Check test coverage") "."))
+                          '(:link (:coverage "case-coverage") "Check test coverage")
+                          (when (some (lambda (row) (plusp (+ (matrix-undecided row) (matrix-open-count row)))) survey)
+                            (inlines " · " '(:link (:coverage "case-gaps") "Why cases have no verdict")))
+                          "."))
            (list :paragraph
                  (inlines "Unsupported applies to the feature or report the test requested. For example, a terminal can draw underlined text even if it cannot report the text style."))))))
 
@@ -3523,6 +3532,71 @@
                     (when (plusp (+ inconclusive blocked))
                       (format nil " The remaining cases were inconclusive (~:D) or blocked (~:D)." inconclusive blocked)))))))
 
+(defun matrix-gap-reason (test)
+  ;; Only subdivide an inconclusive observation when the recorded reason
+  ;; identifies the missing measurement. Never infer support from silence.
+  (let* ((state (matrix-test-state test)) (record (matrix-test-observation test)))
+    (cond ((member state *matrix-open-states*) state)
+          ((eq :executed state)
+           (case (matrix-execution-category (matrix-observation-outcome record))
+             (:refused :refused)
+             (:visual :visual)
+             (:unobservable
+              (let ((reason (matrix-observation-reason record)))
+                (cond ((equal reason "printer byte observation is unavailable") :printer)
+                      ((equal reason "No pinned terminfo bytes for this key chord") :terminfo)
+                      ((and (stringp reason)
+                            (member (first (note-parts reason)) '("DECRQM not answered" "DECRQSS not answered")
+                                    :test #'equal)) :report)
+                      ((and (stringp reason) (uiop:string-prefix-p "no route: :glyph-scaled " reason)) :scaled)
+                      (t :other)))))))))
+
+(defun matrix-gap-table (catalog survey)
+  (let ((counts (make-id-table)) (examples (make-id-table))
+        (roles (loop for (role name) in *coverage-groups*
+                     when (some (lambda (row) (eq role (standard-role catalog (getf row :standard)))) survey)
+                       collect (list role name))))
+    (dolist (row survey)
+      (let ((role (standard-role catalog (getf row :standard)))
+            (expected (+ (matrix-undecided row) (matrix-open-count row))))
+        (when (plusp expected)
+          (let ((n 0))
+            (dolist (test (getf row :tests))
+              (let ((reason (matrix-gap-reason test)))
+                (when reason
+                  (incf n)
+                  (incf (gethash (list reason role) counts 0))
+                  (unless (gethash reason examples)
+                    (setf (gethash reason examples)
+                          (list :link (test-page-target row (concatenate 'string "t-" (comparison-test-suffix (comparison-test-key test))))
+                                (comparison-subject-name (getf row :subject)) " · "
+                                (comparison-target-name (getf row :standard))))))))
+            (unless (= expected n)
+              (error "Open case breakdown disagrees with ~A / ~A" (getf row :subject) (getf row :standard)))))))
+    (when (plusp (hash-table-count examples))
+      (list :table
+            (mapcar #'inlines (append '("Result" "Reason") (mapcar #'second roles) '("Total" "Example result")))
+            (loop for (key section text) in
+                  '((:prerequisite "Blocked" "Prerequisite did not pass")
+                    (:unobserved "Blocked" "Input could not be confirmed")
+                    (:missing "Blocked" "No recording")
+                    (:error "Blocked" "Harness error")
+                    (:printer "Inconclusive" "Printer bytes unavailable")
+                    (:terminfo "Inconclusive" "No terminfo reference for a key combination")
+                    (:report "Inconclusive" "Mode or status query unanswered")
+                    (:scaled "Inconclusive" "Scaled glyphs could not be measured")
+                    (:visual "Inconclusive" "Picture test without a conformance verdict")
+                    (:refused "Inconclusive" "Terminal policy refused the request")
+                    (:other "Inconclusive" "Other observation limits"))
+                  for example = (gethash key examples)
+                  when example
+                    collect (let ((values (loop for (role) in roles collect (gethash (list key role) counts 0))))
+                              (append (list (inlines section) (inlines text))
+                                      (loop for n in values collect (verbatim "~D" n))
+                                      (list (verbatim "~D" (reduce #'+ values)) (inlines example)))))
+            :align (append '(:left :left) (make-list (length roles) :initial-element :right) '(:right :left))
+            :row-headers t))))
+
 (defun matrix-coverage-blocks (catalog survey &optional comparisons)
   (when survey
     (let ((targets (sort (remove-duplicates (mapcar (lambda (cell) (getf cell :standard)) survey)
@@ -3536,7 +3610,16 @@
               (inlines "A comparison covers one terminal and one target. "
                        '(:em "Fully run") " means every applicable case ran. "
                        '(:em "Fully recorded") " also includes comparisons where the only open cases have a recorded prerequisite or input blocker. Both fractions exclude comparisons with no applicable cases."))
-        (matrix-summary-table catalog survey)
+        (matrix-summary-table catalog survey))
+       (let ((table (and comparisons (matrix-gap-table catalog survey))))
+         (when table
+           (list (list :heading 3 (inlines "Why cases have no verdict") :id "case-gaps")
+                 (list :paragraph
+                       (inlines "Each case counts once per terminal and target. A blocked case could not run. "
+                                "An inconclusive case ran without enough evidence. Select an example to see the recorded result."))
+                 table
+                 (list :heading 3 (inlines "Coverage by target") :id "coverage-by-target"))))
+       (list
         (list :paragraph
               (inlines "Each row includes drafts and disputed tests. The run count includes a shared case only when the same terminal configuration ran identical steps with the same setup, overrides and prerequisites. A level limit or a change in the test prevents reuse. Shared cases add no reference votes."))
         (list :paragraph
@@ -3883,9 +3966,6 @@
 ;; prerequisite definitions. A different definition gets its own row.
 (defstruct compared-test sample result-anchor chart-anchor page (by-subject (make-id-table)))
 
-(defun comparison-test-key (test)
-  (list (matrix-test-id test) (matrix-test-group test)))
-
 (defparameter *tests-per-comparison* 280) ; keep linked tables readable on GitHub
 
 (defun align-comparison-tests (rows)
@@ -3898,7 +3978,7 @@
             (unless line
               ;; GitHub can leave a new Markdown file scrolled to the top
               ;; when the fragment is unchanged across the navigation.
-              (let ((id (subseq (scope-digest key) 0 12)))
+              (let ((id (comparison-test-suffix key)))
                 (when (gethash id anchors)
                   (error "Duplicate test anchor ~A" id))
                 (setf line (make-compared-test :sample test

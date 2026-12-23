@@ -935,6 +935,48 @@
         (true (search "(compare/dec-vt102/xterm.md)" (coverage t)))
         (false (search "(compare/dec-vt102/xterm.md)" (coverage nil)))))))
 
+(define-test matrix-gap-table
+  :parent "report"
+  (flet ((check (id state outcome &optional note)
+           (t::matrix-test id "group" nil state nil
+                           (when outcome (t::make-matrix-observation :state state :outcome outcome :reason note)))))
+    (let* ((catalog (report-catalog))
+           (printer (check "example/printer/print#demo" :executed :unobservable "printer byte observation is unavailable"))
+           (blocked (check "example/area/blocked#demo" :prerequisite :unobservable "DECRQM not answered"))
+           (tests (list printer blocked
+                        (check "example/area/keys#demo" :executed :unobservable "No pinned terminfo bytes for this key chord")
+                        (check "example/area/status#demo" :executed :unobservable "DECRQSS not answered; reprobed")
+                        (check "example/area/scale#demo" :executed :unobservable "no route: :glyph-scaled needs a picture")
+                        (check "example/area/unknown#demo" :executed :unobservable)
+                        (check "example/area/visual#demo" :executed :visual-unconfirmed)
+                        (check "example/area/no#demo" :executed :refused-by-policy)
+                        (check "example/area/input#demo" :unobserved :unobservable)
+                        (check "example/area/error#demo" :error nil)
+                        (check "example/area/missing#demo" :missing nil)))
+           (a (list :subject "xterm" :standard "dec-vt102" :tests tests
+                    :selected 11 :executed 7 :shared 0 :inapplicable 0 :not-applicable 0
+                    :passed 0 :failed 0 :unsupported 0 :unobservable 5 :visual 1 :refused 1
+                    :prerequisite 1 :unobserved 1 :missing 1 :error 1))
+           (b (list :subject "xterm" :standard "ecma-48" :tests (list printer)
+                    :selected 1 :executed 1 :shared 1 :inapplicable 0 :not-applicable 0
+                    :passed 0 :failed 0 :unsupported 0 :unobservable 1 :visual 0 :refused 0
+                    :prerequisite 0 :unobserved 0 :missing 0 :error 0))
+           (table (t::matrix-gap-table catalog (list a b)))
+           (doc (t::make-document :title "Open" :blocks (list table)))
+           (text (t::render-markdown doc '("library")))
+           (id (t::compared-test-result-anchor (first (t::align-comparison-tests (list a))))))
+      (is = 11 (length (third table)))
+      (true (search "| Inconclusive | Printer bytes unavailable | 1 | 1 | 2 |" text))
+      (true (search "| Blocked | Prerequisite did not pass | 1 | 0 | 1 |" text))
+      (true (search "| Inconclusive | Mode or status query unanswered | 1 | 0 | 1 |" text))
+      (true (search (format nil "(compare/dec-vt102/xterm.md#~A)" id) text))
+      (true (search (format nil "compare/dec-vt102/xterm.html#~A" id) (t::render-html-body doc '("library"))))
+      (false (t::matrix-gap-reason (check "pass" :executed :pass "DECRQM not answered")))
+      (false (t::matrix-gap-reason (check "fail" :executed :fail)))
+      (false (t::matrix-gap-reason (check "unsupported" :executed :unsupported)))
+      (false (t::matrix-gap-reason (check "excluded" :not-applicable :not-applicable)))
+      (fail (t::matrix-gap-table catalog (list (list* :tests (rest tests) a)))))))
+
 (define-test markdown-comparison-labels
   :parent "report"
   (let ((mark (list :span (list :title (format nil "A & \"B\"~%Passed")) "✓")))
@@ -998,6 +1040,7 @@
             (true (search "[1/6](library/compare/dec-vt102/xterm-102.md) |" readme))
             (true (search "[n/a](library/compare/dec-vt102/tmux-in-xterm.md)" readme))
             (true (search "Unsupported, blocked and inconclusive tests stay in the total" readme))
+            (true (search "library/coverage.md#case-gaps" readme))
             (true (search "Unsupported applies to the requested feature or report" compare))
             (let* ((excluded (record "no-page-memory" :not-applicable :not-applicable (t::absent-mode-note 64 4)))
                    (message (t::test-detail-inlines row excluded nil)))
