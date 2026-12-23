@@ -275,13 +275,16 @@
   ;; Called within a single recording standard and case group. An actual
   ;; execution takes precedence over a later prerequisite skip, but the
   ;; latter explains why a better reader could not yet repeat that test.
-  (when (and other (eq :executed (matrix-observation-state kept)))
-    (let ((skip (if (eq :prerequisite (matrix-observation-state other))
-                    other (matrix-observation-prerequisite-skip other))))
-      (when (and skip (eq :pair (matrix-observation-kind skip))
-                 (equal (matrix-observation-standard kept) (matrix-observation-standard skip))
-                 (matrix-prefer-observation-p skip (matrix-observation-prerequisite-skip kept)))
-        (setf (matrix-observation-prerequisite-skip kept) skip)))))
+  ;; A newer unobserved attempt can arrive between the skip and the
+  ;; execution. Carry the skip through it without changing its rank.
+  (flet ((paired-skip-p (item)
+           (and (eq :prerequisite (matrix-observation-state item))
+                (eq :pair (matrix-observation-kind item)))))
+    (when (and other (not (paired-skip-p kept)))
+      (let ((skip (if (paired-skip-p other) other (matrix-observation-prerequisite-skip other))))
+        (when (and skip (equal (matrix-observation-standard kept) (matrix-observation-standard skip))
+                   (matrix-prefer-observation-p skip (matrix-observation-prerequisite-skip kept)))
+          (setf (matrix-observation-prerequisite-skip kept) skip))))))
 
 (defun matrix-current-prerequisites-p (target entry entries sizes)
   ;; A dependent's source hash records the names of its prerequisites.

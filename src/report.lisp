@@ -1938,7 +1938,7 @@
              (list :generation (list :generation (or card (root-relative path root))
                                      (run-subject run) (run-id run)))))))
 
-(defun result-candidates (root &optional catalog visitor matrix)
+(defun result-candidates (root &optional catalog visitor matrix on-acquisition)
   (let ((candidates '()))
     (flet ((record (path run &optional repeat indexed)
              (let* ((target (and matrix (matrix-target-for matrix (run-subject run) (run-standard-id run))))
@@ -1955,9 +1955,12 @@
       (dolist (path (run-pathnames root))
         (let ((run (read-loose-report-run path root)))
           (unless (getf (run-e2e run) :paired-run) (record path run))))
+      ;; All indexed sources still reach the matrix, even if every case
+      ;; in the pair has a newer entry on its acquisition page.
       (map-acquisitions root (lambda (path run repeat purpose)
-                               (declare (ignore purpose))
-                               (record path run repeat t))))
+                               (record path run repeat t)
+                               (when on-acquisition (funcall on-acquisition path run repeat purpose)))
+                        :newest-first t))
     (nreverse candidates)))
 
 (defun superseded-results (catalog root)
@@ -1977,7 +1980,7 @@
                              catalog)))
               (setf (gethash (list id (scored-run-key path)) superseded) t))))))))
 
-(defun current-result-groups (catalog root &optional matrix)
+(defun current-result-groups (catalog root &optional matrix on-acquisition)
   (let ((superseded (superseded-results catalog root))
         (groups (make-hash-table :test 'equal)))
     (dolist (candidate
@@ -1989,7 +1992,7 @@
                     (result-candidates root catalog
                                        (lambda (candidate run repeat)
                                          (matrix-record-run matrix run repeat candidate superseded hash-file))
-                                       matrix))
+                                       matrix on-acquisition))
                   catalog)
                  (result-candidates root catalog nil (make-matrix-index :catalog catalog :root root)))
              groups)
@@ -2345,12 +2348,12 @@
   ;; Use the same reviewed readings and explanations as the source card.
   (result-problem-inlines (reviewed-scorecard-result result candidate)))
 
-(defun current-scorecards (catalog root &key history)
+(defun current-scorecards (catalog root &key history on-acquisition)
   (with-read-memo
     ;; Scores hold their own projections of the selected sources.
     (let* ((*retain-run-snapshots* nil)
            (index (make-matrix-index :catalog catalog :root root :describe-result #'matrix-result-detail))
-           (groups (current-result-groups catalog root index))
+           (groups (current-result-groups catalog root index on-acquisition))
            (cards (scorecards-from-groups catalog root groups history index))
            (survey (matrix-survey index)))
       ;; The overview, comparison and test pages share one selection.
@@ -2415,9 +2418,9 @@
     (if (zerop unclassified) 0 1)))
 
 (defun library-documents (catalog root library-directory
-                          &key site (cards (current-scorecards catalog root :history (not site))))
+                          &key site acquisition-links (cards (current-scorecards catalog root :history (not site))))
   (refuse-compare-directory-clashes catalog)
-  (let* ((groups (if site (make-hash-table :test 'equal) (behaviour-acquisition-groups root)))
+  (let* ((groups (cond (site (make-id-table)) (acquisition-links) (t (behaviour-acquisition-groups root))))
          (compared (compare-standard-ids catalog cards))
          (documents
            (loop for behaviour in (all-behaviours catalog)
@@ -2447,10 +2450,11 @@
                   documents)
           #'string< :key #'first)))
 
-(defun library-pages (catalog root library-directory &key (encode #'identity)
+(defun library-pages (catalog root library-directory &key (encode #'identity) acquisition-links
                                                        (cards (current-scorecards catalog root :history t)))
   (merge 'list
-         (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards)
+         (loop for (relative nil location document) in (library-documents catalog root library-directory :cards cards
+                                                                          :acquisition-links acquisition-links)
                collect (cons relative (funcall encode (render-markdown document location))))
          (sort (map-test-results cards
                                  (lambda (target location document)
@@ -2510,10 +2514,11 @@
            (with-open-file (stream target :direction :output :if-exists :supersede :element-type 'octet)
              (write-sequence bytes stream))))
 
-(defun write-library (catalog root library-directory &key (cards (current-scorecards catalog root :history t)))
+(defun write-library (catalog root library-directory &key acquisition-links (cards (current-scorecards catalog root :history t)))
   ;; Finish rendering before replacing any files. Keep only the UTF-8
   ;; bytes of each completed page while the rest of the matrix is built.
-  (let ((pages (library-pages catalog root library-directory :cards cards :encode #'utf8-octets)))
+  (let ((pages (library-pages catalog root library-directory :cards cards :encode #'utf8-octets
+                              :acquisition-links acquisition-links)))
     (write-rendered-pages library-directory pages)
     (values (mapcar #'car pages)
             (sort (set-difference (existing-markdown-pages library-directory) (mapcar #'car pages)

@@ -1590,6 +1590,34 @@
                     (uiop:split-string persona :separator '(#\Newline)))
               "The later measured glyph pair supersedes the golden on the current acquisition card.")))))
 
+(define-test publication-acquisition-pages
+  :parent "site"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (cup "ecma-48/cursor/cup") (cpr "ecma-48/reports/cpr-reply")
+           (old (report-save-pair root (report-keep-behaviours
+                                        (report-run catalog "xterm-102" "2026-11-20T000000Z-aaaa") cup cpr)))
+           (new (report-save-pair root (report-keep-behaviours
+                                        (report-run catalog "xterm-102" "2026-11-21T000000Z-bbbb") cup)))
+           (index (merge-pathnames "results/acquisitions.lisp" root)))
+      (flet ((render (documents)
+               (loop for (name . page) in documents
+                     collect (cons name (t::render-markdown page '("results" "matrix"))))))
+        (t::write-data-forms (list old new) index)
+        (let ((expected (render (t::acquisition-documents catalog root)))
+              (links (t::behaviour-acquisition-groups root)))
+          (true (cdr expected))
+          (dolist (order (list (list old new) (list new old)))
+            (t::write-data-forms order index)
+            (let ((pages (t::make-acquisition-pages)))
+              (multiple-value-bind (cards groups) (t::publication-scorecards catalog root t pages)
+                (true cards)
+                (is equalp links groups)
+                (is equal expected (render (t::acquisition-documents catalog root pages)))))))
+        ;; A newer result never excuses a bad or missing older entry.
+        (t::write-data-forms (list new) index)
+        (fail (t::publication-scorecards catalog root t (t::make-acquisition-pages)))))))
+
 (define-test acquisition-winners-keep-unique-older-cases
   :parent "site"
   (with-results-directory (root)

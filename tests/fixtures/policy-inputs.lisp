@@ -233,7 +233,7 @@
    :sha256 "5c287fb7647f9999ee4fe4b779c1e340c7fe591c5e565c73eba40a818b4ab94e"
    :class :explicit :routes ("serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/cli.lisp"
-   :sha256 "09a10509af8dfd4963c92046b0602ee29508bcdac1a48b7c9845c14f826d90bd"
+   :sha256 "610a23183d91b49e1e5ac0db3cd927ec5b975c99998f1c685e0ac4dad8b0df80"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-blink" "dump:m3-static" "dump:m4-glyph" "foot" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp" "tmux" "vt100:flat" "x11:static-union"))
   ("src/common-term-engine.lisp"
    :sha256 "a8f87ddc126d6c3176a07cbdc04a795a01cdb56385011ad42ab43fd2c9b2679b"

@@ -508,8 +508,20 @@
 (defun import-exit-code (imports)
   (if (or (some #'import-problem-p imports) (zerop (imported-count imports))) 1 0))
 
-(defun generate-library (catalog root out cards)
-  (multiple-value-bind (written stale) (write-library catalog root out :cards cards)
+(defun publication-scorecards (catalog root with-library &optional pages)
+  ;; Collect links for all pairs and render only the newest rows for
+  ;; the matrix of cold runs. Neither needs a second index traversal.
+  (let ((links (when with-library (make-id-table)))
+        (collect (when pages (newest-acquisition-visitor (acquisition-page-visitor catalog root pages)))))
+    (values
+     (current-scorecards catalog root :history with-library
+                         :on-acquisition (lambda (path run repeat purpose)
+                                           (when (and links purpose) (record-acquisition-links links run))
+                                           (when collect (funcall collect path run repeat purpose))))
+     links)))
+
+(defun generate-library (catalog root out cards links)
+  (multiple-value-bind (written stale) (write-library catalog root out :cards cards :acquisition-links links)
     (format t "~A: ~D page~:P written~%" (uiop:native-namestring out) (length written))
     (dolist (page stale)
       (format t "stale: ~A is no longer generated~%" page)))
@@ -536,9 +548,10 @@
                           (user-pathname (required-option options :site))))))
       (when importing
         (print-imports imports *standard-output*))
-      (if (and (generate-library catalog root out (current-scorecards catalog root :history t))
-               (not (and importing (= 1 (import-exit-code imports)))))
-          0 1))))
+      (multiple-value-bind (cards links) (publication-scorecards catalog root t)
+        (if (and (generate-library catalog root out cards links)
+                 (not (and importing (= 1 (import-exit-code imports)))))
+            0 1)))))
 
 (defun parse-golden-region (text)
   (let ((coordinates (mapcar (lambda (part)
@@ -714,16 +727,17 @@
   ;; known results should not retain another complete set of transcripts.
   (let* ((*retain-run-snapshots* nil)
          (directory (uiop:pathname-directory-pathname out))
-         (cards (current-scorecards catalog root :history with-library)))
-    (when with-library
-      (let ((library (truename (ensure-directories-exist (merge-pathnames "library/" directory)))))
-        (unless (generate-library catalog root library cards)
-          (return-from generate-report 1))))
-    (write-acquisition-cards catalog root directory)
-    (write-text-file out (readme-text catalog root cards))
-    (format t "~A written~%" (uiop:native-namestring out))
-    (format t "~D scorecard~:P rewritten~%" (length (rewrite-cards catalog root directory cards)))
-    0))
+         (pages (make-acquisition-pages)))
+    (multiple-value-bind (cards links) (publication-scorecards catalog root with-library pages)
+      (when with-library
+        (let ((library (truename (ensure-directories-exist (merge-pathnames "library/" directory)))))
+          (unless (generate-library catalog root library cards links)
+            (return-from generate-report 1))))
+      (write-acquisition-cards catalog root directory pages)
+      (write-text-file out (readme-text catalog root cards))
+      (format t "~A written~%" (uiop:native-namestring out))
+      (format t "~D scorecard~:P rewritten~%" (length (rewrite-cards catalog root directory cards)))
+      0)))
 
 (defun command-report (arguments)
   (multiple-value-bind (positionals options)
