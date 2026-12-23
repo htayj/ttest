@@ -3903,9 +3903,17 @@
                   (:fail (and (equalp bytes id)
                               (equal (list :reply (concatenate 'string "CSI " da)) (result-observed result))))))))))
 
+(defun low-level-status-request-p (probe)
+  (let ((level (getf probe :level)))
+    (and (member level '(1 2)) (null (getf probe :max-level))
+         (eql (getf probe :da1-pp) (first (da1-parameters probe)))
+         (eql level (da1-level (getf probe :da1-pp)))
+         (direct-report-query-p :decrqss (make-step-env :probe probe) "\"p"))))
+
 (defun blocked-level-report-p (entry probe assumed outcome)
   ;; A failed DECSCL reset prevents checking the selected level. A
-  ;; terminal can still explicitly refuse the DECSCL status request.
+  ;; terminal can still explicitly refuse the DECSCL status request,
+  ;; or identify at a lower level and never supply this report.
   ;; This exception applies only to the report test, never the later
   ;; tests of level selection which use the report as their observer.
   (let* ((rule (resolved-behaviour entry))
@@ -3918,8 +3926,8 @@
          (null (resolved-context entry)) (null (rest (resolved-tests entry)))
          (null (getf probe :max-level)) (getf probe :geometry)
          (member (getf probe :level) '(1 2 3 4 5))
-         (eq :answered (getf probe :decrqss))
-         (control-strings-allowed-p probe)
+         (or (and (eq :answered (getf probe :decrqss)) (control-strings-allowed-p probe))
+             (low-level-status-request-p probe))
          (equal (first steps) '(:send (:csi "63;1\"" #\p)))
          (null (ttest-case-setup test))
          (equal (ttest-case-restore test) '((:send (:decscl :probed))))
@@ -3950,6 +3958,65 @@
        (equal (getf after :da1) (getf probe :da1))
        (equalp (encode-form '(:dcs "0$r")) (fenced-report-bytes result probe '(:dcs "$q\"p")))))
 
+(defun verified-level-reprobe-p (result probe after)
+  ;; Restore, reset and probe identity in that order. The identity probe
+  ;; uses CPR as its sentinel, the other way round from a cursor query.
+  ;; Account for all subsequent bytes, including the optional print
+  ;; calibration, so a late DCS cannot count as an absent report.
+  (let* ((level (getf probe :level))
+         (id (concatenate 'vector #(27 91) (map 'vector #'char-code (getf probe :da1))))
+         (events (loop for event in (result-io result)
+                       when (and (getf event :cleanup)
+                                 (not (and (eq :control (getf event :direction))
+                                           (null (getf event :octets)) (getf after :print)
+                                           (eq :screen-print (first (getf event :data))))))
+                       collect (list (getf event :direction) (getf event :octets)))))
+    (labels ((sent (&rest forms)
+               (equalp (pop events) (apply #'wire-event :tx forms)))
+             (received (&rest parts)
+               (multiple-value-bind (bytes tail)
+                   (reply-before-marker events (join-octets parts))
+                 (setf events tail)
+                 (equalp bytes #())))
+             (fence (&optional reply)
+               (and (sent *da1-request*) (received (or reply #()) id))))
+      (and (every (lambda (key) (equal (getf probe key) (getf after key)))
+                  '(:da1 :da1-pp :level :max-level :geometry :decrqm :decrqss :decrqpsr))
+           (eq :unanswered (getf probe :decrqpsr))
+           (member (getf probe :decrqm) '(:answered :unanswered))
+           (or (= level 1) (sent '(:csi "62;1\"" #\p)))
+           (fence)
+           (or (= level 1) (sent '(:csi "!" #\p) '(:csi "0\"" #\q)))
+           (apply #'sent *reset-forms*)
+           (sent '(:csi "999;999" #\H)) (sent *cpr-request*)
+           (fence (encode-form (list :csi (format nil "~{~D~^;~}" (getf probe :geometry)) #\R)))
+           (sent '(:csi "1;1" #\H))
+           (or (not (reset-report-allowed-p probe :decrqm))
+               (and (sent (mode-request-form '(:dec 6))) (fence (encode-form '(:csi "?6;2$" #\y)))))
+           (sent *da1-request*) (sent *cpr-request*) (received id (encode-form '(:csi "1;1" #\R)))
+           (sent (mode-request-form '(:dec 7)))
+           (fence (when (reset-report-allowed-p probe :decrqm) (encode-form '(:csi "?7;1$" #\y))))
+           (or (not (control-strings-allowed-p probe)) (and (sent '(:dcs "$qr")) (fence)))
+           (sent '(:csi "1$" #\w)) (fence)
+           (loop while events always
+             (if (equalp (first events) (wire-event :tx *da1-request*))
+                 (fence)
+                 (eq :tx (first (pop events)))))))))
+
+(defun absent-level-report-p (result probe after)
+  (and (eq :unobservable (result-outcome result)) (not (result-leaked result))
+       (null (result-observed result))
+       (equal (result-expected result) '(:status "\"p" :params (63 1)))
+       (low-level-status-request-p probe)
+       (equal (result-note result)
+              (join-notes (list "DECRQSS not answered"
+                                (format nil "reprobed after DECSCL: level ~D" (getf probe :level)))))
+       (let ((events (case-wire-events result)))
+         (and (equalp (first events) (wire-event :tx '(:csi "63;1\"" #\p)))
+              (equalp (second events) (wire-event :tx *da1-request*))))
+       (equalp #() (fenced-report-bytes result probe '(:dcs "$q\"p")))
+       (verified-level-reprobe-p result probe after)))
+
 (defun check-blocked-report (session entry probe assumed outcome)
   ;; Exercise the authored request on a fresh instance, including its
   ;; ordinary reset and DA1 checks. Never pass a blocked case here.
@@ -3969,6 +4036,12 @@
                  (concatenate 'string "The prerequisite for checking the flag value did not pass. " (result-note result))))
           ((rejected-level-report-p result probe after)
            (setf (result-note result) *rejected-level-report-note*))
+          ((and (blocked-level-report-p entry probe assumed outcome)
+                (absent-level-report-p result probe after))
+           (setf result
+                 (apply-report-verdict
+                  result '(:unsupported (:no-reply :da1)
+                           "The terminal identified below VT320 level. It answered the delivery and reset checks without sending the requested conformance level report. The selected level remains unknown."))))
           (t
            (setf (result-outcome result) :unobservable
                  (result-conformance result) '(:outcome :unobservable :tier 1)
