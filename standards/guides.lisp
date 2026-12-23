@@ -4,174 +4,146 @@
 ;; where current software still relies on it. :further lists verified sources.
 
 (guide :id "dec-vt52"
-  :lede "Digital Equipment Corporation's VT52 gave mid-1970s hosts a compact two-byte command set for positioning a cursor on a glass screen. Its escapes survived inside the VT100 and later appeared in personal-computer consoles."
-  :history ("Digital launched the VT52 in September 1975 as a 24-row, 80-column CRT terminal displaying both upper- and lower-case ASCII, doubling the 12 uppercase rows of the VT50. An optional electrolytic copier inside the deep cabinet could print the live screen onto wet paper rolls."
-            "Because it shipped before ANSI X3.64 existed, every command begins with ESC and a single letter. ESC A through ESC D step the cursor one cell, ESC H jumps to the top-left corner, ESC I moves up or scrolls down at row 1, ESC J and ESC K clear to the end of the screen or row, ESC Z requests an identity reply, and ESC Y followed by two offset bytes addresses any row and column directly."
-            "When Digital moved to ANSI control sequences on the VT100 in 1978, it retained a VT52 compatibility mode so PDP-11 applications ran unchanged. Atari later adopted a VT52-derived command set for the Atari ST TOS console.")
-  :problem ("On a teletypewriter, every character strikes paper once and scrolls out of reach. An addressable CRT lets an editor rewrite a single word in place, hold a data-entry mask steady, or step backwards through a file."
-            "Serial links commonly ran at 300 or 1200 baud, where every extra byte added visible lag. Two-byte cursor moves and four-byte direct jumps kept screen updates brisk over narrow lines.")
-  :today "Modern Unix software rarely targets native VT52 escapes, yet switching cleanly into VT52 mode via CSI ? 2 l and returning via ESC < remains a required part of strict VT100 emulation."
+  :lede "A VT52 program could change a price in the middle of an order form with a four-byte jump and a handful of digits. The rest of the form stayed on the screen."
+  :history ("Digital Equipment Corporation (DEC) introduced the VT52 in September 1975. Its 24 rows of 80 characters held twice as many lines as the VT50 and could display lower-case letters as well as capitals."
+            "The VT52 predates the ANSI X3.64 terminal standard. When DEC switched to ANSI commands on the VT100 in 1978, it kept a VT52 mode for programs that already spoke the older language.")
+  :problem ("Sending a whole screen down a slow serial line could take several seconds. A program could send ESC H to return to the top left, or ESC Y followed by two bytes to pick a row and column. Two more bytes could erase the old value to the end of the line.")
+  :today "These commands still matter when running older software on a terminal emulator. The tests include the switch back to ANSI mode, so the next program can use its usual commands."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT52 (Wikipedia)" "https://en.wikipedia.org/wiki/VT52")))
 
 (guide :id "dec-vt100"
-  :lede "Introduced in 1978, Digital's VT100 established the de facto grammar of modern terminal emulators. Full-screen Unix programs still depend on the exact margin, wrapping, and scrolling rules its firmware chose."
-  :history ("Digital released the VT100 in August 1978, building its first microprocessor-driven terminal around an Intel 8080 and adopting the newly drafted ECMA-48 and ANSI X3.64 control syntax. Operators configured baud rates and modes through an interactive on-screen Set-Up table stored in non-volatile RAM, retiring banks of physical DIP switches."
-            "Out of the box it offered 80- or 132-column lines, smooth pixel scrolling, top-and-bottom scrolling regions, double-width and double-height headings, and a line-drawing character set for forms. Fitting the Advanced Video Option board unlocked full 24-row memory at 132 columns alongside combinable bold, underline, blink, and reverse-video attributes."
-            "Millions of VT100-family units shipped, turning VT100 compatibility into the baseline expectation for dial-up software, minicomputers, and desktop terminal emulators.")
-  :problem ("Throughout the early 1970s every terminal manufacturer invented proprietary cursor escapes, forcing host programs either to hard-code one model or to consult growing capability tables such as termcap. ANSI X3.64 defined a common parameterised escape grammar, and the VT100 put that grammar onto desks worldwide."
-            "Formal standards still left boundary behaviour unspecified, including what happens when text fills column 80, whether cursor-motion escapes ever scroll the page, and how cursor jumps interact with partial scrolling regions. Programmers coded directly to the VT100's firmware answers, making those unwritten details permanent rules.")
-  :today "vi, Emacs, less, tmux, and ncurses all rely on the VT100's delayed right-margin wrap, origin-relative addressing, DECSTBM scrolling regions, and DECSC cursor saves. Emulators that miss any of those edge cases leave stray blank lines, displaced status bars, or corrupted box borders."
+  :lede "The VT100 gave programs a way to divide a screen into fixed and scrolling areas. An editor could keep a file name at the top, scroll the file in the middle and leave a command prompt at the bottom."
+  :history ("Digital introduced the VT100 in August 1978. Its first ANSI terminal used an Intel 8080 processor. Users could change the line speed and other settings on screen and save them when they switched off."
+            "The screen could display 80 or 132 columns. The Advanced Video Option (AVO) board provided enough memory for 24 rows at 132 columns and let programs combine attributes such as bold and underline.")
+  :problem ("Earlier terminals often used different commands for the same movement. The VT100 adopted the common control syntax of ANSI X3.64 and kept a compatibility mode for the VT52. DEC also defined controls for features such as scrolling regions and double-height letters.")
+  :today "Modern emulators still have to decide what happens after a program fills the last column. The VT100 waits until the next printable character before wrapping. An immediate line break can shift a whole screen by one row."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT100 User Guide" "https://vt100.net/docs/vt100-ug/")
             ("VT100 (Wikipedia)" "https://en.wikipedia.org/wiki/VT100")))
 
 (guide :id "dec-vt102"
-  :lede "Digital's VT102 bundled the VT100's popular expansion boards onto one circuit board and added local line and character editing. Most software that asks for a VT100 actually expects a VT102."
-  :history ("To cut manufacturing cost on the modular VT100, Digital produced fixed-configuration siblings. While the entry-level VT101 omitted expansion slots, the VT102 built the Advanced Video Option and serial printer port straight in."
-            "Crucially, the VT102 added ECMA-48 editing controls absent from the original VT100, specifically insert mode (IRM), delete character (DCH), insert line (IL), and delete line (DL). Digital later codified this exact repertoire as Conformance Level 1 in DEC STD 070."
-            "Unix terminal emulators treated Level 1 as the practical floor, with early xterm, rxvt, and the Linux virtual console all modelling themselves on the VT102.")
-  :problem ("Opening a blank line near the top of a file on a strict VT100 forced a text editor to retransmit every line below it unless it altered the scrolling margins first. With IL, DL, DCH, and IRM, the terminal shifts its own screen memory in response to a three- or four-byte sequence."
-            "Its media-copy controls also let a host route an order receipt or screen dump straight out of the terminal's local printer socket over a single serial cable.")
-  :today "ncurses, Vim, mutt, and tmux emit IL, DL, and DCH whenever a single pane or buffer shifts by a few lines or characters, keeping SSH traffic compact."
+  :lede "The VT102 could make room for a new line or close a gap in a word by moving text already on the screen."
+  :history ("Digital sold the VT101 and VT102 as lower-cost members of the VT100 family. The VT102 included the video features that required an extra board on the VT100, plus a serial printer port. It became the basis of DEC conformance level 1.")
+  :problem ("Inserting a line near the top of a file could force an editor to redraw most of the screen. With the VT102, the editor could ask the terminal to shift the lines down and send just the new text."
+            "The printer port also gave the host a way to print a copy of the screen or route a stream of text to a printer beside the user.")
+  :today "A terminal description can tell a screen editor which insert and delete operations are available. This comparison separates those editing controls from the earlier VT100 commands that many terminals share."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT102 User Guide" "https://vt100.net/docs/vt102-ug/")
             ("VT100 (Wikipedia)" "https://en.wikipedia.org/wiki/VT100")))
 
 (guide :id "dec-vt220"
-  :lede "Released in 1983, the VT220 introduced 8-bit multinational text, the LK201 function-key layout, soft resets, cursor hiding, and selective erasure of unprotected form fields."
-  :history ("Digital unveiled the VT200 family in 1983 with the monochrome VT220 for text and the VT240 and VT241 for ReGIS and sixel graphics. Every model shipped with the LK201 keyboard, establishing the inverted-T arrow cluster, the six-key editing block, and a top row of twenty function keys."
-            "At DEC Conformance Level 2, the VT220 added the 8-bit DEC Multinational Character Set, single-byte C1 control codes, host-loadable shifted function keys (DECUDK), and downloadable 7-by-10 soft fonts (DECDLD)."
-            "Through DECSCL, a host can drop a VT220 back into Level 1 VT100 behaviour or run at Level 2 with either 7-bit two-byte or 8-bit single-byte reply prefixes.")
-  :problem ("Seven-bit national character sets gained accented European letters by sacrificing ASCII punctuation such as brackets and hashes, scrambling C source code and currency symbols across borders. Moving to an 8-bit character set kept ASCII intact in positions 32 to 126 while placing accented letters in the upper half."
-            "Commercial data-entry packages such as VMS FMS also needed a fast way to blank user input fields while leaving field captions untouched, solved by pairing character protection (DECSCA) with selective erase (DECSED and DECSEL) and erase character (ECH).")
-  :today "Nearly every full-screen TUI toggles DECTCEM (mode 25) to hide the cursor during redraws, uses ECH and ICH to edit lines in place, issues DECSTR for non-destructive cleanup, and decodes VT220 tilde sequences from Insert, Delete, Page Up, Page Down, and F6 through F20."
+  :lede "The VT220 made room for accented letters alongside ASCII punctuation. It also let a program protect parts of a form when clearing the screen."
+  :history ("In 1983 Digital introduced the VT220 as the text model in its VT200 family. It came with an LK201 keyboard, with a separate editing keypad and arrow keys in an inverted T."
+            "The VT220 supported eight-bit communication and the DEC Multinational Character Set. A host could also define new letter shapes and assign strings of bytes to shifted function keys.")
+  :problem ("Several seven-bit national character sets used the positions of brackets and other punctuation for local letters. A document could look right in one country and turn into nonsense elsewhere. The extra bit let the VT220 keep ASCII and add characters such as é."
+            "On a data-entry screen, a program could protect the field labels and erase just the answers. The labels stayed in place for the next customer.")
+  :today "Many keyboards still send VT220-style sequences for keys such as Insert and Page Up. The tests also cover a familiar part of a full-screen redraw, hiding the cursor while the program changes the display."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT220 Programmer Reference Manual" "https://vt100.net/docs/vt220-rm/")))
 
 (guide :id "dec-vt320"
-  :lede "The 1987 VT320 gave host programs bidirectional state queries, letting an application inspect active modes, margins, text attributes, and tab stops before altering them."
-  :history ("Digital introduced the VT300 family in 1987, pairing the text-only VT320 with the monochrome VT330 and colour VT340 graphics terminals."
-            "Representing DEC Conformance Level 3, the VT320 added ISO 8859-1 Latin-1 alongside DEC Multinational, a host-addressable 25th status line, and a family of state-reporting requests (DECRQM, DECRQSS, and DECRQPSR) paired with presentation-state restore strings (DECRSPS).")
-  :problem ("On earlier terminals, communication ran almost entirely one way on configuration state. A utility invoked inside another session had to overwrite modes and tab stops blindly, leaving the parent application's layout broken when it exited."
-            "With Level 3 reports, a program can read a mode or margin setting, switch it temporarily, and restore the user's prior state on exit, while also distinguishing unrecognised modes from modes that are merely turned off.")
-  :today "DECRQM has become the standard feature-discovery probe across modern emulators. Editors and TUI frameworks query modes 2026, 2027, and 2048 at start-up to detect synchronised output, grapheme clustering, and in-band resize support."
+  :lede "The VT320 could tell a program how the screen was set up. A utility could inspect the tab stops, change them for a report and put them back afterwards."
+  :history ("Digital introduced the VT320 in 1987. It added ISO Latin-1 to the character sets available on the VT220 and provided a 25th line for status information. Its level 3 controls could report modes, margins, text attributes and cursor state.")
+  :problem ("A utility launched inside another application might inherit an unfamiliar scrolling region or a hidden cursor. Restoring factory defaults on exit could spoil the parent application's layout. Reports let the utility save the actual settings before changing them.")
+  :today "Newer protocols reuse the VT320 mode query. For example, a program can ask whether a terminal recognises synchronised output and whether the mode is already on. Those answers call for different actions."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")))
 
 (guide :id "dec-vt420"
-  :lede "The 1990 VT420 added left and right margins, multi-page display memory, block operations on screen rectangles, and rectangular memory checksums."
-  :history ("Digital shipped the VT420 in 1990 with dense fonts supporting up to 50 visible rows, multiple pages of display RAM, and dual-session support across two serial ports or a single multiplexed line."
-            "Defining DEC Conformance Level 4, it introduced left and right margins (DECLRMM and DECSLRM) to complement the VT100's top and bottom margins, six rectangular copy, fill, erase, and attribute-change commands, and DECRQCRA rectangular checksums.")
-  :problem ("With top and bottom margins alone, scrolling one half of a side-by-side split screen shifts the opposite half along with it unless the application repaints every row manually. Four-sided margin boxes let the terminal confine wrapping, line feeds, and insertions to a single vertical pane."
-            "Rectangular block commands likewise move, blank, or highlight pop-up menus inside terminal memory, while DECRQCRA lets automated test suites verify cell contents over a serial wire.")
-  :today "tmux uses DECLRMM and DECSLRM whenever a terminal advertises them so vertical splits scroll independently, and xterm has defaulted to Level 4 VT420 emulation since Patch #280 in June 2012."
+  :lede "The VT420 could scroll one column of text while the column beside it stayed still. Programs could also copy, fill or erase a rectangle of cells in one operation."
+  :history ("Digital introduced the VT420 in 1990. It could show up to 50 rows and run two sessions over separate ports or a single multiplexed connection. Its level 4 controls added left and right margins to the top and bottom margins of the VT100.")
+  :problem ("On earlier terminals a scrolling region occupied the full width of the screen. A file viewer risked scrolling the directory list beside it. Setting all four margins confined the movement to the file pane."
+            "A program could also ask for a checksum of a rectangle. That gave it a way to compare two areas of screen memory over the same serial link.")
+  :today "xterm uses the VT420 as its default model. The margin tests matter for split windows, where an error of one column can erase the divider between panes."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")))
 
 (guide :id "dec-vt520"
-  :lede "The VT520 and colour VT525 marked the final Level 5 generation of Digital's text terminals, adding programmable cursor shapes, attribute colour maps, and multi-vendor emulations."
-  :history ("Digital opened the VT500 line in September 1993 with the single-session Level 4 VT510, which introduced DECSCUSR cursor-shape selection, non-clearing column changes (DECNCSM), eight-column tab resets (DECST8C), PC scancode keyboard support, and Wyse and TeleVideo personalities. In August 1994 the four-session monochrome VT520 and 16-colour VT525 raised the architecture to DEC Conformance Level 5, adding DECAC and DECATC colour assignment on the VT525."
-            "Digital announced the sale of its text-terminal division in August 1995 to SunRiver Data Systems, renamed Boundless Technologies in August 1996, which continued building the series until around 2016.")
-  :problem ("Offices running a mix of VMS, Unix, and PC hosts often kept separate DEC, Wyse, and TeleVideo terminals on adjacent desks. A single terminal with switchable personalities and primary-DA spoofing (DECTID) consolidated those connections onto one screen and keyboard."
-            "Software also lacked a portable escape sequence to change the hardware cursor between a block and an underline as editing states changed.")
-  :today "DECSCUSR (CSI Ps SP q) is used daily by Vim, Neovim, Helix, and Kakoune to switch between block, underline, and xterm's added bar cursors when entering or leaving insert mode."
+  :lede "The VT520 and VT525 could keep several host sessions on one screen. The VT525 added colour, including a way to choose the colours used for ordinary and emphasised text."
+  :history ("Digital launched the VT500 series in September 1993 with the single-session VT510. That level 4 model already let a program select the shape of the cursor. The monochrome VT520 and colour VT525 followed in August 1994 and identified themselves as level 5 terminals.")
+  :problem ("One desk might need access to programs written for several makes of terminal. The VT500 series could emulate earlier DEC terminals and models from Wyse and TeleVideo. A host could also choose which DEC features to use.")
+  :today "An editor can still use the cursor-shape command to switch between a block and an underline when you change editing modes. This comparison includes the controls inherited from the VT510."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT510 Programmer Information" "https://vt100.net/docs/vt510-rm/")))
 
 (guide :id "xterm-terminal"
-  :lede "This profile scores xterm as shipped in its default configuration, combining its VT420 baseline with xterm's own mouse, colour, keyboard, clipboard, window, and query protocols."
-  :history ("Mark Vandevoorde began xterm in the summer of 1984 as a standalone VS100 terminal emulator for Jim Gettys at MIT, retargeting it to the fledgling X Window System midway through that summer."
-            "Thomas Dickey has maintained xterm since 1996, expanding it from a VT102-class emulator through VT220, VT320, VT420, and selected VT520 controls and switching its compiled default to VT420 in June 2012."
-            "Along the way xterm originated or codified mouse tracking, the alternate screen buffer, 256-colour and dynamic palette escapes, bracketed paste, OSC 52 selection access, and capability queries.")
-  :problem ("Unix applications consult TERM to decide what bytes a terminal understands, and scores of independent emulators set TERM to xterm or xterm-256color to win immediate support from curses and shell tools."
-            "Scoring the complete xterm profile makes that compatibility claim concrete by testing inherited DEC Level 4 rules alongside xterm's own extensions and xterm-specific DA2 and DA3 identification replies.")
-  :today "Because ssh sessions and container images routinely assume xterm-256color, any gap between an emulator and this profile surfaces as garbled redraws, dead key chords, or unanswered queries in everyday CLI tools."
+  :lede "A program written for xterm can use both DEC terminal commands and xterm extensions. This comparison puts them together, from moving the cursor to reporting a mouse click."
+  :history ("Mark Vandevoorde began the work that became xterm at MIT in 1984, when the X Window System was also taking shape. The original project was a terminal emulator for the VAXstation 100."
+            "Thomas Dickey has maintained xterm since 1996. Its emulation grew from a VT102 base to include later generations of DEC terminals. The default model today is the VT420.")
+  :problem ("Many terminal emulators set TERM to xterm or xterm-256color. That tells a remote program which terminal description to use, but the name alone cannot tell it how the emulator responds to a particular query.")
+  :today "If a full-screen application works locally and loses a shortcut over SSH, compare the keyboard results here. The individual tests show exactly which bytes the program expected."
   :further (("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "rxvt-unicode"
-  :lede "rxvt-unicode (urxvt) is Marc Lehmann's Unicode-capable X11 successor to rxvt. While urxvt's own extensions remain stubbed in the catalogue, this target scores the VT102 baseline it inherits from rxvt."
-  :history ("Rob Nation created rxvt from John Bovey's earlier xvt at the University of Kent, stripping out xterm's Tektronix 4014 graphics mode and Xt toolkit configurability to run quickly on low-memory workstations. Mark Olesen and contributors maintained rxvt up to its final 2.7.10 release in March 2003."
-            "Marc Lehmann started rxvt-unicode from that codebase in November 2003, converting the source to C++, storing characters as Unicode with per-script multi-font fallback, and adding the urxvtd single-process daemon and a Perl extension API.")
-  :problem ("Workstation users in the 1990s wanted dependable VT102 screen editing without xterm's memory footprint, and multilingual Unix desktops in the 2000s needed one terminal window to mix Latin, CJK, and mathematical glyphs pulled from separate fonts.")
-  :today "urxvt ships its own rxvt-unicode terminfo entry with distinct function-key escapes, while the VT102 cursor, scroll-region, and editing commands scored here form the shared core that curses programs rely on across both urxvt and xterm."
+  :lede "The rxvt-unicode terminal, often called urxvt, combines a VT102-style screen with Unicode text. This page covers the controls it inherits from rxvt. The scorecard has no separate tests for its own extensions yet."
+  :history ("Rob Nation wrote rxvt as a small terminal emulator for X. Development of rxvt-unicode began from that code in November 2003. Marc Lehmann's version stored Unicode characters in screen cells and added support for input methods and Perl extensions.")
+  :problem ("A single eight-bit character set restricted the languages a terminal could display together. A Unicode screen lets a file listing mix names written in several scripts while retaining familiar cursor and editing commands.")
+  :today "Unix programs can look up the rxvt-unicode terminal description to find its key sequences. The tests below cover the shared screen controls that position and edit the text."
   :further (("rxvt-unicode in ncurses" "https://invisible-island.net/ncurses/ncurses-urxvt.html")
             ("Rxvt (Wikipedia)" "https://en.wikipedia.org/wiki/Rxvt")))
 
 (guide :id "st"
-  :lede "st is the suckless project's minimalist X11 terminal emulator. This profile measures the deliberate subset of VT100 and VT102 behaviours implemented in st's source tree."
-  :history ("Seeded from Aurélien Aptel's earlier bt terminal, st is developed at suckless.org as a compact C implementation for X."
-            "Users configure bindings, colours, and fonts by editing config.h and recompiling, layer optional features through community patches, and run with st's dedicated terminfo entry.")
-  :problem ("suckless.org contrasts st's few thousand lines of C against rxvt's 32,000 lines and xterm's far larger codebase, dropping legacy hardware modes such as VT52 emulation, 80/132-column switching, and double-size rows while keeping the escapes modern TUI software actually emits."
-            "Testing against st's declared subset distinguishes intentional omissions in st.c from regressions in the VT102 controls it sets out to support.")
-  :today "Tiling-window-manager users frequently run custom builds of st, where editors, shells, and multiplexers depend on the core cursor, wrap, scroll-region, and SGR behaviours scored on this page."
+  :lede "The suckless project’s st is a small terminal emulator for the X Window System. These tests cover the subset of VT100 and VT102 behaviour that the scorecard uses for st."
+  :history ("The st source grew out of Aurélien Aptel’s bt terminal. Its authors wanted a small C program that was easy to read and change. Users can edit the configuration header and recompile to change fonts, colours and shortcuts.")
+  :problem ("A terminal emulator can support a full-screen editor without reproducing every feature of the hardware it descends from. The st profile leaves out VT52 mode, switching between 80 and 132 columns, and double-size lettering.")
+  :today "An editor still needs to know whether moving the cursor can scroll the page and what happens after the last column fills. Those are among the behaviours compared here."
   :further (("st home page" "https://st.suckless.org/")
             ("st README" "https://git.suckless.org/st/file/README.html")))
 
 (guide :id "kitty-terminal"
-  :lede "This profile aggregates the protocol extensions designed by kitty for keyboard input, inline raster graphics, and independent intensity resets. kitty's underlying VT emulation is not yet included in this profile."
-  :history ("Kovid Goyal created kitty as an OpenGL-accelerated terminal emulator and paired its releases with standalone protocol specifications aimed at cross-terminal adoption, introducing the APC G graphics protocol in kitty 0.4.0 (October 2017) and the progressive-enhancement keyboard protocol in kitty 0.20.0 (April 2021).")
-  :problem ("Traditional VT byte streams collapse distinct key chords into identical C0 control bytes, provide no standard pixel-accurate image layer that composes cleanly with text cells, and couple bold and faint resets under a single ECMA-48 parameter."
-            "Each kitty protocol includes explicit query or acknowledgement replies so applications can detect support in-band and degrade cleanly on older terminals.")
-  :today "Neovim, Helix, Kakoune, yazi, chafa, and mpv use kitty's protocols directly when detected, and Ghostty, WezTerm, foot, Contour, Alacritty, and rio implement substantial subsets of them."
+  :lede "This page brings together three parts of kitty’s protocol family. It tests key events, pictures drawn alongside text and separate controls for bold and faint text."
+  :history ("Kovid Goyal developed kitty as a terminal emulator that uses the graphics processor to draw its screen. Version 0.4.0 introduced its graphics protocol in October 2017. The keyboard protocol followed in version 0.20.0 in April 2021.")
+  :problem ("A file browser may want to show a thumbnail beside a name. An editor may want to bind Tab and Ctrl+I to different actions. Each needs a way to ask for information or display features beyond the original VT commands.")
+  :today "Other emulators implement parts of these protocols independently. The separate results show which features work together. The tests here cover the extensions and leave general VT emulation to the DEC comparisons."
   :further (("kitty protocol extensions" "https://sw.kovidgoyal.net/kitty/protocol-extensions/")
             ("kitty change log" "https://sw.kovidgoyal.net/kitty/changelog/")))
 
 (guide :id "ecma-48"
-  :lede "ECMA-48 is the international standard defining CSI escape syntax and the core control repertoire for moving the cursor, clearing lines, styling glyphs, scrolling text, and managing tab stops."
-  :history ("Ecma published the first edition of ECMA-48 in March 1976, followed by the American adoption ANSI X3.64 in 1979 (giving rise to the everyday label ANSI escape codes) and the international alignment ISO/IEC 6429."
-            "Its fifth and final edition, adopted in June 1991, specifies roughly 160 control functions, adding bidirectional presentation controls far beyond what most video terminals implement.")
-  :problem ("Proprietary terminal escapes tied early interactive programs to single hardware vendors. ECMA-48 replaced them with a self-delimiting grammar of an introducer (ESC [), numeric parameters, optional intermediate bytes, and a final dispatch byte."
-            "Because the standard frames itself as an open menu of functions and leaves screen-edge clamping and wrap rules to device designers, real terminal compatibility rests on ECMA-48 paired with VT100 boundary conventions.")
-  :today "Every CLI tool that colours compiler diagnostics, rewrites a single-line progress bar, or paints a full-screen curses interface speaks ECMA-48, while its strict final-byte framing lets terminals discard unknown future sequences safely."
+  :lede "ECMA-48 defines commands that travel in the same stream as the text they control. They can move the cursor, clear part of a line or change how the following characters look."
+  :history ("Ecma published the first edition in March 1976. Related work produced ANSI X3.64 in the United States and ISO 6429 internationally. This comparison uses the fifth edition of ECMA-48, published in June 1991.")
+  :problem ("A program needed a common way to distinguish an instruction from printable text. For example, ESC [ introduces a control sequence in a seven-bit stream. In ESC [ 3 A the number gives a distance and the final A means move up."
+            "The standard defines many operations a device can choose to support. Individual terminals also have their own rules for what happens at a screen edge. The DEC comparisons test those details.")
+  :today "The colour change that marks an error in a compiler’s output and the erase command that clears a progress indicator both use this syntax. You may know these commands as ANSI escape sequences."
   :further (("ECMA-48, 5th edition" "https://ecma-international.org/publications-and-standards/standards/ecma-48/")))
 
 (guide :id "ecma-35"
-  :lede "ECMA-35 (ISO/IEC 2022) defines how 7-bit and 8-bit character streams load multiple graphic character sets into numbered slots and shift between them on the fly."
-  :history ("First published in December 1971, ECMA-35 reached its sixth edition in December 1994 as a text identical to the 1994 edition of ISO/IEC 2022."
-            "It provides four graphic registers, G0 through G3, populated via ESC designation sequences, together with locking shifts (SI, SO, LS2, LS3) that remap subsequent bytes and single shifts (SS2, SS3) that borrow one character from G2 or G3."
-            "Digital built VT100 box drawing and UK pound-sign substitution on G0 and G1, then used G2 and G3 on the VT220 for multinational and soft fonts.")
-  :problem ("Seven-bit ASCII assigns all 94 printable positions from 0x21 to 0x7E, leaving zero spare codes for box corners, accented letters, or technical symbols. Code-extension shifts let a 7-bit link multiplex several 94-character repertories through one byte stream.")
-  :today "UTF-8 has displaced ISO 2022 for human-language text, yet ncurses, whiptail, and system installers still designate DEC Special Graphics into G0 or G1 to draw borders, and dumping a binary file to a terminal still scrambles prompts whenever a stray 0x0E Shift-Out byte invokes G1."
+  :lede "ECMA-35 lets the same character code draw a letter in one part of a screen and a piece of a border in another. The sender tells the terminal which character set to use."
+  :history ("Ecma first published the standard in December 1971. The sixth edition, published in December 1994, matches ISO/IEC 2022:1994. DEC used the scheme on the VT100 for national characters and line drawing.")
+  :problem ("A seven-bit connection has little room for extra symbols. A program can assign character sets to slots called G0 to G3. It can then select a set for a run of text or borrow one character from another set.")
+  :today "Terminal menus still use DEC Special Graphics. In that set the letter q draws a horizontal line. If an application exits without switching back, the next shell prompt may contain pieces of a box."
   :further (("ECMA-35, 6th edition" "https://ecma-international.org/publications-and-standards/standards/ecma-35/")))
 
 (guide :id "wcwidth-spec"
-  :lede "Published by the python-wcwidth project, this specification pins down how many terminal columns each Unicode code point and multi-codepoint sequence occupies when grapheme-clustering mode 2027 is off."
-  :history ("POSIX standardised the C function wcwidth to return a single character's column span, and Markus Kuhn circulated a widely copied Unicode lookup table after noting that Unicode itself left terminal cell counts undefined."
-            "python-wcwidth updates those tables across new Unicode releases and documents multi-character rules covering combining marks, variation selectors, Hangul jamo, Indic conjuncts, regional-indicator flags, and zero-width-joiner emoji. Its companion probe ucs-detect measures live terminals by printing samples and reading back cursor advance via CPR.")
-  :problem ("Every full-screen terminal program tracks its own cursor column in software to align vertical borders, wrap lines, and place prompts. Whenever an application counts two cells for an emoji or conjunct and the emulator advances by one or four, every subsequent character on that row shifts out of place."
-            "Because Unicode's East Asian Width property targets print typesetting and adds thousands of characters over time, terminals and TUI libraries need an explicit, versioned cell-width contract.")
-  :today "Mismatched wcwidth tables remain the everyday cause of broken box borders in tmux and Neovim and cursor drift during readline editing whenever prompts or filenames include CJK text, flags, or joined emoji."
+  :lede "A program drawing a table needs to know how many columns each string will occupy. These tests use the width rules published by the Python wcwidth project."
+  :history ("POSIX defines wcwidth for a single wide character. Markus Kuhn’s Unicode implementation helped spread the use of lookup tables for terminal widths. The Python project also documents rules for strings, including combining marks, variation selectors and emoji sequences.")
+  :problem ("One character can span two columns, and adding a combining mark may use no extra columns at all. An application that counts the letters in a file name can easily put the next column of the listing in the wrong place.")
+  :today "The tests write a sample and check how far the cursor moves. Compare the watch symbol with a text presentation selector here and in Terminal Unicode Core. The two specifications assign it different widths."
   :further (("wcwidth specification" "https://wcwidth.readthedocs.io/en/latest/specs.html")
             ("Markus Kuhn’s wcwidth" "https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c")))
 
 (guide :id "terminal-unicode-core"
-  :lede "Terminal Unicode Core specifies DEC private mode 2027, instructing a terminal to store, measure, and overwrite Unicode extended grapheme clusters as indivisible screen units."
-  :history ("Christian Parpart, author of the Contour terminal, opened the Terminal Unicode Core specification repository in June 2021 to standardise UAX #29 grapheme-cluster segmentation across terminal emulators. Contour, foot, Ghostty, and rio have since implemented mode 2027.")
-  :problem ("A Latin letter stacked with combining accents, a skin-toned hand gesture, or a family emoji linked by U+200D zero-width joiners renders as one visual glyph while spanning two to seven Unicode code points. Codepoint-by-codepoint wcwidth loops overcount its width and split the glyph apart on backspace or cell overwrite."
-            "Switching grapheme segmentation silently would break older ncurses and readline builds that still sum per-codepoint wcwidth, so mode 2027 lets cluster-aware applications negotiate the new rule explicitly via DECRQM.")
-  :today "Modern TUI libraries, editors, and chat clients probe mode 2027 with DECRQM at start-up, switching to UAX #29 cluster widths when supported and falling back to wcwidth tables otherwise."
+  :lede "Terminal Unicode Core proposes a way for programs and terminals to agree on the width of a group of characters. A program can ask for this behaviour by enabling mode 2027."
+  :history ("The proposal grew out of work on the Contour terminal. It applies Unicode’s rules for extended grapheme clusters to a screen made of cells. A cluster can be as simple as a letter followed by a combining accent.")
+  :problem ("Counting the parts of a joined emoji separately can make a program and a terminal disagree about the next cursor position. Replacing a letter can also leave its old accent behind. The tests check both movement and what remains on screen.")
+  :today "A program can query mode 2027 before relying on cluster widths. The opt-in setting lets older applications continue using their existing width calculations."
   :further (("Terminal Unicode Core" "https://github.com/contour-terminal/terminal-unicode-core")
             ("Grapheme clusters in terminals" "https://mitchellh.com/writing/grapheme-clusters-in-terminals")))
 
 (guide :id "kitty-keyboard-protocol"
-  :lede "The kitty keyboard protocol replaces ambiguous legacy control bytes with structured CSI u key events, configurable in five opt-in tiers and isolated on per-screen setting stacks."
-  :history ("Kovid Goyal shipped the protocol in kitty 0.20.0 in April 2021, extending the CSI u key-and-modifier grammar proposed in fixterms while resolving fixterms edge cases around keyboard layouts, lock keys, Enter handling, and legacy F-key collisions."
-            "Applications push a bitmask of five progressive-enhancement flags onto the active screen's stack with CSI > flags u and pop their entry on exit with CSI < u, requesting anything from chord disambiguation alone up to key-release events, base-layout keys, and associated UTF-8 text.")
-  :problem ("Seven-bit ASCII collapses Ctrl+I onto Tab (0x09), Ctrl+M onto Return (0x0D), and Ctrl+[ onto Escape (0x1B). Because Escape also introduces arrow-key sequences such as ESC [ A, modal editors had to pause on a timer after every bare 0x1B byte to see whether more bytes followed."
-            "Legacy terminal input also drops key-release transitions, standalone modifier presses, Super and Hyper modifiers, and Ctrl+Shift letter chords, while breaking shortcuts whenever a user switches to a non-Latin layout.")
-  :today "Neovim, Helix, Kakoune, fish, and terminal games push kitty keyboard flags to react to Escape instantaneously, bind Ctrl+I separately from Tab, keep Ctrl+C working on Russian or German layouts, and track held keys via press and release events."
+  :lede "A program using the kitty keyboard protocol can tell Tab from Ctrl+I, detect a key release and distinguish a held key from a second press."
+  :history ("The protocol builds on the CSI u encoding proposed in fixterms. Kovid Goyal introduced it in kitty 0.20.0 in April 2021. Five independent flags let an application choose how much information it wants about each key event.")
+  :problem ("Older terminals encode both Tab and Ctrl+I as byte 9. They also use Escape on its own and at the start of many longer sequences. An editor that receives Escape may have to wait to find out whether another byte is coming.")
+  :today "An editor can save the current keyboard settings, ask for unambiguous reports and restore the settings when it returns control to the shell. The tests include nested changes and separate settings on the main and alternate screens."
   :further (("Comprehensive keyboard handling in terminals" "https://sw.kovidgoyal.net/kitty/keyboard-protocol/")
             ("kitty change log" "https://sw.kovidgoyal.net/kitty/changelog/")))
 
 (guide :id "xterm-modified-keys"
-  :lede "xterm's modifyOtherKeys and formatOtherKeys controls encode Ctrl-, Alt-, and Shift-modified printable keys as explicit escape sequences whenever legacy ASCII loses the modifier."
-  :history ("After adding configurable modifier parameters for cursor keys in August 2002 (Patch #167), Thomas Dickey introduced modifyOtherKeys in June 2006 (Patches #214 and #215) so ordinary keys such as Ctrl+1 emit a CSI 27 tilde report naming the modifier mask and character code."
-            "In April 2008 (Patch #235), at the request of Paul Evans, xterm added formatOtherKeys to switch those reports to the shorter CSI u spelling, alongside DECRQSS queries to inspect active keyboard resource levels.")
-  :problem ("Without an extended encoding, pressing Ctrl+1 or Ctrl+Shift+A transmits the same byte as unmodified 1 or Ctrl+A, and Ctrl+Space collides with Ctrl+@ on byte 0x00."
-            "Because shells and classic utilities still expect raw C0 bytes, xterm exposes opt-in keyboard levels through XTMODKEYS so an editor can enable rich chord reports at start-up and reset them before returning to the prompt.")
-  :today "Vim, Neovim, Emacs, and tmux enable modifyOtherKeys on xterm, foot, WezTerm, and Ghostty to bind chords on digits, punctuation, and Shift-modified Ctrl keys."
+  :lede "xterm can report the modifiers held down with a printable key. That lets a program give Ctrl+Shift+A a different meaning from Ctrl+A."
+  :history ("xterm first added configurable modifier reporting for cursor keys. In June 2006 it extended the idea to ordinary keys with modifyOtherKeys. In April 2008 it added formatOtherKeys, which offers a shorter spelling ending in the letter u.")
+  :problem ("If two shortcuts produce the same control byte, the application has no way to recover which one the user pressed. A modified-key report can carry both a character code and a number indicating which modifiers were down.")
+  :today "An editor can request extended key reports while it is running and turn them off again before the shell takes over. The tests check the settings and the bytes the application receives."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
