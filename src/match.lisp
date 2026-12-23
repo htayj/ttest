@@ -45,14 +45,16 @@
        (every (lambda (parameter) (typep parameter '(integer 0))) (rest payload))
        (nth-value 1 (sgr-rendition-state (rest payload)))))
 
-(defun match-sgr-rendition (parameters payload)
+(defun parse-sgr-rendition (payload)
   (when (and (stringp payload) (plusp (length payload))
              (char= #\m (char payload (1- (length payload)))))
     (let ((fields (uiop:split-string (subseq payload 0 (1- (length payload))) :separator ";")))
       (when (every (lambda (field) (every (lambda (char) (digit-char-p char 10)) field)) fields)
-        (multiple-value-bind (state supported)
-            (sgr-rendition-state (mapcar (lambda (field) (if (zerop (length field)) 0 (parse-integer field))) fields))
-          (and supported (equal state (sgr-rendition-state parameters))))))))
+        (sgr-rendition-state (mapcar (lambda (field) (if (zerop (length field)) 0 (parse-integer field))) fields))))))
+
+(defun match-sgr-rendition (parameters payload)
+  (multiple-value-bind (state supported) (parse-sgr-rendition payload)
+    (and supported (equal state (sgr-rendition-state parameters)))))
 
 (defun valid-payload-pattern-p (payload)
   (or (stringp payload)

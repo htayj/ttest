@@ -232,8 +232,22 @@
     ("st" :st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3")
     ("urxvt" :urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31")))
 
+(defun intensity-report-pattern (groups)
+  ;; The two intensity resets have one observation, a literal SGR
+  ;; request and a rendition matcher. Never promote a probe result to
+  ;; a general route or run arbitrary :via sends on a level-1 terminal.
+  (when (and (consp groups) (null (rest groups)))
+    (loop for value in '(1 2)
+          for pattern = (list :dcs :params '(1) :intermediate "$" :final #\r
+                              :payload (list :sgr-rendition value))
+          when (equal (first groups) (list :decrqss '(:send (:dcs "$qm")) (list :expect-reply pattern)))
+            return pattern)))
+
 (defun direct-status-case-p (case)
-  (some (lambda (step) (member (first step) '(:expect-status :expect-invalid-status))) (case-steps case)))
+  (some (lambda (step)
+          (or (member (first step) '(:expect-status :expect-invalid-status))
+              (and (eq (first step) :via) (intensity-report-pattern (rest step)))))
+        (case-steps case)))
 
 (defun isolated-vt100-p (subject environment semantic-config e2e)
   ;; The original firmware can print bytes of an unfamiliar request.
@@ -1325,6 +1339,24 @@
                 (native-sgr-checksum-step-p step (first *selected-text-observer*)))
               (rest group))))
 
+(defun check-intensity-report (session pattern)
+  ;; A report about the margins can be absent even when the terminal
+  ;; can describe SGR. Only a positive DECRPSS reports the state needed
+  ;; to score the reset. Silence, refusal and a missing fence prove none.
+  (multiple-value-bind (replies fenced)
+      (session-query session '((:dcs "$qm")) :sentinel (reply-sentinel session pattern))
+    (let ((observed (reply-observation replies)) (expected (list :reply pattern)))
+      (cond ((not fenced)
+             (values :unobservable observed expected "the sentinel was not answered"))
+            ((not replies)
+             (values :unobservable observed expected "DECRQSS not answered"))
+            ((and (null (rest replies))
+                  (match-reply '(:dcs :params (1) :intermediate "$" :final #\r) (first replies))
+                  (nth-value 1 (parse-sgr-rendition (control-payload (first replies)))))
+             (values (if (match-reply pattern (first replies)) :pass :fail)
+                     observed expected nil 1 (route-note :decrqss)))
+            (t (values :unobservable observed expected "No single readable SGR report"))))))
+
 (defun perform-via (session groups env)
   (unless (and groups (every #'via-group-p groups))
     (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
@@ -1402,6 +1434,9 @@
           (values :unobservable (cons :glyph-scaled record)
                   (list :glyph-scaled (second (car (last (first groups)))))
                   (glyph-scaled-note record) nil nil))))
+    (let ((pattern (and (not unavailable) (intensity-report-pattern groups))))
+      (when (and pattern (direct-report-query-p :decrqss env "m"))
+        (return-from perform-via (check-intensity-report session pattern))))
     (values (if unavailable :unobservable (missing-route-outcome specs env)) nil nil
             (join-notes (append (reverse unavailable) (list (no-route-note specs)
                                                                   (and (member :glyph specs) *glyph-calibration-note*)))))))

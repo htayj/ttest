@@ -1102,6 +1102,43 @@
     (false (t::direct-report-query-p :decrqm (t::make-step-env :probe probe :forced-routes '(:cpr))))
     (is equal '(:cpr :reply) (t::session-routes session probe))))
 
+(define-test intensity-report-after-silent-probe
+  :parent runner
+  (let ((probe '(:geometry (24 80) :level 2 :decrqss :unanswered))
+        (low '(:geometry (24 80) :level 1 :decrqss :unanswered))
+        (request (t::encode-form '(:dcs "$qm"))))
+    (dolist (keep '(1 2))
+      (let* ((pattern (list :dcs :params '(1) :intermediate "$" :final #\r
+                            :payload (list :sgr-rendition keep)))
+             (group (list :decrqss '(:send (:dcs "$qm")) (list :expect-reply pattern)))
+             (steps (list (list :via group))))
+        (true (t::direct-status-case-p (t::make-ttest-case :steps steps)))
+        (let ((result (run-steps (make-fake-session) steps probe)))
+          (true (search request (t::result-transcript result)))
+          (is eq :unobservable (t::result-outcome result))
+          (is equal "DECRQSS not answered" (t::result-note result)))
+        (let ((result (run-steps (make-fake-session :silent t) steps probe)))
+          (is eq :unobservable (t::result-outcome result))
+          (is equal "the sentinel was not answered" (t::result-note result)))
+        (dolist (answer '((1 "0;22;1m" 1) (1 "0;22;2m" 2) (1 "0;22m" 0)
+                          (0 "" nil) (1 "1;24r" nil) (1 "999;2m" nil)))
+          (destructuring-bind (valid data retained) answer
+            (let* ((session (make-reporting-session :status (list (list "m" valid data))))
+                   (result (run-steps session steps probe)))
+              (is eq (cond ((not retained) :unobservable) ((eql keep retained) :pass) (t :fail))
+                  (t::result-outcome result))
+              (is equal (list :reply pattern) (t::result-expected result))
+              (true (search request (t::result-transcript result))))))
+        (false (search request (t::result-transcript (run-steps (make-fake-session) steps low))))
+        (dolist (groups (list (list group group)
+                              (list group '(:cpr (:expect-cursor 1 1)))
+                              (list (append group '((:send (:text "extra")))))
+                              (list (list :decrqss '(:send (:dcs "$qr")) (third group)))))
+          (false (t::intensity-report-pattern groups))
+          (let ((result (run-steps (make-fake-session) (list (cons :via groups)) probe)))
+            (false (search (t::encode-form '(:dcs "$qr")) (t::result-transcript result)))
+            (false (search request (t::result-transcript result)))))))))
+
 (define-test reviewed-level-one-status-requests
   :parent runner
   (let ((probe '(:geometry (24 80) :level 1 :decrqss :unanswered)))
