@@ -198,6 +198,29 @@
              (if animated (verified-animation-p item) (member (getf item :kind) *picture-evidence-kinds*)))
            items))
 
+(defun guide-demo-snapshots (catalog resolved)
+  (let ((demo (guide-demo-test catalog resolved)))
+    (when demo (remove-if-not #'snapshot-step-p (case-steps demo)))))
+
+(defun guide-snapshot-items (items snapshots animated)
+  "Keep the named views of a demonstration together, in the order the test
+requests them. Never complete a partial series with another recording."
+  (cond ((not (rest snapshots))
+         (let ((item (guide-picture-item items animated)))
+           (when item (list item))))
+        ;; A change detector cannot certify a held, intentionally still frame.
+        ;; Use the illustration for the synchronized-output sequence.
+        ((not animated)
+         (loop for step in snapshots
+               for name = (getf (rest step) :name)
+               for item = (and name
+                               (find-if (lambda (candidate)
+                                          (and (member (getf candidate :kind) '(:png :svg))
+                                               (equal name (getf (getf candidate :repeat) :snapshot))))
+                                        items))
+               unless item return nil
+               collect item))))
+
 ;; The size keeps the page from moving under a deep link while pictures load.
 (defun picture-size (path)
   (let ((path (and path (probe-file path))))
@@ -237,6 +260,8 @@
          ;; A different passing case may draw just one glyph while the
          ;; demonstration and its caption describe several rows.
          (item (and (eq :pass (getf provenance :outcome))
+                    ;; An exemplar is a single view.
+                    (not (rest (guide-demo-snapshots catalog resolved)))
                     (equal id (getf provenance :behaviour))
                     (equal in (and (getf provenance :override-in) (catalog-id (getf provenance :override-in))))
                     (member (getf provenance :test) (guide-picture-test-ids catalog resolved) :test #'equal)
@@ -259,6 +284,7 @@
 (defun guide-passing-pictures (catalog cards resolved)
   (let ((id (behaviour-id (resolved-behaviour resolved)))
         (animated (guide-needs-animation-p catalog resolved))
+        (snapshots (guide-demo-snapshots catalog resolved))
         (shown (guide-picture-test-ids catalog resolved)))
     (loop for (scored . entry) in (behaviour-run-rows id (guide-scored-runs cards id))
           for run = (getf scored :run)
@@ -270,33 +296,39 @@
                                           (member (result-test-id result) shown :test #'string=)
                                           (loop for (nil . item) in (evidence-items (list result))
                                                 unless (glyph-hidden-frame-p result item) collect item))
-                         for item = (guide-picture-item items animated)
-                         when item
-                           collect (list (run-subject run) item
+                         for frames = (and items (guide-snapshot-items items snapshots animated))
+                         when frames
+                           collect (list (run-subject run) frames
                                          (getf (or (case-source entry result) scored) :directory))))))
 
 (defparameter *guide-capture-order* '("xterm" "kitty" "foot" "wezterm" "ghostty" "alacritty"))
 
 (defun guide-capture-rank (picture)
-  (destructuring-bind (subject item directory) picture
+  (destructuring-bind (subject frames directory) picture
     (declare (ignore directory))
-    (+ (if (eq :svg (getf item :kind)) 100 0)
+    (+ (if (eq :svg (getf (first frames) :kind)) 100 0)
        (or (position subject *guide-capture-order* :test #'string=) (length *guide-capture-order*)))))
 
-(defun guide-terminal-picture (catalog cards resolved alt library-directory)
+(defun guide-terminal-pictures (catalog cards resolved alt library-directory)
   (let ((picture (first (sort (guide-passing-pictures catalog cards resolved)
                               (lambda (left right)
                                 (let ((a (guide-capture-rank left)) (b (guide-capture-rank right)))
                                   (if (= a b) (string< (first left) (first right)) (< a b))))))))
     (when picture
-      (destructuring-bind (subject item directory) picture
-        (guide-picture-block item (evidence-target directory item)
-                             (and (getf item :poster) (list :evidence directory (getf item :poster)))
-                             alt
-                             (guide-capture-caption item (subject-plain-name catalog subject))
-                             (and library-directory directory
-                                  (merge-pathnames (uiop:parse-unix-namestring directory)
-                                                   (uiop:pathname-parent-directory-pathname library-directory))))))))
+      (destructuring-bind (subject frames directory) picture
+        (let ((root (and library-directory directory
+                         (merge-pathnames (uiop:parse-unix-namestring directory)
+                                          (uiop:pathname-parent-directory-pathname library-directory)))))
+          (loop for item in frames for i from 1
+                for name = (and (rest frames) (getf (getf item :repeat) :snapshot))
+                for label = (and name (format nil "~D. ~A" i (string-capitalize name)))
+                collect (guide-picture-block
+                         item (evidence-target directory item)
+                         (and (getf item :poster) (list :evidence directory (getf item :poster)))
+                         (if label (format nil "~A (~A)" alt name) alt)
+                         (inlines (and label (list :strong label)) (and label ". ")
+                                  (guide-capture-caption item (subject-plain-name catalog subject)))
+                         root)))))))
 
 (defun guide-key-name (key)
   (let ((name (symbol-name key)))
@@ -451,36 +483,38 @@
             (inlines '(:strong "Illustration.")
                      " Drawn from the test. ESC stands for the escape byte, and spaces separate the bytes for reading.")))))
 
-(defun guide-picture (catalog cards resolved library-directory)
-  "Return the picture and the text describing the correct result."
+(defun guide-pictures (catalog cards resolved library-directory)
+  "Return a list of picture blocks and the text describing the correct result."
   (let* ((title (compare-row-title resolved))
          (see (resolved-you-should-see resolved))
          (alt (format nil "Correct result for “~A”" title))
-         (capture (or (guide-exemplar-picture catalog resolved library-directory alt)
-                      (guide-terminal-picture catalog cards resolved alt library-directory)))
+         (exemplar (guide-exemplar-picture catalog resolved library-directory alt))
+         (capture (if exemplar (list exemplar)
+                      (guide-terminal-pictures catalog cards resolved alt library-directory)))
          (illustration (and (not capture)
                             (gethash (behaviour-id (resolved-behaviour resolved))
                                      (guide-data-illustrations (catalog-guide-data catalog))))))
     (cond (capture (values capture see))
-          (illustration (values (guide-authored-illustration illustration) (or (getf illustration :see) see)))
+          (illustration (values (list (guide-authored-illustration illustration)) (or (getf illustration :see) see)))
           (t (let ((drawn (guide-test-illustration catalog resolved)))
-               (values drawn (unless (find "Terminal sends" (second drawn) :key #'first :test #'equal) see)))))))
+               (values (when drawn (list drawn))
+                       (unless (find "Terminal sends" (second drawn) :key #'first :test #'equal) see)))))))
 
 (defun guide-behaviour-blocks (catalog cards resolved library-directory pictures)
   (let* ((id (behaviour-id (resolved-behaviour resolved)))
          (in (resolved-overridden-in resolved))
          (use (behaviour-use catalog id in)))
-    (destructuring-bind (picture see)
+    (destructuring-bind (blocks see)
         (or (gethash (cons id in) pictures)
             (setf (gethash (cons id in) pictures)
-                  (multiple-value-list (guide-picture catalog cards resolved library-directory))))
+                  (multiple-value-list (guide-pictures catalog cards resolved library-directory))))
       (append
        (list (list :heading 4 (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
                    :id (guide-behaviour-anchor resolved)))
        (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
        (when use (list (list :paragraph (inlines '(:strong "Why programs use it.") " " use))))
        (when see (list (list :paragraph (inlines '(:strong "Correct result.") " " see))))
-       (when picture (list picture))))))
+       blocks))))
 
 (defun guide-group-blocks (catalog cards standard-id group library-directory pictures)
   (destructuring-bind (origin . members) group

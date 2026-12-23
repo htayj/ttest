@@ -408,6 +408,8 @@ main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
 .illustration pre.screen { margin: 0; }
 .illustration .row-number { color: #9a9aa6; user-select: none; }
 .illustration .cursor { background: var(--screen-fg); }
+.illustration .sync-wait { color: white; background: #ad2222; }
+.illustration .sync-done { color: black; background: #5ebc54; }
 .illustration .one-cell { display: inline-block; width: 1ch; white-space: nowrap; }
 .exchange { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .exchange svg { flex: 1 1 18rem; max-width: 26rem; height: auto; }

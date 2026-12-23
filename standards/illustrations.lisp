@@ -5,6 +5,13 @@
 ;; that describes a recording. Keyboard tests are drawn from the tests
 ;; themselves and need no entry here.
 
+(illustration "synchronized-output-2026/rendering/sync-holds-until-explicit-release"
+  :screen (("Before     " (:sync-wait "WAIT"))
+           ("On hold    " (:sync-wait "WAIT"))
+           ("Released   " (:sync-done "DONE")))
+  :caption "Three views of the same four cells on row 5. The program writes DONE during the hold. You see the change when it releases the screen."
+  :see "The red WAIT stays visible until the program clears mode 2026. The whole word changes to green DONE at once.")
+
 (illustration "dec-vt220/level/decstr-ignored-at-level-one"
   :screen ((1 "In VT100 mode the soft reset is ignored")
            (3 "VT100 mode on; rows 5-10 became a scrolling region counted from its")

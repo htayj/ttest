@@ -98,7 +98,7 @@
              (library (merge-pathnames "library/" root))
              (resolved (resolved-entry catalog "dec-vt102" "ecma-48/cursor/cup"))
              (exemplar (merge-pathnames "ecma-48/cursor/cup/exemplar.lisp" library)))
-        (flet ((picture () (t::guide-picture catalog cards resolved library)))
+        (flet ((picture () (first (t::guide-pictures catalog cards resolved library))))
           (is equal '(:exemplar "ecma-48/cursor/cup" nil "exemplar.png") (second (picture)))
           (t::write-data-forms '((t::exemplar :behaviour "ecma-48/cursor/cup" :system :xterm-102 :run "r"
                                   :test "ecma-48/cursor/cup#demo" :outcome :fail
@@ -134,7 +134,7 @@
          (run (t::make-run :subject "xterm-102" :backend :tty))
          (scored (list :score (list :behaviours (list entry)) :run run :directory "results/newer/"))
          (cards (list (list :rows (list (cons id scored))))))
-    (flet ((picture () (t::guide-terminal-picture catalog cards resolved "A box" nil)))
+    (flet ((picture () (first (t::guide-terminal-pictures catalog cards resolved "A box" nil))))
       (is equal '(:evidence "results/earlier/" "demo.png") (second (picture)))
       (setf (t::result-outcome demo) :fail)
       (false (picture))
@@ -142,6 +142,38 @@
       (false (picture))
       (setf (getf entry :outcome) :pass (t::run-backend run) :common-term-engine)
       (false (picture)))))
+
+(define-test guide-keeps-named-views-together
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (id "dec-vt520/rendering/decscusr-selects-visible-shape")
+         (resolved (resolved-entry catalog "dec-vt520" id))
+         (block '(:kind :png :path "block.png" :repeat (:snapshot "block")))
+         (line '(:kind :png :path "underline.png" :repeat (:snapshot "underline")))
+         (demo (t::make-result :test-id (concatenate 'string id "#demo") :behaviour-id id :outcome :pass
+                               :evidence (list line block)))
+         (entry (list :id id :results (list demo) :status :verified :outcome :pass))
+         (run (t::make-run :subject "xterm-520" :backend :tty))
+         (scored (list :score (list :behaviours (list entry)) :run run :directory "results/paired/"))
+         (cards (list (list :rows (list (cons id scored))))))
+    (flet ((frames () (t::guide-terminal-pictures catalog cards resolved "Cursor" nil)))
+      (let ((all (frames)))
+        (is equal '((:evidence "results/paired/" "block.png") (:evidence "results/paired/" "underline.png"))
+            (mapcar #'second all))
+        (is equal '("Cursor (block)" "Cursor (underline)") (mapcar #'third all))
+        (true (search "2. Underline" (t::inline-text (getf (cdddr (second all)) :caption)))))
+      (setf (t::result-evidence demo) (list block))
+      (false (frames))
+      (setf (t::result-evidence demo) (list line line))
+      (false (frames))))
+  (let* ((catalog (t::load-catalog))
+         (resolved (resolved-entry catalog "synchronized-output-2026"
+                                   "synchronized-output-2026/rendering/sync-holds-until-explicit-release"))
+         (block (first (t::guide-pictures catalog nil resolved nil)))
+         (page (t::render-html-block block #'identity)))
+    (is eq :screen (first block))
+    (is = 2 (site-count-substrings ">WAIT</span>" page))
+    (is = 1 (site-count-substrings ">DONE</span>" page))))
 
 (define-test guide-separates-behaviours-that-apply-nowhere
   :parent "guide"
