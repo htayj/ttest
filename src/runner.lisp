@@ -235,12 +235,10 @@
 (defun direct-status-case-p (case)
   (some (lambda (step) (member (first step) '(:expect-status :expect-invalid-status))) (case-steps case)))
 
-(defun isolated-vt100-status-p (subject environment semantic-config e2e)
-  ;; The original firmware can print the payload of ESC P ... ESC \.
-  ;; A fresh, private simulator can exercise an explicit status request
-  ;; even then. Do not advertise DCS framing or reuse the screen. Cold
-  ;; child metadata includes launch and startup receipts. Sessions only
-  ;; pass the individual source hash and terminfo to run-selected-case.
+(defun isolated-vt100-p (subject environment semantic-config e2e)
+  ;; The original firmware can print bytes of an unfamiliar request.
+  ;; A fresh, private simulator can exercise it without reusing the
+  ;; screen. Sessions lack the startup and launch receipts below.
   (let ((package (getf (getf semantic-config :render-policy) :terminal-package))
         (flags (getf semantic-config :terminal-flags)))
     (and (equal subject "terminal-simulator-vt100")
@@ -269,7 +267,7 @@
                 (equal (third pin) (getf package :store)))
            (list* :dcs-framing (second pin) probe))
           ((and case (direct-status-case-p case)
-                (isolated-vt100-status-p subject environment semantic-config e2e))
+                (isolated-vt100-p subject environment semantic-config e2e))
            (list* :isolated-status :vt100 probe))
           (t probe))))
 
@@ -2380,6 +2378,71 @@
                (values outcome seen expected note tier route))))
           (t (perform-step session step env)))))
 
+(defparameter *reset-origin-behaviour* "dec-vt220/reset/decstr-resets-origin-mode-and-margins")
+(defstruct reset-position stimulus row col demo moved confirmed)
+(defvar *reset-position* nil)
+
+(defun selected-reset-position (entry outcomes probe)
+  ;; An ignored DECSTR would appear to preserve the cursor. When the
+  ;; reset prerequisite failed, only a witnessed displacement can decide.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (steps (and test (case-steps test)))
+         (i (position :expect-cursor steps :key #'first))
+         (stimulus (and i (plusp i) (nth (1- i) steps))))
+    (when (and (equal (behaviour-id rule) "dec-vt220/reset/decstr-keeps-cursor-position")
+               stimulus (not (rest (resolved-tests entry))) (not (resolved-context entry))
+               (eq :none (behaviour-detection rule)) (not (ttest-case-setup test)) (not (ttest-case-restore test))
+               (equal (behaviour-assumes rule)
+                      (list "ecma-48/reports/cpr-reply" "ecma-48/cursor/cup" *reset-origin-behaviour*))
+               (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
+               (eq :pass (gethash "ecma-48/cursor/cup" outcomes))
+               (eq :fail (gethash *reset-origin-behaviour* outcomes))
+               (equal '(24 80) (getf probe :geometry)) (equal "?1;0c" (getf probe :da1))
+               (eql 1 (getf probe :level)) (null (getf probe :max-level)))
+      (let* ((slug (ttest-case-slug test)) (demo (eq slug :demo))
+             (pos (second (assoc slug '((:mid-screen (7 15)) (:bottom-right (20 70)) (:demo (8 40)))))))
+        (when (and pos (eq :send (first stimulus))
+                   (equal (last (rest stimulus) (if demo 3 2))
+                          (append (list (list :csi (format nil "~D;~D" (first pos) (second pos)) #\H)
+                                        '(:csi "!" #\p))
+                                  (when demo '((:text "*")))))
+                   (equal (nth i steps) (list :expect-cursor (first pos) (+ (second pos) (if demo 1 0)))))
+          (make-reset-position :stimulus stimulus :row (first pos) :col (second pos) :demo demo))))))
+
+(defun reset-position-reply-p (session probe start row col)
+  (and (typep row '(integer 1 24)) (typep col '(integer 1 80))
+       (equalp (encode-form (list :csi (format nil "~D;~D" row col) #\R))
+               (fenced-report-bytes (make-result :io (nthcdr start (session-ordered-io session)))
+                                    probe *cpr-request*))))
+
+(defun perform-reset-position-step (session step env control)
+  (let* ((probe (env-probe env)) (row (reset-position-row control)) (col (reset-position-col control))
+         (demo (reset-position-demo control)) (last (+ col (if demo 1 0))))
+    (cond ((equal step (reset-position-stimulus control))
+           ;; Keep the reset's DA1 barrier. In the demo, measure the
+           ;; motion before the asterisk can advance the cursor itself.
+           (send-step-forms session (butlast (rest step) (if demo 2 1)))
+           (let ((placed (exact-cursor-control-p session probe row col))
+                 (start (length (session-io session)))
+                 (suffix (last step (if demo 2 1))))
+             (send-step-forms session (list (first suffix)))
+             (multiple-value-bind (r c) (session-cpr session)
+               (setf (reset-position-moved control)
+                     (and placed (reset-position-reply-p session probe start r c)
+                          (not (and (= row r) (= col c))) (list r c))))
+             (when demo (send-step-forms session (rest suffix))))
+           :pass)
+          ((and (reset-position-moved control) (eq :expect-cursor (first step)))
+           (let* ((start (length (session-io session))) (after (reset-position-moved control))
+                  (r (first after)) (c (+ (second after) (if demo 1 0))))
+             (multiple-value-bind (outcome seen expected note tier route) (perform-step session step env)
+               (setf (reset-position-confirmed control)
+                     (and (eq :fail outcome) (equal expected (list :cursor row last))
+                          (equal seen (list :cursor r c))
+                          (reset-position-reply-p session probe start r c)))
+               (values outcome seen expected note tier route))))
+          (t (perform-step session step env)))))
+
 (defvar *column-control* nil)
 
 (defun column-report-control-p (entry outcomes probe e2e)
@@ -2749,6 +2812,7 @@
                       (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
                           (cond (*origin-check* (perform-origin-check session test-step env *origin-check*))
                                 (*scroll-check* (perform-scroll-check session test-step env *scroll-check*))
+                                (*reset-position* (perform-reset-position-step session test-step env *reset-position*))
                                 (*line-erase-view*
                                  (perform-line-erase-step session test-step env *line-erase-view* (demo-case-p case)))
                                 ((and *column-control* (eq :expect-cursor (first test-step)))
@@ -2840,6 +2904,11 @@
                (not (eq :error outcome)))
       (return-from perform-steps
         (values :unobservable nil nil (assumption-note *cud-margin-behaviour* :fail)
+                1 evidence :legacy (nreverse visual))))
+    (when (and *reset-position* (not (eq :error outcome))
+               (not (and (eq :fail outcome) (reset-position-confirmed *reset-position*))))
+      (return-from perform-steps
+        (values :unobservable nil nil (assumption-note *reset-origin-behaviour* :fail)
                 1 evidence :legacy (nreverse visual))))
     ;; On builds where CUU crosses a live margin, the authored cursor
     ;; assertion alone could pass even if the region survived. Inspect
@@ -3487,6 +3556,7 @@
            (and *rendition-reset-reader* (equal assumed *selective-erase-behaviour*))
            (and *origin-check* (equal assumed *cup-origin-behaviour*))
            (and *scroll-check* (equal assumed *cud-margin-behaviour*))
+           (and *reset-position* (equal assumed *reset-origin-behaviour*))
            (and *timing-margins* (equal assumed *cuu-margin-behaviour*))
            (and *vt52-address-control* (equal assumed *vt52-address-behaviour*))
            (and *column-effects* (equal assumed *column-width-behaviour*))
@@ -4203,6 +4273,11 @@
                   (not *delivery-mutation*) (typep (session-transport session) 'tty-transport)
                   (selected-scroll-check entry outcomes
                                          (margin-reader-profile probe environment semantic-config e2e))))
+           (*reset-position*
+             (and (not initial-probe) (not max-level) (not *delivery-mutation*)
+                  (session-controller session) (typep (session-transport session) 'tty-transport)
+                  (isolated-vt100-p (subject-id subject) environment semantic-config e2e)
+                  (selected-reset-position entry outcomes probe)))
            (*column-control* (and *selected-wezterm-reports* (not initial-probe) (not max-level)
                                   (session-controller session)
                                   (typep (session-transport session) 'tty-transport)
@@ -4293,6 +4368,16 @@
                                   "The cursor moved when the invalid region was requested. The two position reports came before any cursor-down command.")))))
                 ((eq (result-outcome result) :unobservable)
                  (setf (result-unobservable-reason result) (blocked-reason *cud-margin-behaviour* :fail)))))
+        (when *reset-position*
+          (cond ((and (eq :fail (result-outcome result)) (reset-position-confirmed *reset-position*))
+                 (setf (result-note result)
+                       (join-notes
+                        (list (result-note result)
+                              (format nil "The soft reset request moved the cursor from ~D,~D to ~{~D,~D~}. The VT100 reported both positions before any more text was sent."
+                                      (reset-position-row *reset-position*) (reset-position-col *reset-position*)
+                                      (reset-position-moved *reset-position*))))))
+                ((eq (result-outcome result) :unobservable)
+                 (setf (result-unobservable-reason result) (blocked-reason *reset-origin-behaviour* :fail)))))
         (when *timing-margins*
           (cond (*timing-margins-verified*
                  (setf (result-note result)
@@ -4404,6 +4489,10 @@
                                  (list :origin-reports (origin-check-operation *origin-check*)))
                                (when (and *scroll-check* (scroll-check-confirmed *scroll-check*))
                                  (list :scroll-region (scroll-check-kind *scroll-check*)))
+                               (when (and *reset-position* (reset-position-confirmed *reset-position*))
+                                 (list :reset-motion (list (list (reset-position-row *reset-position*)
+                                                                (reset-position-col *reset-position*))
+                                                          (reset-position-moved *reset-position*))))
                                (when (integerp *column-control*) (list :tty-columns *column-control*))
                                (when *column-response* (list :column-request *column-response*))
                                (when (and *column-response* *column-region*

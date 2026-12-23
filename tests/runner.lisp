@@ -3124,6 +3124,77 @@
               (false (t::result-expected result))
               (false (t::result-observed result)))))))))
 
+(define-test reset-position-contradiction
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test 'equal))
+         (probe '(:da1 "?1;0c" :level 1 :geometry (24 80)))
+         (command (t::encode-form '(:csi "!" #\p)))
+         (report (t::encode-form t::*cpr-request*)))
+    (setf (gethash "ecma-48/reports/cpr-reply" outcomes) :pass
+          (gethash "ecma-48/cursor/cup" outcomes) :pass
+          (gethash t::*reset-origin-behaviour* outcomes) :fail)
+    (labels ((check (entry mode)
+               (let* ((fake (make-fake-terminal :da1 "?1;0c" :ignore-decstr t))
+                      (sent nil)
+                      (count 0)
+                      (transport
+                        (make-instance
+                         't::scripted-transport :chunk-size 1
+                         :responder
+                         (lambda (bytes)
+                           (cond ((equalp command bytes)
+                                  (setf sent t)
+                                  (fake-respond fake
+                                                (case mode
+                                                  (:ignore bytes)
+                                                  (:home (t::encode-form '(:csi "" #\H)))
+                                                  (t (t::encode-form '(:text "p"))))))
+                                 ((equalp report bytes)
+                                  (incf count)
+                                  (let ((reply (fake-respond fake bytes)))
+                                    (cond ((and (eq mode :wrong-start) (not sent)) (fake-csi-reply "2;3R"))
+                                          ((and (eq mode :outside) (= count 2)) (fake-csi-reply "25;1R"))
+                                          ((and (eq mode :drift) (= count 3)) (fake-csi-reply "2;8R"))
+                                          ((eql count mode)
+                                           (t::join-octets (list reply reply)))
+                                          (t reply))))
+                                 (t (fake-respond fake bytes))))))
+                      (session (make-instance 't::session :transport transport :timeout 0.05))
+                      (t::*reset-position* (t::selected-reset-position entry outcomes probe)))
+                 (true t::*reset-position*)
+                 (t::transport-open transport)
+                 (unwind-protect
+                      (progn
+                        (setf (t::session-probe-result session) probe)
+                        (let ((result (t::run-case session (first (t::resolved-tests entry)) probe :required t)))
+                          (true sent)
+                          (if (member mode '(:move :home))
+                              (progn (is eq :fail (t::result-outcome result))
+                                     (true (t::reset-position-confirmed t::*reset-position*))
+                                     (if (eq mode :home)
+                                         (is equal '(1 1) (t::reset-position-moved t::*reset-position*))
+                                         (is = (1+ (third (t::result-expected result)))
+                                             (third (t::result-observed result)))))
+                              (progn (is eq :unobservable (t::result-outcome result))
+                                     (false (t::reset-position-confirmed t::*reset-position*))
+                                     (true (t::assumption-note-p (t::result-note result)))))))
+                   (t::transport-close transport)))))
+      (dolist (slug '("mid-screen" "bottom-right" "demo"))
+        (let ((entry (t::selected-case-entry
+                      catalog "dec-vt220"
+                      (concatenate 'string "dec-vt220/reset/decstr-keeps-cursor-position#" slug))))
+          (dolist (mode '(:move :home :ignore :wrong-start :outside :drift 1 2 3)) (check entry mode))
+          (false (t::selected-reset-position entry outcomes (list* :max-level 1 probe)))
+          (false (t::selected-reset-position entry outcomes (list* :da1 "?62c" probe)))
+          (dolist (key '("ecma-48/reports/cpr-reply" "ecma-48/cursor/cup"))
+            (setf (gethash key outcomes) :fail)
+            (false (t::selected-reset-position entry outcomes probe))
+            (setf (gethash key outcomes) :pass))
+          (setf (gethash t::*reset-origin-behaviour* outcomes) :pass)
+          (false (t::selected-reset-position entry outcomes probe))
+          (setf (gethash t::*reset-origin-behaviour* outcomes) :fail))))))
+
 (define-test measured-level-switches
   :parent runner
   (let* ((catalog (t::load-catalog (t::system-root)))
