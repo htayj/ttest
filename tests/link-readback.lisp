@@ -2411,12 +2411,31 @@
 
 (define-test rio-steady-chart :parent runner
   (let* ((catalog (or *pane-catalog* (setf *pane-catalog* (t::load-catalog (t::system-root))))))
+    (let* ((entry (t::selected-case-entry catalog "dec-vt420"
+                                          "dec-vt420/rectangles/deccara-changes-attributes#demo"
+                                          :include-draft t))
+           (case (t::copy-ttest-case (first (t::resolved-tests entry))))
+           (steps (t::case-steps case))
+           (read (assoc :via steps)))
+      (true (t::native-sgr-case-p entry case :rio))
+      ;; The legend must follow the sole assertion. Blink from an earlier
+      ;; draw or a second read cannot be ruled out by the steady chart.
+      (dolist (form '((:csi "5" #\m) (:csi "8;34;8;51;5$" #\r)))
+        (setf (t::ttest-case-steps case) (cons (list :send form) steps))
+        (false (t::native-sgr-case-p entry case :rio)))
+      (setf (t::ttest-case-steps case) (append steps (list read)))
+      (false (t::native-sgr-case-p entry case :rio))
+      (setf (t::ttest-case-steps case) steps
+            (t::ttest-case-setup case) '((:send (:csi "5" #\m))))
+      (false (t::native-sgr-case-p entry case :rio)))
     (flet ((readable (name)
              (let ((entry (t::selected-case-entry catalog (subseq name 0 (position #\/ name)) name :include-draft t)))
                (t::native-sgr-case-p entry (first (t::resolved-tests entry)) :rio))))
       (true (readable "ecma-48/sgr/sgr-one-selects-bold#sets-bold"))
       (true (readable "dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse"))
       (true (readable "dec-vt420/rectangles/deccara-changes-attributes#bold"))
+      (true (readable "dec-vt420/rectangles/decrara-reverses-attributes#demo"))
+      (false (readable "dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink"))
       (false (readable "dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink"))
       (false (readable "ecma-48/sgr/sgr-five-selects-blink#sets-blink"))
       (false (readable "ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25"))

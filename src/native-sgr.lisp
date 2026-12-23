@@ -70,22 +70,22 @@
          (loop for step in steps
                always (or (not (eq :send (first step))) (every #'vt100-style-form-p (rest step)))))))
 
-(defun chart-style-control-p (form adapter)
+(defun chart-style-control-p (form adapter &optional after-read)
   ;; Rio's pinned parser stores SGR 5 but the renderer never draws
-  ;; that bit. Only admit cases without a way to set it, including
-  ;; rectangular changes where the first four fields are coordinates.
+  ;; that bit. Exclude blink until the only grid read is complete.
+  ;; The DECCARA and DECRARA demos draw blinking legends afterwards.
   (or (not (eq :csi (first form)))
-      (let ((parameters (second form)))
+      (let ((parameters (second form))
+            (allow-blink (or after-read (not (eq adapter :rio)))))
         (case (third form)
           (#\m (or (member parameters '("" "0" "1" "4" "7" "1;4" "1;4;7" "22" "24" "27") :test #'equal)
-                   (and (not (eq adapter :rio))
-                        (member parameters '("5" "1;4;5;7" "25") :test #'equal))))
+                   (and allow-blink (member parameters '("5" "1;4;5;7" "25") :test #'equal))))
           ((#\r #\t)
            (let ((fields (uiop:split-string (string-right-trim "$" parameters) :separator '(#\;))))
              (and (> (length fields) 4)
                   (loop for field in (nthcdr 4 fields)
                         always (or (member field '("0" "1" "4" "7" "22" "24" "27") :test #'equal)
-                                   (and (not (eq adapter :rio)) (member field '("5" "25") :test #'equal)))))))
+                                   (and allow-blink (member field '("5" "25") :test #'equal)))))))
           (t t)))))
 
 (defun chart-style-case-p (case adapter)
@@ -93,11 +93,13 @@
   ;; rows 20 to 24 during the single cell assertion. Spaces have no
   ;; reliable style signature, but do not hide a contradiction elsewhere.
   (and (member adapter '(:st :foot :rio))
+       (not (ttest-case-setup case))
        (single-style-read-p case)
-       (loop for step in (case-steps case) always
+       (loop with after-read = nil for step in (case-steps case) always
          (case (first step)
-           (:send (every (lambda (form) (chart-style-control-p form adapter)) (rest step)))
-           (:via (loop for group in (rest step)
+           (:send (every (lambda (form) (chart-style-control-p form adapter after-read)) (rest step)))
+           (:via (setf after-read t)
+                 (loop for group in (rest step)
                        always
                        (or (eq :decrqss (first group))
                            (and (member (first group) '(:checksum :grid-attributes))

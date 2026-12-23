@@ -335,10 +335,10 @@
       (let ((cell (list (1+ (floor i 80)) (1+ (mod i 80)))))
         (setf (svref tiles i) (pixel-image-rgba (cell-window-pixels image (glyph-cell-window cell) size)))))))
 
-;; On xterm 412 a cursor position report can say column 80 on a
-;; double-width row. GetLineDblCS still controls the width of the
-;; cursor block (ptyx.h, LineCharSet and LineCursorX, charproc.c,
-;; ShowCursor). Observe the row flag changing in this very test.
+;; Both Contour and xterm 412 can report column 80 on a double-width
+;; row. Their cursor blocks still grow on that row. On xterm see
+;; GetLineDblCS (ptyx.h, LineCharSet and LineCursorX, charproc.c,
+;; ShowCursor). Observe the width changing in this very test.
 ;; Never use the report alone as proof of a change of line size.
 (defun line-erase-test-p (test)
   (let ((steps (case-steps test)))
@@ -369,18 +369,24 @@
                                           (print-readable-text-p (second text)) (< (length (second text)) 80)))
                         (equal (car (last drawing)) '(:text "ordinary again"))))))))))
 
-(defun xterm-line-erase-p (entry probe environment config e2e)
-  (let ((pin (second (assoc :xterm *link-pins*)))
-        (package (getf (getf config :render-policy) :terminal-package)))
-    (and (eq :xterm (getf environment :terminal)) (eq :xterm (getf config :terminal))
-         (equal "XTerm(412)" (getf probe :xtversion)) (not (getf probe :max-level))
+(defun line-erase-reader (entry probe environment config e2e)
+  (let* ((adapter (getf environment :terminal))
+         (pin (case adapter
+                (:xterm (second (assoc :xterm *link-pins*)))
+                (:contour (third (find :contour *selection-text-pins* :key #'second)))))
+         (package (getf (getf config :render-policy) :terminal-package)))
+    (and pin (eq adapter (getf config :terminal)) (not (getf probe :max-level))
          (equal pin (getf environment :package-store)) (equal pin (getf package :store))
          (equal '(10 19) (getf environment :cell-size))
          (equal '(0 0 800 456) (getf environment :crop))
          (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
          (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
          (equal '(24 80) (getf (getf e2e :startup) :geometry))
-         (line-erase-test-p (first (resolved-tests entry))))))
+         (line-erase-test-p (first (resolved-tests entry)))
+         (case adapter
+           (:xterm (and (equal "XTerm(412)" (getf probe :xtversion)) :xterm-412))
+           (:contour (and (equal "contour 0.8.0" (getf probe :xtversion))
+                          (equal "contour-0.8.0.9335" (getf environment :version)) :contour))))))
 
 (defun line-erase-frame-p (image phase demo)
   ;; All three readings use the very same empty cell background and

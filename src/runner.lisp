@@ -4078,13 +4078,15 @@
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
-           (*line-erase-view*
+           (line-reader
              (and (equal unmet "dec-vt100/lines/decdwl-halves-line-width")
                   (eq :fail (gethash unmet outcomes))
                   (eq :pass (gethash "ecma-48/reports/cpr-reply" outcomes))
                   (equal (behaviour-assumes behaviour) (list "ecma-48/reports/cpr-reply" unmet))
                   (not initial-probe) (not *cursor-view*) (getf probe :da1)
-                  (xterm-line-erase-p entry probe environment semantic-config e2e)
+                  (line-erase-reader entry probe environment semantic-config e2e)))
+           (*line-erase-view*
+             (and line-reader
                   (selected-cursor-view session entry max-level probe environment semantic-config e2e nil t)))
            (results (cond ((not unmet)
                            (run-behaviour session entry probe outcomes
@@ -4230,7 +4232,7 @@
                                (when *kitty-erase-read* (list :kitty-erase-rows *kitty-erase-rows*))
                                (when *rendition-reset-reader* (list :rendition-reset *rendition-reset-reader*))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
-                                 '(:line-width :xterm-412))
+                                 (list :line-width line-reader))
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
