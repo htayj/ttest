@@ -3124,6 +3124,121 @@
               (false (t::result-expected result))
               (false (t::result-observed result)))))))))
 
+(define-test measured-level-switches
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (outcomes (make-hash-table :test 'equal))
+         (status "dec-vt320/reports/decrqss-reports-conformance-level")
+         (dec "dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset")
+         (four "dec-vt420/level/decscl-sixty-four-selects-level-four#")
+         (five "dec-vt520/level/decscl-sixty-five-selects-level-five#")
+         (one "dec-vt320/level/decscl-sixty-one-drops-vt300-reports#")
+         (probe '(:da1 "?62c" :level 2 :da1-pp 62 :xtversion "XTerm(412)" :geometry (24 80)
+                  :decrqss :answered :decrqm :answered))
+         (contour '(:da1 "?65;1;3;4;7;9;18;21;22;29;52;314c" :level 5 :da1-pp 65
+                    :geometry (24 80) :xtversion "contour 0.8.0" :decrqss :answered :decrqm :answered))
+         (launch '(:schema 1 :source-hash "catalog" :plan-hash "plan" :launch-sha256 "launch"
+                   :startup (:geometry (24 80)))))
+    (setf (gethash "dec-vt220/level/decscl-performs-soft-reset" outcomes) :pass
+          (gethash "dec-vt320/reports/deccir-reports-cursor-position" outcomes) :unsupported
+          (gethash "dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset" outcomes) :unsupported
+          (gethash dec outcomes) :pass)
+    (labels ((entry (stem slug)
+               (t::selected-case-entry catalog (subseq stem 0 9) (concatenate 'string stem slug) :include-draft t))
+             (select-level (item facts &optional (job launch) wrong-pin)
+               (let* ((xterm (= 2 (getf facts :level))) (adapter (if xterm :xterm :contour))
+                      (pin (if xterm (second (assoc :xterm t::*link-pins*))
+                               (third (assoc "contour" t::*selection-text-pins* :test #'equal)))))
+                 (t::selected-level-check item outcomes facts (list :terminal adapter :package-store pin)
+                                          (list :terminal adapter :render-policy
+                                                (list :terminal-package (list :store (or wrong-pin pin)))) job)))
+             (calibrate (facts &optional defect)
+               (let* ((fake (make-fake-terminal :da1 (getf facts :da1) :decrqss t))
+                      (request (t::encode-form t::*level-status-request*))
+                      (transport (make-instance
+                                  't::scripted-transport :chunk-size 1
+                                  :responder
+                                  (lambda (bytes)
+                                    (cond ((and (equalp bytes request) (eq defect :constant))
+                                           (fake-dcs-reply "1$r65;1\"p"))
+                                          ((and (equalp bytes request) (= 1 (fake-operating-level fake))
+                                                (not (eq defect :spurious)))
+                                           (t::empty-octets))
+                                          ((and (equalp bytes (t::encode-form t::*da1-request*))
+                                                (= 4 (fake-operating-level fake)) (not (eq defect :identity)))
+                                           (fake-csi-reply t::*contour-level-four-da1*))
+                                          (t (fake-respond fake bytes))))))
+                      (session (make-instance 't::session :transport transport :timeout 0.05)))
+                 (t::transport-open transport)
+                 (unwind-protect
+                      (progn
+                        (setf (t::session-probe-result session) facts)
+                        (t::calibrate-level-report session facts))
+                   (t::transport-close transport))))
+             (event (kind form)
+               (list :direction kind :octets (t::encode-form form) :cleanup nil))
+             (observation (facts target reported &optional extra)
+               (let* ((quiet (= target 61)) (mode (and quiet reported))
+                      (payload (when reported (format nil "~D;1\"p" reported)))
+                      (answer (if mode '(:csi "?7;1$" #\y) (list :dcs (format nil "1$r~A" payload))))
+                      (fence (list :direction :rx :cleanup nil
+                                   :octets (fake-csi-reply
+                                            (if (and (eq facts contour) (= target 64))
+                                                t::*contour-level-four-da1* (getf facts :da1)))))
+                      (events (append
+                               (list (event :tx (list :csi (format nil "~D~A\"" target (if quiet "" ";1")) #\p))
+                                     (event :tx t::*da1-request*) fence
+                                     (event :tx (if quiet '(:csi "?7$" #\p) t::*level-status-request*))
+                                     (event :tx t::*da1-request*))
+                               (when reported (list (event :rx answer)))
+                               (when extra (list (event :rx answer)))
+                               (list fence))))
+                 (t::make-result :io events :outcome (if (or (and quiet (not reported)) (eql target reported))
+                                                        :pass :fail)
+                                 :expected (if quiet '(:no-reply) (list :status "\"p" :params (list target 1)))
+                                 :observed (cond (mode '(:reply "CSI ?7;1$y"))
+                                                 (quiet '(:no-reply))
+                                                 (t (list :status "\"p" payload '(:validity 1))))))))
+      (true (calibrate probe))
+      (false (calibrate probe :spurious))
+      (true (calibrate contour))
+      (false (calibrate contour :identity))
+      (false (calibrate contour :constant))
+      (dolist (facts (list probe contour))
+        (setf (gethash status outcomes) (if (eq facts probe) :fail :unobservable))
+        (dolist (pair (list (list four "level-four" 64) (list four "demo" 64)
+                            (list five "report" 65) (list five "demo" 65)
+                            (list one "decrqm-dec" 61) (list one "demo" 61)))
+          (destructuring-bind (stem slug target) pair
+            (let* ((item (entry stem slug)) (check (select-level item facts)))
+              (if (and (eq facts contour) (= target 61))
+                  (false check)
+                  (progn
+                    (true check)
+                    (is = target (t::level-check-target check))
+                    (false (select-level item facts (list* :session-cases '("another") launch)))
+                    (false (select-level item (list* :decrqss :unanswered facts)))
+                    (false (select-level item (list* :max-level 2 facts)))
+                    (false (select-level item facts launch "unreviewed"))
+                    (let* ((reported (if (eq facts probe) 62 target))
+                           (result (observation facts target reported)))
+                      (false (t::level-observation-p result facts facts check))
+                      (setf (t::level-check-start check) 0)
+                      (true (t::level-observation-p result facts facts check))
+                      (false (t::level-observation-p result facts (list* :da1 "?6c" facts) check))
+                      (false (t::level-observation-p (observation facts target reported t) facts facts check))
+                      (setf (t::result-io result) (butlast (t::result-io result)))
+                      (false (t::level-observation-p result facts facts check))
+                      (when (= target 61)
+                        (false (t::level-observation-p (observation facts target nil) facts facts check))))))))))
+      (dolist (slug '("decrqpsr" "decrqm-ansi"))
+        (false (select-level (entry one slug) probe)))
+      (setf (gethash dec outcomes) :fail)
+      (false (select-level (entry one "decrqm-dec") probe))
+      (setf (gethash status outcomes) :unsupported)
+      (false (select-level (entry four "demo") probe))
+      (false (select-level (entry five "report") contour)))))
+
 (define-test restored-tabs-need-a-confirmed-contradiction
   :parent runner
   (let ((id "dec-vt320/reports/decrsps-restores-tab-stops#reported")

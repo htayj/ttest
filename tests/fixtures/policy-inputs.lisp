@@ -389,7 +389,7 @@
    :sha256 "e0b56af05463e1c7f040de020b50bb08cdac058148ebce82ae27976ac2700c9e"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static"))
   ("src/runner.lisp"
-   :sha256 "ea9e7c54ac028c3c962f338c614f2db00d7d5e57633c72baed1451e65cf75993"
+   :sha256 "c26ca049f2a7f1406363a549b06c34bb6a1b2e309e435f80fa20cc22cda53441"
    :class :explicit :routes ("bitmap-cpu" "dump:m3-static" "serve:serve-input-names" "serve:supdup.lisp" "serve:telnet.lisp"))
   ("src/serve.lisp"
    :sha256 "de00ca85cd2cdb612d12bf7772d541a3a48d928dc5b05d4bade7621e00cf19b6"

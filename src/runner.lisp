@@ -2885,6 +2885,9 @@
                  :routes (session-routes session probe)
                  :detection detection))
 
+(defstruct level-check target start)
+(defvar *level-check* nil)
+
 (defun perform-case (session case probe required context detection)
   (let* ((geometry (case-geometry case probe))
          (steps (case-steps case))
@@ -2962,6 +2965,10 @@
       (return-from perform-case
         (values :unobservable nil nil (assumption-note *cup-clamp-behaviour* :fail)
                 1 nil :legacy nil)))
+    (when *level-check*
+      (unless (calibrate-level-report session probe)
+        (return-from perform-case (values :unobservable nil nil "Level control unavailable" 1 nil :legacy nil)))
+      (setf (level-check-start *level-check*) (length (session-ordered-io session))))
     (when *column-effects*
       (unless (setf *column-response* (confirm-column-effects session probe *column-effects*))
         (return-from perform-case
@@ -3676,6 +3683,152 @@
                  (result-note result) (assumption-note assumed outcome))))
     (values (list result) after)))
 
+(defparameter *level-status-request* '(:dcs "$q\"p"))
+(defparameter *contour-level-four-da1* "?65;1;3;4;6;7;8;9;15;18;21;22;29;32;52;314c")
+
+(defun level-case-target (entry outcomes level)
+  ;; Check the exact report-bearing steps. A demo can also draw ASCII,
+  ;; show the observed answer and take a snapshot.
+  (let* ((rule (resolved-behaviour entry)) (test (first (resolved-tests entry)))
+         (id (behaviour-id rule)) (assumes (behaviour-assumes rule))
+         (slug (and test (ttest-case-slug test)))
+         (reset "dec-vt220/level/decscl-performs-soft-reset")
+         (report "dec-vt320/reports/decrqss-reports-conformance-level")
+         (cursor "dec-vt320/reports/deccir-reports-cursor-position")
+         (dec "dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset")
+         (ansi "dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset"))
+    (when (and test (null (rest (resolved-tests entry))) (null (resolved-context entry))
+               (eq :none (behaviour-detection rule)) (null (ttest-case-setup test))
+               (member id '("dec-vt320/level/decscl-sixty-one-drops-vt300-reports"
+                            "dec-vt420/level/decscl-sixty-four-selects-level-four"
+                            "dec-vt520/level/decscl-sixty-five-selects-level-five") :test #'equal)
+               (equal (ttest-case-restore test) '((:send (:decscl :probed))))
+               (eq :pass (gethash reset outcomes)))
+      (let ((steps
+              (loop for (kind . args) in (case-steps test) append
+                (case kind
+                  (:send
+                   (loop for form in args
+                         unless (and (eq slug :demo)
+                                     (or (and (eq (first form) :text) (print-readable-text-p (second form)))
+                                         (equal form '(:csi "2" #\J))
+                                         (and (eq (first form) :csi) (eql (third form) #\H)
+                                              (every (lambda (c) (or (digit-char-p c) (char= c #\;)))
+                                                     (second form)))))
+                           collect form))
+                  ((:show-observation :snapshot)
+                   (unless (eq slug :demo) (return-from level-case-target nil)))
+                  (t (list (cons kind args)))))))
+        (cond
+          ((and (eql level 2) (equal id "dec-vt320/level/decscl-sixty-one-drops-vt300-reports")
+                (equal assumes (list reset cursor dec ansi)) (eq :pass (gethash dec outcomes))
+                (eq :unsupported (gethash cursor outcomes)) (eq :unsupported (gethash ansi outcomes))
+                (member slug '(:decrqm-dec :demo))
+                (equal steps (append '((:csi "61\"" #\p))
+                                     (when (eq slug :demo) '((:csi "1$" #\w) (:expect-no-reply)))
+                                     '((:csi "?7$" #\p) (:expect-no-reply)))))
+           61)
+          ((and (equal assumes (list report))
+                (eq (gethash report outcomes) (ecase level (2 :fail) (5 :unobservable))))
+           (cond
+             ((and (equal id "dec-vt420/level/decscl-sixty-four-selects-level-four")
+                   (member slug '(:level-four :demo))
+                   (equal steps '((:csi "64;1\"" #\p) (:expect-status "\"p" :params (64 1))))) 64)
+             ((and (equal id "dec-vt520/level/decscl-sixty-five-selects-level-five")
+                   (member slug '(:report :demo))
+                   (equal steps '((:csi "65;1\"" #\p) (:expect-status "\"p" :params (65 1))))) 65))))))))
+
+(defun selected-level-check (entry outcomes probe environment config e2e)
+  (let* ((level (getf probe :level))
+         (pin (second (assoc :xterm *link-pins*))))
+    (when (and (not (getf probe :max-level)) (eq :answered (getf probe :decrqss))
+               (eq :answered (getf probe :decrqm)) (control-strings-allowed-p probe)
+               (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
+               (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
+               (equal '(24 80) (getf probe :geometry)) (equal '(24 80) (getf (getf e2e :startup) :geometry))
+               (case level
+                 (2 (and pin (eq :xterm (getf environment :terminal)) (eq :xterm (getf config :terminal))
+                         (equal pin (getf environment :package-store))
+                         (equal pin (getf (getf (getf config :render-policy) :terminal-package) :store))
+                         (equal "XTerm(412)" (getf probe :xtversion))
+                         (eql 62 (getf probe :da1-pp))))
+                 (5 (contour-address-control-p probe environment config e2e))))
+      (let ((target (level-case-target entry outcomes level)))
+        (when target (make-level-check :target target))))))
+
+(defun calibrate-level-report (session probe)
+  ;; For xterm 412, do_dcs in misc.c returns vtXX_level at level 2
+  ;; and above. Level 1 suppresses this selector. Require both edges
+  ;; and the return to a positive answer before running the case.
+  (labels ((status (facts value)
+             (exact-control-reply session facts *level-status-request* (list :dcs value)))
+           (switch (selection facts expected)
+             (let ((start (length (session-ordered-io session))))
+               (send-step-forms session (list selection))
+               (multiple-value-bind (replies seen)
+                   (session-query session (list *level-status-request*) :sentinel :da1 :all-controls t)
+                 (let ((part (make-result :io (nthcdr start (session-ordered-io session)))))
+                   (and seen (null (session-pending session)) (input-parser-complete-p (session-decoder session))
+                        (if (zerop (length expected)) (null replies)
+                            (and (= 1 (length replies)) (equalp expected (control-raw (first replies)))))
+                        (equalp expected (fenced-report-bytes part facts *level-status-request*))))))))
+    (ecase (getf probe :level)
+      (2 (and (status probe "1$r62;1\"p")
+              (switch '(:csi "61\"" #\p) probe #())
+              (switch '(:decscl :probed) probe (encode-form '(:dcs "1$r62;1\"p")))))
+      (5 (and (status probe "1$r65;1\"p")
+              (switch '(:csi "64;1\"" #\p) (list* :da1 *contour-level-four-da1* probe)
+                      (encode-form '(:dcs "1$r64;1\"p")))
+              (switch '(:decscl :probed) probe (encode-form '(:dcs "1$r65;1\"p"))))))))
+
+(defun level-observation-p (result probe after check)
+  (let* ((target (level-check-target check)) (start (level-check-start check))
+         (contour (eql 5 (getf probe :level)))
+         (facts (if (and contour (= target 64)) (list* :da1 *contour-level-four-da1* probe) probe))
+         (part (and start (make-result :io (nthcdr start (result-io result)))))
+         (seen (result-observed result)) (want (result-expected result)))
+    (and part (not (result-leaked result)) (eq :answered (getf after :decrqss))
+         (eql (getf probe :level) (getf after :level))
+         (equal (getf probe :da1) (getf after :da1))
+         (equalp (first (case-wire-events part))
+                 (wire-event :tx (list :csi (format nil "~D~A\"" target (if (= target 61) "" ";1")) #\p)))
+         (if (= target 61)
+             ;; No credit for silence on any of the three queries.
+             (and (not contour) (eq :fail (result-outcome result)) (equal want '(:no-reply))
+                  (loop with raw = (fenced-report-bytes part facts '(:csi "?7$" #\p))
+                        for params in '("?7;1$" "?7;2$")
+                        thereis (and (equal seen (list :reply (format nil "CSI ~Ay" params)))
+                                     (equalp raw (encode-form (list :csi params #\y))))))
+             ;; Only compare levels for which this instance just
+             ;; returned an exact status. Never accept a constant 65.
+             (and (member target '(64 65)) (equal want (list :status "\"p" :params (list target 1)))
+                  (loop with raw = (fenced-report-bytes part facts *level-status-request*)
+                        for reported in (if contour '(64 65) '(62))
+                        for payload = (format nil "~D;1\"p" reported)
+                        thereis (and (eq (if (= reported target) :pass :fail) (result-outcome result))
+                                     (equal seen (list :status "\"p" payload '(:validity 1)))
+                                     (equalp raw (encode-form (list :dcs (concatenate 'string "1$r" payload)))))))))))
+
+(defun check-selected-level (session entry probe assumed outcome)
+  (multiple-value-bind (result after)
+      (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
+    (cond ((or (result-leaked result) (eq :error (result-outcome result))))
+          ((level-observation-p result probe after *level-check*)
+           (setf (result-note result)
+                 (join-notes
+                  (list (result-note result)
+                        (cond ((= 61 (level-check-target *level-check*))
+                               "The DEC mode query received a reply after switching to level 1. Missing cursor and ANSI reports did not count as successes.")
+                              ((eql 5 (getf probe :level))
+                               "This window reported levels 5, 4 and 5 in sequence before the test. The level 3 report remains unavailable.")
+                              (t "This window reported level 2, stopped reporting at level 1 and reported level 2 again. It still reported level 2 after the requested switch."))))))
+          (t
+           (setf (result-outcome result) :unobservable (result-expected result) nil (result-observed result) nil
+                 (result-conformance result) '(:outcome :unobservable :tier 1)
+                 (result-unobservable-reason result) (blocked-reason assumed outcome)
+                 (result-note result) (assumption-note assumed outcome))))
+    (values (list result) after)))
+
 (defun line-erase-verdict (view result probe assumed)
   (let ((seen (result-observed result)))
     (cond ((or (result-leaked result) (eq :error (result-outcome result))))
@@ -4078,6 +4231,10 @@
            (unmet (find-if (lambda (id) (let ((outcome (gethash id outcomes)))
                                            (not (or (eq :pass outcome) (measured-without-report-p id outcome)))))
                           (behaviour-assumes behaviour)))
+           (*level-check*
+             (and unmet (not initial-probe) (not max-level) (not *delivery-mutation*)
+                  (session-controller session)
+                  (selected-level-check entry outcomes probe environment semantic-config e2e)))
            (line-reader
              (and (equal unmet "dec-vt100/lines/decdwl-halves-line-width")
                   (eq :fail (gethash unmet outcomes))
@@ -4091,6 +4248,7 @@
            (results (cond ((not unmet)
                            (run-behaviour session entry probe outcomes
                                           (resolve-subject-version catalog subject) subject))
+                          (*level-check* (check-selected-level session entry probe unmet (gethash unmet outcomes)))
                           (*line-erase-view*
                            (list (line-erase-verdict *line-erase-view*
                                                      (reset-then-run-case session (first (resolved-tests entry)) probe t nil)
@@ -4233,6 +4391,9 @@
                                (when *rendition-reset-reader* (list :rendition-reset *rendition-reset-reader*))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
                                  (list :line-width line-reader))
+                               (when (and *level-check* (member (result-outcome (first results)) '(:pass :fail)))
+                                 (list :level-control (ecase (getf probe :level)
+                                                        (2 '(2 1 2)) (5 '(5 4 5)))))
                                (when (and *wrap-view* (cursor-view-reference *wrap-view*))
                                  '(:pending-wrap :screen))
                                (when (eq *vt52-address-control* :confirmed) '(:vt52-addressing :cursor))
