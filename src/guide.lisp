@@ -536,10 +536,35 @@ requests them. Never complete a partial series with another recording."
                                      (second drawn))
                          see)))))))
 
-(defun guide-behaviour-blocks (catalog cards resolved library-directory pictures)
+(defun guide-chart-links (rows)
+  ;; Link to the same rows as the per-terminal result pages, including
+  ;; the continuation when the tests straddle two pages. These targets
+  ;; belong to the current standard, unlike the shared pictures.
+  (let ((links (make-id-table))
+        (standard (getf (first rows) :standard))
+        (lines (align-comparison-tests rows)))
+    (flet ((key (line)
+             (guide-behaviour-anchor (matrix-test-entry (compared-test-sample line)))))
+      (loop while lines
+            for line = (pop lines)
+            for id = (key line)
+            for page = (compared-test-page line)
+            for count = 1
+            do (loop while (and lines (= page (compared-test-page (first lines)))
+                                (equal id (key (first lines))))
+                     do (pop lines) (incf count))
+               (push (list :link (list :by-test standard page (compared-test-chart-anchor line))
+                           (if (gethash id links)
+                               (format nil "Next ~D test~:P" count)
+                               (format nil "Compare terminals on ~D test~:P" count)))
+                     (gethash id links))))
+    links))
+
+(defun guide-behaviour-blocks (catalog cards resolved library-directory pictures chart-links)
   (let* ((id (behaviour-id (resolved-behaviour resolved)))
          (in (resolved-overridden-in resolved))
-         (use (behaviour-use catalog id in)))
+         (use (behaviour-use catalog id in))
+         (links (gethash (guide-behaviour-anchor resolved) chart-links)))
     (destructuring-bind (blocks see)
         (or (gethash (cons id in) pictures)
             (setf (gethash (cons id in) pictures)
@@ -550,15 +575,16 @@ requests them. Never complete a partial series with another recording."
        (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
        (when use (list (list :paragraph (inlines '(:strong "In practice.") " " use))))
        (when see (list (list :paragraph (inlines '(:strong "Expected result.") " " see))))
-       blocks))))
+       blocks
+       (when links (list (list :paragraph (join-inlines (reverse links) " · "))))))))
 
-(defun guide-group-blocks (catalog cards standard-id group library-directory pictures)
+(defun guide-group-blocks (catalog cards standard-id group library-directory pictures chart-links)
   (destructuring-bind (origin . members) group
     (let* ((own (equal origin standard-id))
            (name (standard-display-name catalog origin))
            (anchor (guide-group-anchor origin))
            (details (loop for resolved in members
-                          append (guide-behaviour-blocks catalog cards resolved library-directory pictures)))
+                          append (guide-behaviour-blocks catalog cards resolved library-directory pictures chart-links)))
            (index (guide-index-block members (lambda (resolved)
                                                (concatenate 'string "#" (guide-behaviour-anchor resolved))))))
       (if own
@@ -586,9 +612,10 @@ requests them. Never complete a partial series with another recording."
              (list :list (loop for (title url) in (getf guide :further)
                                collect (inlines (list :link url title)))))))))
 
-(defun guide-behaviours-blocks (catalog cards standard-id behaviours library-directory pictures)
+(defun guide-behaviours-blocks (catalog cards standard-id behaviours library-directory pictures rows)
   (when behaviours
-    (let ((groups (guide-groups catalog standard-id behaviours)))
+    (let ((groups (guide-groups catalog standard-id behaviours))
+          (chart-links (guide-chart-links rows)))
       (append
        (list (list :heading 2 (inlines "Tested behaviours") :id "behaviours")
              (list :paragraph
@@ -601,7 +628,7 @@ requests them. Never complete a partial series with another recording."
                                                   (standard-display-name catalog origin))
                                             (format nil " · ~D behaviour~:P" (length members)))))))
        (loop for group in groups
-             append (guide-group-blocks catalog cards standard-id group library-directory pictures))))))
+             append (guide-group-blocks catalog cards standard-id group library-directory pictures chart-links))))))
 
 (defun guide-excluded-blocks (guide excluded)
   (when excluded

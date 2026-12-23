@@ -216,6 +216,25 @@
     (is = 2 (site-count-substrings ">WAIT</span>" page))
     (is = 1 (site-count-substrings ">DONE</span>" page))))
 
+(define-test guide-links-to-every-page-of-the-same-tests
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (id "dec-vt52/cursor/cursor-moves-stop-at-edges")
+         (entry (resolved-entry catalog "dec-vt52" id))
+         (tests (loop for case in (t::resolved-tests entry)
+                      collect (t::matrix-test (t::ttest-case-id case) "g" entry :missing nil nil)))
+         (t::*tests-per-comparison* 2))
+    (true (> (length tests) 2))
+    (dolist (standard '("dec-vt52" "dec-vt100"))
+      (let* ((rows (loop for name in '("foot" "kitty")
+                         collect (list :subject name :standard standard :tests tests)))
+             (links (reverse (gethash (t::guide-behaviour-anchor entry) (t::guide-chart-links rows)))))
+        (is = (ceiling (length tests) 2) (length links))
+        (loop for link in links for page from 1 for start from 0 by 2
+              for suffix = (t::comparison-test-suffix (t::comparison-test-key (nth start tests)))
+              do (is equal (list :by-test standard page (concatenate 'string "c-" suffix)) (second link)))
+        (is equal "Compare terminals on 2 tests" (third (first links)))))))
+
 (define-test guide-separates-behaviours-that-apply-nowhere
   :parent "guide"
   (let* ((catalog (t::load-catalog))
@@ -239,6 +258,7 @@
       (is = (- (length entries) (length inherited)) (length tested)))
     (let ((page (t::render-html-body (t::compare-document catalog cards "telnet-nvt") '("library" "compare"))))
       (true (search "id=\"not-tested\"" page))
+      (is = (- (length entries) (length inherited)) (site-count-substrings "telnet-nvt/_tests-1.html#c-" page))
       (true (search "carry the connection" page))
       (is < (search "id=\"results\"" page) (search "id=\"not-tested\"" page)))))
 
