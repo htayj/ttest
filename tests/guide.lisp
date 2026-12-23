@@ -54,6 +54,27 @@
         (is string= (remove #\Space (first reference))
             (remove #\Space sent) "~A" id)))))
 
+(define-test guide-keeps-the-step-being-tested
+  :parent "guide"
+  (let ((catalog (t::load-catalog)))
+    (flet ((illustration (standard behaviour)
+             (let* ((id (concatenate 'string standard "/" behaviour))
+                    (entry (resolved-entry catalog standard id)))
+               (t::render-markdown-block (t::guide-test-illustration catalog entry) #'identity))))
+      (let* ((text (illustration "in-band-resize-2048" "reports/resize-completion-notifies"))
+             (positions (guide-positions text "nothing or a size report" "the window to 30 rows by 100 columns"
+                                         "a size report of 30 rows by 100 columns" "the window to 24 rows by 80 columns")))
+        (true (every #'identity positions) "~A" text)
+        (is equal (sort (copy-list positions) #'<) positions))
+      (let ((text (illustration "kitty-keyboard-protocol" "keyboard/stack-full-evicts-oldest")))
+        (true (search "ESC [ ? 9 u" text))
+        (true (search "ESC [ ? 3 u" text)))
+      (dolist (standard '("wcwidth-spec" "terminal-unicode-core"))
+        (let ((text (illustration standard "width/vs15")))
+          (true (search "U+231A U+FE0E" text))
+          (true (search (if (equal standard "wcwidth-spec") "1 cell to column 11" "2 cells to column 12")
+                        text)))))))
+
 (define-test guide-page-order-and-links
   :parent "guide"
   (with-results-directory (root)
@@ -228,6 +249,7 @@
            (rows (second (t::guide-test-illustration catalog resolved))))
       (is equal '("ESC [ 2 7 u" "ESC [ 2 7 ; 1 : 2 u" "ESC [ 2 7 ; 1 : 3 u")
           (loop for row in rows when (equal "Terminal sends" (first row)) collect (second row)))
+      (is equal "One of the accepted encodings" (third (car (last rows))))
       (true (find "Person holds down" rows :key #'first :test #'equal)))))
 
 (defun svg-ratio-p (html)

@@ -401,7 +401,13 @@ requests them. Never complete a partial series with another recording."
                        (:kitty-tap (or (resolve-kitty-tap expectation t nil) expectation))
                        (:escape-hold (escape-hold-expectation (second expectation) repeats))
                        (t expectation))))
-    (when (eq :one-of (first expectation)) (setf expectation (second expectation)))
+    ;; Illustrate one legal spelling when the same gesture has several
+    ;; encodings. An optional notification needs both possible outcomes.
+    (when (and (eq :one-of (first expectation))
+               (every (lambda (choice) (and (eq :bytes (first choice)) (rest choice))) (rest expectation)))
+      (let ((row (guide-input-row (second expectation) repeats)))
+        (setf (third row) "One of the accepted encodings")
+        (return-from guide-input-row row)))
     (case (first expectation)
       (:bytes (if (rest expectation)
                   (list "Terminal sends"
@@ -428,37 +434,32 @@ requests them. Never complete a partial series with another recording."
                                (cons (intern (subseq (symbol-name (first step)) (length "EXPECT-")) :keyword)
                                      (rest step)))))))))
 
-(defparameter *guide-exchange-limit* 8)
+(defun guide-width-rows (catalog step)
+  (let* ((sample (find-width-sample catalog (getf (rest step) :sample)))
+         (profile (getf (rest step) :profile :wcwidth-spec))
+         (width (getf (width-profile-sample sample profile) :expected)))
+    (list (list "Program sends" nil (format nil "~{U+~4,'0X~^ ~}" (getf sample :codepoints)))
+          (list "Expected" nil (format nil "The cursor advances ~D cell~:P to column ~D." width (+ 10 width))))))
 
 (defun exchange-setup-p (row next)
   (or (member (second row) '("ESC [ ? 2 5 l" "ESC [ ? 2 5 h") :test #'equal)
       (and (equal "ESC [ = 0 u" (second row)) next (uiop:string-prefix-p "ESC [ = " (or (second next) "")))))
 
-(defun tidy-exchange (rows)
+(defun tidy-exchange (rows expected)
   "Leave out preparation and put presses that follow each other in one step."
   (let ((kept (or (loop for (row next) on rows unless (exchange-setup-p row next) collect row) rows))
         (merged '()))
     (dolist (row kept)
       (let ((last (first merged)))
         (cond ((not (equal (first last) (first row))) (push (copy-list row) merged))
-              ((equal (rest last) (rest row)))
               ((uiop:string-prefix-p "Person" (first row))
                (setf (third last) (format nil "~A, then ~A" (third last) (third row))))
               (t (push (copy-list row) merged)))))
     (let ((outcome (position "Program sends" merged :key #'first :test-not #'equal)))
       (if (and outcome (some (lambda (row) (not (uiop:string-prefix-p "P" (first row)))) merged))
           (setf merged (nthcdr outcome merged))
-          (push (list "Result" nil "The result described above") merged)))
+          (push (list "Result" nil expected) merged)))
     (nreverse merged)))
-
-(defun shorten-exchange (rows)
-  (let ((hidden (- (length rows) *guide-exchange-limit*)))
-    (if (> hidden 1)
-        (let ((half (floor *guide-exchange-limit* 2)))
-          (append (subseq rows 0 half)
-                  (list (list "Then" nil (format nil "~D more step~:P, left out here" hidden)))
-                  (last rows half)))
-        rows)))
 
 (defun guide-authored-row (row)
   (if (stringp row)
@@ -477,9 +478,16 @@ requests them. Never complete a partial series with another recording."
 
 (defun guide-test-illustration (catalog resolved)
   (let* ((test (guide-demo-test catalog resolved))
-         (rows (and test (mapcan #'guide-step-rows (append (ttest-case-setup test) (ttest-case-steps test))))))
+         (rows (when test
+                 (loop for step in (case-steps test)
+                       append (if (eq :expect-width (first step))
+                                  (guide-width-rows catalog step)
+                                  (guide-step-rows step))))))
     (when rows
-      (list :exchange (shorten-exchange (tidy-exchange rows))
+      ;; Keep the middle of the exchange. For resize tests this is the only
+      ;; point where the terminal reports the new size before it is restored.
+      (list :exchange (tidy-exchange rows (or (resolved-you-should-see resolved)
+                                             (resolved-explain resolved) (compare-row-title resolved)))
             (inlines '(:strong "Illustration.")
                      " Drawn from the test. ESC stands for the escape byte, and spaces separate the bytes for reading.")))))
 
@@ -498,7 +506,9 @@ requests them. Never complete a partial series with another recording."
           (illustration (values (list (guide-authored-illustration illustration)) (or (getf illustration :see) see)))
           (t (let ((drawn (guide-test-illustration catalog resolved)))
                (values (when drawn (list drawn))
-                       (unless (find "Terminal sends" (second drawn) :key #'first :test #'equal) see)))))))
+                       (unless (some (lambda (row) (member (first row) '("Result" "Terminal sends") :test #'equal))
+                                     (second drawn))
+                         see)))))))
 
 (defun guide-behaviour-blocks (catalog cards resolved library-directory pictures)
   (let* ((id (behaviour-id (resolved-behaviour resolved)))
