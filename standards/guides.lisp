@@ -7,9 +7,10 @@
   :lede "A VT52 program could change a price in the middle of an order form with a four-byte jump and a handful of digits. The rest of the form stayed on the screen."
   :history ("Digital Equipment Corporation (DEC) introduced the VT52 in September 1975. Its 24 rows of 80 characters held twice as many lines as the VT50 and could display lower-case letters as well as capitals."
             "The VT52 predates the ANSI X3.64 terminal standard. When DEC switched to ANSI commands on the VT100 in 1978, it kept a VT52 mode for programs that already spoke the older language.")
-  :problem ("Sending a whole screen down a slow serial line could take several seconds. A program could send ESC H to return to the top left, or ESC Y followed by two bytes to pick a row and column. Two more bytes could erase the old value to the end of the line.")
-  :today "These commands still matter when running older software on a terminal emulator. The tests include the switch back to ANSI mode, so the next program can use its usual commands."
+  :problem ("On a serial line carrying 30 characters a second, sending all 1,920 characters on the screen takes 64 seconds. To replace 12.50 with 13.75, a program can send ESC Y, two bytes for the row and column, then the five characters of the new price. Those nine bytes take three tenths of a second.")
+  :today "When an older program sends ESC Z to identify the terminal, a VT100 in VT52 mode answers ESC / Z. The tests check that today’s emulators give that reply and can switch back to ANSI commands."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
+            ("VT52 mode commands in the VT100 User Guide" "https://vt100.net/docs/vt100-ug/chapter3.html#S3.3.5")
             ("VT52 (Wikipedia)" "https://en.wikipedia.org/wiki/VT52")))
 
 (guide :id "dec-vt100"
