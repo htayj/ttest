@@ -242,6 +242,10 @@
     (loop for (expected note question label) in
           '(((:mode (:ansi 4) :set) "DECRQM not answered" (:csi "4$" #\p) "DECRQM")
             ((:status "m" :params (1)) "DECRQSS not answered" (:dcs "$qm") "DECRQSS")
+            ((:reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 1)))
+             "DECRQSS not answered" (:dcs "$qm") "graphic rendition report (DECRQSS)")
+            ((:reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 2)))
+             "DECRQSS not answered" (:dcs "$qm") "graphic rendition report (DECRQSS)")
             ((:tab-stops (5 12)) "DECRQPSR not answered" (:csi "2$" #\w) "DECTABSR")
             ((:cursor-report :row 5 :col 10) "DECRQPSR not answered" (:csi "1$" #\w) "DECCIR"))
           for query = (report-event :tx question)
@@ -264,6 +268,15 @@
                                    (list query fence da query fence da)))
                (setf (t::result-io result) events)
                (false (t::reviewed-report-reasons run nil))))
+    (let ((test (unanswered-test "kitty/sgr/sgr-221-resets-only-bold"
+                                 (list :reply (t::intensity-reply-pattern 2)) "DECRQSS not answered"
+                                 (list (report-event :tx '(:dcs "$qr")) fence da))))
+      (false (t::recorded-report-reason run test))
+      (setf (t::result-io test) (list (report-event :tx '(:dcs "$qm")) fence da fence da))
+      (is eq :fenced-silence (first (t::recorded-report-reason run test)))
+      (false (t::report-verdict test (t::run-probe run)))
+      (setf (t::result-expected test) (list :reply (t::intensity-reply-pattern 4)))
+      (false (t::recorded-report-reason run test)))
     (let ((test (unanswered-test "target/checksum/region" '(:checksum (1 1 4 8) :pid 11)
                                  "DECRQCRA not answered" (list fence da))))
       (setf (t::run-results run) (list test))
