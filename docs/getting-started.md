@@ -136,7 +136,11 @@ leaves the PTY unchanged. Return still needs a verified newline mapping.
 
 Use the first command below to see every scheduled batch, and the second to get a tab-separated inventory with one row per case per comparison. The inventory requires a materialized evidence tree.
 
-The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Select a column heading to compare terminals, then **Compare individual tests** to see how each handled the same test. Each mark links to that result. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.
+The [overview](../README.md) shows **tests passed / applicable tests**. Select a score to see that terminal’s results, including what failed and why. Blocked and inconclusive tests stay in the denominator. **n/a** means no tests apply.
+
+Select a standard in the column headings to open its guide. For example, the [VT52 guide](../library/compare/dec-vt52.md) describes the terminal and shows how programs use its cursor and editing commands. Open the groups for earlier standards to see any inherited behaviours. Each example identifies its source. A labelled illustration shows the expected result and carries no score.
+
+Use **Results** to jump to the tables at the end of the guide. Select **Compare individual tests** to see how the terminals handled the same test. Each mark links to that result.
 
 In **Blocked**, follow **Required check** to the prerequisite on the same terminal. Follow another link if that check was itself blocked. The page identifies cases where the current prerequisite result comes from a different run or has changed since the dependent test was skipped. A newer prerequisite result cannot show how a skipped test would have behaved.
 
@@ -240,7 +244,9 @@ The cursor information report (DECCIR) includes flags for origin mode and a pend
 
 The VT520 model check repeats the secondary identification request used by its prerequisite. On st and the VT100 simulator a fresh launch can confirm that the command went unanswered or received the primary identity instead. The runner requires the exact cursor reply after the request and a matching primary identity during reset. An unanswered request is unsupported. A primary identity contradicts the expected secondary reply. Other replies leave this check blocked while the prerequisite is unmet.
 
-The VT320 conformance level report has a similar limit. If DECSCL failed its soft reset test, a fresh instance can still reject the request for the current level. The runner sends the specified level selection and status request, requires exactly one empty DECRQSS status 0 reply before the delivery check, and checks the identity and the status route again after reset. That proves the report is unsupported. Silence or a reply containing a level leaves the check blocked.
+The VT320 conformance level report has a similar limit. If DECSCL failed its soft reset test, a fresh instance can still reject the request for the current level. The runner sends the specified level selection and status request. An empty DECRQSS status 0 reply before the delivery check proves that the terminal rejected the request. The runner verifies the identity and the status route again after reset.
+
+When a terminal identifies at level 1 or 2 and the startup status probe also went unanswered, the runner can check for a missing VT320 report. It requires the device identity after the level selection, another identity reply immediately after the request, and a clean reset with matching identity, geometry and report capabilities. These checks establish only that the report is unavailable. The selected level remains unknown. A reply specifying a level leaves the dependent test blocked.
 
 The VT420 and VT520 level selection tests need a working report. Contour can answer at levels 4 and 5 even when the level 3 question receives no answer. The runner verifies reports of 5, 4 and 5 in the same window before the test. On xterm 412 configured as a VT220 it verifies a level 2 report, silence at level 1 and a level 2 report again. Every check needs the expected device attributes reply. A request for a higher level that still reports level 2 then fails. A DEC mode reply after switching to level 1 also contradicts a required silence. The runner never credits silence when the prerequisite reports are missing.
 
@@ -257,6 +263,8 @@ On the VT100 simulator, the runner leaves the serial line quiet for ten seconds 
 For plain ASCII grid checks, Kitty and WezTerm can supply their own screen contents through private sockets. Foot can send the visible screen through `pipe-visible` in a private runtime. The packaged common-term observer can copy its cells after a cursor query. Alacritty and Rio can copy a rectangular selection on the private X11 display. The controller verifies that the selection starts empty, acquires a new owner and is released after the read.
 
 A demo can print the terminal’s cursor answer before copying the screen. The reader accepts a printable ASCII label and the runner’s formatted cursor position. For tests that switch to VT52 mode, the runner waits until the test has returned to ANSI and requested its original conformance level. A fresh cursor reply must arrive before the screen copy.
+
+WezTerm can report column 80 after a jump to column 999 while placing the next letter beyond the screen. The runner compares the active pane’s insertion point, copied row and screenshot. It writes Z after the jump, then places Y directly in column 80. A failure needs agreement that the first letter went off screen and the second appeared in the last visible cell. Line width tests also require a visible change to double width and back.
 
 Kitty’s plain text copy can report column 81 on an 80-column screen when a character fills the last cell and wrapping is pending. The runner can still check the text if that physical row has all 80 cells. It leaves the cursor position unknown until it can verify the cursor again.
 
