@@ -553,13 +553,21 @@
           (multiple-value-bind (copy identity settled) (t::memo-file-sha256 second)
             (true settled)
             (is equal digest copy)
-            (is equal (t::memo-file-identity second) identity))
+            (is equal (t::memo-file-identity second) identity)
+            (multiple-value-bind (file stat name) (t::e2e-owned-file-under (truename directory) "linked.txt")
+              (is equal (truename second) file)
+              (is equal identity (t::memo-identity-from-stat name stat))))
+          (is equal digest (getf (t::e2e-completion-record directory "linked.txt") :sha256))
           (is = 1 (hash-table-count hashes))
+          ;; A symlink to the same file still fails before a digest lookup.
+          (sb-posix:symlink (namestring first) (namestring (merge-pathnames "alias.txt" directory)))
+          (fail (t::e2e-completion-record directory "alias.txt") t::protocol-error)
           (false (equal digest (t::media-sha256 other)))
           (is = 2 (hash-table-count hashes))
           ;; A same-size edit through either name invalidates both.
           (rewrite-same-size second)
           (false (equal digest (t::media-sha256 first)))
+          (is equal (t::raw-file-sha256 first) (getf (t::e2e-completion-record directory "linked.txt") :sha256))
           (is equal (t::raw-file-sha256 first) (t::media-sha256 second))
           ;; Replacing the link with a file of the same size breaks sharing.
           (delete-file second)

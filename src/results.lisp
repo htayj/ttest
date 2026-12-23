@@ -1073,30 +1073,31 @@
   ;; DIRECTORY is the resolved root of this generation. Check every
   ;; component of each entry again, even for a cached content digest.
   (let ((parts (or (e2e-relative-components relative)
-                   (control-fail "Unsafe work-relative media path")))
-        (current directory))
-    (loop for part in parts for tail on parts do
-      (setf current (merge-pathnames (if (rest tail) (concatenate 'string part "/") part) current))
-      (let* ((stat (handler-case (sb-posix:lstat (string-right-trim "/" (namestring current)))
-                     (sb-posix:syscall-error () (control-fail "Missing controller media"))))
-             (mode (sb-posix:stat-mode stat)))
-        (unless (if (rest tail) (sb-posix:s-isdir mode) (sb-posix:s-isreg mode))
-          (control-fail "Media path is not a regular file under owned directories"))))
-    current))
+                   (control-fail "Unsafe work-relative media path"))))
+    (loop for (part . more) on parts
+          for name = (concatenate 'string (uiop:native-namestring directory) part)
+                then (concatenate 'string name "/" part)
+          for stat = (handler-case (sb-posix:lstat name)
+                       (sb-posix:syscall-error () (control-fail "Missing controller media")))
+          for mode = (sb-posix:stat-mode stat)
+          unless (if more (sb-posix:s-isdir mode) (sb-posix:s-isreg mode))
+            do (control-fail "Media path is not a regular file under owned directories")
+          unless more return (values (merge-pathnames relative directory) stat name))))
 
 (defun e2e-owned-file (root relative)
-  (e2e-owned-file-under (truename (uiop:ensure-directory-pathname root)) relative))
+  (values (e2e-owned-file-under (truename (uiop:ensure-directory-pathname root)) relative)))
 
 (defun e2e-completion-path (output)
   (pathname (concatenate 'string (namestring output) ".complete.lisp")))
 
 (defun e2e-completion-record-under (directory relative)
-  (let* ((file (e2e-owned-file-under directory relative))
-         (identity (and *read-memo* (memo-file-identity file))))
-    (if identity
-        (list :path relative :size (third identity) :sha256 (copy-seq (memo-file-sha256 file identity)))
-        (list :path relative :size (sb-posix:stat-size (sb-posix:stat (namestring file)))
-              :sha256 (e2e-sha256-file file)))))
+  ;; The final lstat already identified a regular file. Use it for the
+  ;; initial lookup. MEMO-FILE-VALUE still checks again after hashing.
+  (multiple-value-bind (file stat name) (e2e-owned-file-under directory relative)
+    (list :path relative :size (sb-posix:stat-size stat)
+          :sha256 (if *read-memo*
+                      (copy-seq (memo-file-sha256 file (memo-identity-from-stat name stat)))
+                      (e2e-sha256-file file)))))
 
 (defun e2e-completion-record (root relative)
   (e2e-completion-record-under (truename (uiop:ensure-directory-pathname root)) relative))

@@ -26,11 +26,14 @@
 (defun memo-file-name (path)
   (uiop:native-namestring (merge-pathnames path)))
 
+(defun memo-identity-from-stat (name stat)
+  (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)
+        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name
+        (and (> (sb-posix:stat-nlink stat) 1) (sb-posix:s-isreg (sb-posix:stat-mode stat)))))
+
 (defun memo-file-identity (path)
-  (handler-case (let* ((name (memo-file-name path)) (stat (sb-posix:stat name)))
-                  (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)
-                        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name
-                        (and (> (sb-posix:stat-nlink stat) 1) (sb-posix:s-isreg (sb-posix:stat-mode stat)))))
+  (handler-case (let ((name (memo-file-name path)))
+                  (memo-identity-from-stat name (sb-posix:stat name)))
     (sb-posix:syscall-error () nil)))
 
 (defun memo-settled-identity-p (identity started)
