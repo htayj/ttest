@@ -148,149 +148,129 @@
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-mouse"
-  :lede "xterm's mouse-tracking modes encode button clicks, drags, wheel ticks, pointer motion, and window focus transitions directly into the terminal input stream."
-  :history ("xterm began with press-only X10 reporting (mode 9) and X11 press, release, and modifier tracking (mode 1000), then added cooperative highlight tracking (1001), button-drag motion (1002), any-motion tracking (1003), and window focus-in/focus-out notifications (1004)."
-            "Because the original wire format adds 32 to each coordinate and packs it into one byte, columns past 223 overflow. Later encodings lifted that ceiling via UTF-8 multi-byte coordinates (1005), urxvt decimal numbers (1015), xterm's January 2012 SGR decimal mode (1006, Patch #277), and August 2020 SGR pixel mode (1016, Patch #359).")
-  :problem ("Graphical desktops deliver pointer coordinates and focus changes through window-system events invisible to programs running across a PTY or SSH socket. Encoding pointer events as CSI sequences lets terminal applications support pane dragging, scroll wheels, hover menus, and focus-triggered file reloads."
-            "SGR mode 1006 also solved two defects of the legacy byte packet by handling arbitrarily wide monitors in plain ASCII digits and marking button release with final lowercase m while preserving which button was let go.")
-  :today "tmux, Vim, htop, Midnight Commander, and lazygit enable mode 1000 or 1002 paired with SGR encoding 1006, resetting both modes on exit so normal desktop mouse selection resumes at the shell."
+  :lede "A terminal application can ask to receive mouse clicks, drags and wheel movements through the same connection that carries keystrokes."
+  :history ("The original X10 mode reported a button press. X11 tracking added releases and modifiers. Later modes let a program request motion reports during a drag or whenever the pointer moves."
+            "The early format used one byte for each coordinate. Adding 32 to the position left room for just 223 columns. Newer formats include decimal coordinates and even positions measured in pixels.")
+  :problem ("A program running on a remote computer cannot see the local window system’s mouse events. The terminal can translate a click into a message giving the button and position. The program can then work out which link, menu item or pane the user clicked.")
+  :today "Dragging a divider requires a press, a series of movements and a release. The tests check which events reach the program, how the terminal encodes them and what changes when tracking stops."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "bracketed-paste"
-  :lede "Bracketed paste (DEC private mode 2004) wraps clipboard pastes between ESC [ 200 ~ and ESC [ 201 ~ so applications can distinguish pasted blocks from live keystrokes."
-  :history ("Introduced in xterm in 2002 as private mode 2004, bracketed paste bookends every clipboard insertion with dedicated start and end sequences whenever the active program requests the mode."
-            "Originally motivated by editor auto-indentation, the mode gained universal reach once GNU Readline enabled it by default, bringing paste protection to Bash, Python, gdb, and dozens of interactive REPLs.")
-  :problem ("Over a raw PTY, a clipboard paste arrives as a burst of characters indistinguishable from rapid typing. In Vim with autoindent active, each pasted line triggers fresh leading whitespace on top of its own spaces, staggering code across the screen."
-            "At a shell prompt, embedded newlines are far more dangerous because each line executes immediately before the user can inspect it, turning a hidden newline copied from a web page into instant command execution.")
-  :today "Bash, Zsh, fish, Readline, Vim, and Emacs keep mode 2004 active while awaiting input, inserting multi-line pastes verbatim into the edit buffer and toggling the mode off before launching child commands."
+  :lede "Bracketed paste lets a program distinguish pasted text from keystrokes. The terminal puts a marker before the text and another after it."
+  :history ("The feature appeared in xterm in 2002 to help editors handle pasted text. It uses private mode 2004. GNU Readline later made bracketed paste the default for supported terminals, bringing it to many command prompts.")
+  :problem ("An editor that automatically indents new lines can double the indentation of pasted code. A shell may interpret a pasted newline as a request to run the command. With the markers in place, each program can handle the whole block as one edit.")
+  :today "A shell can leave several pasted lines at the prompt for review. The tests check that the terminal sends both markers when asked and goes back to plain paste when the program switches the mode off."
   :further (("Bracketed-paste (Wikipedia)" "https://en.wikipedia.org/wiki/Bracketed-paste")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("readline change log" "https://tiswww.case.edu/php/chet/readline/CHANGES")))
 
 (guide :id "osc-52-clipboard"
-  :lede "OSC 52 lets a terminal application write base64-encoded text into the local desktop clipboard or primary selection and, where user policy permits, query its contents."
-  :history ("Thomas Dickey added OSC 52, titled Manipulate Selection Data, to xterm in July 2005 (Patch #203) as an opt-in feature adapted from a patch contributed by Joe Allen."
-            "The command names one or more X11 selection targets such as c for clipboard and supplies base64 payload bytes, while sending a question mark in place of the payload requests the current selection back in the same format.")
-  :problem ("When an engineer edits files inside an SSH session, a tmux pane, or an isolated container, the remote process has no X11 or Wayland socket back to the local laptop's clipboard. Only the terminal's stdout and stdin cross that boundary."
-            "Tunnelling base64 selection writes over OSC 52 lets a yank in remote Neovim populate the local system clipboard immediately, while most emulators gate or disable selection readback by default so untrusted output cannot silently exfiltrate copied passwords.")
-  :today "tmux, Neovim, Helix, and mosh-connected shells use OSC 52 write sequences daily to copy remote logs and code snippets onto local desktops."
+  :lede "OSC 52 lets a program copy text to the clipboard of the machine displaying the terminal, even when the program runs at the far end of an SSH connection."
+  :history ("In July 2005 xterm added an experimental way to read and write X selections, adapted from a contribution by Joe Allen. The command names a selection and carries the text encoded in Base64. A question mark in place of the text requests a read.")
+  :problem ("A remote editor can print text on your screen but usually has no direct connection to your desktop clipboard. OSC 52 gives it a way to send a selection over the terminal connection it already has.")
+  :today "A terminal may allow copying and refuse requests to read the clipboard. The tests use known text in an isolated session and check the clipboard and primary selection separately."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-color-control"
-  :lede "xterm's dynamic colour operating system commands (OSC 4, 10, and 11) query and redefine indexed palette slots as well as the window's default foreground and background colours."
-  :history ("ECMA-48 assigns numbers 0 through 7 to named ANSI colours while giving applications no mechanism to inspect or alter the RGB shade rendered for any slot. xterm added dynamic colour OSC sequences, expanding OSC 4 in July 1999 (Patch #111) to set and query arbitrary indexed palette entries alongside OSC 10 and OSC 11 for default text and background colours."
-            "Passing a question mark as the colour specification returns an X11 hexadecimal red, green, and blue report, and companion codes 104, 110, and 111 restore configured defaults.")
-  :problem ("Syntax highlighters and diff pagers choosing foreground shades blindly frequently print dark blue text onto a black background or pale yellow onto a white one because the host environment carries no record of the user's terminal theme."
-            "Querying OSC 11 tells an application the actual background luminance before it draws a single word, while setting OSC 4, 10, and 11 lets a theme script recolour live sessions on the spot.")
-  :today "Vim, Neovim, Emacs, lipgloss, and delta query OSC 11 at start-up to pick dark or light palettes automatically, and theme managers broadcast OSC 4 and OSC 11 sequences to switch open shells between day and night schemes."
+  :lede "A program can ask xterm which colours a palette entry, the default text or the background actually use. It can also change them while the window stays open."
+  :history ("Early colour controls let a program request a named colour such as blue. The terminal chose the shade. xterm’s dynamic colour controls added a way to set and inspect those choices. OSC 4 addresses palette entries, while OSC 10 and OSC 11 address the default foreground and background.")
+  :problem ("The same blue text can stand out on a pale background and almost disappear on a dark one. A program can request the background colour, read the red, green and blue values and choose a more legible highlight.")
+  :today "A theme switcher can recolour an existing terminal session. The tests query the colours after a change so the comparison can show which settings the terminal remembered."
   :further (("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")))
 
 (guide :id "xterm-extended-sgr-color"
-  :lede "Extended SGR 38 and 48 parameters select foreground and background colours either from a 256-entry indexed palette or directly via 24-bit red, green, and blue components."
-  :history ("ECMA-48 reserves SGR 38 and 48 for extended foreground and background colour and specifies in section 5.4.2 that sub-parameters within a single SGR attribute be joined by colons, with ITU-T T.416 (ISO/IEC 8613-6) defining the indexed and direct-colour fields."
-            "When Todd Larason contributed 256-colour support to xterm in July 1999 (Patch #111), ITU-T T.416 was behind a paywall, so his patch separated SGR 38 and 5 palette arguments with semicolons. Konsole later popularised 24-bit direct colour using the analogous semicolon form, and xterm now supports both the standard colon forms and the legacy semicolon spellings, adding true direct-colour rendering in December 2017 (Patch #331).")
-  :problem ("Sixteen ANSI colours starve code editors, terminal image renderers, and data plots of subtle shading and accurate brand or syntax palettes."
-            "Joining RGB components with semicolons, however, exposes a parser hazard on older terminals that split every semicolon into an independent SGR command and accidentally enable underline (4), blink (5), or reverse video (7) when those small integers appear as colour channels. Colon sub-parameters keep the entire colour specification inside one atomic SGR token.")
-  :today "Nearly every modern editor theme, prompt engine, and terminal graphics fallback emits 256-colour or 24-bit SGR sequences, making support for both semicolon and colon forms essential."
+  :lede "An application can choose a colour by its position in a palette or specify the red, green and blue components directly. The controls apply separately to text and background."
+  :history ("Todd Larason contributed 256-colour support to xterm in July 1999. The new sequences used semicolons between parameters. Konsole helped spread a similar spelling for direct RGB colour. The formal syntax in ECMA-48 and ITU-T T.416 uses colons within a colour specification."
+            "xterm added direct rendering of RGB colours in December 2017. Earlier versions could approximate them with colours in the palette.")
+  :problem ("A graph may need several shades of the same colour to show a trend. With an indexed colour the result depends on the palette. Direct colour lets a plotting program specify the shade it wants.")
+  :today "Applications in circulation use both spellings. The tests check whether the terminal reads each colour as a unit, since interpreting a component as a separate styling command can turn on an unrelated effect such as underline."
   :further (("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")))
 
 (guide :id "kitty-graphics-protocol"
-  :lede "The kitty graphics protocol transmits, caches, places, and layers full-colour raster images inside the terminal grid using Application Program Command (APC G) packets."
-  :history ("Kovid Goyal introduced the protocol in kitty 0.4.0 in October 2017. Applications stream chunked base64 RGB, RGBA, or PNG pixel data inline, or point the terminal at a local file or shared-memory object when running on the same host."
-            "Uploaded images can be retained under numeric identifiers, placed at multiple cell and sub-cell pixel offsets across z-layers behind or above text, and freed explicitly, with structured OK or error replies confirming every requested operation.")
-  :problem ("Older terminal graphics schemes such as DEC sixel require re-encoding every frame into six-pixel strips, lack alpha blending and text-under-image layering, and give the application no acknowledgement when an image fails to load or gets evicted from cache.")
-  :today "yazi, ranger, chafa, viu, mpv, and terminal Markdown and PDF viewers render crisp thumbnails and diagrams through APC G on kitty, Ghostty, WezTerm, Contour, and rio."
+  :lede "The kitty graphics protocol lets a program send an image to a terminal and place it at a text cell. The program can keep the image in the terminal and show it again elsewhere."
+  :history ("Kovid Goyal introduced the protocol in kitty 0.4.0 in October 2017. It supports raw pixel data and PNG images. A program can transmit and display a picture in one step or upload it under a number and refer to it later.")
+  :problem ("Consider a file browser that displays thumbnails beside file names. When a row moves, the browser can ask the terminal to place the same image at a new position. Sending the pixels once saves traffic over a remote connection.")
+  :today "The tests separate acceptance from drawing. One asks whether the terminal understands a tiny image. Another checks the positions and colours of three squares on the screen."
   :further (("Terminal graphics protocol" "https://sw.kovidgoyal.net/kitty/graphics-protocol/")))
 
 (guide :id "osc8-hyperlinks"
-  :lede "OSC 8 attaches an explicit target URI to a span of terminal character cells, turning plain labels such as filenames or issue numbers into clickable links."
-  :history ("Egmont Koblinger (working in GNOME Terminal's VTE library) and George Nachman (in iTerm2) co-designed OSC 8 in spring 2017 and published the reference specification adopted across other emulators."
-            "An opening OSC 8 sequence carrying a URI marks subsequent printed cells with that destination until an empty OSC 8 sequence closes the span, while an optional id parameter groups cells split across wrapped rows or panes into one logical highlight.")
-  :problem ("Before OSC 8, terminals could only guess at links by running regular expressions over visible screen text. Regex scraping breaks whenever a long URL wraps across a pane border, misses line-number anchors, and forces tools to clutter narrow tables with raw 90-character URLs.")
-  :today "GCC, Clang, Rust's cargo, ripgrep, GNU ls (--hyperlink), systemd, and git pagers wrap diagnostics and filenames in OSC 8 links so clicking an error opens the exact file or manual page."
+  :lede "OSC 8 gives a word or a line of text a link destination. The words on the screen can be as short as “build log” even when the address is several lines long."
+  :history ("GNOME Terminal and iTerm2 introduced explicit hyperlinks in the spring of 2017. In GNOME Terminal the work went into VTE, the component that handles terminal emulation. The opening command supplies the destination. A second command with an empty destination ends the link.")
+  :problem ("A terminal that looks for addresses in visible text may lose part of a link at a line break. It also has no way to guess that a short issue number refers to a particular project. With OSC 8 the application supplies the full address.")
+  :today "A compiler can link a file name to a source location. The tests check the destination stored on individual cells, including what happens when ordinary text replaces a linked character."
   :further (("Hyperlinks in terminal emulators" "https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda")))
 
 (guide :id "xterm-alt-screen"
-  :lede "xterm's alternate screen buffer gives full-screen applications a scratch display without scrollback, preserving the user's shell session and cursor position underneath."
-  :history ("xterm maintains two independent screen buffers, keeping scrolled-off history on the normal buffer while restricting the alternate buffer to the visible viewport. Its earliest toggle, mode 47, merely flipped buffers, and mode 1047 clears the alternate buffer on exit."
-            "In December 1998 (Patch #90), xterm added private mode 1049, combining DECSC cursor save on entry, a clean alternate screen, and cursor restore onto the intact normal buffer on exit. Patch #107 (June 1999) added CSI 3 J (ED 3) to purge saved scrollback lines.")
-  :problem ("On a single-buffer terminal, quitting vi or less leaves the bottom 24 lines of the file painted over the command history that was visible a moment earlier, forcing the user to scroll back or re-run ls to recover context.")
-  :today "Vim, less, man, htop, and tmux enter mode 1049 via terminfo's smcup and exit via rmcup, while clear emits CSI 3 J when asked to wipe sensitive output from scrollback."
+  :lede "The alternate screen gives an editor or pager a place to draw without covering the shell transcript you want back when you quit."
+  :history ("xterm’s early mode 47 switched between two screen buffers. In December 1998 xterm added mode 1049, which saves the cursor position, switches to a cleared alternate screen and restores the cursor when the program returns. Other modes let programs control those steps separately.")
+  :problem ("Imagine opening a log file to look up one error. On return you want to see the command you ran and the output above it. Keeping a separate screen for the file means the editor can clear and redraw it freely.")
+  :today "Modern full-screen programs still switch buffers on entry and exit. The tests distinguish clearing the alternate screen, restoring the cursor and erasing saved lines from scrollback."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-title"
-  :lede "These operating system commands and window-operation codes set, push, pop, and hexadecimal-query the terminal window's title bar and icon label."
-  :history ("X11 terminals including early xterm and CDE's dtterm adopted ECMA-48's Operating System Command for window manager metadata, assigning OSC 0 to set both icon label and window title, OSC 1 to set the icon label, and OSC 2 to set the window title."
-            "Because reading a live title back as raw text creates an injection hazard, xterm Patch #251 (November 2009) introduced an internal title stack (CSI 22 t to push and CSI 23 t to pop) alongside titleModes flags for UTF-8 and hexadecimal-encoded title queries.")
-  :problem ("Users juggling a dozen open shells rely on window titles and tab bars to show which host, working directory, or running build lives in each terminal."
-            "When Vim or ssh overwrites that title, restoring the previous label on exit used to require reading the old string back over stdin, an operation most terminals disable because malicious log output could plant shell commands inside the title and trigger a report. Pushing and popping on the terminal's own stack restores the prior title safely.")
-  :today "Bash, Zsh, and fish emit OSC 0 or OSC 2 before every prompt, while Vim, Neovim, and tmux push the existing title onto the stack at start-up and pop it cleanly on exit."
+  :lede "A shell can put the current directory in the window title. A program it starts can replace that title for a while, then restore it when it exits."
+  :history ("Window and icon labels were already part of the controls used by graphical terminals such as dtterm. In xterm, OSC 2 changes the window title and OSC 0 changes both labels. In November 2009 xterm added a stack for saving and restoring titles.")
+  :problem ("A remote login might change a carefully chosen title to the name of the remote host. Saving the old title inside the terminal means the login program can restore it without reading its contents back over the connection.")
+  :today "A title can help distinguish several otherwise identical terminal tabs. The tests cover both labels, saving and restoring a title, and returning title text in hexadecimal."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-winops"
-  :lede "XTWINOPS (CSI Ps t) is a multiplexed family of window-management requests, and the subset tested here reports character dimensions, pixel geometry, and iconified state."
-  :history ("The CSI Ps t window-manipulation grammar originated in Sun Microsystems' SunView shelltool (including window-state and size reports 11, 14, and 18), passed into the Common Desktop Environment's dtterm (which added title reports 20 and 21), and was adopted by xterm in July 1996 (Patches #18 and #19), where xterm later added cell pixel dimensions (16) and full-screen character capacity (19)."
-            "Because other CSI Ps t numbers move, resize, or raise desktop windows, xterm lets users restrict hazardous operations while leaving read-only size queries enabled.")
-  :problem ("A POSIX TIOCGWINSZ ioctl gives local processes row and column counts, yet fails across raw serial links and often leaves pixel fields set to zero. Without cell and viewport pixel dimensions, a terminal image viewer cannot compute aspect ratios or tile sixel and kitty graphics seamlessly against surrounding text.")
-  :today "chafa, viu, yazi, and sixel plotters send CSI 14 t, CSI 16 t, and CSI 18 t over SSH and serial consoles to measure exact cell pixel sizes before rendering images."
+  :lede "A program can ask for a terminal window’s size in rows and columns or in pixels. It can also ask how much space one character cell occupies."
+  :history ("The window controls trace back to SunView’s shelltool in 1986. An early version of xterm understood some of the same commands. After a gap, xterm reintroduced them in July 1996 using the Common Desktop Environment’s dtterm manuals and later added more queries.")
+  :problem ("A program on the local computer can usually ask the operating system how many characters fit in the window. It may get no useful pixel dimensions. A program on a serial line may have no such connection to the local operating system at all.")
+  :today "An image viewer can use the size of a cell to reserve enough rows for a picture. The tests distinguish the text area, the whole screen and the individual cell."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "synchronized-output-2026"
-  :lede "Synchronised output (DEC private mode 2026) tells the terminal to buffer visual changes off-screen during a multi-step redraw and present the completed frame atomically."
-  :history ("iTerm2 first introduced atomic frame batching using DCS = 1 s and DCS = 2 s markers. Christian Parpart later recast the mechanism as DEC private mode 2026 in Contour's vt-extensions specification so applications can toggle and query it with standard CSI ? 2026 h, CSI ? 2026 l, and DECRQM sequences. iTerm2, kitty, foot, Ghostty, WezTerm, and tmux subsequently adopted mode 2026."
-            "While mode 2026 is set, the VT parser keeps executing every incoming escape sequence and answering queries immediately, holding back only screen presentation until CSI ? 2026 l arrives or a safety timeout expires.")
-  :problem ("A terminal emulator refreshes at the monitor's frame clock with no inherent knowledge of when an application has finished painting. When a 60 Hz or 120 Hz repaint fires halfway through an editor clearing panes and rewriting status bars, the user sees visible flicker, split-pane tearing, or a jumping cursor.")
-  :today "tmux, Neovim, Helix, and modern terminal UI toolkits probe mode 2026 via DECRQM and bracket every screen refresh in CSI ? 2026 h and CSI ? 2026 l."
+  :lede "Synchronised output lets a program make several changes to the screen and show the finished result in one update. The number 2026 is the terminal mode that controls it."
+  :history ("iTerm2 introduced commands to mark the beginning and end of a screen update. The Contour project documented a form that uses a private terminal mode, so applications can query support with an existing DEC command. iTerm2 also adopted this form.")
+  :problem ("An editor may clear a pane, draw its border and then write the text. A display refresh between those steps can show a blank pane or a half-drawn frame. During a synchronised update, the terminal keeps processing commands while the previous picture stays visible.")
+  :today "The tests check what the user sees during the hold and after release. A separate test asks for a reply during the hold to check that the terminal is still reading commands."
   :further (("Synchronized output" "https://github.com/contour-terminal/vt-extensions/blob/master/synchronized-output.md")))
 
 (guide :id "in-band-resize-2048"
-  :lede "In-band resize notification (DEC private mode 2048) delivers window row, column, and pixel geometry updates directly inside the terminal's input byte stream."
-  :history ("Tim Culverhouse (rockorager) published the mode 2048 specification in 2024 as a portable DEC private mode discoverable via DECRQM."
-            "Enabling CSI ? 2048 h immediately emits an initial CSI 48 t report carrying rows, columns, height in pixels, and width in pixels, and sends a fresh report each time the terminal finishes resizing its text grid.")
-  :problem ("Unix programs traditionally learn about window resizes from an asynchronous SIGWINCH signal followed by a TIOCGWINSZ ioctl. Because SIGWINCH interrupts execution out of band relative to bytes already queued in the PTY buffer, applications face race conditions between mouse clicks, redraws, and stale coordinates, while remote transports often drop pixel sizes altogether."
-            "Delivering resize packets in-band serialises every geometry change in exact causal order with keystrokes and mouse events, and hands remote SSH programs character and pixel dimensions in a single message.")
-  :today "Event-loop libraries such as libvaxis probe mode 2048 with DECRQM, reading ordered resize packets directly from stdin where supported and falling back to SIGWINCH on older terminals."
+  :lede "Mode 2048 lets an application receive the size of the terminal as a message alongside keystrokes and mouse events. The terminal sends the report when the new size is ready to use."
+  :history ("Unix programs traditionally handle a window change signal, SIGWINCH, and then ask the operating system for the size. The in-band resize proposal, published in 2024, brings that information into the terminal’s input stream.")
+  :problem ("A signal can interrupt a program while it is still processing input for the old window. A size report in the input stream gives it a point at which to update its layout before handling the next event.")
+  :today "A full-screen application can request the current size when it starts and receive later changes automatically. The reports give the height and width in cells and, when available, in pixels."
   :further (("In-band window resize notifications" "https://gist.github.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83")))
 
 (guide :id "xterm"
-  :lede "This target scores xterm's own control functions and behavioural extensions outside the ten larger xterm sub-protocols given dedicated comparison pages."
-  :history ("Alongside emulating Digital's VT100 through VT420 hardware, xterm defined a family of private sequences documented in XTerm Control Sequences, naming many of them with an XT prefix mirroring Digital's DEC mnemonics."
-            "The core behaviours scored directly here cover xterm's three-parameter DA2 version reply, its zeroed DA3 unit ID, private-mode save and restore (XTSAVE and XTRESTORE), SGR attribute push and pop (XTPUSHSGR and XTPOPSGR), graphics colour-register queries (XTSMGRAPHICS), allowed-feature inspection (XTQALLOWED), and reverse-wrap backspace (XTREVWRAP).")
-  :problem ("Hardware VT development froze in the mid-1990s while Unix applications still needed composable state stacks so an embedded helper or prompt widget could toggle mouse tracking or text colours temporarily and restore the caller's exact settings afterwards, as well as backspace smoothly across wrapped command lines.")
-  :today "Vim, tmux, sixel tools, and shell wrappers use xterm's DA2 reply to gate version-specific capabilities, XTPUSHSGR, XTPOPSGR, XTSAVE, and XTRESTORE to nest modes cleanly, and XTREVWRAP for line editing."
+  :lede "This comparison covers extensions that xterm added to the DEC command set. It includes identification replies, saved settings, text attributes and the way backspace works across a wrapped line."
+  :history ("xterm began as a terminal emulator for the X Window System in the 1980s. As it gained features, its maintainers documented additional commands alongside the older DEC sequences. Many of their names start with XT.")
+  :problem ("A short-lived helper might turn on mouse tracking or colour part of a prompt. Resetting everything on exit would lose the settings of the program that called it. xterm offers commands to save selected modes and text attributes for later restoration.")
+  :today "Use this comparison to look at the extensions on their own. The xterm terminal profile also includes the underlying VT420 behaviour."
   :further (("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")))
 
 (guide :id "xterm-queries"
-  :lede "These xterm device-control and CSI queries report the emulator's exact name and build version, live terminfo capabilities, rectangular SGR styles, and checksum rules."
-  :history ("Thomas Dickey added XTGETTCAP (DCS + q) in October 2000 (Patch #148) at the request of Vim author Bram Moolenaar so Vim could ask a running terminal directly for its colour count and function-key strings."
-            "Patches #334 and #336 in August and September 2018 added XTREPORTSGR for inspecting common text attributes across a screen rectangle and XTCHECKSUM for controlling how DECRQCRA sums cells. In April 2020 (Patch #354), a patch from tmux author Nicholas Marriott added XTVERSION (CSI > 0 q), returning a human-readable string such as XTerm(412).")
-  :problem ("Relying on the TERM environment variable breaks over SSH whenever a remote server lacks the local emulator's terminfo file or when an emulator masks itself as xterm-256color. Querying XTVERSION and XTGETTCAP asks the actual program drawing the window what it is and what key codes it sends.")
-  :today "tmux, Vim, Neovim, and terminal test harnesses send XTVERSION and XTGETTCAP during handshake to enable RGB colour, cursor-shape escapes, and emulator-specific workarounds without manual user configuration."
+  :lede "These queries let a program ask a running terminal for its name, version, capabilities or current screen attributes."
+  :history ("In 2000 xterm added a command called XTGETTCAP so an application could ask the terminal for information such as the number of colours it supports. Later additions included reports on the text attributes shared by a rectangle of cells and a version query, XTVERSION, in April 2020.")
+  :problem ("A remote computer may have an old terminal description or none at all. Asking for the byte sequence assigned to a particular key can give an application a more useful answer than a name such as xterm-256color.")
+  :today "The tests include an unknown capability as well as a known one. A negative reply tells the caller that the terminal understood the question and had no value to give."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "kitty"
-  :lede "This target covers kitty's smaller standalone protocol extensions outside its dedicated keyboard and graphics specifications, currently scoring independent bold and faint SGR resets."
-  :history ("Alongside its large graphics and keyboard specs, kitty maintains a specification of focused additions to existing ECMA-48 and xterm sequences, including SGR 221 to clear bold intensity alone and SGR 222 to clear faint intensity alone.")
-  :problem ("ECMA-48 assigns SGR 1 to bold and SGR 2 to faint, yet provides only a single combined reset code, SGR 22, that clears both at once. Whenever a UI toolkit prints one bold keyword inside a dimmed comment line, emitting SGR 22 inadvertently cancels the surrounding dimness unless the toolkit tracks and re-emits the outer style.")
-  :today "Composable terminal styling libraries and rich text renderers use SGR 221 and SGR 222 where supported so nested spans can close their own weight cleanly."
+  :lede "kitty adds two text controls for switching off bold and faint independently. This comparison also includes its keyboard and graphics protocols."
+  :history ("The older ECMA-48 text controls give bold and faint separate numbers for turning them on, but one number, 22, for clearing both. kitty extended the same family of commands with 221 to cancel bold and 222 to cancel faint.")
+  :problem ("An editor might mark a word in bold inside a faint comment. At the end of the word it needs to turn off bold while the rest of the comment stays faint.")
+  :today "The tests ask the terminal which attributes remain after each cancellation. That makes the result independent of how a particular font draws bold or faint text."
   :further (("kitty’s miscellaneous protocol extensions" "https://sw.kovidgoyal.net/kitty/misc-protocol/")))
 
 (guide :id "telnet-nvt"
-  :lede "Telnet (RFC 854) is the classic Internet remote-terminal protocol, built around a symmetric 7-bit Network Virtual Terminal and explicit option negotiation."
-  :history ("C. Stephen Carr's RFC 15 proposed an ARPANET TELNET subsystem in September 1969, and Jon Postel and Joyce Reynolds published its enduring Internet Standard specification, RFC 854, in May 1983."
-            "RFC 854 defines the Network Virtual Terminal (NVT) as a lowest-common-denominator ASCII device using two-byte CR LF (0x0D 0x0A) newlines and reserving byte 255 (IAC, Interpret as Command) to introduce WILL, WONT, DO, and DONT option negotiations, while doubling any literal 255 data byte on the wire.")
-  :problem ("Early ARPANET hosts coupled incompatible character sets, half- and full-duplex terminals, and conflicting single-byte newline conventions (CR, LF, or NL). Requiring every host to map only between its native terminal rules and the shared NVT eliminated an N-by-N matrix of custom drivers, while mandatory refusal of unknown DO requests guaranteed clean fallback to plain text.")
-  :today "Although SSH replaced Telnet for encrypted administration, network engineers and historians still run telnet and PuTTY's plink -telnet to manage vintage routers, BBS nodes, and emulated PDP-10, Lisp Machine, and mainframe hosts where broken IAC escaping or lone-byte newlines wedge logins."
-  :excluded "Those inherited dumb-terminal behaviours judge how a display renders output text, whereas the Telnet clients compared here carry the connection and leave screen drawing to the host terminal they run inside."
+  :lede "Telnet defines a common language for a client and a remote host. Each end translates its own conventions into those of an imaginary device called the Network Virtual Terminal (NVT)."
+  :history ("In September 1969, RFC 15 proposed a way to use a time-sharing host across the ARPANET. Jon Postel and Joyce Reynolds published the Telnet specification in RFC 854 in May 1983.")
+  :problem ("Different computers used different conventions for ending a line and interpreting control characters. With the NVT, each system needed one translation to a common format. The two ends could then negotiate extra features such as binary transmission.")
+  :today "The tests follow the bytes across the connection. They cover a newline, a data byte that also introduces Telnet commands, and the reply to an option the client does not support."
+  :excluded "These clients carry the connection and leave the display to the terminal they run inside. The four inherited display behaviours therefore stay outside the totals."
   :further (("RFC 854 Telnet Protocol Specification" "https://www.rfc-editor.org/rfc/rfc854")
             ("RFC 15 Network Subsystem for Time Sharing Hosts" "https://www.rfc-editor.org/rfc/rfc15")
             ("Telnet (Wikipedia)" "https://en.wikipedia.org/wiki/Telnet")))
