@@ -228,13 +228,17 @@
   ;; Bind exactly one down/up pair to the same focused, unmodified
   ;; keyboard and its last repeat_info. Sway need not resend an unchanged
   ;; rate between two holds.
-  (let ((keyboard nil) (entered nil) (mods nil) (repeat nil) (keys nil))
+  (let ((keyboard nil) (entered nil) (mods nil) (repeat nil) (keys nil)
+        (boundary (length before)) (down nil))
     (flet ((reject () (return-from foot-keyboard-hold nil)))
       (unless (and before (<= (length before) (length after))
                    (equal before (subseq after 0 (length before)))) (reject))
-      (loop for line in after for i from 0 for current = (>= i (length before))
+      (loop for line in after for i from 0 for current = (>= i boundary)
             for dot = (position #\. line) for open = (position #\( line)
-            do (unless (and dot open (< 0 dot open) (char= #\) (char line (1- (length line))))) (reject))
+            ;; The earlier paste calibration uses Shift+Insert. All
+            ;; earlier presses must have ended before this gesture.
+            do (when (and (= i boundary) (or down (not (equalp #(0 0 0 0) mods)))) (reject))
+               (unless (and dot open (< 0 dot open) (char= #\) (char line (1- (length line))))) (reject))
                (let* ((id (parse-integer line :end dot))
                       (name (subseq line (1+ dot) open))
                       (args (subseq line (1+ open) (1- (length line)))))
@@ -258,10 +262,16 @@
                           (when keys (reject))
                           (setf repeat (numbers)))
                          ((equal name "key")
-                          (unless (and entered (equalp #(0 0 0 0) mods) repeat) (reject))
-                          (when current (push (numbers) keys)))
+                          (let ((event (numbers)))
+                            (unless (and entered mods repeat (hold-numbers-p event 4)) (reject))
+                            (let ((code (aref event 2)))
+                              (case (aref event 3)
+                                (1 (when (member code down) (reject)) (push code down))
+                                (0 (unless (member code down) (reject)) (setf down (remove code down)))
+                                (t (reject))))
+                            (when current (push event keys))))
                          (t (reject))))))
-      (when (= 2 (length keys))
+      (when (and (not down) (= 2 (length keys)))
         (list :keyboard keyboard :repeat-info repeat :modifiers mods :press (second keys) :release (first keys))))))
 
 (defun foot-timer-state (lines)

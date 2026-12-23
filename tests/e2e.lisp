@@ -1189,6 +1189,18 @@
     (is equalp #(8 3251 1 0) (getf press :release))
     (let ((calibration (append before '("26.leave(7, wl_surface#3)") (last before 2))))
       (is equalp press (t::foot-keyboard-hold calibration (append calibration (nthcdr (length before) trace)))))
+    (let* ((paste '("26.key(10, 101, 42, 1)" "26.modifiers(11, 1, 0, 0, 0)"
+                    "26.key(12, 101, 110, 1)" "26.key(13, 101, 110, 0)"
+                    "26.key(14, 101, 42, 0)" "26.modifiers(15, 0, 0, 0, 0)"))
+           (calibration (append before paste))
+           (events (append calibration (nthcdr (length before) trace))))
+      (is equalp press (t::foot-keyboard-hold calibration events))
+      (false (t::foot-keyboard-hold before events))
+      (false (t::foot-keyboard-hold (butlast calibration) events))
+      (dolist (bad (list (remove (fourth paste) calibration)
+                         (remove (third paste) calibration)
+                         (append calibration (list (third paste)))))
+        (false (t::foot-keyboard-hold bad (append bad keys)))))
     (let ((unfocused (append before '("26.leave(7, wl_surface#3)"))))
       (false (t::foot-keyboard-hold unfocused (append unfocused keys))))
     (false (t::foot-keyboard-hold trace trace))

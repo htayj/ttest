@@ -257,7 +257,7 @@
    :sha256 "1ca9d7b2740f06be453709bd5b5aba1b1009f8d0c04097edc3a01bc96fb29bca"
    :class :explicit :routes ("dump:m3-static"))
   ("src/e2e/adapters/foot.lisp"
-   :sha256 "2d9b77fa0a119a895cf6914aa99a97a985fce1184b9f1b8601ce23510b175c72"
+   :sha256 "f8cc93fd8c71c5970142ff0fc10019773aebb850f2e74a5e8c8fa131e74c92b0"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph" "foot"))
   ("src/e2e/adapters/ghostty.lisp"
    :sha256 "07a4b1efd7e9b81e2a76007aad570cc2308b35a4f7e4fcfec16725d8f4af1247"
