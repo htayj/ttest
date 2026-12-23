@@ -242,6 +242,23 @@
         :replay replay :ordinal ordinal :case (getf case :id) :behaviour (getf case :behaviour) :source-hash (getf case :source-hash)
         :pins (copy-tree pins) :prerequisites (copy-tree prerequisites)))
 
+(defun e2e-cold-receipt-ids (case cases)
+  ;; The level 4 and 5 checks can calibrate their own report when the
+  ;; level 3 report failed. They still require the earlier reset to pass.
+  ;; Send its existing receipts through the same subject, replay, source
+  ;; and shard checks as the direct prerequisites. Keep :assumes intact.
+  (let ((direct (getf case :assumes)))
+    (if (member (getf case :behaviour)
+                '("dec-vt420/level/decscl-sixty-four-selects-level-four"
+                  "dec-vt520/level/decscl-sixty-five-selects-level-five") :test #'equal)
+        (let ((report (find (first direct) cases :key (lambda (item) (getf item :id)) :test #'equal)))
+          (if (equal "dec-vt320/reports/decrqss-reports-conformance-level" (getf report :behaviour))
+              (append direct (loop for id in (getf report :assumes)
+                                   when (uiop:string-prefix-p "dec-vt220/level/decscl-performs-soft-reset#" id)
+                                     collect id))
+              direct))
+        direct)))
+
 (defun e2e-schedule-cases (cases selected run pins launch execute cleanup &key (replays 2) (timeout 1800))
   (unless (typep replays '(integer 1 2)) (control-fail "Invalid E2E replay count"))
   (let ((ordered (e2e-order-cases cases selected)) (results nil)
@@ -252,7 +269,7 @@
           (unless (plusp (seconds-until deadline)) (control-fail "E2E scheduler watchdog expired"))
           (let* ((prerequisites (mapcar (lambda (id)
                                          (or (gethash id completed) (control-fail "Missing completed prerequisite")))
-                                       (getf case :assumes)))
+                                       (e2e-cold-receipt-ids case cases)))
                  (plan (e2e-case-plan case run replay ordinal pins prerequisites))
                  (instance nil) (result nil))
             (unwind-protect
@@ -351,7 +368,8 @@
                  (equal (getf plan :instance) (format nil "~A/~D/~D" (getf plan :run)
                                                      (getf plan :replay) (getf plan :ordinal)))
                  (equal pins (e2e-catalog-pins catalog subject (getf options :standard) options))
-                 (equal (getf case :assumes) (mapcar (lambda (item) (getf item :case)) (getf plan :prerequisites))))
+                 (equal (e2e-cold-receipt-ids case cases)
+                        (mapcar (lambda (item) (getf item :case)) (getf plan :prerequisites))))
       (control-fail "Selected-case plan does not match catalog, subject or selection"))
     (dolist (file (getf plan :raw-config-hashes))
       (unless (equal (second file) (e2e-sha256-file (first file)))
@@ -914,7 +932,8 @@
         (loop for case in ordered for ordinal from 1
               for plan = (e2e-case-plan case (getf job :run) replay ordinal (getf job :pins)
                                        (mapcar (lambda (id) (or (gethash id completed)
-                                                               (control-fail "Missing prerequisite"))) (getf case :assumes)))
+                                                               (control-fail "Missing prerequisite")))
+                                               (e2e-cold-receipt-ids case cases)))
               do (when (and terminfo (uiop:string-prefix-p "kitty-keyboard-protocol/" (getf case :id)))
                    (setf (getf plan :previous-terminfo) terminfo))
                  (handler-case

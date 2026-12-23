@@ -195,6 +195,40 @@
       (is equal '(4 3 2 1) cleaned)
       (is equal '("run/1/1" "run/1/2" "run/2/1" "run/2/2") (mapcar (lambda (r) (getf r :instance)) results)))))
 
+(define-test cold-level-receipts
+  :parent e2e-case-isolation
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (subject (t::find-subject catalog "xterm-220"))
+         (status "dec-vt320/reports/decrqss-reports-conformance-level")
+         (reset "dec-vt220/level/decscl-performs-soft-reset"))
+    (dolist (target '("dec-vt420/level/decscl-sixty-four-selects-level-four#level-four"
+                      "dec-vt520/level/decscl-sixty-five-selects-level-five#demo"))
+      (let* ((standard (subseq target 0 (position #\/ target)))
+             (selection (list target))
+             (cases (t::e2e-resolve-cases catalog standard :subject subject :selected selection :include-draft t))
+             (ids (loop for id in (list status reset)
+                        append (loop for item in cases when (equal id (getf item :behaviour)) collect (getf item :id))))
+             (case (find target cases :key (lambda (item) (getf item :id)) :test #'equal))
+             (count 0))
+        (is = 5 (length ids))
+        (is = 2 (length (getf case :assumes)))
+        (is equal ids (t::e2e-cold-receipt-ids case cases))
+        (t::e2e-schedule-cases
+         cases selection "job" nil (lambda (plan) (getf plan :instance))
+         (lambda (instance plan)
+           (when (equal target (getf plan :case))
+             (incf count)
+             (let ((receipts (getf plan :prerequisites)))
+               (is equal ids (mapcar (lambda (r) (getf r :case)) receipts))
+               (true (every (lambda (r) (uiop:string-prefix-p (format nil "job/~D/" count)
+                                                             (getf r :instance))) receipts))))
+           (list :case (getf plan :case) :instance instance :outcome :pass :shard-hash "hash"))
+         (lambda (instance plan) (declare (ignore instance plan)) t))
+        (is = 2 count)
+        (is equal (subseq ids 0 2) (getf case :assumes))
+        (is equal (getf case :assumes)
+            (t::e2e-cold-receipt-ids (list* :behaviour "other" case) cases))))))
+
 (define-test e2e-scheduler-faults
   :parent e2e-case-isolation
   (fail (t::e2e-order-cases '((:id "a" :source-hash "x" :assumes ("b")) (:id "b" :source-hash "y" :assumes ("a"))) '("a")) t::protocol-error)
