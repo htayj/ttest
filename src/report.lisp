@@ -3568,6 +3568,10 @@
                       ((and (stringp reason) (uiop:string-prefix-p "no route: :glyph-scaled " reason)) :scaled)
                       (t :other)))))))))
 
+(defun matrix-example-link (row test)
+  (list :link (test-page-target row (concatenate 'string "t-" (comparison-test-suffix (comparison-test-key test))))
+        (comparison-subject-name (getf row :subject)) " · " (comparison-target-name (getf row :standard))))
+
 (defun matrix-gap-table (catalog survey)
   (let ((counts (make-id-table)) (examples (make-id-table))
         (roles (loop for (role name) in *coverage-groups*
@@ -3584,10 +3588,7 @@
                   (incf n)
                   (incf (gethash (list reason role) counts 0))
                   (unless (gethash reason examples)
-                    (setf (gethash reason examples)
-                          (list :link (test-page-target row (concatenate 'string "t-" (comparison-test-suffix (comparison-test-key test))))
-                                (comparison-subject-name (getf row :subject)) " · "
-                                (comparison-target-name (getf row :standard))))))))
+                    (setf (gethash reason examples) (matrix-example-link row test))))))
             (unless (= expected n)
               (error "Open case breakdown disagrees with ~A / ~A" (getf row :subject) (getf row :standard)))))))
     (when (plusp (hash-table-count examples))
@@ -3622,6 +3623,37 @@
             :align (append '(:left :left) (make-list (length roles) :initial-element :right) '(:right :left))
             :row-headers t))))
 
+(defun matrix-prerequisite-table (catalog survey)
+  ;; Count only the immediate blocker recorded for the selected test. A
+  ;; later attempt or the current state of a dependency can be different.
+  (let ((counts (make-id-table)) (subjects (make-id-table)) (examples (make-id-table)))
+    (dolist (row survey)
+      (when (plusp (getf row :prerequisite 0))
+        (let ((n 0))
+          (dolist (test (getf row :tests))
+            (when (eq :prerequisite (matrix-test-state test))
+              (let* ((record (matrix-test-observation test))
+                     (note (and record (matrix-observation-reason record)))
+                     (id (and (stringp note) (caar (note-assumptions note))))
+                     (key (if (and id (gethash id (catalog-behaviours catalog))) id "")))
+                (incf n)
+                (incf (gethash key counts 0))
+                (pushnew (getf row :subject) (gethash key subjects) :test #'equal)
+                (unless (gethash key examples)
+                  (setf (gethash key examples) (matrix-example-link row test))))))
+          (unless (= n (getf row :prerequisite))
+            (error "Prerequisite count disagrees with ~A / ~A" (getf row :subject) (getf row :standard))))))
+    (when (plusp (hash-table-count counts))
+      (let ((ids (sort (loop for id being the hash-keys of counts collect id) #'string<)))
+        (list :table
+              (mapcar #'inlines '("Required check" "Terminals" "Blocked cases" "Example result"))
+              (loop for id in (stable-sort ids #'> :key (lambda (key) (gethash key counts)))
+                    collect (list (inlines (if (equal id "") "Other prerequisites" (made-of-behaviour-link catalog id)))
+                                  (verbatim "~D" (length (gethash id subjects)))
+                                  (verbatim "~D" (gethash id counts))
+                                  (inlines (gethash id examples))))
+              :align '(:left :right :right :left) :row-headers t)))))
+
 (defun matrix-coverage-blocks (catalog survey &optional comparisons)
   (when survey
     (let ((targets (sort (remove-duplicates (mapcar (lambda (cell) (getf cell :standard)) survey)
@@ -3638,12 +3670,22 @@
         (matrix-summary-table catalog survey))
        (let ((table (and comparisons (matrix-gap-table catalog survey))))
          (when table
-           (list (list :heading 3 (inlines "Why cases have no verdict") :id "case-gaps")
-                 (list :paragraph
-                       (inlines "Each case counts once per terminal and target. A blocked case could not run. "
-                                "An inconclusive case ran without enough evidence. Select an example to see the recorded result."))
-                 table
-                 (list :heading 3 (inlines "Coverage by target") :id "coverage-by-target"))))
+           (let ((prerequisites (matrix-prerequisite-table catalog survey)))
+             (append
+              (list (list :heading 3 (inlines "Why cases have no verdict") :id "case-gaps")
+                    (list :paragraph
+                          (inlines "Each case counts once per terminal and target. A blocked case could not run. "
+                                   "An inconclusive case ran without enough evidence. Select an example to see the recorded result."
+                                   (when prerequisites
+                                     (inlines " " '(:link "#case-prerequisites" "See which checks blocked other tests") "."))))
+                    table)
+              (when prerequisites
+                (list (list :heading 4 (inlines "Which checks blocked other tests?") :id "case-prerequisites")
+                      (list :paragraph
+                            (inlines "The cases in “Prerequisite did not pass” are grouped below by the first unmet check in each recording. "
+                                     "A terminal can appear under several checks. Select a check to read what it tests or an example to see why a case stopped."))
+                      prerequisites))
+              (list (list :heading 3 (inlines "Coverage by target") :id "coverage-by-target"))))))
        (list
         (list :paragraph
               (inlines "Each row includes drafts and disputed tests. The run count includes a shared case only when the same terminal configuration ran identical steps with the same setup, overrides and prerequisites. A level limit or a change in the test prevents reuse. Shared cases add no reference votes."))

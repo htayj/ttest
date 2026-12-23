@@ -1001,6 +1001,38 @@
       (false (t::matrix-gap-reason (check "excluded" :not-applicable :not-applicable)))
       (fail (t::matrix-gap-table catalog (list (list* :tests (rest tests) a)))))))
 
+(define-test matrix-prerequisite-table
+  :parent "report"
+  (labels ((blocked (name note)
+             (t::matrix-test name "group" nil :prerequisite nil
+                             (t::make-matrix-observation :state :prerequisite :reason note :outcome :unobservable)))
+           (row (subject target &rest tests)
+             (list :subject subject :standard target :tests tests :prerequisite (length tests))))
+    (let* ((catalog (report-catalog))
+           (cup (blocked "example/area/a#first" "assumes ecma-48/cursor/cup, which came out fail"))
+           (both (blocked "example/area/b#second"
+                          "assumes ecma-48/cursor/cup, which came out unsupported; assumes ecma-48/reports/cpr-reply, which came out fail"))
+           (cpr (blocked "example/area/d#third" "assumes ecma-48/reports/cpr-reply, which came out unobservable"))
+           (old (blocked "example/area/e#demo" "assumes removed/private/id, which came out fail"))
+           (a (row "xterm" "dec-vt102" cup cpr))
+           (b (row "xterm" "ecma-48" cup old))
+           (c (row "xterm-102" "dec-vt102" both))
+           (table (t::matrix-prerequisite-table catalog (list a b c)))
+           (doc (t::make-document :title "Checks" :blocks (list table)))
+           (text (t::render-markdown doc '("library")))
+           (html (t::render-html-body doc '("library")))
+           (anchor (t::compared-test-result-anchor (first (t::align-comparison-tests (list a))))))
+      (is = 3 (length (third table)))
+      (true (search "ecma-48/cursor/cup/README.md) | 2 | 3 |" text))
+      (true (search "ecma-48/reports/cpr-reply/README.md) | 1 | 1 |" text))
+      (true (search "| Other prerequisites | 1 | 1 |" text))
+      (false (search "removed/private" text))
+      (true (search (format nil "(compare/dec-vt102/xterm.md#~A)" anchor) text))
+      (true (search (format nil "compare/dec-vt102/xterm.html#~A" anchor) html))
+      (true (< (search "ecma-48/cursor/cup/" html) (search "ecma-48/reports/cpr-reply/" html)))
+      (false (t::matrix-prerequisite-table catalog (list (row "xterm" "ecma-48"))))
+      (fail (t::matrix-prerequisite-table catalog (list (list* :prerequisite 3 a)))))))
+
 (define-test markdown-comparison-labels
   :parent "report"
   (let ((mark (list :span (list :title (format nil "A & \"B\"~%Passed")) "✓")))
