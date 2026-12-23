@@ -3507,7 +3507,23 @@
             :align '(:left :right :right :right :right :right :right :right :right :right)
             :row-headers t))))
 
-(defun matrix-coverage-blocks (catalog survey)
+(defun matrix-verdict-summary (survey)
+  (loop for row in survey
+        sum (matrix-applicable row) into applicable
+        sum (+ (getf row :passed) (getf row :failed) (getf row :unsupported)) into decided
+        sum (matrix-undecided row) into inconclusive
+        sum (matrix-open-count row) into blocked
+        finally
+           (return
+             (list :paragraph
+                   (inlines
+                    (list :strong (format nil "The suite reached a verdict on ~:D of ~:D applicable case~:P."
+                                          decided applicable))
+                    " Each verdict records a pass, a failure or an unsupported feature."
+                    (when (plusp (+ inconclusive blocked))
+                      (format nil " The remaining cases were inconclusive (~:D) or blocked (~:D)." inconclusive blocked)))))))
+
+(defun matrix-coverage-blocks (catalog survey &optional comparisons)
   (when survey
     (let ((targets (sort (remove-duplicates (mapcar (lambda (cell) (getf cell :standard)) survey)
                                            :test #'equal)
@@ -3515,6 +3531,7 @@
       (append
        (list
         (list :heading 2 (inlines "Case coverage across both matrices") :id "case-coverage")
+        (matrix-verdict-summary survey)
         (list :paragraph
               (inlines "A comparison covers one terminal and one target. "
                        '(:em "Fully run") " means every applicable case ran. "
@@ -3525,7 +3542,8 @@
         (list :paragraph
               (inlines "The columns from Passed through Visual add up to the run count. Failed includes deviations. Unobservable means the test ran but could not decide conformance. Refused means a policy prevented the operation. Visual covers image comparisons and pictures awaiting review."))
         (list :paragraph
-              (inlines "The remaining applicable cases lacked a prerequisite or a confirmed stimulus, have no current record (Missing), or encountered an error. Follow a count in those columns to see the case names and recorded reasons. N/A includes both configuration exclusions and inapplicability detected at run time."))
+              (inlines (when comparisons "Select a terminal below to see its results, including the reason for each inconclusive test. ")
+                       "The last four counts before N/A link to cases blocked by a prerequisite, unconfirmed input, a missing record or an error. N/A includes both configuration exclusions and inapplicability detected at run time."))
         (list :paragraph
               (join-inlines
                (loop for id in targets
@@ -3545,7 +3563,10 @@
                     (loop for row in rows
                           collect
                           (list (inlines (list :anchor (matrix-cell-id row))
-                                         (subject-short-name (getf row :subject)))
+                                         (let ((name (subject-short-name (getf row :subject))))
+                                           (if (and comparisons (getf row :tests))
+                                               (list :link (test-page-target row) name)
+                                               name)))
                                 (matrix-count-fraction (getf row :executed) (matrix-applicable row))
                                 (verbatim "~D" (getf row :shared))
                                 (verbatim "~D" (getf row :passed))
@@ -3609,7 +3630,7 @@
     (if (null runs)
         (list (list :paragraph (inlines "No runs have been recorded yet.")))
         (coverage-group-blocks catalog runs))
-    (matrix-coverage-blocks catalog (getf (first runs) :matrix-survey))
+    (matrix-coverage-blocks catalog (getf (first runs) :matrix-survey) (comparison-survey runs))
     (basis-audit-blocks catalog root)
     (basis-findings-blocks catalog root))))
 

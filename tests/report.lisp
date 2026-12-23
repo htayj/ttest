@@ -920,7 +920,20 @@
     (is equal (t::inlines "n/a") (t::matrix-count-fraction 0 0))
     (true (search "| Compatibility targets | 3/3 | 1/1 | 1/1 | 0 | 2 | 0 | 0 | 0 | 0 |" page))
     (true (search "| Standards | 3/7 | 0/2 | 1/2 | 1 | 1 | 1 | 1 | 1 | 1 |" page))
-    (true (search "| Both matrices | 6/10 | 1/3 | 2/3 | 1 | 3 | 1 | 1 | 1 | 1 |" page))))
+    (true (search "| Both matrices | 6/10 | 1/3 | 2/3 | 1 | 3 | 1 | 1 | 1 | 1 |" page))
+    (let ((text (t::render-markdown
+                 (t::make-document :title "Coverage" :blocks (list (t::matrix-verdict-summary rows)))
+                 '("library"))))
+      (true (search "5 of 10 applicable cases." text))
+      (true (search "inconclusive (1) or blocked (4)" text)))
+    (let ((row (list* :subject "xterm" :tests '(case) (first rows))))
+      (flet ((coverage (comparisons)
+               (t::render-markdown
+                (t::make-document :title "Coverage" :blocks
+                                  (t::matrix-coverage-blocks (report-catalog) (list row) comparisons))
+                '("library"))))
+        (true (search "(compare/dec-vt102/xterm.md)" (coverage t)))
+        (false (search "(compare/dec-vt102/xterm.md)" (coverage nil)))))))
 
 (define-test markdown-comparison-labels
   :parent "report"
