@@ -1,346 +1,324 @@
-;; Reader-facing introductions for the pages that compare terminals on one
-;; standard. :lede says what the thing is, :history where it came from,
-;; :problem what it set out to solve and :today why programs still depend
-;; on it. :further lists the documents the history was checked against and
-;; appears on the page.
+;; Reader-facing introductions for each standard comparison page.
+;; :lede states what the target is, :history traces its origin,
+;; :problem explains the practical difficulty it resolved, and :today notes
+;; where current software still relies on it. :further lists verified sources.
 
 (guide :id "dec-vt52"
-  :lede "The VT52 was Digital Equipment Corporation's video terminal of the mid-1970s. Its short commands gave programs a simple way to move a cursor around a screen, and they were copied well beyond Digital."
-  :history ("Digital introduced the VT52 in September 1975. It showed 24 lines of 80 upper- and lower-case characters, twice as many lines as the uppercase-only VT50 it replaced, and could be fitted with a built-in copier that printed the screen onto damp paper."
-            "Its command set predates the ANSI standard. Each command is the Escape character followed by one letter. A, B, C and D move the cursor, H sends it home, J and K erase, and Y followed by two more characters jumps straight to a row and column. Z asks the terminal what it is."
-            "When Digital moved to the ANSI command set with the VT100 in 1978, it kept the VT52 commands as a second mode so that existing software went on working. The Atari ST later used a VT52-based console as well.")
-  :problem ("On a printing terminal, output scrolls past once and cannot be changed. A screen that a program can address makes it possible to redraw one line, keep a form in place or page through a file."
-            "The VT52 gave programs a small, fixed set of commands to go to a position, erase from there or scroll back a line. Short commands mattered because lines were slow and every character sent cost time.")
-  :today "Few programs send VT52 commands on purpose now, but the mode is part of emulating a VT100. A terminal that claims VT100 compatibility is expected to switch into it and back out cleanly."
+  :lede "Digital Equipment Corporation's VT52 gave mid-1970s hosts a compact two-byte command set for positioning a cursor on a glass screen. Its escapes survived inside the VT100 and later appeared in personal-computer consoles."
+  :history ("Digital launched the VT52 in September 1975 as a 24-row, 80-column CRT terminal displaying both upper- and lower-case ASCII, doubling the 12 uppercase rows of the VT50. An optional electrolytic copier inside the deep cabinet could print the live screen onto wet paper rolls."
+            "Because it shipped before ANSI X3.64 existed, every command begins with ESC and a single letter. ESC A through ESC D step the cursor one cell, ESC H jumps to the top-left corner, ESC I moves up or scrolls down at row 1, ESC J and ESC K clear to the end of the screen or row, ESC Z requests an identity reply, and ESC Y followed by two offset bytes addresses any row and column directly."
+            "When Digital moved to ANSI control sequences on the VT100 in 1978, it retained a VT52 compatibility mode so PDP-11 applications ran unchanged. Atari later adopted a VT52-derived command set for the Atari ST TOS console.")
+  :problem ("On a teletypewriter, every character strikes paper once and scrolls out of reach. An addressable CRT lets an editor rewrite a single word in place, hold a data-entry mask steady, or step backwards through a file."
+            "Serial links commonly ran at 300 or 1200 baud, where every extra byte added visible lag. Two-byte cursor moves and four-byte direct jumps kept screen updates brisk over narrow lines.")
+  :today "Modern Unix software rarely targets native VT52 escapes, yet switching cleanly into VT52 mode via CSI ? 2 l and returning via ESC < remains a required part of strict VT100 emulation."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT52 (Wikipedia)" "https://en.wikipedia.org/wiki/VT52")))
 
 (guide :id "dec-vt100"
-  :lede "The VT100 is the terminal that most of today's terminal emulators descend from. Many of the commands a full-screen program sends are ones it made common, and its handling of the details is still the reference."
-  :history ("Digital introduced the VT100 in August 1978. It was Digital's first terminal built around an industry-standard microprocessor, the Intel 8080, and its first to follow the new ANSI standard for control sequences instead of a proprietary set."
-            "Settings were chosen on an on-screen set-up page and kept in memory. The terminal offered 80 or 132 columns, smooth scrolling, a scrolling region covering only part of the screen, double-width and double-height lines, and line-drawing characters for boxes and forms. The Advanced Video Option added more text styles and enough memory for 24 lines at 132 columns."
-            "Its success carried the VT line to millions of terminals, and VT100-compatible became the usual description of a terminal that understands ANSI escape sequences.")
-  :problem ("In the 1970s terminal makers used their own commands, so software had to be written for particular terminals or carry tables describing each one. The ANSI standard, X3.64, defined a shared syntax, and the VT100 put it in front of a large number of users."
-            "The standard left many details open, such as what happens at the right margin, whether a move may scroll the screen and how a scrolling region affects cursor addressing. The VT100's answers, including some that were never written into a standard, became the behaviour programs were written against.")
-  :today "Editors, pagers and curses applications rely on the VT100's rules for margins, scrolling regions, saved cursors and character sets. A terminal that gets these subtly wrong shows misplaced or corrupted screens in programs that are otherwise correct."
+  :lede "Introduced in 1978, Digital's VT100 established the de facto grammar of modern terminal emulators. Full-screen Unix programs still depend on the exact margin, wrapping, and scrolling rules its firmware chose."
+  :history ("Digital released the VT100 in August 1978, building its first microprocessor-driven terminal around an Intel 8080 and adopting the newly drafted ECMA-48 and ANSI X3.64 control syntax. Operators configured baud rates and modes through an interactive on-screen Set-Up table stored in non-volatile RAM, retiring banks of physical DIP switches."
+            "Out of the box it offered 80- or 132-column lines, smooth pixel scrolling, top-and-bottom scrolling regions, double-width and double-height headings, and a line-drawing character set for forms. Fitting the Advanced Video Option board unlocked full 24-row memory at 132 columns alongside combinable bold, underline, blink, and reverse-video attributes."
+            "Millions of VT100-family units shipped, turning VT100 compatibility into the baseline expectation for dial-up software, minicomputers, and desktop terminal emulators.")
+  :problem ("Throughout the early 1970s every terminal manufacturer invented proprietary cursor escapes, forcing host programs either to hard-code one model or to consult growing capability tables such as termcap. ANSI X3.64 defined a common parameterised escape grammar, and the VT100 put that grammar onto desks worldwide."
+            "Formal standards still left boundary behaviour unspecified, including what happens when text fills column 80, whether cursor-motion escapes ever scroll the page, and how cursor jumps interact with partial scrolling regions. Programmers coded directly to the VT100's firmware answers, making those unwritten details permanent rules.")
+  :today "vi, Emacs, less, tmux, and ncurses all rely on the VT100's delayed right-margin wrap, origin-relative addressing, DECSTBM scrolling regions, and DECSC cursor saves. Emulators that miss any of those edge cases leave stray blank lines, displaced status bars, or corrupted box borders."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT100 User Guide" "https://vt100.net/docs/vt100-ug/")
             ("VT100 (Wikipedia)" "https://en.wikipedia.org/wiki/VT100")))
 
 (guide :id "dec-vt102"
-  :lede "The VT102 is the VT100 with its usual options built in and a handful of editing commands added. It is often what software means when it says VT100."
-  :history ("Digital followed the expandable VT100 with cheaper models that could not be expanded. The VT101 was the plain terminal. The VT102 included the Advanced Video Option and a printer port as standard."
-            "The VT102 can also insert and delete lines and delete characters, which the VT100 could not, and has an insert mode in which new text pushes the rest of the line to the right. In Digital's later terminal architecture this set is Level 1, the base that higher levels build on."
-            "Emulators took it as their target. xterm and rxvt both described themselves as VT102 emulators.")
-  :problem ("On a VT100, a program that wanted to open a gap in the middle of the screen had to redraw the text below it. Insert and delete commands let the terminal move the text itself, so an editor can insert a line by sending a few bytes."
-            "The printer commands let a host program print the screen, or send text straight through to a printer attached to the terminal, without a separate connection.")
-  :today "Screen editors, terminal multiplexers and the curses library use line and character insertion and deletion to keep redraws small. The printer commands survive in some emulators as a way to save or print what is on screen."
+  :lede "Digital's VT102 bundled the VT100's popular expansion boards onto one circuit board and added local line and character editing. Most software that asks for a VT100 actually expects a VT102."
+  :history ("To cut manufacturing cost on the modular VT100, Digital produced fixed-configuration siblings. While the entry-level VT101 omitted expansion slots, the VT102 built the Advanced Video Option and serial printer port straight in."
+            "Crucially, the VT102 added ECMA-48 editing controls absent from the original VT100, specifically insert mode (IRM), delete character (DCH), insert line (IL), and delete line (DL). Digital later codified this exact repertoire as Conformance Level 1 in DEC STD 070."
+            "Unix terminal emulators treated Level 1 as the practical floor, with early xterm, rxvt, and the Linux virtual console all modelling themselves on the VT102.")
+  :problem ("Opening a blank line near the top of a file on a strict VT100 forced a text editor to retransmit every line below it unless it altered the scrolling margins first. With IL, DL, DCH, and IRM, the terminal shifts its own screen memory in response to a three- or four-byte sequence."
+            "Its media-copy controls also let a host route an order receipt or screen dump straight out of the terminal's local printer socket over a single serial cable.")
+  :today "ncurses, Vim, mutt, and tmux emit IL, DL, and DCH whenever a single pane or buffer shifts by a few lines or characters, keeping SSH traffic compact."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT102 User Guide" "https://vt100.net/docs/vt102-ug/")
             ("VT100 (Wikipedia)" "https://en.wikipedia.org/wiki/VT100")))
 
 (guide :id "dec-vt220"
-  :lede "The VT220 brought the VT line 8-bit characters, programmable function keys and commands for protecting parts of the screen from erasure."
-  :history ("Digital introduced the VT200 series in 1983. The VT220 was its text terminal, and the VT240 added graphics. They came with the LK201 keyboard, with a separate group of editing keys and a row of function keys along the top."
-            "The series introduced 8-bit characters with the DEC Multinational set, function keys whose contents a host program could define, and character shapes that could be downloaded into the terminal."
-            "A program can ask the VT220 to behave as a VT100 (Level 1) or as itself (Level 2), and can choose whether its replies use the 7-bit or the 8-bit form of the control prefixes.")
-  :problem ("Seven-bit ASCII has no room for the accented letters most European languages need. National variants swapped punctuation for letters, so the same byte meant different things in different countries. Eight-bit characters let one set carry both."
-            "Forms and data-entry screens need fields that can be cleared without wiping the labels around them. Selective erase, with a protected attribute on individual characters, provides that. Hiding the cursor and erasing a run of characters in place help with the same kind of screen.")
-  :today "Hiding and showing the cursor, erasing characters in place, inserting blank characters and the soft reset are everyday tools for full-screen programs. Many terminals still send VT220-style codes for the editing keys and higher function keys."
+  :lede "Released in 1983, the VT220 introduced 8-bit multinational text, the LK201 function-key layout, soft resets, cursor hiding, and selective erasure of unprotected form fields."
+  :history ("Digital unveiled the VT200 family in 1983 with the monochrome VT220 for text and the VT240 and VT241 for ReGIS and sixel graphics. Every model shipped with the LK201 keyboard, establishing the inverted-T arrow cluster, the six-key editing block, and a top row of twenty function keys."
+            "At DEC Conformance Level 2, the VT220 added the 8-bit DEC Multinational Character Set, single-byte C1 control codes, host-loadable shifted function keys (DECUDK), and downloadable 7-by-10 soft fonts (DECDLD)."
+            "Through DECSCL, a host can drop a VT220 back into Level 1 VT100 behaviour or run at Level 2 with either 7-bit two-byte or 8-bit single-byte reply prefixes.")
+  :problem ("Seven-bit national character sets gained accented European letters by sacrificing ASCII punctuation such as brackets and hashes, scrambling C source code and currency symbols across borders. Moving to an 8-bit character set kept ASCII intact in positions 32 to 126 while placing accented letters in the upper half."
+            "Commercial data-entry packages such as VMS FMS also needed a fast way to blank user input fields while leaving field captions untouched, solved by pairing character protection (DECSCA) with selective erase (DECSED and DECSEL) and erase character (ECH).")
+  :today "Nearly every full-screen TUI toggles DECTCEM (mode 25) to hide the cursor during redraws, uses ECH and ICH to edit lines in place, issues DECSTR for non-destructive cleanup, and decodes VT220 tilde sequences from Insert, Delete, Page Up, Page Down, and F6 through F20."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT220 Programmer Reference Manual" "https://vt100.net/docs/vt220-rm/")))
 
 (guide :id "dec-vt320"
-  :lede "The VT320 added ways for a program to ask the terminal which modes are on, where the margins are and what text style is in use."
-  :history ("Digital introduced the VT300 series in 1987. The VT320 was the text terminal, with the VT330 and VT340 as monochrome and colour graphics models."
-            "The series added the ISO Latin-1 character set alongside Digital's own Multinational set, a 25th line for status, and full reports of the terminal's state. A program could ask for the setting of a mode, the value of a control function or the saved-cursor state, and send some of that state back later to restore it."
-            "In Digital's architecture this generation is Level 3.")
-  :problem ("Without reports, a program has to assume what state the terminal is in, or force every setting to a known value and leave it that way on exit. It cannot put margins, modes or character sets back as the user had them."
-            "State reports let a program read a setting, change it and restore the original afterwards. They also let it find out whether the terminal has a mode at all before using it, instead of guessing from a terminal name.")
-  :today "Mode queries are how many modern programs detect features. An application can ask whether a mode is recognised before relying on synchronized output or grapheme clustering, using the kind of request tested here."
+  :lede "The 1987 VT320 gave host programs bidirectional state queries, letting an application inspect active modes, margins, text attributes, and tab stops before altering them."
+  :history ("Digital introduced the VT300 family in 1987, pairing the text-only VT320 with the monochrome VT330 and colour VT340 graphics terminals."
+            "Representing DEC Conformance Level 3, the VT320 added ISO 8859-1 Latin-1 alongside DEC Multinational, a host-addressable 25th status line, and a family of state-reporting requests (DECRQM, DECRQSS, and DECRQPSR) paired with presentation-state restore strings (DECRSPS).")
+  :problem ("On earlier terminals, communication ran almost entirely one way on configuration state. A utility invoked inside another session had to overwrite modes and tab stops blindly, leaving the parent application's layout broken when it exited."
+            "With Level 3 reports, a program can read a mode or margin setting, switch it temporarily, and restore the user's prior state on exit, while also distinguishing unrecognised modes from modes that are merely turned off.")
+  :today "DECRQM has become the standard feature-discovery probe across modern emulators. Editors and TUI frameworks query modes 2026, 2027, and 2048 at start-up to detect synchronised output, grapheme clustering, and in-band resize support."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")))
 
 (guide :id "dec-vt420"
-  :lede "The VT420 added operations on rectangles of the screen and margins at the left and right, so a program can treat part of the screen as a window of its own."
-  :history ("Digital introduced the VT420 in 1990. It could show up to 50 lines, kept several pages of text in memory, and ran two sessions at once, one through each port or both sharing a line."
-            "It was the first VT terminal that could copy, fill or erase a rectangular block, change the style of the text inside one, or report a checksum of one. It was also the first with left and right margins to go with the top and bottom margins of the VT100."
-            "In Digital's architecture this generation is Level 4.")
-  :problem ("A program showing two things side by side, such as two files, has to redraw text whenever one side scrolls if the terminal can only scroll full-width bands. With left and right margins the terminal scrolls just the box between them."
-            "Rectangle operations cut down what has to be sent to move, clear or highlight a region. The checksum request lets a program confirm what is on the screen without a person looking at it. Several of the tests on this site use it.")
-  :today "Terminal multiplexers and editors with vertical splits can use left and right margins to scroll one pane without repainting its neighbour. xterm has identified itself as a VT420 by default since 2012."
+  :lede "The 1990 VT420 added left and right margins, multi-page display memory, block operations on screen rectangles, and rectangular memory checksums."
+  :history ("Digital shipped the VT420 in 1990 with dense fonts supporting up to 50 visible rows, multiple pages of display RAM, and dual-session support across two serial ports or a single multiplexed line."
+            "Defining DEC Conformance Level 4, it introduced left and right margins (DECLRMM and DECSLRM) to complement the VT100's top and bottom margins, six rectangular copy, fill, erase, and attribute-change commands, and DECRQCRA rectangular checksums.")
+  :problem ("With top and bottom margins alone, scrolling one half of a side-by-side split screen shifts the opposite half along with it unless the application repaints every row manually. Four-sided margin boxes let the terminal confine wrapping, line feeds, and insertions to a single vertical pane."
+            "Rectangular block commands likewise move, blank, or highlight pop-up menus inside terminal memory, while DECRQCRA lets automated test suites verify cell contents over a serial wire.")
+  :today "tmux uses DECLRMM and DECSLRM whenever a terminal advertises them so vertical splits scroll independently, and xterm has defaulted to Level 4 VT420 emulation since Patch #280 in June 2012."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")))
 
 (guide :id "dec-vt520"
-  :lede "The VT520 and its colour sibling, the VT525, were among the last of Digital's VT terminals. They added a choice of cursor shapes, colour, and the ability to stand in for other makers' terminals."
-  :history ("Digital introduced the VT510 in September 1993 and the multi-session VT520 and colour VT525 in August 1994. They could emulate terminals from makers such as Wyse and TeleVideo, accepted PC-style keyboards, and the VT520 ran up to four sessions."
-            "New commands let a program choose a block or underline cursor, blinking or steady. On the VT525 a program can assign colours to ordinary, bold, underlined and reversed text. In Digital's architecture this generation is Level 5."
-            "In August 1995 Digital announced the sale of its text terminal business to SunRiver Data Systems, later renamed Boundless Technologies. Production of the series continued until about 2016.")
-  :problem ("Many sites ran software written for terminals from several makers. One terminal that could switch between personalities could replace several."
-            "The cursor commands let a program show its state through the cursor itself, for example a block while giving commands and an underline while typing, without the user setting up the terminal by hand.")
-  :today "Setting the cursor shape is the VT520 feature in everyday use. Editors with insert and command modes send it when the mode changes. xterm and many other terminals accept it, together with a vertical bar shape that is not part of the VT520."
+  :lede "The VT520 and colour VT525 marked the final Level 5 generation of Digital's text terminals, adding programmable cursor shapes, attribute colour maps, and multi-vendor emulations."
+  :history ("Digital opened the VT500 line in September 1993 with the single-session Level 4 VT510, which introduced DECSCUSR cursor-shape selection, non-clearing column changes (DECNCSM), eight-column tab resets (DECST8C), PC scancode keyboard support, and Wyse and TeleVideo personalities. In August 1994 the four-session monochrome VT520 and 16-colour VT525 raised the architecture to DEC Conformance Level 5, adding DECAC and DECATC colour assignment on the VT525."
+            "Digital announced the sale of its text-terminal division in August 1995 to SunRiver Data Systems, renamed Boundless Technologies in August 1996, which continued building the series until around 2016.")
+  :problem ("Offices running a mix of VMS, Unix, and PC hosts often kept separate DEC, Wyse, and TeleVideo terminals on adjacent desks. A single terminal with switchable personalities and primary-DA spoofing (DECTID) consolidated those connections onto one screen and keyboard."
+            "Software also lacked a portable escape sequence to change the hardware cursor between a block and an underline as editing states changed.")
+  :today "DECSCUSR (CSI Ps SP q) is used daily by Vim, Neovim, Helix, and Kakoune to switch between block, underline, and xterm's added bar cursors when entering or leaving insert mode."
   :further (("Digital’s Video Terminals (vt100.net)" "https://vt100.net/dec/vt_history")
             ("VT510 Programmer Information" "https://vt100.net/docs/vt510-rm/")))
 
 (guide :id "xterm-terminal"
-  :lede "This target describes xterm as it ships. By default it behaves as a VT420 and adds the extensions xterm defined itself. It is what a program can rely on when it is told the terminal is xterm."
-  :history ("xterm was first written by Mark Vandevoorde, a student working with Jim Gettys, as a stand-alone terminal emulator for the VS100 display. It was moved to the X Window System in the summer that X began. Files in early versions carry copyright dates from 1984."
-            "Thomas Dickey has worked on it since 1996. In that time it has grown from a VT102 emulator into one that follows the VT220 and much of the VT320, VT420 and VT520. Since 2012 it has identified itself as a VT420 by default."
-            "Many extensions now found in other terminals were first defined or written down by xterm, including its mouse reporting, alternate screen, 256-colour palette and bracketed paste.")
-  :problem ("Software needs a name to describe a terminal's abilities. Many programs treat xterm as that name, and other emulators claim it in the hope of being handled the same way."
-            "This target states what the claim implies. It combines the inherited DEC behaviour with xterm's own additions, so a terminal that says it is xterm can be measured against both.")
-  :today "Many terminal emulators set the terminal type to xterm-256color. Programs then send what xterm would understand, so differences from xterm show up as misdrawn screens or keys that do nothing."
+  :lede "This profile scores xterm as shipped in its default configuration, combining its VT420 baseline with xterm's own mouse, colour, keyboard, clipboard, window, and query protocols."
+  :history ("Mark Vandevoorde began xterm in the summer of 1984 as a standalone VS100 terminal emulator for Jim Gettys at MIT, retargeting it to the fledgling X Window System midway through that summer."
+            "Thomas Dickey has maintained xterm since 1996, expanding it from a VT102-class emulator through VT220, VT320, VT420, and selected VT520 controls and switching its compiled default to VT420 in June 2012."
+            "Along the way xterm originated or codified mouse tracking, the alternate screen buffer, 256-colour and dynamic palette escapes, bracketed paste, OSC 52 selection access, and capability queries.")
+  :problem ("Unix applications consult TERM to decide what bytes a terminal understands, and scores of independent emulators set TERM to xterm or xterm-256color to win immediate support from curses and shell tools."
+            "Scoring the complete xterm profile makes that compatibility claim concrete by testing inherited DEC Level 4 rules alongside xterm's own extensions and xterm-specific DA2 and DA3 identification replies.")
+  :today "Because ssh sessions and container images routinely assume xterm-256color, any gap between an emulator and this profile surfaces as garbled redraws, dead key chords, or unanswered queries in everyday CLI tools."
   :further (("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "rxvt-unicode"
-  :lede "rxvt-unicode, usually called urxvt, is a terminal emulator for X descended from rxvt. This target measures the VT102 base it emulates."
-  :history ("rxvt grew out of xvt, a small terminal emulator by John Bovey whose copyright dates from 1992. Rob Nation's version followed, and the r originally stood for Rob's."
-            "rxvt-unicode began from the rxvt source in November 2003, a few months after the last rxvt release. Marc Lehmann added Unicode text and the ability to combine several fonts, so that one window can show scripts no single font covers. It also has a daemon mode, in which one process serves many windows, and an extension interface in Perl.")
-  :problem ("rxvt aimed to provide the VT102 behaviour programs need with less memory than xterm, leaving out features such as Tektronix graphics emulation."
-            "rxvt-unicode set out to keep that approach while handling text in many scripts and choosing a suitable font for each.")
-  :today "urxvt has its own terminal description and its own codes for some keys. Programs that assume every terminal is xterm can misread those keys, while the VT102 commands tested here are common ground."
+  :lede "rxvt-unicode (urxvt) is Marc Lehmann's Unicode-capable X11 successor to rxvt. While urxvt's own extensions remain stubbed in the catalogue, this target scores the VT102 baseline it inherits from rxvt."
+  :history ("Rob Nation created rxvt from John Bovey's earlier xvt at the University of Kent, stripping out xterm's Tektronix 4014 graphics mode and Xt toolkit configurability to run quickly on low-memory workstations. Mark Olesen and contributors maintained rxvt up to its final 2.7.10 release in March 2003."
+            "Marc Lehmann started rxvt-unicode from that codebase in November 2003, converting the source to C++, storing characters as Unicode with per-script multi-font fallback, and adding the urxvtd single-process daemon and a Perl extension API.")
+  :problem ("Workstation users in the 1990s wanted dependable VT102 screen editing without xterm's memory footprint, and multilingual Unix desktops in the 2000s needed one terminal window to mix Latin, CJK, and mathematical glyphs pulled from separate fonts.")
+  :today "urxvt ships its own rxvt-unicode terminfo entry with distinct function-key escapes, while the VT102 cursor, scroll-region, and editing commands scored here form the shared core that curses programs rely on across both urxvt and xterm."
   :further (("rxvt-unicode in ncurses" "https://invisible-island.net/ncurses/ncurses-urxvt.html")
             ("Rxvt (Wikipedia)" "https://en.wikipedia.org/wiki/Rxvt")))
 
 (guide :id "st"
-  :lede "st, the simple terminal, is the terminal emulator of the suckless project. This target measures the VT100 and VT102 behaviour its source code sets out to implement."
-  :history ("st is based on bt, an earlier program by Aurélien Aptel, and was under development by 2009. It belongs to suckless.org, a community that favours small, readable programs."
-            "It is configured by editing a header file and compiling again. Extra features are distributed as patches instead of options. It ships its own terminal description instead of claiming to be xterm.")
-  :problem ("The project's home page contrasts st with the size of xterm's and rxvt's source code. Its aim is a terminal that implements what programs commonly use and leaves the rest out."
-            "Measuring it against the terminals it follows separates commands it does not have from commands it handles differently.")
-  :today "Users often build customised terminals from st. Programs meet it under its own name, st-256color, and rely on the subset of VT behaviour measured here."
+  :lede "st is the suckless project's minimalist X11 terminal emulator. This profile measures the deliberate subset of VT100 and VT102 behaviours implemented in st's source tree."
+  :history ("Seeded from Aurélien Aptel's earlier bt terminal, st is developed at suckless.org as a compact C implementation for X."
+            "Users configure bindings, colours, and fonts by editing config.h and recompiling, layer optional features through community patches, and run with st's dedicated terminfo entry.")
+  :problem ("suckless.org contrasts st's few thousand lines of C against rxvt's 32,000 lines and xterm's far larger codebase, dropping legacy hardware modes such as VT52 emulation, 80/132-column switching, and double-size rows while keeping the escapes modern TUI software actually emits."
+            "Testing against st's declared subset distinguishes intentional omissions in st.c from regressions in the VT102 controls it sets out to support.")
+  :today "Tiling-window-manager users frequently run custom builds of st, where editors, shells, and multiplexers depend on the core cursor, wrap, scroll-region, and SGR behaviours scored on this page."
   :further (("st home page" "https://st.suckless.org/")
             ("st README" "https://git.suckless.org/st/file/README.html")))
 
 (guide :id "kitty-terminal"
-  :lede "This target covers the protocols kitty defined for keyboards, graphics and text styling. It does not yet cover kitty's behaviour as an ordinary VT-style terminal."
-  :history ("kitty is a terminal emulator by Kovid Goyal that draws with the graphics processor. Its first release was in February 2017."
-            "Its author has published a series of protocol specifications alongside the program, written so that other terminals can adopt them. The graphics protocol appeared in 2017 and the keyboard protocol in 2021.")
-  :problem ("kitty's protocols address limits inherited from older terminals. Some key presses could not be told apart, there was no common way to place full-colour images among text, and some text styles could not be switched off separately."
-            "The keyboard and graphics protocols let a program ask whether the terminal supports them, so it can fall back when it does not.")
-  :today "Editors, file managers and image viewers use these protocols when they find them, and several other terminal emulators implement some of them."
+  :lede "This profile aggregates the protocol extensions designed by kitty for keyboard input, inline raster graphics, and independent intensity resets. kitty's underlying VT emulation is not yet included in this profile."
+  :history ("Kovid Goyal created kitty as an OpenGL-accelerated terminal emulator and paired its releases with standalone protocol specifications aimed at cross-terminal adoption, introducing the APC G graphics protocol in kitty 0.4.0 (October 2017) and the progressive-enhancement keyboard protocol in kitty 0.20.0 (April 2021).")
+  :problem ("Traditional VT byte streams collapse distinct key chords into identical C0 control bytes, provide no standard pixel-accurate image layer that composes cleanly with text cells, and couple bold and faint resets under a single ECMA-48 parameter."
+            "Each kitty protocol includes explicit query or acknowledgement replies so applications can detect support in-band and degrade cleanly on older terminals.")
+  :today "Neovim, Helix, Kakoune, yazi, chafa, and mpv use kitty's protocols directly when detected, and Ghostty, WezTerm, foot, Contour, Alacritty, and rio implement substantial subsets of them."
   :further (("kitty protocol extensions" "https://sw.kovidgoyal.net/kitty/protocol-extensions/")
             ("kitty change log" "https://sw.kovidgoyal.net/kitty/changelog/")))
 
 (guide :id "ecma-48"
-  :lede "ECMA-48 defines the control codes and escape sequences used by terminals. It is the formal source of their syntax and of everyday commands for moving the cursor, erasing, styling text and setting tab stops."
-  :history ("The first edition was published in 1976. The American standard ANSI X3.64 followed in 1979, which is why these commands are still called ANSI escape codes. The international form is ISO/IEC 6429."
-            "The fifth and current edition was adopted in June 1991. It defines about 160 control functions, far more than terminals generally implement, and added controls for text that mixes left-to-right and right-to-left scripts.")
-  :problem ("When each maker defines its own control codes, a program has to know which terminal it is talking to. ECMA-48 gives them one extensible syntax. A sequence has an introducer, then numeric parameters separated by semicolons, then a final character that names the function."
-            "The standard calls itself a repertoire from which each application selects what it needs. It does not describe one device and leaves room in the details. That is why the terminals that implemented it, above all the VT100, matter as much as the text.")
-  :today "Programs that colour their output, draw a progress bar or redraw a screen use ECMA-48 functions. Its syntax also lets a terminal recognise and skip a sequence it does not know, so new ones can be added."
+  :lede "ECMA-48 is the international standard defining CSI escape syntax and the core control repertoire for moving the cursor, clearing lines, styling glyphs, scrolling text, and managing tab stops."
+  :history ("Ecma published the first edition of ECMA-48 in March 1976, followed by the American adoption ANSI X3.64 in 1979 (giving rise to the everyday label ANSI escape codes) and the international alignment ISO/IEC 6429."
+            "Its fifth and final edition, adopted in June 1991, specifies roughly 160 control functions, adding bidirectional presentation controls far beyond what most video terminals implement.")
+  :problem ("Proprietary terminal escapes tied early interactive programs to single hardware vendors. ECMA-48 replaced them with a self-delimiting grammar of an introducer (ESC [), numeric parameters, optional intermediate bytes, and a final dispatch byte."
+            "Because the standard frames itself as an open menu of functions and leaves screen-edge clamping and wrap rules to device designers, real terminal compatibility rests on ECMA-48 paired with VT100 boundary conventions.")
+  :today "Every CLI tool that colours compiler diagnostics, rewrites a single-line progress bar, or paints a full-screen curses interface speaks ECMA-48, while its strict final-byte framing lets terminals discard unknown future sequences safely."
   :further (("ECMA-48, 5th edition" "https://ecma-international.org/publications-and-standards/standards/ecma-48/")))
 
 (guide :id "ecma-35"
-  :lede "ECMA-35 defines how a 7-bit or 8-bit code can switch between several character sets. In a terminal it is the mechanism behind line-drawing characters and national alphabets."
-  :history ("ECMA-35 was first published in 1971. Its sixth and current edition, from December 1994, is identical to ISO/IEC 2022 of the same year."
-            "It defines four slots, G0 to G3, into which character sets are loaded with escape sequences. Shift functions choose which slot incoming bytes are drawn from, either until further notice or for a single character."
-            "Digital's terminals used this scheme for line-drawing and British characters on the VT100, and for multinational and downloaded sets on the VT220.")
-  :problem ("A 7-bit code has 94 positions for printable characters besides the space. ASCII fills them all, which leaves no room for accented letters or box-drawing symbols. Code extension lets a device hold several sets and switch between them without making each character larger."
-            "The announcing and switching sequences follow one published structure, so equipment from different makers can exchange such text.")
-  :today "Unicode has largely replaced code switching for text, but programs still switch to the line-drawing set for borders. A stray shift character is a classic cause of a terminal that suddenly shows symbols instead of letters."
+  :lede "ECMA-35 (ISO/IEC 2022) defines how 7-bit and 8-bit character streams load multiple graphic character sets into numbered slots and shift between them on the fly."
+  :history ("First published in December 1971, ECMA-35 reached its sixth edition in December 1994 as a text identical to the 1994 edition of ISO/IEC 2022."
+            "It provides four graphic registers, G0 through G3, populated via ESC designation sequences, together with locking shifts (SI, SO, LS2, LS3) that remap subsequent bytes and single shifts (SS2, SS3) that borrow one character from G2 or G3."
+            "Digital built VT100 box drawing and UK pound-sign substitution on G0 and G1, then used G2 and G3 on the VT220 for multinational and soft fonts.")
+  :problem ("Seven-bit ASCII assigns all 94 printable positions from 0x21 to 0x7E, leaving zero spare codes for box corners, accented letters, or technical symbols. Code-extension shifts let a 7-bit link multiplex several 94-character repertories through one byte stream.")
+  :today "UTF-8 has displaced ISO 2022 for human-language text, yet ncurses, whiptail, and system installers still designate DEC Special Graphics into G0 or G1 to draw borders, and dumping a binary file to a terminal still scrambles prompts whenever a stray 0x0E Shift-Out byte invokes G1."
   :further (("ECMA-35, 6th edition" "https://ecma-international.org/publications-and-standards/standards/ecma-35/")))
 
 (guide :id "wcwidth-spec"
-  :lede "This specification says how many screen cells a Unicode character or sequence occupies. It is published by the python-wcwidth project."
-  :history ("The C function wcwidth, part of the POSIX standard, tells a program how many columns a character takes. Markus Kuhn wrote a widely copied implementation based on Unicode data, noting that no formal standard said how many cells each character should occupy on a terminal."
-            "The python-wcwidth project maintains tables for successive versions of Unicode. Its written specification also covers cases that cannot be answered one character at a time, such as emoji sequences and combining marks."
-            "Its companion tool, ucs-detect, measures a terminal directly by printing samples and asking where the cursor ended up. The tests here use the same approach.")
-  :problem ("A terminal is a grid, and a program laying out text has to know how many cells the text will take. If the program and the terminal disagree by even one cell, everything after that point on the line is misplaced."
-            "Unicode classifies characters as wide or narrow for East Asian typography but does not define terminal behaviour, and it keeps adding characters. A shared, versioned specification gives both sides an answer to agree on.")
-  :today "Width disagreements are a common reason that prompts, tables and editors go out of alignment around emoji or Chinese, Japanese and Korean text."
+  :lede "Published by the python-wcwidth project, this specification pins down how many terminal columns each Unicode code point and multi-codepoint sequence occupies when grapheme-clustering mode 2027 is off."
+  :history ("POSIX standardised the C function wcwidth to return a single character's column span, and Markus Kuhn circulated a widely copied Unicode lookup table after noting that Unicode itself left terminal cell counts undefined."
+            "python-wcwidth updates those tables across new Unicode releases and documents multi-character rules covering combining marks, variation selectors, Hangul jamo, Indic conjuncts, regional-indicator flags, and zero-width-joiner emoji. Its companion probe ucs-detect measures live terminals by printing samples and reading back cursor advance via CPR.")
+  :problem ("Every full-screen terminal program tracks its own cursor column in software to align vertical borders, wrap lines, and place prompts. Whenever an application counts two cells for an emoji or conjunct and the emulator advances by one or four, every subsequent character on that row shifts out of place."
+            "Because Unicode's East Asian Width property targets print typesetting and adds thousands of characters over time, terminals and TUI libraries need an explicit, versioned cell-width contract.")
+  :today "Mismatched wcwidth tables remain the everyday cause of broken box borders in tmux and Neovim and cursor drift during readline editing whenever prompts or filenames include CJK text, flags, or joined emoji."
   :further (("wcwidth specification" "https://wcwidth.readthedocs.io/en/latest/specs.html")
             ("Markus Kuhn’s wcwidth" "https://www.cl.cam.ac.uk/~mgk25/ucs/wcwidth.c")))
 
 (guide :id "terminal-unicode-core"
-  :lede "Terminal Unicode Core is a proposal for terminals to treat a whole visible character, called a grapheme cluster, as one unit. A program switches it on with mode 2027."
-  :history ("The specification was written by Christian Parpart, author of the Contour terminal, and is published by the Contour project. The first draft is dated September 2021. Other terminals, including Ghostty and foot, have since implemented the mode."
-            "It builds on Unicode's own rules for which code points belong together as one character on screen.")
-  :problem ("A letter with a combining accent, a flag, or a family emoji held together by invisible joiners looks like one character but is stored as several code points. Software that measures one code point at a time counts too many cells for them."
-            "Existing programs may expect the old way of counting, so changing it silently would break them. A mode that can be switched on and queried lets a program and a terminal agree on the rule in use.")
-  :today "Programs that show emoji or complex scripts, such as chat clients and editors, can check this mode to decide how to measure text."
+  :lede "Terminal Unicode Core specifies DEC private mode 2027, instructing a terminal to store, measure, and overwrite Unicode extended grapheme clusters as indivisible screen units."
+  :history ("Christian Parpart, author of the Contour terminal, opened the Terminal Unicode Core specification repository in June 2021 to standardise UAX #29 grapheme-cluster segmentation across terminal emulators. Contour, foot, Ghostty, and rio have since implemented mode 2027.")
+  :problem ("A Latin letter stacked with combining accents, a skin-toned hand gesture, or a family emoji linked by U+200D zero-width joiners renders as one visual glyph while spanning two to seven Unicode code points. Codepoint-by-codepoint wcwidth loops overcount its width and split the glyph apart on backspace or cell overwrite."
+            "Switching grapheme segmentation silently would break older ncurses and readline builds that still sum per-codepoint wcwidth, so mode 2027 lets cluster-aware applications negotiate the new rule explicitly via DECRQM.")
+  :today "Modern TUI libraries, editors, and chat clients probe mode 2027 with DECRQM at start-up, switching to UAX #29 cluster widths when supported and falling back to wcwidth tables otherwise."
   :further (("Terminal Unicode Core" "https://github.com/contour-terminal/terminal-unicode-core")
             ("Grapheme clusters in terminals" "https://mitchellh.com/writing/grapheme-clusters-in-terminals")))
 
 (guide :id "kitty-keyboard-protocol"
-  :lede "The kitty keyboard protocol is a way for a terminal to report key presses completely and without ambiguity, switched on by the program that wants it."
-  :history ("Kovid Goyal introduced the protocol in kitty 0.20, released in April 2021. It builds on fixterms, an earlier proposal by Paul Evans that reports a key as a number plus its modifiers, and lists the problems in that proposal it corrects."
-            "Its central idea is progressive enhancement. A program chooses how much detail it wants, from telling ambiguous keys apart up to reporting every key press, repeat and release as an escape code. The terminal keeps a stack of these settings, so nested programs can each restore what they found.")
-  :problem ("In the traditional encoding, Control with a letter sends a control character. Control-I is the same byte as Tab, Control-M the same as Enter and Control-[ the same as Escape. Escape is also the first byte of arrow and function keys, so programs often wait briefly after it to find out which was meant."
-            "The old encoding also cannot report a key being released, or modifiers such as Super.")
-  :today "Editors use the protocol to offer shortcuts that could not be told apart before and to react to Escape at once. Games and other interactive programs can use key releases."
+  :lede "The kitty keyboard protocol replaces ambiguous legacy control bytes with structured CSI u key events, configurable in five opt-in tiers and isolated on per-screen setting stacks."
+  :history ("Kovid Goyal shipped the protocol in kitty 0.20.0 in April 2021, extending the CSI u key-and-modifier grammar proposed in fixterms while resolving fixterms edge cases around keyboard layouts, lock keys, Enter handling, and legacy F-key collisions."
+            "Applications push a bitmask of five progressive-enhancement flags onto the active screen's stack with CSI > flags u and pop their entry on exit with CSI < u, requesting anything from chord disambiguation alone up to key-release events, base-layout keys, and associated UTF-8 text.")
+  :problem ("Seven-bit ASCII collapses Ctrl+I onto Tab (0x09), Ctrl+M onto Return (0x0D), and Ctrl+[ onto Escape (0x1B). Because Escape also introduces arrow-key sequences such as ESC [ A, modal editors had to pause on a timer after every bare 0x1B byte to see whether more bytes followed."
+            "Legacy terminal input also drops key-release transitions, standalone modifier presses, Super and Hyper modifiers, and Ctrl+Shift letter chords, while breaking shortcuts whenever a user switches to a non-Latin layout.")
+  :today "Neovim, Helix, Kakoune, fish, and terminal games push kitty keyboard flags to react to Escape instantaneously, bind Ctrl+I separately from Tab, keep Ctrl+C working on Russian or German layouts, and track held keys via press and release events."
   :further (("Comprehensive keyboard handling in terminals" "https://sw.kovidgoyal.net/kitty/keyboard-protocol/")
             ("kitty change log" "https://sw.kovidgoyal.net/kitty/changelog/")))
 
 (guide :id "xterm-modified-keys"
-  :lede "These are xterm's extensions for reporting ordinary keys pressed together with Control, Alt or Shift when the traditional encoding cannot express them."
-  :history ("In 2002 xterm made it configurable how modifiers are added to the codes for cursor keys. In 2006 it added modifyOtherKeys, which does something similar for ordinary keys. A combination such as Control-1 is then sent as an escape sequence naming the key and its modifiers."
-            "A second setting, formatOtherKeys, was added in 2008 at the request of Paul Evans. It selects between two spellings of the same report. A program can change the settings and ask for their current values.")
-  :problem ("In the traditional encoding many modified keys are lost or collide with another key. Control-1 usually sends a plain 1, and Control-Space sends the same zero byte as Control-@."
-            "Editors with many shortcuts need those combinations, while a shell may expect the old bytes. The setting lets a program ask for full reports only while it is running.")
-  :today "Editors such as Vim and Emacs can use modifyOtherKeys where it is available. It is one of two extended keyboard encodings in common use, alongside the kitty protocol."
+  :lede "xterm's modifyOtherKeys and formatOtherKeys controls encode Ctrl-, Alt-, and Shift-modified printable keys as explicit escape sequences whenever legacy ASCII loses the modifier."
+  :history ("After adding configurable modifier parameters for cursor keys in August 2002 (Patch #167), Thomas Dickey introduced modifyOtherKeys in June 2006 (Patches #214 and #215) so ordinary keys such as Ctrl+1 emit a CSI 27 tilde report naming the modifier mask and character code."
+            "In April 2008 (Patch #235), at the request of Paul Evans, xterm added formatOtherKeys to switch those reports to the shorter CSI u spelling, alongside DECRQSS queries to inspect active keyboard resource levels.")
+  :problem ("Without an extended encoding, pressing Ctrl+1 or Ctrl+Shift+A transmits the same byte as unmodified 1 or Ctrl+A, and Ctrl+Space collides with Ctrl+@ on byte 0x00."
+            "Because shells and classic utilities still expect raw C0 bytes, xterm exposes opt-in keyboard levels through XTMODKEYS so an editor can enable rich chord reports at start-up and reset them before returning to the prompt.")
+  :today "Vim, Neovim, Emacs, and tmux enable modifyOtherKeys on xterm, foot, WezTerm, and Ghostty to bind chords on digits, punctuation, and Shift-modified Ctrl keys."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-mouse"
-  :lede "xterm's mouse tracking lets a program running in a terminal receive clicks, movement and wheel events as input."
-  :history ("xterm's simplest mode reports only button presses. Others add releases and modifier keys, movement while a button is held, or all movement."
-            "The original report puts each coordinate in a single byte, which cannot express a column beyond 223. Later spellings write larger numbers as UTF-8 characters, in a form from rxvt-unicode, or as decimal numbers in the SGR form that xterm added in January 2012. The SGR form also says which button was released. A variant from 2020 reports positions in pixels."
-            "A related mode tells the program when the terminal window gains or loses keyboard focus.")
-  :problem ("A terminal emulator runs in a window system with a pointer, but its programs only see a stream of characters. Mouse tracking puts pointer events into that stream, so full-screen programs can offer clickable menus, scrolling and their own text selection."
-            "The later spellings exist because windows grew wider than the first one could describe and because its bytes could be mistaken for other text.")
-  :today "Editors, file managers, terminal multiplexers and pagers use it. The modes take clicks away from the terminal's own text selection, so programs are expected to turn them off on exit."
+  :lede "xterm's mouse-tracking modes encode button clicks, drags, wheel ticks, pointer motion, and window focus transitions directly into the terminal input stream."
+  :history ("xterm began with press-only X10 reporting (mode 9) and X11 press, release, and modifier tracking (mode 1000), then added cooperative highlight tracking (1001), button-drag motion (1002), any-motion tracking (1003), and window focus-in/focus-out notifications (1004)."
+            "Because the original wire format adds 32 to each coordinate and packs it into one byte, columns past 223 overflow. Later encodings lifted that ceiling via UTF-8 multi-byte coordinates (1005), urxvt decimal numbers (1015), xterm's January 2012 SGR decimal mode (1006, Patch #277), and August 2020 SGR pixel mode (1016, Patch #359).")
+  :problem ("Graphical desktops deliver pointer coordinates and focus changes through window-system events invisible to programs running across a PTY or SSH socket. Encoding pointer events as CSI sequences lets terminal applications support pane dragging, scroll wheels, hover menus, and focus-triggered file reloads."
+            "SGR mode 1006 also solved two defects of the legacy byte packet by handling arbitrarily wide monitors in plain ASCII digits and marking button release with final lowercase m while preserving which button was let go.")
+  :today "tmux, Vim, htop, Midnight Commander, and lazygit enable mode 1000 or 1002 paired with SGR encoding 1006, resetting both modes on exit so normal desktop mouse selection resumes at the shell."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "bracketed-paste"
-  :lede "Bracketed paste is a mode in which the terminal marks pasted text with a start and an end code, so a program can tell it from typing."
-  :history ("The mode was introduced in xterm in 2002 as private mode 2004. When it is on, the terminal sends one escape sequence before the pasted text and another after it."
-            "It was meant to help text editors that indent automatically. The readline library, used by Bash and many other interactive programs, now enables it by default on most terminals.")
-  :problem ("To a program, pasted text looks the same as typing. An editor that indents each new line adds its own indentation to text that already has some, producing a staircase. A shell runs each pasted line as soon as it reaches a line break, before the user can look at it."
-            "The second case is also a security problem, since text copied from a web page can contain hidden commands. With the paste marked, a shell can insert it as one block and wait for Enter.")
-  :today "Shells, editors and interactive interpreters use it. The marks only say where a paste begins and ends, so programs still need to treat the text itself with care."
+  :lede "Bracketed paste (DEC private mode 2004) wraps clipboard pastes between ESC [ 200 ~ and ESC [ 201 ~ so applications can distinguish pasted blocks from live keystrokes."
+  :history ("Introduced in xterm in 2002 as private mode 2004, bracketed paste bookends every clipboard insertion with dedicated start and end sequences whenever the active program requests the mode."
+            "Originally motivated by editor auto-indentation, the mode gained universal reach once GNU Readline enabled it by default, bringing paste protection to Bash, Python, gdb, and dozens of interactive REPLs.")
+  :problem ("Over a raw PTY, a clipboard paste arrives as a burst of characters indistinguishable from rapid typing. In Vim with autoindent active, each pasted line triggers fresh leading whitespace on top of its own spaces, staggering code across the screen."
+            "At a shell prompt, embedded newlines are far more dangerous because each line executes immediately before the user can inspect it, turning a hidden newline copied from a web page into instant command execution.")
+  :today "Bash, Zsh, fish, Readline, Vim, and Emacs keep mode 2004 active while awaiting input, inserting multi-line pastes verbatim into the edit buffer and toggling the mode off before launching child commands."
   :further (("Bracketed-paste (Wikipedia)" "https://en.wikipedia.org/wiki/Bracketed-paste")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("readline change log" "https://tiswww.case.edu/php/chet/readline/CHANGES")))
 
 (guide :id "osc-52-clipboard"
-  :lede "OSC 52 lets a program running in the terminal set the system clipboard and, where the user allows it, read it."
-  :history ("xterm added it in 2005 as an experimental option, adapted from a patch by Joe Allen. xterm's documentation calls it Manipulate Selection Data."
-            "The program names a selection and sends the text encoded in base64. A question mark in place of the text asks the terminal to send the current contents back.")
-  :problem ("A program on a remote machine has no connection to the clipboard of the computer the user is sitting at. The one channel between them is the terminal's stream of characters."
-            "OSC 52 uses that channel, so copying in a remote editor can fill the local clipboard. Reading is more sensitive, because the clipboard may hold a password or other private text. Many terminals refuse it or ask first.")
-  :today "Editors and terminal multiplexers can use it to copy text over SSH and from inside containers."
+  :lede "OSC 52 lets a terminal application write base64-encoded text into the local desktop clipboard or primary selection and, where user policy permits, query its contents."
+  :history ("Thomas Dickey added OSC 52, titled Manipulate Selection Data, to xterm in July 2005 (Patch #203) as an opt-in feature adapted from a patch contributed by Joe Allen."
+            "The command names one or more X11 selection targets such as c for clipboard and supplies base64 payload bytes, while sending a question mark in place of the payload requests the current selection back in the same format.")
+  :problem ("When an engineer edits files inside an SSH session, a tmux pane, or an isolated container, the remote process has no X11 or Wayland socket back to the local laptop's clipboard. Only the terminal's stdout and stdin cross that boundary."
+            "Tunnelling base64 selection writes over OSC 52 lets a yank in remote Neovim populate the local system clipboard immediately, while most emulators gate or disable selection readback by default so untrusted output cannot silently exfiltrate copied passwords.")
+  :today "tmux, Neovim, Helix, and mosh-connected shells use OSC 52 write sequences daily to copy remote logs and code snippets onto local desktops."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-color-control"
-  :lede "These xterm sequences let a program read and change the terminal's numbered palette and its default text and background colours."
-  :history ("ECMA-48 names eight colours but does not give a program any way to say what shade each should be, or to ask. xterm added operating system commands for both, beginning with the numbered colours in 1999."
-            "Each command has a query form that reports the current value and a matching command to reset it. Colours are written in the notation used by the X Window System.")
-  :problem ("A program that draws in colour needs to know what it is drawing on. Text chosen for a dark background can be unreadable on a light one, and only the terminal knows which the user has."
-            "Changing the palette lets a program apply a colour scheme without the user editing the terminal's configuration.")
-  :today "Editors and command-line tools can ask for the background colour when they start and choose a light or dark theme. Theme switchers use the set commands to recolour a running terminal."
+  :lede "xterm's dynamic colour operating system commands (OSC 4, 10, and 11) query and redefine indexed palette slots as well as the window's default foreground and background colours."
+  :history ("ECMA-48 assigns numbers 0 through 7 to named ANSI colours while giving applications no mechanism to inspect or alter the RGB shade rendered for any slot. xterm added dynamic colour OSC sequences, expanding OSC 4 in July 1999 (Patch #111) to set and query arbitrary indexed palette entries alongside OSC 10 and OSC 11 for default text and background colours."
+            "Passing a question mark as the colour specification returns an X11 hexadecimal red, green, and blue report, and companion codes 104, 110, and 111 restore configured defaults.")
+  :problem ("Syntax highlighters and diff pagers choosing foreground shades blindly frequently print dark blue text onto a black background or pale yellow onto a white one because the host environment carries no record of the user's terminal theme."
+            "Querying OSC 11 tells an application the actual background luminance before it draws a single word, while setting OSC 4, 10, and 11 lets a theme script recolour live sessions on the spot.")
+  :today "Vim, Neovim, Emacs, lipgloss, and delta query OSC 11 at start-up to pick dark or light palettes automatically, and theme managers broadcast OSC 4 and OSC 11 sequences to switch open shells between day and night schemes."
   :further (("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")))
 
 (guide :id "xterm-extended-sgr-color"
-  :lede "These extensions to the text-style command select from a palette of 256 colours or give a colour directly as amounts of red, green and blue."
-  :history ("ECMA-48 defines eight colours and reserves codes 38 and 48 for more, leaving the details to another standard, ITU-T T.416. That standard separates the parts of a colour with colons."
-            "xterm gained 256 colours in July 1999 through a patch by Todd Larason, which separated the parts with semicolons. Other terminals and programs copied that spelling. xterm accepts both and describes the semicolon form as a legacy feature.")
-  :problem ("Eight colours, or sixteen with bright variants, are too few for detailed syntax highlighting, pictures approximated in text or smooth gradients."
-            "The semicolon spelling has a flaw. A terminal that does not understand it can read each part of the colour as a separate style. Colons keep the parts together, which is why that spelling is tested separately.")
-  :today "Editor themes and shell prompts commonly use 256-colour or direct-colour codes."
-  :further (("xterm FAQ""https://invisible-island.net/xterm/xterm.faq.html")
+  :lede "Extended SGR 38 and 48 parameters select foreground and background colours either from a 256-entry indexed palette or directly via 24-bit red, green, and blue components."
+  :history ("ECMA-48 reserves SGR 38 and 48 for extended foreground and background colour and specifies in section 5.4.2 that sub-parameters within a single SGR attribute be joined by colons, with ITU-T T.416 (ISO/IEC 8613-6) defining the indexed and direct-colour fields."
+            "When Todd Larason contributed 256-colour support to xterm in July 1999 (Patch #111), ITU-T T.416 was behind a paywall, so his patch separated SGR 38 and 5 palette arguments with semicolons. Konsole later popularised 24-bit direct colour using the analogous semicolon form, and xterm now supports both the standard colon forms and the legacy semicolon spellings, adding true direct-colour rendering in December 2017 (Patch #331).")
+  :problem ("Sixteen ANSI colours starve code editors, terminal image renderers, and data plots of subtle shading and accurate brand or syntax palettes."
+            "Joining RGB components with semicolons, however, exposes a parser hazard on older terminals that split every semicolon into an independent SGR command and accidentally enable underline (4), blink (5), or reverse video (7) when those small integers appear as colour channels. Colon sub-parameters keep the entire colour specification inside one atomic SGR token.")
+  :today "Nearly every modern editor theme, prompt engine, and terminal graphics fallback emits 256-colour or 24-bit SGR sequences, making support for both semicolon and colon forms essential."
+  :further (("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")
             ("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")))
 
 (guide :id "kitty-graphics-protocol"
-  :lede "The kitty graphics protocol lets a program display images in the terminal, placed and layered among the text."
-  :history ("Kovid Goyal designed the protocol for kitty in 2017. A program sends pixel data in the character stream, or names a file or shared memory when both run on the same computer, and then places the image on the screen."
-            "The terminal can keep an image under an identifier, so a program can show it again or delete it without sending it twice. The terminal answers with an acknowledgement or an error."
-            "Several other terminals implement all or part of it.")
-  :problem ("The protocol's stated goals are to draw at individual pixel positions, to combine images with text above or below them using transparency, and to do so without requiring the terminal to understand many image formats."
-            "Replies matter as much as drawing. A program needs to know whether the terminal accepted a picture before it leaves space for one.")
-  :today "File managers use it for previews, and image and document viewers use it to show pages and pictures without opening another window."
+  :lede "The kitty graphics protocol transmits, caches, places, and layers full-colour raster images inside the terminal grid using Application Program Command (APC G) packets."
+  :history ("Kovid Goyal introduced the protocol in kitty 0.4.0 in October 2017. Applications stream chunked base64 RGB, RGBA, or PNG pixel data inline, or point the terminal at a local file or shared-memory object when running on the same host."
+            "Uploaded images can be retained under numeric identifiers, placed at multiple cell and sub-cell pixel offsets across z-layers behind or above text, and freed explicitly, with structured OK or error replies confirming every requested operation.")
+  :problem ("Older terminal graphics schemes such as DEC sixel require re-encoding every frame into six-pixel strips, lack alpha blending and text-under-image layering, and give the application no acknowledgement when an image fails to load or gets evicted from cache.")
+  :today "yazi, ranger, chafa, viu, mpv, and terminal Markdown and PDF viewers render crisp thumbnails and diagrams through APC G on kitty, Ghostty, WezTerm, Contour, and rio."
   :further (("Terminal graphics protocol" "https://sw.kovidgoyal.net/kitty/graphics-protocol/")))
 
 (guide :id "osc8-hyperlinks"
-  :lede "OSC 8 lets a program attach a link to a piece of text, so the text can be opened without its address being printed."
-  :history ("GNOME Terminal, through its VTE library, and iTerm2 introduced the sequence in spring 2017. Egmont Koblinger wrote the description other terminals followed."
-            "The program sends an opening sequence with the address, then the visible text, then a closing sequence with an empty address. An optional identifier marks separate pieces, such as the two halves of a wrapped line, as one link.")
-  :problem ("Terminals had long guessed at links by looking for text that resembles a web address. That can fail when an address wraps, and it cannot help when a program would like to show a short label instead."
-            "With an explicit link, as on a web page, the program says which cells belong to the link and where it goes.")
-  :today "Compilers, file listing tools and Git front ends can link names to files, documentation and issue trackers."
+  :lede "OSC 8 attaches an explicit target URI to a span of terminal character cells, turning plain labels such as filenames or issue numbers into clickable links."
+  :history ("Egmont Koblinger (working in GNOME Terminal's VTE library) and George Nachman (in iTerm2) co-designed OSC 8 in spring 2017 and published the reference specification adopted across other emulators."
+            "An opening OSC 8 sequence carrying a URI marks subsequent printed cells with that destination until an empty OSC 8 sequence closes the span, while an optional id parameter groups cells split across wrapped rows or panes into one logical highlight.")
+  :problem ("Before OSC 8, terminals could only guess at links by running regular expressions over visible screen text. Regex scraping breaks whenever a long URL wraps across a pane border, misses line-number anchors, and forces tools to clutter narrow tables with raw 90-character URLs.")
+  :today "GCC, Clang, Rust's cargo, ripgrep, GNU ls (--hyperlink), systemd, and git pagers wrap diagnostics and filenames in OSC 8 links so clicking an error opens the exact file or manual page."
   :further (("Hyperlinks in terminal emulators" "https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda")))
 
 (guide :id "xterm-alt-screen"
-  :lede "The alternate screen is a second screen that a full-screen program can switch to, leaving the user's command line untouched underneath."
-  :history ("xterm has two screen buffers. The normal one keeps lines that scroll off the top, and the alternate one does not. The oldest switch, mode 47, only changes between them."
-            "Mode 1049, added in December 1998, combines the switch with clearing the alternate screen and with saving and restoring the cursor. It is the one full-screen programs commonly use.")
-  :problem ("Without a second screen, leaving an editor or pager leaves its last screenful behind, and the commands and output that were there before are gone."
-            "With one, the program draws on a blank screen of its own. When it exits, the terminal brings back what was there before, with the cursor in its old place.")
-  :today "Editors, pagers, system monitors and terminal multiplexers use the alternate screen. Clearing the saved lines, also tested here, is what lets a clear command remove earlier output from the scrollback."
+  :lede "xterm's alternate screen buffer gives full-screen applications a scratch display without scrollback, preserving the user's shell session and cursor position underneath."
+  :history ("xterm maintains two independent screen buffers, keeping scrolled-off history on the normal buffer while restricting the alternate buffer to the visible viewport. Its earliest toggle, mode 47, merely flipped buffers, and mode 1047 clears the alternate buffer on exit."
+            "In December 1998 (Patch #90), xterm added private mode 1049, combining DECSC cursor save on entry, a clean alternate screen, and cursor restore onto the intact normal buffer on exit. Patch #107 (June 1999) added CSI 3 J (ED 3) to purge saved scrollback lines.")
+  :problem ("On a single-buffer terminal, quitting vi or less leaves the bottom 24 lines of the file painted over the command history that was visible a moment earlier, forcing the user to scroll back or re-run ls to recover context.")
+  :today "Vim, less, man, htop, and tmux enter mode 1049 via terminfo's smcup and exit via rmcup, while clear emits CSI 3 J when asked to wipe sensitive output from scrollback."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-title"
-  :lede "These xterm sequences let a program set the title of the terminal's window, save it and put it back."
-  :history ("ECMA-48 provides an operating system command but does not say what goes in it. xterm uses it for the window title and the icon name. Number 0 sets both, 1 the icon name and 2 the title."
-            "In 2009 xterm added a stack on which a program can save the current title and restore it later. Other settings choose how titles are encoded, including as hexadecimal digits.")
-  :problem ("With many terminal windows open, the title is how a user tells them apart. A shell can show the current directory there, and a remote session can show the host name."
-            "A program that changes the title should put the old one back. The stack makes that possible without reading the title. Reading is often disabled, because a title set by hostile text would come back as if the user had typed it.")
-  :today "Many shells set the title on every prompt, and editors and SSH sessions set it while they run."
+  :lede "These operating system commands and window-operation codes set, push, pop, and hexadecimal-query the terminal window's title bar and icon label."
+  :history ("X11 terminals including early xterm and CDE's dtterm adopted ECMA-48's Operating System Command for window manager metadata, assigning OSC 0 to set both icon label and window title, OSC 1 to set the icon label, and OSC 2 to set the window title."
+            "Because reading a live title back as raw text creates an injection hazard, xterm Patch #251 (November 2009) introduced an internal title stack (CSI 22 t to push and CSI 23 t to pop) alongside titleModes flags for UTF-8 and hexadecimal-encoded title queries.")
+  :problem ("Users juggling a dozen open shells rely on window titles and tab bars to show which host, working directory, or running build lives in each terminal."
+            "When Vim or ssh overwrites that title, restoring the previous label on exit used to require reading the old string back over stdin, an operation most terminals disable because malicious log output could plant shell commands inside the title and trigger a report. Pushing and popping on the terminal's own stack restores the prior title safely.")
+  :today "Bash, Zsh, and fish emit OSC 0 or OSC 2 before every prompt, while Vim, Neovim, and tmux push the existing title onto the stack at start-up and pop it cleanly on exit."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "xterm-winops"
-  :lede "The window operations are a family of xterm sequences for querying and controlling the terminal window. The tests here ask for its size in characters and pixels and whether it is minimised."
-  :history ("The sequences come from dtterm, the terminal of the Common Desktop Environment. xterm adopted them in July 1996 and has added more since."
-            "They share one control function, and its first number says which operation is meant. Because some of them move or resize the window or reveal its title, xterm lets the user decide which are allowed.")
-  :problem ("The operating system normally tells a program how many rows and columns it has, but may not know how large a character is in pixels. A program that draws an image needs both to work out how many cells the image will cover."
-            "The replies travel in the same stream as the text, so they also work over a remote connection.")
-  :today "Image viewers and terminal graphics libraries can ask for the pixel size of the text area or of one cell before drawing."
+  :lede "XTWINOPS (CSI Ps t) is a multiplexed family of window-management requests, and the subset tested here reports character dimensions, pixel geometry, and iconified state."
+  :history ("The CSI Ps t window-manipulation grammar originated in Sun Microsystems' SunView shelltool (including window-state and size reports 11, 14, and 18), passed into the Common Desktop Environment's dtterm (which added title reports 20 and 21), and was adopted by xterm in July 1996 (Patches #18 and #19), where xterm later added cell pixel dimensions (16) and full-screen character capacity (19)."
+            "Because other CSI Ps t numbers move, resize, or raise desktop windows, xterm lets users restrict hazardous operations while leaving read-only size queries enabled.")
+  :problem ("A POSIX TIOCGWINSZ ioctl gives local processes row and column counts, yet fails across raw serial links and often leaves pixel fields set to zero. Without cell and viewport pixel dimensions, a terminal image viewer cannot compute aspect ratios or tile sixel and kitty graphics seamlessly against surrounding text.")
+  :today "chafa, viu, yazi, and sixel plotters send CSI 14 t, CSI 16 t, and CSI 18 t over SSH and serial consoles to measure exact cell pixel sizes before rendering images."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "synchronized-output-2026"
-  :lede "Synchronized output lets a program tell the terminal to hold the picture still while an update is in progress and then show the result all at once."
-  :history ("The idea comes from iTerm2, which first marked updates with a pair of device control strings. Christian Parpart, author of the Contour terminal, specified the form in use today, private mode 2026, which can be set, reset and queried like other modes. iTerm2 has since adopted it."
-            "While the mode is set, the terminal goes on processing what it receives but keeps showing the last picture. When the mode is reset, it shows the finished state.")
-  :problem ("A terminal does not know where one update ends and the next begins. If it paints in the middle of a redraw, the user sees a half-drawn frame, such as a cleared area that has not been filled again."
-            "This tearing is most visible in programs that redraw large areas quickly. Marking the start and end of each frame avoids it.")
-  :today "Terminal multiplexers, editors and interface libraries can wrap each frame in this mode when the terminal reports that it supports it."
+  :lede "Synchronised output (DEC private mode 2026) tells the terminal to buffer visual changes off-screen during a multi-step redraw and present the completed frame atomically."
+  :history ("iTerm2 first introduced atomic frame batching using DCS = 1 s and DCS = 2 s markers. Christian Parpart later recast the mechanism as DEC private mode 2026 in Contour's vt-extensions specification so applications can toggle and query it with standard CSI ? 2026 h, CSI ? 2026 l, and DECRQM sequences. iTerm2, kitty, foot, Ghostty, WezTerm, and tmux subsequently adopted mode 2026."
+            "While mode 2026 is set, the VT parser keeps executing every incoming escape sequence and answering queries immediately, holding back only screen presentation until CSI ? 2026 l arrives or a safety timeout expires.")
+  :problem ("A terminal emulator refreshes at the monitor's frame clock with no inherent knowledge of when an application has finished painting. When a 60 Hz or 120 Hz repaint fires halfway through an editor clearing panes and rewriting status bars, the user sees visible flicker, split-pane tearing, or a jumping cursor.")
+  :today "tmux, Neovim, Helix, and modern terminal UI toolkits probe mode 2026 via DECRQM and bracket every screen refresh in CSI ? 2026 h and CSI ? 2026 l."
   :further (("Synchronized output" "https://github.com/contour-terminal/vt-extensions/blob/master/synchronized-output.md")))
 
 (guide :id "in-band-resize-2048"
-  :lede "In-band resize notification makes the terminal report a change of window size in the same stream as everything else. A program switches it on with mode 2048."
-  :history ("The specification was published in June 2024 by the developer rockorager."
-            "When a program sets the mode, the terminal immediately reports its size in rows, columns and pixels. It sends another report each time the size changes.")
-  :problem ("On Unix a program normally learns of a resize from a signal and then asks the operating system for the new size. The signal can arrive at any moment, and the specification describes signals as inherently racy. The program has to fit the change in safely with whatever else it is doing."
-            "Asking the terminal for its size works in order with other input, but the program would have to keep asking. With this mode the reports arrive by themselves and in order, as key presses do.")
-  :today "Terminal interface libraries can enable the mode where it is available and fall back to the signal elsewhere."
+  :lede "In-band resize notification (DEC private mode 2048) delivers window row, column, and pixel geometry updates directly inside the terminal's input byte stream."
+  :history ("Tim Culverhouse (rockorager) published the mode 2048 specification in 2024 as a portable DEC private mode discoverable via DECRQM."
+            "Enabling CSI ? 2048 h immediately emits an initial CSI 48 t report carrying rows, columns, height in pixels, and width in pixels, and sends a fresh report each time the terminal finishes resizing its text grid.")
+  :problem ("Unix programs traditionally learn about window resizes from an asynchronous SIGWINCH signal followed by a TIOCGWINSZ ioctl. Because SIGWINCH interrupts execution out of band relative to bytes already queued in the PTY buffer, applications face race conditions between mouse clicks, redraws, and stale coordinates, while remote transports often drop pixel sizes altogether."
+            "Delivering resize packets in-band serialises every geometry change in exact causal order with keystrokes and mouse events, and hands remote SSH programs character and pixel dimensions in a single message.")
+  :today "Event-loop libraries such as libvaxis probe mode 2048 with DECRQM, reading ordered resize packets directly from stdin where supported and falling back to SIGWINCH on older terminals."
   :further (("In-band window resize notifications" "https://gist.github.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83")))
 
 (guide :id "xterm"
-  :lede "This target covers control functions and behaviours that xterm introduced itself. The comparison counts the ones that do not belong to one of its separately listed protocols."
-  :history ("xterm goes beyond the DEC terminals it emulates, and its additions are documented in one reference, XTerm Control Sequences. Several have names beginning with XT, in the style of Digital's names beginning with DEC."
-            "The ones collected here include xterm's own answers to identification requests, commands that save and restore modes and text styles, and moving back from the start of a line to the end of the line above.")
-  :problem ("Digital's last terminals date from the mid-1990s, but programs went on needing new things from the terminal. Written documentation let other emulators implement xterm's additions compatibly."
-            "Saving and restoring addresses a recurring need. A program that changes a mode or style for a while should be able to put it back without knowing what it was.")
-  :today "Programs use the identification replies to recognise xterm and its version, and the save and restore commands to leave the terminal as they found it."
+  :lede "This target scores xterm's own control functions and behavioural extensions outside the ten larger xterm sub-protocols given dedicated comparison pages."
+  :history ("Alongside emulating Digital's VT100 through VT420 hardware, xterm defined a family of private sequences documented in XTerm Control Sequences, naming many of them with an XT prefix mirroring Digital's DEC mnemonics."
+            "The core behaviours scored directly here cover xterm's three-parameter DA2 version reply, its zeroed DA3 unit ID, private-mode save and restore (XTSAVE and XTRESTORE), SGR attribute push and pop (XTPUSHSGR and XTPOPSGR), graphics colour-register queries (XTSMGRAPHICS), allowed-feature inspection (XTQALLOWED), and reverse-wrap backspace (XTREVWRAP).")
+  :problem ("Hardware VT development froze in the mid-1990s while Unix applications still needed composable state stacks so an embedded helper or prompt widget could toggle mouse tracking or text colours temporarily and restore the caller's exact settings afterwards, as well as backspace smoothly across wrapped command lines.")
+  :today "Vim, tmux, sixel tools, and shell wrappers use xterm's DA2 reply to gate version-specific capabilities, XTPUSHSGR, XTPOPSGR, XTSAVE, and XTRESTORE to nest modes cleanly, and XTREVWRAP for line editing."
   :further (("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")
             ("xterm FAQ" "https://invisible-island.net/xterm/xterm.faq.html")))
 
 (guide :id "xterm-queries"
-  :lede "These xterm requests let a program ask the terminal for its name and version, for entries from its terminal description and for details of what is on the screen."
-  :history ("The request for terminal capabilities dates from 2000. Bram Moolenaar, the author of Vim, asked for it so that an editor could learn which codes the function keys send."
-            "Controls that report the text styles in part of the screen, and that change how the screen checksum is worked out, followed in 2018. The request for the terminal's name and version was added in 2020.")
-  :problem ("Programs traditionally learn what a terminal can do from an environment variable that names an entry in a local database. Over a remote connection the database may not know the terminal, and many terminals simply claim to be xterm."
-            "Asking the terminal directly gets the answer from the program that will interpret the output.")
-  :today "Editors and libraries can ask for the name and version to enable features or work around known bugs, and ask for single capabilities such as the number of colours."
+  :lede "These xterm device-control and CSI queries report the emulator's exact name and build version, live terminfo capabilities, rectangular SGR styles, and checksum rules."
+  :history ("Thomas Dickey added XTGETTCAP (DCS + q) in October 2000 (Patch #148) at the request of Vim author Bram Moolenaar so Vim could ask a running terminal directly for its colour count and function-key strings."
+            "Patches #334 and #336 in August and September 2018 added XTREPORTSGR for inspecting common text attributes across a screen rectangle and XTCHECKSUM for controlling how DECRQCRA sums cells. In April 2020 (Patch #354), a patch from tmux author Nicholas Marriott added XTVERSION (CSI > 0 q), returning a human-readable string such as XTerm(412).")
+  :problem ("Relying on the TERM environment variable breaks over SSH whenever a remote server lacks the local emulator's terminfo file or when an emulator masks itself as xterm-256color. Querying XTVERSION and XTGETTCAP asks the actual program drawing the window what it is and what key codes it sends.")
+  :today "tmux, Vim, Neovim, and terminal test harnesses send XTVERSION and XTGETTCAP during handshake to enable RGB colour, cursor-shape escapes, and emulator-specific workarounds without manual user configuration."
   :further (("xterm change log" "https://invisible-island.net/xterm/xterm.log.html")
             ("XTerm Control Sequences" "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html")))
 
 (guide :id "kitty"
-  :lede "This target covers small extensions defined by kitty that are not part of its keyboard or graphics protocols."
-  :history ("Besides its larger protocols, kitty documents a number of small additions to existing commands on one page of miscellaneous extensions."
-            "Those tested here belong to the text-style command. Code 221 switches off bold and code 222 switches off faint.")
-  :problem ("In ECMA-48 one code, 22, switches off both bold and faint. A program that ends bold text inside a faint passage has to switch both off and then switch faint on again."
-            "Separate codes let a program undo exactly the style it set.")
-  :today "They are useful to libraries that nest one styled piece of text inside another."
+  :lede "This target covers kitty's smaller standalone protocol extensions outside its dedicated keyboard and graphics specifications, currently scoring independent bold and faint SGR resets."
+  :history ("Alongside its large graphics and keyboard specs, kitty maintains a specification of focused additions to existing ECMA-48 and xterm sequences, including SGR 221 to clear bold intensity alone and SGR 222 to clear faint intensity alone.")
+  :problem ("ECMA-48 assigns SGR 1 to bold and SGR 2 to faint, yet provides only a single combined reset code, SGR 22, that clears both at once. Whenever a UI toolkit prints one bold keyword inside a dimmed comment line, emitting SGR 22 inadvertently cancels the surrounding dimness unless the toolkit tracks and re-emits the outer style.")
+  :today "Composable terminal styling libraries and rich text renderers use SGR 221 and SGR 222 where supported so nested spans can close their own weight cleanly."
   :further (("kitty’s miscellaneous protocol extensions" "https://sw.kovidgoyal.net/kitty/misc-protocol/")))
 
 (guide :id "telnet-nvt"
-  :lede "Telnet is an early Internet protocol for using a remote computer from a terminal. Its Network Virtual Terminal is a minimal, imaginary terminal that both ends agree to act as."
-  :history ("RFC 15 proposed a program called Telnet for the ARPANET in September 1969. The protocol reached its lasting form in RFC 854, by Jon Postel and Joyce Reynolds, in May 1983."
-            "The Network Virtual Terminal is a common baseline of 7-bit ASCII, lines ended by a carriage return and a line feed, and a few control functions. Option negotiation lets the two ends agree to do more, with either side free to refuse."
-            "One byte value, 255, introduces commands. When that value occurs as data it is sent twice.")
-  :problem ("The early network joined computers from many makers, each with its own kind of terminal, line endings and control codes. Without a common form, every system would have had to know about every other's terminals."
-            "With the virtual terminal, each system translates only between its own conventions and the shared one. Because an unknown option can always be refused, two programs with different abilities still settle on something both support.")
-  :today "SSH has largely replaced Telnet for remote login. Telnet clients are still used to reach older equipment, bulletin boards and emulated historical systems, where mistakes in negotiation or line endings corrupt the session."
-  :excluded "They describe what a display does with text. The clients compared here carry the connection and leave drawing to the terminal they run in."
-  :further (("RFC 854: Telnet Protocol Specification" "https://www.rfc-editor.org/rfc/rfc854")
-            ("RFC 15: Network Subsystem for Time Sharing Hosts" "https://www.rfc-editor.org/rfc/rfc15")
+  :lede "Telnet (RFC 854) is the classic Internet remote-terminal protocol, built around a symmetric 7-bit Network Virtual Terminal and explicit option negotiation."
+  :history ("C. Stephen Carr's RFC 15 proposed an ARPANET TELNET subsystem in September 1969, and Jon Postel and Joyce Reynolds published its enduring Internet Standard specification, RFC 854, in May 1983."
+            "RFC 854 defines the Network Virtual Terminal (NVT) as a lowest-common-denominator ASCII device using two-byte CR LF (0x0D 0x0A) newlines and reserving byte 255 (IAC, Interpret as Command) to introduce WILL, WONT, DO, and DONT option negotiations, while doubling any literal 255 data byte on the wire.")
+  :problem ("Early ARPANET hosts coupled incompatible character sets, half- and full-duplex terminals, and conflicting single-byte newline conventions (CR, LF, or NL). Requiring every host to map only between its native terminal rules and the shared NVT eliminated an N-by-N matrix of custom drivers, while mandatory refusal of unknown DO requests guaranteed clean fallback to plain text.")
+  :today "Although SSH replaced Telnet for encrypted administration, network engineers and historians still run telnet and PuTTY's plink -telnet to manage vintage routers, BBS nodes, and emulated PDP-10, Lisp Machine, and mainframe hosts where broken IAC escaping or lone-byte newlines wedge logins."
+  :excluded "Those inherited dumb-terminal behaviours judge how a display renders output text, whereas the Telnet clients compared here carry the connection and leave screen drawing to the host terminal they run inside."
+  :further (("RFC 854 Telnet Protocol Specification" "https://www.rfc-editor.org/rfc/rfc854")
+            ("RFC 15 Network Subsystem for Time Sharing Hosts" "https://www.rfc-editor.org/rfc/rfc15")
             ("Telnet (Wikipedia)" "https://en.wikipedia.org/wiki/Telnet")))
