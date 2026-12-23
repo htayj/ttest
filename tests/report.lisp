@@ -198,6 +198,10 @@
         (is equal '(:input (:bytes 27 91 66)) (t::result-expected view))
         (is eq :executed (t::matrix-result-state view))
         (is eq :navigation-reference (first (t::effective-unobservable-reason view)))
+        (is eq :incomplete-keys (t::matrix-result-limit view))
+        (is eq :no-terminfo
+            (t::matrix-result-limit
+             (t::apply-report-verdict result (t::navigation-verdict '(:bytes 10) nil #(27 91 66) nil))))
         (true (search "remaining keys" (t::unobservable-reason-text view)))
         (is eq :fail (t::result-outcome result))
         (is equal '(:input (:bytes 10)) (t::result-expected result)))
@@ -934,6 +938,25 @@
                 '("library"))))
         (true (search "(compare/dec-vt102/xterm.md)" (coverage t)))
         (false (search "(compare/dec-vt102/xterm.md)" (coverage nil)))))))
+
+(define-test matrix-readback-limits
+  :parent "report"
+  (flet ((reason (limit &optional note)
+           (t::matrix-gap-reason
+            (t::matrix-test "example/area/read#demo" "group" nil :executed nil
+                            (t::make-matrix-observation :state :executed :outcome :unobservable
+                                                        :reason note :limit limit)))))
+    (is eq :incomplete-keys (reason :incomplete-keys))
+    (is eq :terminfo (reason :no-terminfo))
+    (is eq :timing (reason :incomplete-timing))
+    (is eq :screen (reason :no-screen-readback))
+    (is eq :attributes (reason :no-attribute-readback))
+    (is eq :no-report (reason :no-report-route))
+    (is eq :printer (reason :no-report-route "printer byte observation is unavailable"))
+    (is eq :sentinel (reason :reply-silent "the sentinel was not answered"))
+    (is eq :no-display (reason :by-design (second t::*library-display-reason*)))
+    (is eq :graphics (reason :no-approved-comparison "Graphics query did not return the expected identified reply"))
+    (is eq :other (reason :by-design))))
 
 (define-test matrix-gap-table
   :parent "report"

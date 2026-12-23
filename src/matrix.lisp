@@ -15,7 +15,7 @@
 
 (defstruct matrix-observation
   standard run path kind state outcome reason required-row paired-row paired-appearance mode-exclusion skipped-report detail
-  prerequisite-skip)
+  prerequisite-skip limit)
 
 ;; The report can display the exact observations behind a count without
 ;; holding on to a run, its transcript or its terminal configuration.
@@ -341,6 +341,14 @@
                     (equal note (result-note peer))
                     (equal note (recorded-mode-absence peer detection (run-probe repeat)))))))))
 
+(defun matrix-result-limit (result)
+  ;; A navigation review can recover the first expected key even if the
+  ;; original runner stopped before recording the rest of the sequence.
+  (let ((limit (first (effective-unobservable-reason result))))
+    (if (eq limit :navigation-reference)
+        (if (equal (result-expected result) '(:input nil)) :no-terminfo :incomplete-keys)
+        limit)))
+
 (defun matrix-observe-case (index target entry run repeat kind candidate result)
   (let* ((shown (reviewed-scorecard-result result candidate))
          (test (result-test-id result))
@@ -358,6 +366,8 @@
             :required-row (not (null (matrix-required-row entry test)))
             :paired-row (matrix-paired-row-p entry test run repeat)
             :paired-appearance (and (eq kind :pair) (appearance-result-p shown))
+            :limit (when (and (eq state :executed) (eq :unobservable (result-shown-outcome shown)))
+                     (matrix-result-limit shown))
             :skipped-report (and (eq :unobservable (result-conformance-outcome shown))
                                  (eq :skipped-report (first (result-unobservable-reason shown))))
             :reason (or (matrix-skipped-grid-note shown)
