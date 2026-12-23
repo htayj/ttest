@@ -378,7 +378,10 @@
     (and pin (eq adapter (getf config :terminal)) (not (getf probe :max-level))
          (equal pin (getf environment :package-store)) (equal pin (getf package :store))
          (equal '(10 19) (getf environment :cell-size))
-         (equal '(0 0 800 456) (getf environment :crop))
+         ;; Contour has a one-pixel border. Snapshot coordinates are
+         ;; relative to the cropped 80 by 24 text area on both adapters.
+         (equal (if (eq adapter :contour) '(1 1 800 456) '(0 0 800 456))
+                (getf environment :crop))
          (eql 1 (getf e2e :schema)) (not (getf e2e :session-cases))
          (getf e2e :source-hash) (getf e2e :plan-hash) (getf e2e :launch-sha256)
          (equal '(24 80) (getf (getf e2e :startup) :geometry))
