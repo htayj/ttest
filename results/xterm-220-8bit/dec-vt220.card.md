@@ -2,7 +2,7 @@
 
 xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 disabled so raw eight-bit control bytes work. It stands in for a real VT220, which ttest cannot run.
 
-The newest results counted 118 behaviours: 107 pass, 6 fail, 1 unsupported, 4 unobservable. 37 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 3 not checked yet.
+The newest results counted 118 behaviours: 108 pass, 6 fail, 1 unsupported, 3 unobservable. 37 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 24 verified; 9 verified-provisional; 101 awaiting re-verification; 21 draft.</sub>
 
@@ -118,7 +118,7 @@ This card covers 117 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../li
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls.<br>*Not all required rows were checked.* |
 | ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.* |
+| ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop.<br>*Not all required rows were checked.* |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -860,7 +860,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as an eight-bit VT220 (test demo)](../media/4f/4f189ed11fb89ba98990f1beb7343285de9930651395680440f23394e3214ec3.png)
+![Asking the terminal where the cursor is on xterm acting as an eight-bit VT220 (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -872,9 +872,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T072655Z-5512`, primary cold run of a paired acquisition, recorded 2026-12-21T07:26:55Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
+- Run `2026-12-22T231238Z-183c`, primary cold run of a paired acquisition, recorded 2026-12-22T23:12:38Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 513750b0914ef43ad99828c978e4cf59eb3d82e63dd3bcf25decad8094320a62.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3143,32 +3143,31 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ✅ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Erasing leaves plain blanks, whatever the style on xterm acting as an eight-bit VT220 (test demo)](../media/16/166ccaa1850d9af17c1fb6cab13cbc786f1ab77279afa42768277aaba680581c.png)
-
-**Why this could not be scored**
-
-- Test *el*: The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.
-- Test *ed*: The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style.
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-02T221555Z-e4b0`, primary cold run of a paired acquisition, recorded 2026-12-02T22:15:55Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 79dfe27056644abf673ee004b75985d0052dd146e0c47339e124f118c0b1ae5a.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Run `2026-12-22T231238Z-183c`, primary cold run of a paired acquisition, recorded 2026-12-22T23:12:38Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 513750b0914ef43ad99828c978e4cf59eb3d82e63dd3bcf25decad8094320a62.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents; A marker in column 49 made xterm include the erased cells in the print. Plain and styled spaces were checked separately.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents; A marker in column 49 made xterm include the erased cells in the print. Plain and styled spaces were checked separately.
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4733,10 +4732,10 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 93.9% (107/114) | 96.6% (114/118) | 118 | 107 | 6 | 0 | 1 | 4 | 0 | 0 |
+| dec-vt220 | 93.9% (108/115) | 97.5% (115/118) | 118 | 108 | 6 | 0 | 1 | 3 | 0 | 0 |
 | dec-vt220 (own) | 86.2% (25/29) | 96.7% (29/30) | 30 | 25 | 4 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | 100% (14/14) | 100% (14/14) | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | 87.5% (21/24) | 88.9% (24/27) | 27 | 21 | 2 | 0 | 1 | 3 | 0 | 0 |
+| dec-vt100 (own) | 88% (22/25) | 92.6% (25/27) | 27 | 22 | 2 | 0 | 1 | 2 | 0 | 0 |
 | ecma-48 (own) | 100% (39/39) | 100% (39/39) | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (6/6, n<10) | 100% (6/6) | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -4745,9 +4744,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 96.4% (80/83) | 96.5% (83/86) | 86 | 80 | 2 | 0 | 1 | 3 | 0 | 0 |
+| L1 dec-vt102 | 96.4% (81/84) | 97.7% (84/86) | 86 | 81 | 2 | 0 | 1 | 2 | 0 | 0 |
 | L2 dec-vt220 | 87.1% (27/31) | 96.9% (31/32) | 32 | 27 | 4 | 0 | 0 | 1 | 0 | 0 |
-| cumulative L1–L2 | 93.9% (107/114) | 96.6% (114/118) | 118 | 107 | 6 | 0 | 1 | 4 | 0 | 0 |
+| cumulative L1–L2 | 93.9% (108/115) | 97.5% (115/118) | 118 | 108 | 6 | 0 | 1 | 3 | 0 | 0 |
 
 ### Verified-only set
 
@@ -4774,6 +4773,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T231238Z-183c`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-22T122836Z-0874`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
@@ -4786,14 +4803,14 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- : `:xterm-412`
+- protection in screen prints: `:xterm-412`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For plain text protection checks, ttest prints the same letters before, during and after changing their protection flags. On xterm 412 an extra reset before an otherwise plain letter identifies its stored flag. The text remaining after an erase is checked separately.
-- Run `2026-12-21T072655Z-5512`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-12-21T072655Z-5512`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -4806,8 +4823,8 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - terminal's own plain text copy: `:xterm`
-- : `:8-bit`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- screen print encoding: `:8-bit`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
@@ -4826,7 +4843,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
-- : `:ascii`
+- screen reader during printer tests: `:ascii`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

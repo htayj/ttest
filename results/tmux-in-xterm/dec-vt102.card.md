@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results counted 115 behaviours: 75 pass, 18 fail, 1 unsupported, 21 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 10 blocked by another check, 11 not checked yet.
+The newest results counted 115 behaviours: 75 pass, 19 fail, 1 unsupported, 20 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 9 blocked by another check, 11 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 10 draft.</sub>
 
@@ -111,7 +111,7 @@ This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
 | ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
@@ -121,6 +121,7 @@ This card covers 115 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ❌ fail | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
+| ❌ fail | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
@@ -1053,9 +1054,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T211200Z-da40`, single cold capture, recorded 2026-12-19T21:12:00Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
+- Run `2026-12-22T204047Z-464c`, primary cold run of a paired acquisition, recorded 2026-12-22T20:40:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2095,9 +2096,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204047Z-464c`, primary cold run of a paired acquisition, recorded 2026-12-22T20:40:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3647,7 +3648,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 
-3 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace).
+2 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3657,9 +3658,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204047Z-464c`, primary cold run of a paired acquisition, recorded 2026-12-22T20:40:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3984,27 +3985,39 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
 
-## ⏸️ Insert mode moves the cursor along as it writes
+## ❌ Insert mode moves the cursor along as it writes
 
 In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. Programs rely on this to know where the cursor is after inserting a word, so they can carry on writing without asking.
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Insert mode moves the cursor along as it writes on tmux inside xterm (test demo)](../media/59/5984bf22ce703c2d93c008dccf4d8abfd0b270327225c56d0589962bd09fd315.png)
 
-**Why this could not be scored**
+Screen measurements for test advance <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test demo <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+Screen measurements for test last-column <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *last-column*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ⏸️, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ⏸️, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ⏸️</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112813Z-883a`, single session with resets between cases, recorded 2026-12-19T11:28:13Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204047Z-464c`, primary cold run of a paired acquisition, recorded 2026-12-22T20:40:47Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: screen grid; A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -4224,8 +4237,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
-| dec-vt102 (own) | 63.6% (7/11) | 68.8% (11/16) | 16 | 7 | 4 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt102 | 78.9% (75/95) | 82.6% (95/115) | 115 | 75 | 19 | 0 | 1 | 20 | 0 | 0 |
+| dec-vt102 (own) | 58.3% (7/12) | 75% (12/16) | 16 | 7 | 5 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt100 (own) | 78.0% (32/41) | 80.4% (41/51) | 51 | 32 | 9 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -4235,8 +4248,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
-| cumulative L1 | 79.8% (75/94) | 81.7% (94/115) | 115 | 75 | 18 | 0 | 1 | 21 | 0 | 0 |
+| L1 dec-vt102 | 78.9% (75/95) | 82.6% (95/115) | 115 | 75 | 19 | 0 | 1 | 20 | 0 | 0 |
+| cumulative L1 | 78.9% (75/95) | 82.6% (95/115) | 115 | 75 | 19 | 0 | 1 | 20 | 0 | 0 |
 
 ### Verified-only set
 
@@ -4262,7 +4275,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T211200Z-da40`: single cold capture · no level limit · 3 behaviours
+- Run `2026-12-22T204047Z-464c`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 14735)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-19T211200Z-da40`: single cold capture · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -4280,7 +4311,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112813Z-883a`: single session with resets between cases · no level limit · 18 behaviours
+- Run `2026-12-19T112813Z-883a`: single session with resets between cases · no level limit · 15 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -4359,6 +4390,9 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 
 | test | expected | got |
 |---|---|---|
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` | unobservable | pass |
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` | unobservable | pass |
+| `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` | unobservable | fail |
 | `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` | unobservable | pass |
 | `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` | unobservable | pass |
 | `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` | pass | fail |
@@ -4377,9 +4411,6 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | pass | fail |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` | unobservable | pass |
 | `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` | unobservable | pass |
-| `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` | unobservable | unproven-assumption |
-| `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` | unobservable | unproven-assumption |
-| `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` | unobservable | unproven-assumption |
 | `dec-vt102/printer/mc-four-resumes-display#scored` | pass | fail |
 | `dec-vt102/printer/mc-four-resumes-display#demo` | pass | fail |
 | `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` | pass | fail |

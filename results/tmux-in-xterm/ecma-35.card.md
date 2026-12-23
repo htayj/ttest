@@ -358,7 +358,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 533431)`
 - terminal's own plain text copy: `:tmux`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
@@ -380,7 +380,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3170760)`
 - terminal's own plain text copy: `:tmux`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

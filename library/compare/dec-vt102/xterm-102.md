@@ -1,8 +1,8 @@
 # xterm VT102 · VT102
 
-**357 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt102.card.md)
+**362 of 382 applicable tests passed.** [Compare terminals on VT102](../dec-vt102.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-102/dec-vt102.card.md)
 
-[20 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [357 passed](#tests-passed)
+[20 failed](#tests-failed) · [362 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -33,28 +33,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-586597420c0b"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`scored`](_tests-2.md#c-586597420c0b) | Failed · The cells show the same picture this terminal draws for qqq, where ─qq was expected. The pinned font agrees. | [ECMA-35](../../../results/xterm-102/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 | <a id="t-befdaeccf789"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`demo`](_tests-2.md#c-befdaeccf789) | Failed · The cells show the same picture this terminal draws for qqq, where ─qq was expected. The pinned font agrees. | [ECMA-35](../../../results/xterm-102/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-
-<a id="tests-blocked"></a>
-
-## Blocked (3)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-
 <a id="tests-passed"></a>
 
-## Passed (357)
+## Passed (362)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -114,9 +95,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-daa1d354963d"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`line-zero`](_tests-1.md#c-daa1d354963d) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-b3dc099108ee"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`column-zero`](_tests-1.md#c-b3dc099108ee) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-a3bf5d55cc2a"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`demo`](_tests-1.md#c-a3bf5d55cc2a) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
-| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
-| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-489a35b4136b"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`relative-line`](_tests-1.md#c-489a35b4136b) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-6930f81d6edb"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`clamped-to-region`](_tests-1.md#c-6930f81d6edb) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
+| <a id="t-a5f1c0ae2ddf"></a>[Cursor jumps inside a scrolling region (origin mode)](../../dec-vt100/cursor/cup-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-a5f1c0ae2ddf) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-cursor-cup-honours-origin-mode) |
 | <a id="t-6906b486a305"></a>[Moving the cursor up stops at the top of the scrolling region](../../dec-vt100/cursor/cuu-stops-at-top-margin/README.md) | [`inside-region`](_tests-1.md#c-6906b486a305) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cuu-stops-at-top-margin) |
 | <a id="t-324e588e5efc"></a>[Moving the cursor up stops at the top of the scrolling region](../../dec-vt100/cursor/cuu-stops-at-top-margin/README.md) | [`screen-top`](_tests-1.md#c-324e588e5efc) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cuu-stops-at-top-margin) |
 | <a id="t-d4953ec0ad3b"></a>[Moving the cursor up stops at the top of the scrolling region](../../dec-vt100/cursor/cuu-stops-at-top-margin/README.md) | [`above-region`](_tests-1.md#c-d4953ec0ad3b) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-cursor-cuu-stops-at-top-margin) |
@@ -172,6 +153,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d4123b6dc552"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`scored`](_tests-1.md#c-d4123b6dc552) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-1.md#c-98e94d5df7b2) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-1.md#c-5bb62440346f) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-1.md#c-a4e728049137) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-1.md#c-6ab367a071ec) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-1.md#c-bad89f73548e) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
@@ -200,10 +184,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f08e970579a4"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-two`](_tests-1.md#c-f08e970579a4) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
 | <a id="t-80d513151396"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`ed-zero-from-above`](_tests-1.md#c-80d513151396) | Passed · Counted in the scaled glyph class. The row was seen double width in this terminal, and now looks exactly like xterm's own font (the pinned DejaVu Sans Mono) at normal width, pixel for pixel, and not like the row left double width. This does not show how a DEC terminal draws the row. | VT100 `2026-11-24T021511Z-d238` |
 | <a id="t-b163568a8746"></a>[An erased wide line drawn at normal width again](../../dec-vt100/rendering/erase-draws-single-width-again/README.md) | [`demo`](_tests-1.md#c-b163568a8746) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-rendering-erase-draws-single-width-again) |
-| <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
-| <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
-| <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
-| <a id="t-b587dc1ca748"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-b587dc1ca748) | Passed | [VT220](../../../results/xterm-102/dec-vt220.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-d8e5b97d88c6"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`home-of-region`](_tests-1.md#c-d8e5b97d88c6) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-5944e42265bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-relative-motion`](_tests-1.md#c-5944e42265bb) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-1440ba5b42bb"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`after-margin-clamp`](_tests-1.md#c-1440ba5b42bb) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
+| <a id="t-b587dc1ca748"></a>[Cursor reports inside a scrolling region (origin mode)](../../dec-vt100/reports/cpr-honours-origin-mode/README.md) | [`demo`](_tests-1.md#c-b587dc1ca748) | Passed | [VT320](../../../results/xterm-102/dec-vt320.card.md#dec-vt100-reports-cpr-honours-origin-mode) |
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Passed | [VT102](../../../results/xterm-102/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Passed | [VT102](../../../results/xterm-102/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-1.md#c-832cbc6012c2) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
@@ -260,6 +244,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-1.md#c-aa7401041aa3) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-1.md#c-abb7df19730f) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-1.md#c-c99f99c90cfd) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-1.md#c-2e45fb99e705) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-1.md#c-89a8b1fcf2df) | Passed | VT100 `2026-11-21T183801Z-17b1` |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-1.md#c-444a6dce695c) | Passed | VT100 `2026-11-21T183801Z-17b1` |
@@ -416,4 +402,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-80a40aa156b7"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`scrolls`](_tests-2.md#c-80a40aa156b7) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 | <a id="t-ec391e6ae6be"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`demo`](_tests-2.md#c-ec391e6ae6be) | Passed | [VT100](../../../results/xterm-102/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 
-317 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+320 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

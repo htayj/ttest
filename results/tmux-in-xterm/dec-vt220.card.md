@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results recorded outcomes for 44 behaviours: 17 pass, 12 fail, 3 unsupported, 12 unobservable. Of the unobservable ones: 10 blocked by another check, 2 not checked yet.
+The newest results recorded outcomes for 44 behaviours: 17 pass, 14 fail, 3 unsupported, 10 unobservable. Of the unobservable ones: 8 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 33 awaiting re-verification; 8 draft.</sub>
 
@@ -29,12 +29,11 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [Asking for a compatibility level that does not exist changes nothing](#dec-vt220-level-decscl-ignores-unsupported-level), [In VT100 mode the soft reset is ignored](#dec-vt220-level-decstr-ignored-at-level-one), [A soft reset does not move the cursor](#dec-vt220-reset-decstr-keeps-cursor-position), [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT220](#dec-vt100-reports-da1-vt100-parameters) | A VT220 answers a device-identification question with 62, followed by numbers for its optional features. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | Not scored: it relies on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
 | ✅ pass | [Making room for "zero" characters makes room for one](#dec-vt220-edit-ich-zero-parameter-inserts-one) | When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. |
 | ❌ fail | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | ❌ fail | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
-| ⏸️ blocked by another check | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Not scored: they rely on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | Not scored: it relies on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out fail on this terminal. |
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
@@ -51,7 +50,9 @@ This card covers 44 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | 🚫 unsupported | [Asking whether a printer is attached](#dec-vt220-reports-dsr-printer-status-answered) | A VT220 has a socket for a local printer, and a program can ask the terminal whether a printer is attached and ready before sending it anything to print. |
 | 🚫 unsupported | [Asking whether the programmable keys are locked](#dec-vt220-reports-dsr-udk-status-answered) | On a VT220 a program can load its own text into the function keys, unless the user has locked them in the terminal's set-up. |
 | 🚫 unsupported | [Asking which keyboard language is set](#dec-vt220-reports-dsr-keyboard-language-answered) | DEC keyboards came in many national layouts, and a program can ask the terminal which one it has, for example to know which characters the user can type. |
+| ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
 | ❌ fail | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
+| ❌ fail | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ❌ fail | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ❌ fail | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
@@ -189,9 +190,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T211228Z-9e66`, single cold capture, recorded 2026-12-19T21:12:28Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a6bc36e07ff39fac8586c5f95622cf47496b65535aea76d0d72e7bb0464f94ae.
+- Run `2026-12-22T204232Z-a496`, primary cold run of a paired acquisition, recorded 2026-12-22T20:42:32Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -286,9 +287,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112824Z-34be`, single session with resets between cases, recorded 2026-12-19T11:28:24Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204232Z-a496`, primary cold run of a paired acquisition, recorded 2026-12-22T20:42:32Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -426,8 +427,6 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 
-One behaviour on this card relies on this one and was not scored: [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
@@ -436,9 +435,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112824Z-34be`, single session with resets between cases, recorded 2026-12-19T11:28:24Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204232Z-a496`, primary cold run of a paired acquisition, recorded 2026-12-22T20:42:32Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -547,28 +546,28 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What went wrong**
 
-- Test *demo*: expected the cell at row 6, column 7 to hold an empty cell; the cell at row 6, column 7 held “A”; expected the cell at row 6, column 18 to hold an empty cell; the cell at row 6, column 18 held “e”
-- Test *from-start*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”
 - Test *to-end*: expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”
+- Test *from-start*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”
 - Test *whole-line*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”
+- Test *demo*: expected the cell at row 6, column 7 to hold an empty cell; the cell at row 6, column 7 held “A”; expected the cell at row 6, column 18 to hold an empty cell; the cell at row 6, column 18 held “e”
 
-2 behaviours on this card rely on this one and were not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes).
+One behaviour on this card relies on this one and was not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state).
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T130916Z-aa2e`, primary cold run of a paired acquisition, recorded 2026-12-22T13:09:16Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `101f4f082ba608fa5c4482f32e5bbf2410f5959a`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a39cb2e02fd44a0eaae1f948930dbb42ecfd99417f8a6e4675c840d2e4da2d5c.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
+- Run `2026-12-22T220206Z-1840`, primary cold run of a paired acquisition, recorded 2026-12-22T22:02:06Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 54aa14e591c9ed0481d51d597cae76ec574dc13ad27891c93601d665172b7de2.
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: tmux capture cannot show the protected attribute: tmux keeps no such attribute
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1230,27 +1229,37 @@ That in turn relies on [“Cursor reports inside a scrolling region (origin mode
 
 <a id="dec-vt220-reset-decstr-turns-autowrap-off"></a>
 
-## ⏸️ A soft reset turns automatic wrapping off
+## ❌ A soft reset turns automatic wrapping off
 
 With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. DEC's terminals switch wrapping off on a soft reset, so a program that wants wrapping after a soft reset has to turn it back on.
 
 **What you should see:** After the soft reset, the letters ABCDE were written starting in column 77 of row 5. With wrapping off, the row ends in ABCE: D and then E both land in the last column, E on top of D, and the dot at the start of row 6 stays visible. A terminal that leaves wrapping on shows ABCD at the end of row 5 and puts the E over the dot on row 6.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset turns automatic wrapping off on tmux inside xterm (test demo)](../media/18/1849378346496cbc76f17105d4dc1c8f9fcecfaa5a9369dd9dda760bc26bfefd.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test last-column-overwrites <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2
+- Test *last-column-overwrites*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-turns-autowrap-off/README.md)
 
-<sub>`dec-vt220/reset/decstr-turns-autowrap-off` · status draft · tests `dec-vt220/reset/decstr-turns-autowrap-off#last-column-overwrites` ⏸️, `dec-vt220/reset/decstr-turns-autowrap-off#demo` ⏸️</sub>
+<sub>`dec-vt220/reset/decstr-turns-autowrap-off` · status draft · tests `dec-vt220/reset/decstr-turns-autowrap-off#demo` ❌, `dec-vt220/reset/decstr-turns-autowrap-off#last-column-overwrites` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112824Z-34be`, single session with resets between cases, recorded 2026-12-19T11:28:24Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T204232Z-a496`, primary cold run of a paired acquisition, recorded 2026-12-22T20:42:32Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
+- Note from test `dec-vt220/reset/decstr-turns-autowrap-off#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt220/reset/decstr-turns-autowrap-off#last-column-overwrites`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1286,7 +1295,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt220-reset-decstr-resets-character-attributes"></a>
 
-## ⏸️ A soft reset makes new text plain and erasable again
+## ❌ A soft reset makes new text plain and erasable again
 
 Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased.
 
@@ -1294,19 +1303,26 @@ Text styles such as reverse video, and the "protected" mark that keeps text safe
 
 *No screenshot was captured for this behaviour in this run.*
 
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *rendition*: expected the cell at row 3, column 1 to hold “R”; the cell at row 3, column 1 held “R”
+
 **Why this could not be scored**
 
 It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out unobservable on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#rendition` ❌, `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112824Z-34be`, single session with resets between cases, recorded 2026-12-19T11:28:24Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T220206Z-1840`, primary cold run of a paired acquisition, recorded 2026-12-22T22:02:06Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 54aa14e591c9ed0481d51d597cae76ec574dc13ad27891c93601d665172b7de2.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen checksum (DECRQCRA) read through the tmux pane capture; Readback: screen grid attributes; This case checks the letter R and its styles after a soft reset. The separate selective erase check failed.
 
 </details>
 
@@ -1404,8 +1420,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 53.1% (17/32) | 72.7% (32/44) | 44 | 17 | 12 | 0 | 3 | 12 | 0 | 0 |
-| dec-vt220 (own) | 38.1% (8/21) | 65.6% (21/32) | 32 | 8 | 10 | 0 | 3 | 11 | 0 | 0 |
+| dec-vt220 | 50% (17/34) | 77.3% (34/44) | 44 | 17 | 14 | 0 | 3 | 10 | 0 | 0 |
+| dec-vt220 (own) | 34.8% (8/23) | 71.9% (23/32) | 32 | 8 | 12 | 0 | 3 | 9 | 0 | 0 |
 | dec-vt100 (own) | — (2/4, n<10) | 80% (4/5) | 5 | 2 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1415,8 +1431,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 70% (7/10) | 90.9% (10/11) | 11 | 7 | 3 | 0 | 0 | 1 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | 45.5% (10/22) | 66.7% (22/33) | 33 | 10 | 9 | 0 | 3 | 11 | 0 | 0 |
-| cumulative L1–L2 | 53.1% (17/32) | 72.7% (32/44) | 44 | 17 | 12 | 0 | 3 | 12 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | 41.7% (10/24) | 72.7% (24/33) | 33 | 10 | 11 | 0 | 3 | 9 | 0 | 0 |
+| cumulative L1–L2 | 50% (17/34) | 77.3% (34/44) | 44 | 17 | 14 | 0 | 3 | 10 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1442,7 +1458,43 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T130916Z-aa2e`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T220206Z-1840`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 10077)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-22T204232Z-a496`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 16778)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-22T130916Z-aa2e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -1473,7 +1525,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3165202)`
 - terminal's own plain text copy: `:tmux`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
@@ -1482,7 +1534,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 - For character set checks, ttest reads two matching copies of the tmux pane. For each cell marked as using the alternate character set, the host window must also show an exact pixel match to an independently drawn literal character.
 - The reader accepts printable ASCII. For character set tests that allow a grid check, it can also read eleven line-drawing characters and the pound sign after verifying their values and widths with literal UTF-8.
-- Run `2026-12-19T211228Z-9e66`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-19T211228Z-9e66`: single cold capture · no level limit · 9 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -1500,7 +1552,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112824Z-34be`: single session with resets between cases · no level limit · 29 behaviours
+- Run `2026-12-19T112824Z-34be`: single session with resets between cases · no level limit · 26 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`

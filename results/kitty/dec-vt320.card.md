@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 31 behaviours: 13 pass, 7 fail, 7 unsupported, 4 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 4 blocked by another check.
+The newest results counted 31 behaviours: 13 pass, 7 fail, 9 unsupported, 2 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 2 blocked by another check.
 
 <sub>Verification of the rules themselves: 5 verified; 22 awaiting re-verification; 4 draft; 1 disputed.</sub>
 
@@ -26,9 +26,8 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ❌ fail | [Identifying as a VT300-series terminal](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT320 answers 63, the code for a Level 3 (VT300-series) terminal, followed by numbers for its optional features. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | Not scored: it relies on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ❌ fail | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
-| ⏸️ blocked by another check | [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports) | Not scored: they rely on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal. |
 | ❌ fail | [Two ways to switch the keypad](#dec-vt320-keyboard-decnkm-selects-keypad-encoding) | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. |
 | ✅ pass | [Asking whether a standard switch is on or off](#dec-vt320-reports-decrqm-ansi-mode-reports-set-or-reset) | Terminals have on/off switches called modes; insert mode, for example, makes new text push the rest of the line to the right instead of writing over it. |
 | ✅ pass | [Asking whether one of DEC's own switches is on or off](#dec-vt320-reports-decrqm-dec-mode-reports-set-or-reset) | Besides the standard switches, DEC terminals have switches of their own, such as automatic wrapping at the end of a line and origin mode, which makes cursor positions count from the top of a scrolling area. |
@@ -36,10 +35,12 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ❌ fail | [A switch the terminal cannot turn on says it is fixed off](#dec-vt320-reports-decrqm-hem-answers-permanently-reset) | Some standard switches describe features a terminal does not have. |
 | ✅ pass | [Asking where the scrolling area is](#dec-vt320-reports-decrqss-reports-top-and-bottom-margins) | A program can fence off part of the screen as a scrolling area, so that text scrolls inside it while the lines above and below stay put. |
 | ❌ fail | [Asking which text style is switched on](#dec-vt320-reports-decrqss-reports-graphic-rendition) | Text can be written bold, underlined, blinking or in reverse colours, and these styles stay on until switched off. |
+| 🚫 unsupported | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. |
 | 🚫 unsupported | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
+| 🚫 unsupported | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. |
 | 🚫 unsupported | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. |
@@ -94,9 +95,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T145528Z-7151`, primary cold run of a paired acquisition, recorded 2026-12-22T14:55:28Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8825c0ca8667bbfed81123d8abef4bb318927e58d4c18bb771936d8b93ad1723.
+- Run `2026-12-22T200650Z-520d`, primary cold run of a paired acquisition, recorded 2026-12-22T20:06:50Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4136d6d4f91efec51db3d3891d8dd245c75f5eee654298d2fbc639abe52427fb.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -165,21 +166,19 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 ![Jumping past the edge of the screen stops at the edge on kitty in an isolated X11 window (test demo)](../media/74/745563af6d5aa7221decca6245836c37378ba96541305ecba6a46d53ae97c99e.png)
 
-*No screenshot was captured for this behaviour in this run.*
-
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
-<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅</sub>
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T231528Z-88a8`, primary cold run of a paired acquisition, recorded 2026-12-20T23:15:28Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
+- Run `2026-12-22T192158Z-d1bb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:21:58Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `664a972fa30476c20f3ac6bc84f6477f3f3cddd5`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment af9537b64ef944043b77ede0f4988ea9cd62f8c910cddf6932f3cb69143b714e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -204,9 +203,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T203200Z-f04e`, single cold capture, recorded 2026-12-19T20:32:00Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+- Run `2026-12-22T200650Z-520d`, primary cold run of a paired acquisition, recorded 2026-12-22T20:06:50Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4136d6d4f91efec51db3d3891d8dd245c75f5eee654298d2fbc639abe52427fb.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -221,21 +220,19 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on kitty in an isolated X11 window (test demo)](../media/3a/3ac00e5e462d639c7a7474896c4863999d9d701eae831f89fb8efd94468ba050.png)
 
-*No screenshot was captured for this behaviour in this run.*
-
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T104451Z-0cf5`, primary cold run of a paired acquisition, recorded 2026-12-20T10:44:51Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9c08c0bd28726b06f548f20fd1fc7447753af6f33fe2f5daf1e91620daf14845.
+- Run `2026-12-22T200650Z-520d`, primary cold run of a paired acquisition, recorded 2026-12-22T20:06:50Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4136d6d4f91efec51db3d3891d8dd245c75f5eee654298d2fbc639abe52427fb.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -313,8 +310,6 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 
-One behaviour on this card relies on this one and was not scored: [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
@@ -323,9 +318,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111306Z-ec5a`, single session with resets between cases, recorded 2026-12-19T11:13:06Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T192158Z-d1bb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:21:58Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `664a972fa30476c20f3ac6bc84f6477f3f3cddd5`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment af9537b64ef944043b77ede0f4988ea9cd62f8c910cddf6932f3cb69143b714e.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -346,7 +341,7 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 - Test *margins*: expected the terminal to report the cursor at row 11, column 1; it reported row 10, column 1
 - Test *demo*: expected the terminal to report the cursor at row 11, column 2; it reported row 6, column 2
 
-3 behaviours on this card rely on this one and were not scored: [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level).
+2 behaviours on this card rely on this one and were not scored: [Imitating a VT100 does not change what the terminal says it is](#dec-vt320-level-da1-keeps-level-three-after-decscl), [In VT100 mode the newer questions go unanswered](#dec-vt320-level-decscl-sixty-one-drops-vt300-reports).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -356,9 +351,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T203200Z-f04e`, single cold capture, recorded 2026-12-19T20:32:00Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+- Run `2026-12-22T200650Z-520d`, primary cold run of a paired acquisition, recorded 2026-12-22T20:06:50Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4136d6d4f91efec51db3d3891d8dd245c75f5eee654298d2fbc639abe52427fb.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 2
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 2
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: reprobed after DECSCL: level 2
@@ -626,27 +621,33 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-decrqss-reports-conformance-level"></a>
 
-## ⏸️ Asking which terminal generation the terminal is imitating
+## 🚫 Asking which terminal generation the terminal is imitating
 
 A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. Asking which one is in force tells the program which features it can use right now, because the answer to "what kind of terminal are you" names only the newest generation the terminal is capable of.
 
 **What you should see:** The terminal was switched to VT300 behaviour with 7-bit replies, then asked which level is in force. The line "Terminal answered:" must start with "DECRQSS "\\"p" answered "63;1\\"p"", like the correct answer above it: 63 is Level 3 and 1 means 7-bit replies (a "(flag …)" number after it is not part of this check). A different first number means the terminal reports another level; "answered nothing" or "(no answer)" means it did not report it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Asking which terminal generation the terminal is imitating on kitty in an isolated X11 window (test demo)](../media/e6/e65802d82b6812fe6d4e2495b77b9d7a70911fe6f3b95f6d8a3a1d0ad3877d68.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *demo*: The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.
+- Test *level-three-seven-bit*: The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#demo` 🚫, `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T203200Z-f04e`, single cold capture, recorded 2026-12-19T20:32:00Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+- Run `2026-12-22T200650Z-520d`, primary cold run of a paired acquisition, recorded 2026-12-22T20:06:50Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4136d6d4f91efec51db3d3891d8dd245c75f5eee654298d2fbc639abe52427fb.
+- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#demo`: The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.
+- Note from test `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit`: The soft reset prerequisite did not pass. The terminal explicitly rejected the conformance level report (DECRQSS status 0). The selected level remains unknown.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -778,27 +779,39 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-origin-and-wrap-flags"></a>
 
-## ⏸️ Asking for the saved-cursor details: origin mode and the waiting wrap
+## 🚫 Asking for the saved-cursor details: origin mode and the waiting wrap
 
 The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. A program that saves and restores the cursor through this report loses those details if the flags are wrong.
 
 **What you should see:** X was written in the last column of row 5 and the terminal was asked for the report at once: the first "Terminal answered:" line must match "DECCIR reports pending-wrap T" (T means yes). Then origin mode was switched on and the report requested again: the second line must match "DECCIR reports origin T". NIL instead of T means the flag is missing from the report; "(no answer)" means the terminal does not send this report. If the first answer is wrong or missing, the second "Terminal answered:" line reads "(not checked: an earlier step failed)".
 
-*No screenshot was captured for this behaviour in this run.*
+![Asking for the saved-cursor details: origin mode and the waiting wrap on kitty in an isolated X11 window (test demo)](../media/d0/d0fe8cab33bd899846ac1151aca11a76f41844f41711985f737df2837cc718b6.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *demo*: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *origin*: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-ss2*: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-ss3*: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-wrap*: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-origin-and-wrap-flags/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` ⏸️, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` ⏸️, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` ⏸️, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` ⏸️, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` ⏸️</sub>
+<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111306Z-ec5a`, single session with resets between cases, recorded 2026-12-19T11:13:06Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T192158Z-d1bb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:21:58Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `664a972fa30476c20f3ac6bc84f6477f3f3cddd5`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment af9537b64ef944043b77ede0f4988ea9cd62f8c910cddf6932f3cb69143b714e.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin`: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2`: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3`: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap`: The prerequisite for checking the flag value did not pass. The terminal identified as level 2. It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1022,8 +1035,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 7 | 0 | 7 | 4 | 0 | 0 |
-| dec-vt320 (own) | 29.4% (5/17) | 81.0% (17/21) | 21 | 5 | 5 | 0 | 7 | 4 | 0 | 0 |
+| dec-vt320 | 44.8% (13/29) | 93.5% (29/31) | 31 | 13 | 7 | 0 | 9 | 2 | 0 | 0 |
+| dec-vt320 (own) | 26.3% (5/19) | 90.5% (19/21) | 21 | 5 | 5 | 0 | 9 | 2 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1034,8 +1047,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 80% (8/10) | 100% (10/10) | 10 | 8 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L3 dec-vt320 (not claimed on the wire) | 31.3% (5/16) | 80% (16/20) | 20 | 5 | 4 | 0 | 7 | 4 | 0 | 0 |
-| cumulative L1–L3 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 7 | 0 | 7 | 4 | 0 | 0 |
+| L3 dec-vt320 (not claimed on the wire) | 27.8% (5/18) | 90% (18/20) | 20 | 5 | 4 | 0 | 9 | 2 | 0 | 0 |
+| cumulative L1–L3 | 44.8% (13/29) | 93.5% (29/31) | 31 | 13 | 7 | 0 | 9 | 2 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1063,7 +1076,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T145528Z-7151`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T200650Z-520d`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1079,7 +1092,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T231528Z-88a8`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T192158Z-d1bb`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1095,7 +1108,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T104451Z-0cf5`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-22T145528Z-7151`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1111,7 +1124,23 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T203200Z-f04e`: single cold capture · no level limit · 12 behaviours
+- Run `2026-12-20T231528Z-88a8`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-19T203200Z-f04e`: single cold capture · no level limit · 8 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1143,7 +1172,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111306Z-ec5a`: single session with resets between cases · no level limit · 12 behaviours
+- Run `2026-12-19T111306Z-ec5a`: single session with resets between cases · no level limit · 9 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

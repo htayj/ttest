@@ -58,9 +58,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-22T205606Z-b7df`, primary cold run of a paired acquisition, recorded 2026-12-22T20:56:06Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -85,9 +85,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-22T205606Z-b7df`, primary cold run of a paired acquisition, recorded 2026-12-22T20:56:06Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -114,9 +114,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T234544Z-9712`, primary cold run of a paired acquisition, recorded 2026-12-20T23:45:44Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-22T205606Z-b7df`, primary cold run of a paired acquisition, recorded 2026-12-22T20:56:06Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -218,25 +218,30 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 ![Deleting more characters than the line has left on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/e8/e8f48e6e307b68352a79d3f59910cd93d36fa94d4e070a4d322ee32c991ebfae.png)
 
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e5/e573c262cbe75c473018dcb2e7c66a5528a05c2cb72b790971bded1718bb668e.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e7/e7de46760050eb40e3932997460e8ef6e69e666cf3f6f8e27b8c21b915e92844.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+*No screenshot was captured for this behaviour in this run.*
+
+Screen measurements for test past-line-end <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/14/14df9a49c305e1d4a869ac5afe84a6794a97476f6a7e11678c68acb295e382fa.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
 **Why this could not be scored**
 
-- Test *past-line-end*: the test could not read the screen to check this
 - Test *near-right-edge*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114300Z-817d`, single session with resets between cases, recorded 2026-12-19T11:43:00Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid, :checksum
+- Run `2026-12-22T205606Z-b7df`, primary cold run of a paired acquisition, recorded 2026-12-22T20:56:06Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -428,6 +433,10 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 ![Insert mode drops what is pushed off the right edge on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/a6/a66b02375158586e0d668a4bd6b171a48cb794d5268b521d69f74572ecd8ee21.png)
 
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e5/e573c262cbe75c473018dcb2e7c66a5528a05c2cb72b790971bded1718bb668e.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/6e/6e176227920815982cc111a107228a1b27a8e02a8dfc4bb543c856d06555197f.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+*No screenshot was captured for this behaviour in this run.*
+
 **Why this could not be scored**
 
 - Test *at-right-edge*: the test could not read the screen to check this
@@ -437,16 +446,16 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T114300Z-817d`, single session with resets between cases, recorded 2026-12-19T11:43:00Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d418dc50cccc8580fbd64c5b48696edd669256f8865641088ec19ce16487d340.
+- Run `2026-12-22T205606Z-b7df`, primary cold run of a paired acquisition, recorded 2026-12-22T20:56:06Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -732,6 +741,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T205606Z-b7df`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T202132Z-d50e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T125810Z-9623`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -750,7 +791,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-20T234544Z-9712`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-20T234544Z-9712`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

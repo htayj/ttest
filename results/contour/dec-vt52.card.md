@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 10 behaviours: 1 pass, 7 fail, 2 unobservable. Of the unobservable ones: 2 blocked by another check.
+The newest results recorded outcomes for 10 behaviours: 1 pass, 9 fail.
 
 <sub>Verification of the rules themselves: 8 awaiting re-verification; 2 draft.</sub>
 
@@ -19,10 +19,11 @@ This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.m
 | ❌ fail | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
 | ❌ fail | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
 | ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
-| ⏸️ blocked by another check | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values), [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | Not scored: they rely on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal. |
+| ❌ fail | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
 | ❌ fail | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
 | ❌ fail | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
 | ❌ fail | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
+| ❌ fail | [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. |
 | ✅ pass | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
 | ❌ fail | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
 
@@ -107,8 +108,6 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 - Test *demo*: expected the cell at row 5, column 20 to hold “A”; the cell at row 5, column 20 held an empty cell; expected the cell at row 12, column 40 to hold “B”; the cell at row 12, column 40 held an empty cell; expected the cell at row 18, column 70 to hold “C”; the cell at row 18, column 70 held an empty cell
 
-2 behaviours on this card rely on this one and were not scored: [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values), [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
@@ -117,9 +116,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194353Z-9cdb`, single cold capture, recorded 2026-12-19T19:43:53Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T205846Z-378a`, primary cold run of a paired acquisition, recorded 2026-12-22T20:58:46Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 5
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 5
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 5
@@ -130,27 +129,35 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt52-cursor-esc-y-ignores-out-of-range-values"></a>
 
-## ⏸️ A VT52 jump past the edge keeps that coordinate
+## ❌ A VT52 jump past the edge keeps that coordinate
 
 If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. This differs from the ANSI cursor jump, which stops at the edge.
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-*No screenshot was captured for this behaviour in this run.*
+![A VT52 jump past the edge keeps that coordinate on Contour in an isolated X11 window (test demo)](../media/31/31e276617c7c06f25397c89f2b36508edb8b46377cb7bcdc8b8260c2a9fe2a84.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *column-out-of-range*: expected the terminal to report the cursor at row 9, column 10; it reported row 9, column 80
+- Test *demo*: expected the terminal to report the cursor at row 6, column 30; it reported row 24, column 30
+- Test *line-out-of-range*: expected the terminal to report the cursor at row 6, column 30; it reported row 24, column 30
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
-<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ⏸️, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ⏸️, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ⏸️</sub>
+<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ❌, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ❌, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194353Z-9cdb`, single cold capture, recorded 2026-12-19T19:43:53Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T205846Z-378a`, primary cold run of a paired acquisition, recorded 2026-12-22T20:58:46Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 5; Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: reprobed after DECSCL: level 5; Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 5; Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -253,27 +260,32 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt52-modes-esc-less-than-returns-to-ansi-mode"></a>
 
-## ⏸️ Leaving VT52 mode
+## ❌ Leaving VT52 mode
 
 A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. Without it, a program that switched to VT52 commands could never get the normal commands back.
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-*No screenshot was captured for this behaviour in this run.*
+![Leaving VT52 mode on Contour in an isolated X11 window (test demo)](../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *demo*: expected the cell at row 6, column 11 to hold “A”; the cell at row 6, column 11 held an empty cell
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
-<sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ⏸️, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ⏸️</sub>
+<sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ✅, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T194353Z-9cdb`, single cold capture, recorded 2026-12-19T19:43:53Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T205846Z-378a`, primary cold run of a paired acquisition, recorded 2026-12-22T20:58:46Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 5; Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 5; Three in-range VT52 jumps reached the requested coordinates in this window. The separate VT52 positioning group failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -356,8 +368,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt52 | — (1/8, n<10) | 80% (8/10) | 10 | 1 | 7 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt52 (own) | — (1/8, n<10) | 80% (8/10) | 10 | 1 | 7 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt52 | 10% (1/10) | 100% (10/10) | 10 | 1 | 9 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 (own) | 10% (1/10) | 100% (10/10) | 10 | 1 | 9 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -374,7 +386,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-19T194353Z-9cdb`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-22T205846Z-378a`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-19T194353Z-9cdb`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

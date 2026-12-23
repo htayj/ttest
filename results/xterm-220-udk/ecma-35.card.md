@@ -422,8 +422,8 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - terminal's own plain text copy: `:xterm`
-- : `:utf-8`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- screen print encoding: `:utf-8`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

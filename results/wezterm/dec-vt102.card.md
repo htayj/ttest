@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 121 behaviours: 85 pass, 23 fail, 1 unsupported, 12 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 8 not checked yet.
+The newest results counted 121 behaviours: 87 pass, 23 fail, 1 unsupported, 10 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 6 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -101,8 +101,8 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
 | ✅ pass | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
-| ❔ not checked yet | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. The picture has not been compared with an approved picture for this terminal.* |
-| ❔ not checked yet | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. The picture has not been compared with an approved picture for this terminal.* |
+| ✅ pass | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ✅ pass | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
@@ -298,9 +298,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T092504Z-94b0`, primary cold run of a paired acquisition, recorded 2026-12-21T09:25:04Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5df1c1f013cad2b9c8037e9a941ac936918313d86e18bc081d3bc4c6304accb.
+- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -779,9 +779,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T092504Z-94b0`, primary cold run of a paired acquisition, recorded 2026-12-21T09:25:04Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5df1c1f013cad2b9c8037e9a941ac936918313d86e18bc081d3bc4c6304accb.
+- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1781,9 +1781,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T231946Z-13e8`, primary cold run of a paired acquisition, recorded 2026-12-20T23:19:46Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 730a7936aa10a514ded21c742f8c4c9980f4b6bd8c6ea1540b37d693bd001cb4.
+- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2645,7 +2645,7 @@ ttest measured the pixels in each picture. Two independent launches gave identic
 
 <a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
 
-## ❔ A line of wider letters
+## ✅ A line of wider letters
 
 The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
 
@@ -2657,21 +2657,21 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 - Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
-<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` ✅, `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-18T233856Z-ae5a`, primary cold run of a paired acquisition, recorded 2026-12-18T23:38:56Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#scored`: Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#demo`: Each letter on row 8 starts at its original distance from the left of its cell. Its pixels match row 6 exactly at twice the width.
 - Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -2682,7 +2682,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
 
-## ❔ Two rows make one tall line
+## ✅ Two rows make one tall line
 
 A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
 
@@ -2694,21 +2694,21 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **Why this could not be scored**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
-- Test *demo*: The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters.
 - Test *glyph*: The test needs a calibrated UTF-8 screenshot with a whole number of pixels per cell. This run had no such capture.
+
+ttest measured the pixels in each picture. Two independent launches gave identical pixels for each capture. Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
-<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#demo` ✅, `dec-vt100/rendering/decdhl-draws-two-halves#glyph` ❔</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-12-18T233856Z-ae5a`, primary cold run of a paired acquisition, recorded 2026-12-18T23:38:56Z.
 - Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
 - Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#scored`: Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#demo`: Each letter across rows 8 and 9 keeps its original left margin. Its pixels match row 6 exactly at twice the width and height.
 - Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: no route: :glyph-scaled needs an integral UTF-8 m4-glyph capture profile
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3434,25 +3434,30 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 ![Deleting more characters than the line has left on WezTerm in an isolated X11 window (test demo)](../media/e8/e8f48e6e307b68352a79d3f59910cd93d36fa94d4e070a4d322ee32c991ebfae.png)
 
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e5/e573c262cbe75c473018dcb2e7c66a5528a05c2cb72b790971bded1718bb668e.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e7/e7de46760050eb40e3932997460e8ef6e69e666cf3f6f8e27b8c21b915e92844.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+Screen measurements for test past-line-end <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/14/14df9a49c305e1d4a869ac5afe84a6794a97476f6a7e11678c68acb295e382fa.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+*No screenshot was captured for this behaviour in this run.*
+
 **Why this could not be scored**
 
-- Test *past-line-end*: the test could not read the screen to check this
 - Test *near-right-edge*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T000432Z-715d`, primary cold run of a paired acquisition, recorded 2026-12-19T00:04:32Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid, :checksum
+- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3642,7 +3647,11 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
+*No screenshot was captured for this behaviour in this run.*
+
 ![Insert mode drops what is pushed off the right edge on WezTerm in an isolated X11 window (test demo)](../media/a6/a66b02375158586e0d668a4bd6b171a48cb794d5268b521d69f74572ecd8ee21.png)
+
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/e5/e573c262cbe75c473018dcb2e7c66a5528a05c2cb72b790971bded1718bb668e.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/6e/6e176227920815982cc111a107228a1b27a8e02a8dfc4bb543c856d06555197f.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
 
 **Why this could not be scored**
 
@@ -3653,16 +3662,16 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T000432Z-715d`, primary cold run of a paired acquisition, recorded 2026-12-19T00:04:32Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7f78fe98be3d4d9d5ab2d124eacf64aa8b3cc090`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment c9efd85c38c71f54b58b376b4fb7b5006ffc8f442b292ba7de1270bea7633850.
+- Run `2026-12-22T205045Z-b8da`, primary cold run of a paired acquisition, recorded 2026-12-22T20:50:45Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 7a17e90e1f82e474ead089906cbd02f42764022163c030dd678061041c1eb9ab.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid, :checksum
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: screen grid; Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3914,9 +3923,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 78.0% (85/109) | 90.1% (109/121) | 121 | 85 | 23 | 0 | 1 | 12 | 0 | 0 |
+| dec-vt102 | 78.4% (87/111) | 91.7% (111/121) | 121 | 87 | 23 | 0 | 1 | 10 | 0 | 0 |
 | dec-vt102 (own) | 70% (7/10) | 62.5% (10/16) | 16 | 7 | 3 | 0 | 0 | 6 | 0 | 0 |
-| dec-vt100 (own) | 82.4% (42/51) | 92.7% (51/55) | 55 | 42 | 9 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt100 (own) | 83.0% (44/53) | 96.4% (53/55) | 55 | 44 | 9 | 0 | 0 | 2 | 0 | 0 |
 | ecma-48 (own) | 100% (36/36) | 100% (36/36) | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
@@ -3925,8 +3934,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 78.0% (85/109) | 90.1% (109/121) | 121 | 85 | 23 | 0 | 1 | 12 | 0 | 0 |
-| cumulative L1 | 78.0% (85/109) | 90.1% (109/121) | 121 | 85 | 23 | 0 | 1 | 12 | 0 | 0 |
+| L1 dec-vt102 | 78.4% (87/111) | 91.7% (111/121) | 121 | 87 | 23 | 0 | 1 | 10 | 0 | 0 |
+| cumulative L1 | 78.4% (87/111) | 91.7% (111/121) | 121 | 87 | 23 | 0 | 1 | 10 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3952,6 +3961,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T205045Z-b8da`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T125754Z-58c9`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
@@ -3970,7 +3995,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-21T092504Z-94b0`: primary cold run of a paired acquisition · no level limit · 20 behaviours
+- Run `2026-12-21T092504Z-94b0`: primary cold run of a paired acquisition · no level limit · 18 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -3986,7 +4011,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T231946Z-13e8`: primary cold run of a paired acquisition · no level limit · 43 behaviours
+- Run `2026-12-20T231946Z-13e8`: primary cold run of a paired acquisition · no level limit · 42 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

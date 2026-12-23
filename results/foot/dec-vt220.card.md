@@ -546,10 +546,10 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What went wrong**
 
-- Test *demo*: expected the cell at row 6, column 7 to hold an empty cell; the cell at row 6, column 7 held “A”; expected the cell at row 6, column 18 to hold an empty cell; the cell at row 6, column 18 held “e”
-- Test *from-start*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”
 - Test *to-end*: expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”
+- Test *from-start*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”
 - Test *whole-line*: expected the cell at row 3, column 1 to hold an empty cell; the cell at row 3, column 1 held “a”; expected the cell at row 3, column 2 to hold an empty cell; the cell at row 3, column 2 held “b”; expected the cell at row 3, column 5 to hold an empty cell; the cell at row 3, column 5 held “e”; expected the cell at row 3, column 6 to hold an empty cell; the cell at row 3, column 6 held “f”
+- Test *demo*: expected the cell at row 6, column 7 to hold an empty cell; the cell at row 6, column 7 held “A”; expected the cell at row 6, column 18 to hold an empty cell; the cell at row 6, column 18 held “e”
 
 2 behaviours on this card rely on this one and were not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes).
 
@@ -557,17 +557,17 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T132134Z-b10b`, primary cold run of a paired acquisition, recorded 2026-12-22T13:21:34Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `844c00a5e920fe039949675f6f3625139a5de5fa`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment a3e26991317ffb6b81559d2b132b2dcba9c30e85b99dd56b217475f3206ce53f.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: native screen copy cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: native screen copy cannot show the protected attribute
+- Run `2026-12-22T215854Z-fb64`, primary cold run of a paired acquisition, recorded 2026-12-22T21:58:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ac5aa8346ceb056f213103b3c020109b54277b08355487f866de8a746ad135d4.
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: native screen copy cannot show the protected attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: native screen copy cannot show the protected attribute
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: native screen copy cannot show the protected attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: native screen copy cannot show the protected attribute
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1298,6 +1298,14 @@ Text styles such as reverse video, and the "protected" mark that keeps text safe
 
 **What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
+![A soft reset makes new text plain and erasable again on foot on an isolated Wayland display (test rendition)](../media/51/51d622831286e633865d2d6630db424a86f0acb9d1b90bc3ce109689835e10fa.png)
+
+![A soft reset makes new text plain and erasable again on foot on an isolated Wayland display (test rendition)](../media/bf/bf8dbae235bfe6aa009b91533e3bfca1775097b8e20c59d8c8aa6eb4a49f6a17.png)
+
+![A soft reset makes new text plain and erasable again on foot on an isolated Wayland display (test rendition)](../media/bc/bc9076cd70d37d234159ec0ee6b78180487dd9dc1e138db00396325d7084b768.png)
+
+![A soft reset makes new text plain and erasable again on foot on an isolated Wayland display (test rendition)](../media/51/51d622831286e633865d2d6630db424a86f0acb9d1b90bc3ce109689835e10fa.png)
+
 *No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
@@ -1306,13 +1314,14 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#rendition` ✅, `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110619Z-4d64`, single session with resets between cases, recorded 2026-12-19T11:06:19Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment cc8427e49ac9a924c1938f898eba4b2bc82837b891f3a45ee71159a35ca30b69.
+- Run `2026-12-22T215854Z-fb64`, primary cold run of a paired acquisition, recorded 2026-12-22T21:58:54Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment ac5aa8346ceb056f213103b3c020109b54277b08355487f866de8a746ad135d4.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA) read through the screen copy and both phases of the style chart; Readback: screen grid attributes; This case checks the letter R and its styles after a soft reset. The separate selective erase check failed.
 
 </details>
 
@@ -1435,7 +1444,25 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T132134Z-b10b`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T215854Z-fb64`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;4;22;28;52c`
+- secondary device attributes (DA2): `>1;012800;0c`
+- version (XTVERSION): `foot(1.28.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:foot`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For text checks, Foot sends the visible screen through pipe-visible to a private file. Before each test ttest checks a fresh marker, the right edge and the cleared screen. This reader covers 24 rows and cannot verify cell attributes.
+- Run `2026-12-22T132134Z-b10b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
@@ -1529,7 +1556,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
 - terminal's own plain text copy: `:foot`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.

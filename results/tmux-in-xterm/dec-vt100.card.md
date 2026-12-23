@@ -2,7 +2,7 @@
 
 The tmux terminal multiplexer running in the "xterm acting as a VT102" window. tmux keeps its own copy of the screen and redraws it through xterm, so these results show how tmux handles what programs send, not how xterm does.
 
-The newest results counted 71 behaviours: 38 pass, 22 fail, 2 unsupported, 9 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 6 blocked by another check, 3 not checked yet.
+The newest results counted 71 behaviours: 39 pass, 23 fail, 2 unsupported, 7 unobservable. 1 more was measured only in part and is not counted. Of the unobservable ones: 4 blocked by another check, 3 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -84,7 +84,8 @@ This card covers 71 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
+| ❌ fail | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
+| ✅ pass | [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. |
 | ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
 
 <a id="ecma-48-reports-cpr-reply"></a>
@@ -107,9 +108,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T135616Z-112f`, primary cold run of a paired acquisition, recorded 2026-12-22T13:56:16Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c814a99ccebfc04fda54e03222fc5c91d9e0da4`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6aa3cd94cfa3da42b432d471b071a835e0defcd20f33b2b35c7996d14ad7cbbe.
+- Run `2026-12-22T203842Z-a11f`, primary cold run of a paired acquisition, recorded 2026-12-22T20:38:42Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -533,9 +534,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T215502Z-b8ab`, single cold capture, recorded 2026-12-19T21:55:02Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f8066bb139dcedac9a7b0bea95c2455c8c921c2009c608f602a341f3ced4de49.
+- Run `2026-12-22T203842Z-a11f`, primary cold run of a paired acquisition, recorded 2026-12-22T20:38:42Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2159,8 +2160,6 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
 
-2 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
@@ -2169,62 +2168,88 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112806Z-c04b`, single session with resets between cases, recorded 2026-12-19T11:28:06Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T203842Z-a11f`, primary cold run of a paired acquisition, recorded 2026-12-22T20:38:42Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion"></a>
 
-## ⏸️ Moving the cursor away cancels a waiting wrap
+## ❌ Moving the cursor away cancels a waiting wrap
 
 After a character lands in the last column, the terminal waits to wrap until the next character arrives. If the program moves the cursor away from that column in between, for example back to the start of the line, the waiting wrap is cancelled and the next character goes where the cursor now is. Programs that redraw a full-width line rely on this to avoid an unwanted jump to the next line.
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test cr <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
 
-**Why this could not be scored**
+Screen measurements for test cub <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test cup-elsewhere <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+![Moving the cursor away cancels a waiting wrap on tmux inside xterm (test demo)](../media/60/60ec4e33c17ecdee4cf9cfb752e08ef0d002abac80bfe5c8a587b8a8814bd80e.png)
+
+Screen measurements for test demo <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *cub*: expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81
+- Test *demo*: expected the terminal to report the cursor at row 8, column 80; it reported row 8, column 81
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
 
-<sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ⏸️</sub>
+<sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ❌, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112806Z-c04b`, single session with resets between cases, recorded 2026-12-19T11:28:06Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T203842Z-a11f`, primary cold run of a paired acquisition, recorded 2026-12-22T20:38:42Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-wrap-pending-wrap-survives-sgr"></a>
 
-## ⏸️ Changing the text style keeps a waiting wrap
+## ✅ Changing the text style keeps a waiting wrap
 
 Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. Programs that write coloured text right up to the edge of the screen depend on the next character still starting the next line.
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Changing the text style keeps a waiting wrap on tmux inside xterm (test demo)](../media/b1/b1e061a78f68cad7c18c8ec3dada9c72f30176e1e2e39c7c4efe14c7355cd12e.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test sgr-on-and-off <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+Screen measurements for test sgr-zero <img src="../media/80/80d01b0fdf380898a997f18b861cc33a12eb2ebc8780bcdc1bd8cdc2e0637499.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/4a/4a3deccb7c6e0bb91d235fb94e933b7d855481602a0f383de40e96416528ed15.png" alt="after writing X at the right edge" width="240"> <img src="../media/0a/0a3b68a932154b05b3eff716d6182279e80cbc07c75a5cc20be3ff10785c7db6.png" alt="after writing the next letter" width="240"> <img src="../media/24/2484f5497165bbb3fbe92afdc5097430dfee73e5f3758cb009b148198778900e.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e5/e53abdb6e3907f27c2c81e23a8fdf146ca3fd01975aa721f4ed93bc7f801303a.png" alt="one row of scrolling after Y" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen with the cursor at home" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
-<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ⏸️, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ⏸️, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ⏸️</sub>
+<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T112806Z-c04b`, single session with resets between cases, recorded 2026-12-19T11:28:06Z.
-- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3d4f4f9a9109992632e7206de226ab3fd5dc8cefa1fbcb78fe2c20f9bf9db935.
+- Run `2026-12-22T203842Z-a11f`, primary cold run of a paired acquisition, recorded 2026-12-22T20:38:42Z.
+- Terminal `tmux-in-xterm 3.8` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: TMUX; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f9a728b5991e12cb37821917627983c3b693bc8df454211b3b1c0796f8b1ffad.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2273,8 +2298,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 61.3% (38/62) | 87.3% (62/71) | 71 | 38 | 22 | 0 | 2 | 9 | 0 | 0 |
-| dec-vt100 (own) | 69.8% (37/53) | 88.3% (53/60) | 60 | 37 | 15 | 0 | 1 | 7 | 0 | 0 |
+| dec-vt100 | 60.9% (39/64) | 90.1% (64/71) | 71 | 39 | 23 | 0 | 2 | 7 | 0 | 0 |
+| dec-vt100 (own) | 69.1% (38/55) | 91.7% (55/60) | 60 | 38 | 16 | 0 | 1 | 5 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2294,6 +2319,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T203842Z-a11f`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 12405)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
+- Run `2026-12-22T201753Z-5500`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;2;4c`
+- secondary device attributes (DA2): `>84;0;0c`
+- version (XTVERSION): `tmux 3.8`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- tmux pane capture (capture-pane): `(:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 3125)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
 - Run `2026-12-22T140239Z-8019`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
@@ -2312,7 +2373,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-22T135616Z-112f`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T135616Z-112f`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -2384,7 +2445,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T215502Z-b8ab`: single cold capture · no level limit · 19 behaviours
+- Run `2026-12-19T215502Z-b8ab`: single cold capture · no level limit · 18 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`
@@ -2402,7 +2463,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - tmux keeps its own copy of the screen. ttest read that copy (capture-pane) after a query confirmed that tmux had processed the test. It checked a known screen, changed one cell and checked that only that cell changed. The ordinary pane reader covers printable ASCII and the bold, underline, blink, reverse and invisible attributes in tmux’s model. The colours in the capture were ignored, and tmux keeps no record of protected cells.
-- Run `2026-12-19T112806Z-c04b`: single session with resets between cases · no level limit · 5 behaviours
+- Run `2026-12-19T112806Z-c04b`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?1;2;4c`
 - secondary device attributes (DA2): `>84;0;0c`
 - version (XTVERSION): `tmux 3.8`

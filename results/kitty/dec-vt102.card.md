@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 121 behaviours: 83 pass, 25 fail, 1 unsupported, 12 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
+The newest results counted 121 behaviours: 83 pass, 27 fail, 1 unsupported, 10 unobservable. 6 more were measured only in part and are not counted. Of the unobservable ones: 6 blocked by another check, 4 not checked yet.
 
 <sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 75 awaiting re-verification; 21 draft.</sub>
 
@@ -121,10 +121,10 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
 | ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
 | ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ not checked yet | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*The screen copy omits the attributes of the cells this test checks.* |
+| ❌ fail | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ❌ fail | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
 | ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
@@ -134,6 +134,7 @@ This card covers 121 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
+| ❌ fail | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ❔ not checked yet | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❔ not checked yet | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.<br>*The test could not monitor printer output. The screen alone cannot show which bytes went to the printer.* |
 | ❌ fail | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
@@ -777,9 +778,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T084927Z-60b0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:49:27Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
+- Run `2026-12-22T231523Z-ff49`, primary cold run of a paired acquisition, recorded 2026-12-22T23:15:23Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a4404cd60bb1c8ad6e4426f799bb7e3e488e72f8`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 0d72dba2f55328481c8fbd7c946a78147df35644054277eded0ac43244686307.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1782,9 +1783,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T084927Z-60b0`, primary cold run of a paired acquisition, recorded 2026-12-21T08:49:27Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
+- Run `2026-12-22T203343Z-7dcf`, primary cold run of a paired acquisition, recorded 2026-12-22T20:33:43Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3254,34 +3255,34 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ❌ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on kitty in an isolated X11 window (test demo)](../media/ae/aeeae36e4e102c4a2edc64b1e86dd9ec28e5f624e88a5fe2a052e1e66dd5fab9.png)
-
 *No screenshot was captured for this behaviour in this run.*
 
-**Why this could not be scored**
+![Erasing leaves plain blanks, whatever the style on kitty in an isolated X11 window (test demo)](../media/ae/aeeae36e4e102c4a2edc64b1e86dd9ec28e5f624e88a5fe2a052e1e66dd5fab9.png)
 
-- Test *el*: The screen copy omits the attributes of the cells this test checks.
-- Test *ed*: The screen copy omits the attributes of the cells this test checks.
+**What went wrong**
+
+- Test *ed*: expected the cell at row 3, column 3 to hold an empty cell; the cell at row 3, column 3 held an empty cell; expected the cell at row 4, column 1 to hold an empty cell; the cell at row 4, column 1 held an empty cell
+- Test *el*: expected the cell at row 3, column 3 to hold an empty cell; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold an empty cell; the cell at row 3, column 4 held an empty cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❌, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❌, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T061702Z-19f9`, primary cold run of a paired acquisition, recorded 2026-12-21T06:17:02Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 529f7c51094dfacdf08ad8fed81cce3b648878bce31ea607cd3ae5b134dcecf9.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes unavailable: the grid backend has no attributes for the requested cells; no route: needs one of :checksum, :grid-attributes
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes unavailable: the grid backend has no attributes for the requested cells; no route: needs one of :checksum, :grid-attributes
+- Run `2026-12-22T231523Z-ff49`, primary cold run of a paired acquisition, recorded 2026-12-22T23:15:23Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a4404cd60bb1c8ad6e4426f799bb7e3e488e72f8`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 0d72dba2f55328481c8fbd7c946a78147df35644054277eded0ac43244686307.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through Kitty’s formatted screen copy; Readback: screen checksum (DECRQCRA) read through Kitty’s formatted screen copy; Readback: screen grid attributes; A marker in column 49 made Kitty export the erased spaces and their styles. The cursor and original cells agreed before and after the marker.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through Kitty’s formatted screen copy; Readback: screen checksum (DECRQCRA) read through Kitty’s formatted screen copy; Readback: screen grid attributes; A marker in column 49 made Kitty export the erased spaces and their styles. The cursor and original cells agreed before and after the marker.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3335,7 +3336,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 
-3 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr), [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace).
+2 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3345,9 +3346,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111246Z-0d06`, single session with resets between cases, recorded 2026-12-19T11:12:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203343Z-7dcf`, primary cold run of a paired acquisition, recorded 2026-12-22T20:33:43Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3674,27 +3675,39 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
 
-## ⏸️ Insert mode moves the cursor along as it writes
+## ❌ Insert mode moves the cursor along as it writes
 
 In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. Programs rely on this to know where the cursor is after inserting a word, so they can carry on writing without asking.
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Insert mode moves the cursor along as it writes on kitty in an isolated X11 window (test demo)](../media/88/8877c76f88715487ad21a7c806b6e6ca5a6ca8ec99a7a2c908fc8af400e8ca15.png)
 
-**Why this could not be scored**
+Screen measurements for test advance <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test demo <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+Screen measurements for test last-column <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *last-column*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ⏸️, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ⏸️, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ⏸️</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111246Z-0d06`, single session with resets between cases, recorded 2026-12-19T11:12:46Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203343Z-7dcf`, primary cold run of a paired acquisition, recorded 2026-12-22T20:33:43Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: screen grid; A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3916,9 +3929,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
-| dec-vt102 (own) | 81.8% (9/11) | 68.8% (11/16) | 16 | 9 | 2 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 78% (39/50) | 90.9% (50/55) | 55 | 39 | 11 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt102 | 74.8% (83/111) | 91.7% (111/121) | 121 | 83 | 27 | 0 | 1 | 10 | 0 | 0 |
+| dec-vt102 (own) | 75% (9/12) | 75% (12/16) | 16 | 9 | 3 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt100 (own) | 76.5% (39/51) | 92.7% (51/55) | 55 | 39 | 12 | 0 | 0 | 4 | 0 | 0 |
 | ecma-48 (own) | 97.2% (35/36) | 100% (36/36) | 36 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
@@ -3927,8 +3940,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
-| cumulative L1 | 76.1% (83/109) | 90.1% (109/121) | 121 | 83 | 25 | 0 | 1 | 12 | 0 | 0 |
+| L1 dec-vt102 | 74.8% (83/111) | 91.7% (111/121) | 121 | 83 | 27 | 0 | 1 | 10 | 0 | 0 |
+| cumulative L1 | 74.8% (83/111) | 91.7% (111/121) | 121 | 83 | 27 | 0 | 1 | 10 | 0 | 0 |
 
 ### Verified-only set
 
@@ -3954,6 +3967,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T231523Z-ff49`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T203343Z-7dcf`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T125706Z-9c96`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -3972,7 +4017,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-21T084927Z-60b0`: primary cold run of a paired acquisition · no level limit · 23 behaviours
+- Run `2026-12-21T084927Z-60b0`: primary cold run of a paired acquisition · no level limit · 21 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -4020,7 +4065,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T101218Z-fe4d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-20T101218Z-fe4d`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -4055,22 +4100,6 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
 - Run `2026-12-19T192849Z-3075`: primary cold run of a paired acquisition · no level limit · 11 behaviours
-- device attributes (DA1): `?62;52;c`
-- secondary device attributes (DA2): `>1;4000;50c`
-- version (XTVERSION): `kitty(0.50.0)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal answers DECRQSS, so setting checks were read back directly.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111246Z-0d06`: single session with resets between cases · no level limit · 2 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

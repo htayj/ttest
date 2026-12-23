@@ -1,8 +1,8 @@
 # xterm VT220 (German) · VT220
 
-**442 of 475 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/dec-vt220.card.md)
+**447 of 475 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220-nrcs/dec-vt220.card.md)
 
-[18 failed](#tests-failed) · [12 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [442 passed](#tests-passed)
+[18 failed](#tests-failed) · [10 inconclusive](#tests-inconclusive) · [447 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -33,7 +33,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-inconclusive"></a>
 
-## Inconclusive (12)
+## Inconclusive (10)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -47,22 +47,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-ef16fc0c0bef"></a>[A line of wider letters](../../dec-vt100/rendering/decdwl-doubles-glyph-width/README.md) | [`demo`](_tests-1.md#c-ef16fc0c0bef) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decdwl-doubles-glyph-width) |
 | <a id="t-86c701bef653"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`scored`](_tests-1.md#c-86c701bef653) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
 | <a id="t-052b79da3389"></a>[Two rows make one tall line](../../dec-vt100/rendering/decdhl-draws-two-halves/README.md) | [`demo`](_tests-1.md#c-052b79da3389) | Inconclusive · The test needs a repeatable comparison with normal letters on the same screen. The pictures did not establish the size of the letters. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-rendering-decdhl-draws-two-halves) |
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-
-<a id="tests-blocked"></a>
-
-## Blocked (3)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 
 <a id="tests-passed"></a>
 
-## Passed (442)
+## Passed (447)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -252,6 +240,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-d4123b6dc552"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`scored`](_tests-1.md#c-d4123b6dc552) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-1.md#c-98e94d5df7b2) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-1.md#c-5bb62440346f) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-1.md#c-64880756c419) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-1.md#c-a4e728049137) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-1.md#c-6ab367a071ec) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-1.md#c-bad89f73548e) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-modes-deccolm-selects-column-count) |
@@ -334,6 +325,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-2.md#c-aa7401041aa3) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-2.md#c-abb7df19730f) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-2.md#c-c99f99c90cfd) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-2.md#c-2a338987290e) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-2.md#c-182fe5919590) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-2.md#c-2e45fb99e705) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-2.md#c-89a8b1fcf2df) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-2.md#c-444a6dce695c) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
@@ -509,4 +502,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-80a40aa156b7"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`scrolls`](_tests-2.md#c-80a40aa156b7) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 | <a id="t-ec391e6ae6be"></a>[The VT52 reverse line feed scrolls back at the top](../../dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) | [`demo`](_tests-2.md#c-ec391e6ae6be) | Passed | [VT100](../../../results/xterm-220-nrcs/dec-vt100.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) |
 
-350 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+353 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

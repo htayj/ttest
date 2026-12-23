@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 31 behaviours: 13 pass, 6 fail, 8 unsupported, 4 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 3 blocked by another check, 1 not checked yet.
+The newest results counted 31 behaviours: 13 pass, 6 fail, 9 unsupported, 3 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted. Of the unobservable ones: 3 blocked by another check.
 
 <sub>Verification of the rules themselves: 5 verified; 22 awaiting re-verification; 4 draft; 1 disputed.</sub>
 
@@ -39,7 +39,7 @@ This card covers 31 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../lib
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
 | ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
-| ❔ not checked yet | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character.<br>*The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.* |
+| 🚫 unsupported | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
 | 🚫 unsupported | [Asking for the saved-cursor details: the character sets](#dec-vt320-reports-deccir-reports-character-sets) | A terminal keeps up to four character sets loaded, such as ordinary letters and the line-drawing set used for boxes, and switches between them. |
 | 🚫 unsupported | [Asking where the tab stops are](#dec-vt320-reports-dectabsr-lists-tab-stops) | The tab key moves the cursor to the next tab stop, and a program can set and clear those stops. |
@@ -94,9 +94,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T151419Z-91a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:14:19Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Run `2026-12-22T201030Z-0203`, primary cold run of a paired acquisition, recorded 2026-12-22T20:10:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 37608d03eef9fdff602f32c30e706b04804d3dd40af77c5000de5c90ab3b7ce1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -177,9 +177,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T151419Z-91a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:14:19Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Run `2026-12-22T195614Z-34be`, primary cold run of a paired acquisition, recorded 2026-12-22T19:56:14Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a969189b4a835a83c84281115e0c24abf11bd9c7`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 3f7659872f31a11d62b88efadc176dff214dd28763aa03ed432efe1c77853ee0.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -204,9 +204,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T151419Z-91a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:14:19Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Run `2026-12-22T201030Z-0203`, primary cold run of a paired acquisition, recorded 2026-12-22T20:10:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 37608d03eef9fdff602f32c30e706b04804d3dd40af77c5000de5c90ab3b7ce1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -231,9 +231,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T151419Z-91a1`, primary cold run of a paired acquisition, recorded 2026-12-22T15:14:19Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `75c306249040b75861cf135bf328d7b71ecb06a9`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b4dd3e0f449146e380d083c34b4975cc46475d09fd82d8d30c3343445edc23d2.
+- Run `2026-12-22T201030Z-0203`, primary cold run of a paired acquisition, recorded 2026-12-22T20:10:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 37608d03eef9fdff602f32c30e706b04804d3dd40af77c5000de5c90ab3b7ce1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -351,9 +351,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T213723Z-13fd`, single cold capture, recorded 2026-12-19T21:37:23Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 953d01faab3ecbea16465a154deb2291140e7cee1fa87c42764a8d87272bec37.
+- Run `2026-12-22T201030Z-0203`, primary cold run of a paired acquisition, recorded 2026-12-22T20:10:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 37608d03eef9fdff602f32c30e706b04804d3dd40af77c5000de5c90ab3b7ce1.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 5
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 5
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: reprobed after DECSCL: level 5
@@ -631,21 +631,26 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 
 **What you should see:** The terminal was switched to VT300 behaviour with 7-bit replies, then asked which level is in force. The line "Terminal answered:" must start with "DECRQSS "\\"p" answered "63;1\\"p"", like the correct answer above it: 63 is Level 3 and 1 means 7-bit replies (a "(flag …)" number after it is not part of this check). A different first number means the terminal reports another level; "answered nothing" or "(no answer)" means it did not report it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Asking which terminal generation the terminal is imitating on WezTerm in an isolated X11 window (test demo)](../media/49/49a39fa6c2587fc40632152e1d56691e8758006b7530c486bf7670000f3f876a.png)
 
 **Why this could not be scored**
 
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T213723Z-13fd`, single cold capture, recorded 2026-12-19T21:37:23Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 953d01faab3ecbea16465a154deb2291140e7cee1fa87c42764a8d87272bec37.
+- Run `2026-12-22T201030Z-0203`, primary cold run of a paired acquisition, recorded 2026-12-22T20:10:30Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 37608d03eef9fdff602f32c30e706b04804d3dd40af77c5000de5c90ab3b7ce1.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -776,7 +781,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt320-reports-deccir-reports-origin-and-wrap-flags"></a>
 
-## ❔ Asking for the saved-cursor details: origin mode and the waiting wrap
+## 🚫 Asking for the saved-cursor details: origin mode and the waiting wrap
 
 The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. A program that saves and restores the cursor through this report loses those details if the flags are wrong.
 
@@ -784,32 +789,30 @@ The fuller cursor report also carries flags: whether cursor positions currently 
 
 ![Asking for the saved-cursor details: origin mode and the waiting wrap on WezTerm in an isolated X11 window (test demo)](../media/ac/acbecb517dffbbf7d0b56ad0845dd6810535ebcd759128a1943891c27ec110b8.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *pending-ss2*: The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.
-- Test *pending-ss3*: The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.
-- Test *pending-wrap*: The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.
-- Test *origin*: The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.
-- Test *demo*: The test had no available reader for this report. It did not send a presentation state (DECRQPSR) request.
+- Test *demo*: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *origin*: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-ss2*: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-ss3*: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Test *pending-wrap*: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-origin-and-wrap-flags/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` 🚫, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113522Z-1460`, single session with resets between cases, recorded 2026-12-19T11:35:22Z.
-- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 39bd87a7e4bd49e233854ee5cb3df3f4db83142483568c39cd8a7325ee993902.
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2`: no route: needs one of :decrqpsr
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3`: no route: needs one of :decrqpsr
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap`: no route: needs one of :decrqpsr
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin`: no route: needs one of :decrqpsr
-- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`: no route: needs one of :decrqpsr
+- Run `2026-12-22T195614Z-34be`, primary cold run of a paired acquisition, recorded 2026-12-22T19:56:14Z.
+- Terminal `wezterm 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `a969189b4a835a83c84281115e0c24abf11bd9c7`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 3f7659872f31a11d62b88efadc176dff214dd28763aa03ed432efe1c77853ee0.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin`: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2`: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3`: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
+- Note from test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap`: The prerequisite for checking the flag value did not pass. This WezTerm build has no handler for presentation state requests (DECRQPSR). It answered the delivery check and the reset check without sending the requested VT320 cursor information report (DECCIR). This result covers only that report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1034,8 +1037,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 6 | 0 | 8 | 4 | 0 | 0 |
-| dec-vt320 (own) | 29.4% (5/17) | 81.0% (17/21) | 21 | 5 | 4 | 0 | 8 | 4 | 0 | 0 |
+| dec-vt320 | 46.4% (13/28) | 90.3% (28/31) | 31 | 13 | 6 | 0 | 9 | 3 | 0 | 0 |
+| dec-vt320 (own) | 27.8% (5/18) | 85.7% (18/21) | 21 | 5 | 4 | 0 | 9 | 3 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — (4/5, n<10) | 100% (5/5) | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1046,8 +1049,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 80% (8/10) | 100% (10/10) | 10 | 8 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L3 dec-vt320 | 31.3% (5/16) | 80% (16/20) | 20 | 5 | 3 | 0 | 8 | 4 | 0 | 0 |
-| cumulative L1–L3 | 48.1% (13/27) | 87.1% (27/31) | 31 | 13 | 6 | 0 | 8 | 4 | 0 | 0 |
+| L3 dec-vt320 | 29.4% (5/17) | 85% (17/20) | 20 | 5 | 3 | 0 | 9 | 3 | 0 | 0 |
+| cumulative L1–L3 | 46.4% (13/28) | 90.3% (28/31) | 31 | 13 | 6 | 0 | 9 | 3 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1075,7 +1078,39 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T151419Z-91a1`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-12-22T201030Z-0203`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T195614Z-34be`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T151419Z-91a1`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -1107,7 +1142,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T213723Z-13fd`: single cold capture · no level limit · 10 behaviours
+- Run `2026-12-19T213723Z-13fd`: single cold capture · no level limit · 8 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -1141,7 +1176,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-19T113522Z-1460`: single session with resets between cases · no level limit · 11 behaviours
+- Run `2026-12-19T113522Z-1460`: single session with resets between cases · no level limit · 10 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

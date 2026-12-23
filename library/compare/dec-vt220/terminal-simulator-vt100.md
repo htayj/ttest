@@ -2,13 +2,13 @@
 
 **308 of 470 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/terminal-simulator-vt100/dec-vt220.card.md)
 
-[101 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [23 blocked](#tests-blocked) · [308 passed](#tests-passed) · [5 not applicable](#tests-excluded)
+[102 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [32 inconclusive](#tests-inconclusive) · [22 blocked](#tests-blocked) · [308 passed](#tests-passed) · [5 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (101)
+## Failed (102)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -38,6 +38,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-b4d9778465e2"></a>[A soft reset undoes a scrolling region and relative addressing](../../dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md) | [`demo`](_tests-1.md#c-b4d9778465e2) | Failed · expected the terminal to report the cursor at row 11, column 2; it reported row 6, column 2 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-origin-mode-and-margins) |
 | <a id="t-b2ce33fdaf52"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`last-column-overwrites`](_tests-1.md#c-b2ce33fdaf52) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-9e03e046e7b1"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`demo`](_tests-1.md#c-9e03e046e7b1) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
+| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Failed · expected the cell at row 3, column 1 to hold “R”; the cell at row 3, column 1 held “p” | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-6c12faf2cc02"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`restore-goes-home`](_tests-1.md#c-6c12faf2cc02) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 10 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-b13e8387ba3d"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`demo`](_tests-1.md#c-b13e8387ba3d) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 30 | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-0b82409952c4"></a>[A soft reset brings back ordinary letters](../../dec-vt220/reset/decstr-resets-character-sets/README.md) | [`g0-designation`](_tests-1.md#c-0b82409952c4) | Failed · The cells show the same picture this terminal draws for ─│, where qx was expected. The pinned font agrees. | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-sets) |
@@ -168,7 +169,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (23)
+## Blocked (22)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -193,7 +194,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-7b9bfd68ed80"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`overwrites`](_tests-1.md#c-7b9bfd68ed80) | Blocked · Required check failed. [Typing in insert mode](#t-bf01e51aa654) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-8d775b35d513"></a>[A soft reset switches typing over back on](../../dec-vt220/reset/decstr-resets-insert-mode/README.md) | [`demo`](_tests-1.md#c-8d775b35d513) | Blocked · Required check failed. [Typing in insert mode](#t-bf01e51aa654) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-insert-mode) |
 | <a id="t-d213512c8b82"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`protection`](_tests-1.md#c-d213512c8b82) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
-| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-ffdbff036a45"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`demo`](_tests-1.md#c-ffdbff036a45) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/terminal-simulator-vt100/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 
 <a id="tests-passed"></a>

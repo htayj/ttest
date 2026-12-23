@@ -2,7 +2,7 @@
 
 Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 39 pass, 5 fail, 7 unobservable. Of the unobservable ones: 7 blocked by another check.
+The newest results recorded outcomes for 51 behaviours: 40 pass, 7 fail, 4 unobservable. Of the unobservable ones: 2 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -21,8 +21,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
+| ❌ fail | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT420](#dec-vt100-reports-da1-vt100-parameters) | A VT420 answers a device-identification question with 64, followed by numbers for its optional features. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
@@ -30,6 +31,9 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ✅ pass | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
+| ✅ pass | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
+| ❌ fail | [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl) | A VT420 can run programs written for older terminals without concealing which terminal it really is. |
+| ❔ not checked yet | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them.<br>*It relies on “Choosing a compatibility level also tidies up the terminal”, which now passes on this terminal; this check has not been run again since.* |
 | ✅ pass | [Asking for a checksum of part of the screen](#dec-vt420-checksum-decrqcra-echoes-request-id) | A program can ask the terminal for a checksum, a single number computed from the characters in a block of the screen, and tag the question with a number of its own; the answer carries the same tag, so the program can match answers to questions. |
 | ✅ pass | [The same text gives the same checksum](#dec-vt420-checksum-decrqcra-same-text-same-sum) | A checksum is only useful if the same screen contents always give the same number. |
 | ✅ pass | [A single changed letter changes the checksum](#dec-vt420-checksum-decrqcra-one-cell-changes-sum) | A checksum is only useful if it notices changes. |
@@ -39,6 +43,7 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Making the page taller](#dec-vt420-geometry-decslpp-sets-lines-per-page) | A program can ask for pages with more lines than the usual 24, for example 36, so that more text fits on one page. |
 | ❌ fail | [Showing more lines on the screen](#dec-vt420-geometry-decsnls-sets-lines-per-screen) | A VT420 can fit more lines on the screen by switching to a smaller font. |
 | ✅ pass | [Backarrow can send Backspace or Delete](#dec-vt420-keyboard-decbkm-selects-backarrow-byte) | The demo taps Backspace twice. |
+| ❔ not checked yet | [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four) | A VT420 can imitate older DEC terminals.<br>*It relies on “Asking which terminal generation the terminal is imitating”, which has not been decided on this terminal yet.* |
 | ✅ pass | [Side margins only work after they are switched on](#dec-vt420-margins-declrmm-gates-left-right-margins) | A VT420 can keep text inside a band of columns between a left and a right margin, but only after a program has switched that feature on; until then a request for side margins is ignored, and switching the feature off puts the margins back at the screen edges. |
 | ✅ pass | [Setting side margins sends the cursor home](#dec-vt420-margins-decslrm-homes-cursor) | When a program sets the left and right margins, the cursor jumps to the top-left corner of the screen. |
 | ✅ pass | [Impossible side margins are ignored](#dec-vt420-margins-decslrm-ignores-invalid-margins) | If a program asks for a left margin that is not to the left of the right margin, the terminal ignores the request and keeps the margins it had. |
@@ -169,9 +174,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T042242Z-fcd6`, primary cold run of a paired acquisition, recorded 2026-12-21T04:22:42Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
+- Run `2026-12-22T213256Z-af6f`, primary cold run of a paired acquisition, recorded 2026-12-22T21:32:56Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment b3889aebda2b53a3ffa238b8e1e6e22bb532140cb052c7604a3a1d3d3f63894d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -208,27 +213,40 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-cup-honours-origin-mode"></a>
 
-## ⏸️ Cursor jumps inside a scrolling region (origin mode)
+## ❌ Cursor jumps inside a scrolling region (origin mode)
 
 A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. A program that keeps a fixed header and footer on screen can then draw in the band between them as if it were a small screen of its own.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Cursor jumps inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/61/61fc232e6c87fa005aa67c3cad5e8373cf89259aa989060a5af5cf2b41a0c72e.png)
 
-**Why this could not be scored**
+Screen measurements for test relative-line <img src="../media/82/82e8e411a47cc7382f4ed471d579bddd92a88d5613a170ac94bc7ec3e7800880.png" alt="cursor on a space" width="240"> <img src="../media/bc/bcd571ea7f3ff575c38f1e845c766e9b22ac60f9210259439d5fa54e30c18be0.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out unsupported on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
+Screen measurements for test clamped-to-region <img src="../media/4e/4e82eba4640e21601413d3e23418255380ed071c3ee62805a63c2d1ed9e2334e.png" alt="cursor on a space" width="240"> <img src="../media/c5/c52e8d5ddc09e0d9b38ce054a46a285fb2ba2dcb5f07f8189f651545c0f66492.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="before reading the screen" width="240"> <img src="../media/cf/cfc823ea5c2bb370e97c29c28832e394b153511e1aadc8720bef7b41da5f8fcc.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/1e/1e247ad3a3886a4c4720ef79c7c75792296cdc9600c6169459702a56e982148c.png" alt="cursor on a space" width="240"> <img src="../media/9d/9d0635d906694df46a56f6cf54b7b4a8897fb6ce373a6a0beb34a2ea096ac91b.png" alt="cursor on A" width="240"> <img src="../media/72/72cdc73d8e7742e0818aa1d90e4d61dd2a2f3a9af91f8d80c8d24c30172484be.png" alt="cursor on a printed character" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="before reading the screen" width="240"> <img src="../media/f8/f842fbffc5ceaa4e61845437ae8f636613fa7c5e40c772c08560ee6d57c08ff2.png" alt="after reading the screen" width="240">
+
+**What went wrong**
+
+- Test *clamped-to-region*: expected the cursor at row 10, column 1; the cursor was at row 24, column 1
+- Test *demo*: expected the cell at row 10, column 1 to hold “B”; the cell at row 10, column 1 held “.”
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ⏸️, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ⏸️, `dec-vt100/cursor/cup-honours-origin-mode#demo` ⏸️</sub>
+<sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ✅, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ❌, `dec-vt100/cursor/cup-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T195346Z-37bd`, single cold capture, recorded 2026-12-19T19:53:46Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T212351Z-8059`, primary cold run of a paired acquisition, recorded 2026-12-22T21:23:51Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9ccbff2e8f67a4c036ea17ed366fc86c9e680dad`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: The cursor was in a different screen cell; Measured on two matching screen images without a cursor report
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Measured on two matching screen images without a cursor report
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -240,32 +258,37 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-Screen measurements for test after-margin-clamp <img src="../media/b1/b1990a5e70f835ee43b2c3a6864060e7df7582c80a36f97126c8d7a8a82961e6.png" alt="cursor on a space" width="240"> <img src="../media/52/52a4f4f6ac08f44abcf1948766754c418e70dcc95178b84d6561e61b56d46707.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/ed/ed3b162ed158ef58f32d3cb90a46fe53ecfa2647af259187ded9497b1af799f3.png)
 
-![Cursor reports inside a scrolling region (origin mode) on Contour in an isolated X11 window (test demo)](../media/9a/9af1a05280c2b653085b3ec14483ee61958adf0c1ab806bb3ee8d3a1a7e4add7.png)
+Screen measurements for test home-of-region <img src="../media/dd/dd6f23f1b1dfa50d9782ecaadc69e3122eb2e9c96bdaf2ddf3d1e206b61b5e4a.png" alt="cursor on a space" width="240"> <img src="../media/4b/4b8f27f86b20672bf02fe521dc161772b3920eb192a33b76ea2cfb3b6379eb37.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/da/da31609561e9b949f465b1885d7413d1885e0a94282b2de2d437d38a0a9cda81.png" alt="cursor on a space" width="240"> <img src="../media/a2/a280f99dda884be751752bc19af42bedf403e68505b2d79e469bada2fb37f1f3.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/a8/a8e3b63aa5f3ddbcfa85664d8109cff26cfe03b6522a6662cdb20b387de2efb4.png" alt="cursor on a space" width="240"> <img src="../media/71/71d28da0608970deb5be2e45246a3c1cb8ccf5e6757f27ac93634d1e5ca6ee3a.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
+
+Screen measurements for test demo <img src="../media/eb/eb170fb4b7a2473d619986450339affc66ee91411d9241f994c01def6693d29b.png" alt="cursor on a space" width="240"> <img src="../media/ca/ca886bd96e89cf271f2bf263aa098a934995cc72bd3c6de86e30b49b691d5268.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="before reading the screen" width="240"> <img src="../media/86/8694d5e8d5cf0f0d7ae189fee05dcb4c180cf70f5c9988e8bd370c4537d7b9e1.png" alt="after reading the screen" width="240">
 
 **What went wrong**
 
 - Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it answered `ESC [ - 3 ; 1 R`
 - Test *after-relative-motion*: expected the terminal to report the cursor at row 3, column 4; it answered `ESC [ - 1 ; 4 R`
-- Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ - 1 ; 4 R`
+- Test *demo*: expected the cursor at row 7, column 4; the cursor was at row 3, column 4
 
-7 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins).
+2 behaviours on this card rely on this one and were not scored: [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins).
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ❌, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T042242Z-fcd6`, primary cold run of a paired acquisition, recorded 2026-12-21T04:22:42Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment c8fea22bd651fe9674c15b339415d3436f755f5f423e9353c008c8c0a868f3b9.
+- Run `2026-12-22T213256Z-af6f`, primary cold run of a paired acquisition, recorded 2026-12-22T21:32:56Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment b3889aebda2b53a3ffa238b8e1e6e22bb532140cb052c7604a3a1d3d3f63894d.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: A cursor report cannot have a negative row.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: A cursor report cannot have a negative row.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: The original demo displayed no answer because the parser discarded the negative row. The wire recording contains a malformed cursor report.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -484,63 +507,71 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-level-decscl-performs-soft-reset"></a>
 
-## ⏸️ Choosing a compatibility level also tidies up the terminal
+## ✅ Choosing a compatibility level also tidies up the terminal
 
 A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". Choosing a level also resets the terminal's settings to known defaults, so a program that starts by choosing a level knows exactly what state it is in.
 
 **What you should see:** Rows 5 to 10 were made a scrolling region with positions counted from its top, then the terminal was told to switch to its own compatibility level. The A covers the dot at the start of row 12 and the B the dot at the start of row 11, because the level switch undid the scrolling region and the relative counting. If the A sits on row 10 instead, or the sentence on row 6 moved up to row 5, the level switch did not reset the terminal.
 
-*No screenshot was captured for this behaviour in this run.*
+![Choosing a compatibility level also tidies up the terminal on Contour in an isolated X11 window (test demo)](../media/d8/d8fdfd3522df93b4723cdcecff16eca219a3b737bb657fe99c331ca731ae9d3b.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Cursor jumps inside a scrolling region (origin mode)”](#dec-vt100-cursor-cup-honours-origin-mode), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
-
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ⏸️, `dec-vt220/level/decscl-performs-soft-reset#margins` ⏸️, `dec-vt220/level/decscl-performs-soft-reset#demo` ⏸️</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ✅, `dec-vt220/level/decscl-performs-soft-reset#margins` ✅, `dec-vt220/level/decscl-performs-soft-reset#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T195346Z-37bd`, single cold capture, recorded 2026-12-19T19:53:46Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T212351Z-8059`, primary cold run of a paired acquisition, recorded 2026-12-22T21:23:51Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9ccbff2e8f67a4c036ea17ed366fc86c9e680dad`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 5; The terminal reported origin mode and the scrolling margins directly in this window. The separate test of limiting a cursor jump to the region failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-level-da1-keeps-level-three-after-decscl"></a>
 
-## ⏸️ An older operating mode does not change the VT420's identity
+## ❌ An older operating mode does not change the VT420's identity
 
 A VT420 can run programs written for older terminals without concealing which terminal it really is. Its identity answer should still start with 64 after selecting an older mode.
 
 **What you should see:** After selecting VT100 mode, the terminal's answer starts with ESC \[ ? 6 4, like the correct answer above it. Numbers after 64 describe optional features and may differ.
 
-*No screenshot was captured for this behaviour in this run.*
+![An older operating mode does not change the VT420's identity on Contour in an isolated X11 window (test demo)](../media/02/02b53d67a4763e99d3331cdbf65e1ea72267a9e2a49f597114322b60ff02dbcd.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+- Test *back-to-level-three*: expected an answer like `ESC [ ? 6 4 ; … c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 6 ; 7 ; 8 ; 9 ; 1 5 ; 1 8 ; 2 1 ; 2 2 ; 2 8 ; 2 9 ; 3 2 ; 5 2 ; 3 1 4 c`
+- Test *demo*: expected an answer like `ESC [ ? 6 4 ; … c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 6 ; 7 ; 8 ; 9 ; 1 1 ; 1 5 ; 1 8 ; 2 1 ; 2 2 ; 2 8 ; 2 9 ; 3 2 ; 5 2 ; 3 1 4 c`
+- Test *vt100-mode*: expected an answer like `ESC [ ? 6 4 ; … c`; it answered `ESC [ ? 6 5 ; 1 ; 3 ; 4 ; 6 ; 7 ; 8 ; 9 ; 1 1 ; 1 5 ; 1 8 ; 2 1 ; 2 2 ; 2 8 ; 2 9 ; 3 2 ; 5 2 ; 3 1 4 c`
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420)
 
-<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt420 · tests `dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode` ⏸️, `dec-vt320/level/da1-keeps-level-three-after-decscl#back-to-level-three` ⏸️, `dec-vt320/level/da1-keeps-level-three-after-decscl#demo` ⏸️</sub>
+<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt420 · tests `dec-vt320/level/da1-keeps-level-three-after-decscl#back-to-level-three` ❌, `dec-vt320/level/da1-keeps-level-three-after-decscl#demo` ❌, `dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T195346Z-37bd`, single cold capture, recorded 2026-12-19T19:53:46Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment f064f5ec66057c9cff6cfbb7d8eee164c4e96a67868cc8f5a19686db49150811.
+- Run `2026-12-22T212351Z-8059`, primary cold run of a paired acquisition, recorded 2026-12-22T21:23:51Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9ccbff2e8f67a4c036ea17ed366fc86c9e680dad`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment 2e9dd1e6057de5534135c5cfac57e7c202f18d07fbed4c4d46d406ab4ae1f358.
+- Note from test `dec-vt320/level/da1-keeps-level-three-after-decscl#back-to-level-three`: reprobed after DECSCL: level 5
+- Note from test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`: reprobed after DECSCL: level 5
+- Note from test `dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode`: reprobed after DECSCL: level 5
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt320-reports-decrqss-reports-conformance-level"></a>
 
-## ⏸️ Asking which terminal generation the terminal is imitating
+## ❔ Asking which terminal generation the terminal is imitating
 
 A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. Asking which one is in force tells the program which features it can use right now, because the answer to "what kind of terminal are you" names only the newest generation the terminal is capable of.
 
@@ -550,13 +581,11 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 
 **Why this could not be scored**
 
-It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
-
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
+It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out unobservable on this terminal when this check ran (its newest result is pass), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ❔, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -830,7 +859,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt420-level-decscl-sixty-four-selects-level-four"></a>
 
-## ⏸️ Choosing to work as a VT420
+## ❔ Choosing to work as a VT420
 
 A VT420 can imitate older DEC terminals. A program chooses the level it wants; asking for level 4 turns on everything a VT420 can do. The terminal can then be asked which level it is working at, and must name level 4.
 
@@ -842,11 +871,9 @@ A VT420 can imitate older DEC terminals. A program chooses the level it wants; a
 
 It depends on [“Asking which terminal generation the terminal is imitating”](#dec-vt320-reports-decrqss-reports-conformance-level), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
-That in turn relies on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal.
-
 [Compare with the original](../../library/dec-vt420/level/decscl-sixty-four-selects-level-four/README.md)
 
-<sub>`dec-vt420/level/decscl-sixty-four-selects-level-four` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/level/decscl-sixty-four-selects-level-four#level-four` ⏸️, `dec-vt420/level/decscl-sixty-four-selects-level-four#demo` ⏸️</sub>
+<sub>`dec-vt420/level/decscl-sixty-four-selects-level-four` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/level/decscl-sixty-four-selects-level-four#level-four` ❔, `dec-vt420/level/decscl-sixty-four-selects-level-four#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -893,6 +920,8 @@ Once side margins are switched on, a program can choose the first and last colum
 
 **What you should see:** Row 8 shows a row of dots between two square brackets, at columns 9 and 21. With margins set to columns 10 and 20 and origin mode on, L was sent to the first column of the margin area and R to column 99; R must stop at the right margin. So L and R sit just inside the brackets, covering the first and the last dot. If the margins were not set, L lands at the left edge of the screen and R at the far right edge, and both dots stay visible.
 
+Screen measurements for test margins <img src="../media/17/173f61cc6868f5db84ef1bb148468d4b29a3a1f83f0b3f92ee016982c9eb9514.png" alt="cursor on a space" width="240"> <img src="../media/02/02d9a3b45cb91b4a91ec373a78781bb319a08bc1d8403f8b0dd84f6c0d37dcfc.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
 
 **Why this could not be scored**
@@ -901,13 +930,14 @@ It depends on [“Cursor reports inside a scrolling region (origin mode)”](#de
 
 [Compare with the original](../../library/dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md)
 
-<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ⏸️</sub>
+<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ✅, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T110138Z-48fb`, single session with resets between cases, recorded 2026-12-19T11:01:38Z.
-- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment d2f7568341ede6131c3b19b8041085f5ff4c989871a7ea96c1538fd94b2a3cbf.
+- Run `2026-12-22T213256Z-af6f`, primary cold run of a paired acquisition, recorded 2026-12-22T21:32:56Z.
+- Terminal `contour 0.8.0.9335` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: CONTOUR; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 1 1 800 456; environment b3889aebda2b53a3ffa238b8e1e6e22bb532140cb052c7604a3a1d3d3f63894d.
+- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins`: Readback: setting report (DECRQSS); The margin test used its own report route. The separate check of relative cursor reporting failed.
 
 </details>
 
@@ -1565,23 +1595,23 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 88.6% (39/44) | 86.3% (44/51) | 51 | 39 | 5 | 0 | 0 | 7 | 0 | 0 |
-| dec-vt420 (own) | 87.5% (28/32) | 88.9% (32/36) | 36 | 28 | 4 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt420 | 85.1% (40/47) | 92.2% (47/51) | 51 | 40 | 7 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt420 (own) | 84.8% (28/33) | 91.7% (33/36) | 36 | 28 | 5 | 0 | 0 | 3 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt220 (own) | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt220 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | — (4/5, n<10) | 83.3% (5/6) | 6 | 4 | 1 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt100 (own) | — (4/6, n<10) | 100% (6/6) | 6 | 4 | 2 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 81.8% (9/11) | 91.7% (11/12) | 12 | 9 | 2 | 0 | 0 | 1 | 0 | 0 |
-| L2 dec-vt220 | — (2/2, n<10) | 66.7% (2/3) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 0 |
-| L3 dec-vt320 | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| L1 dec-vt102 | 75% (9/12) | 100% (12/12) | 12 | 9 | 3 | 0 | 0 | 0 | 0 | 0 |
+| L2 dec-vt220 | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L3 dec-vt320 | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L4 dec-vt420 | 90.3% (28/31) | 91.2% (31/34) | 34 | 28 | 3 | 0 | 0 | 3 | 0 | 0 |
-| cumulative L1–L4 | 88.6% (39/44) | 86.3% (44/51) | 51 | 39 | 5 | 0 | 0 | 7 | 0 | 0 |
+| cumulative L1–L4 | 85.1% (40/47) | 92.2% (47/51) | 51 | 40 | 7 | 0 | 0 | 4 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1610,7 +1640,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-21T042242Z-fcd6`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T213256Z-af6f`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
+- secondary device attributes (DA2): `>65;800;0c`
+- version (XTVERSION): `contour 0.8.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-22T212351Z-8059`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`
@@ -1644,7 +1691,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-12-19T195346Z-37bd`: single cold capture · no level limit · 7 behaviours
+- Run `2026-12-19T195346Z-37bd`: single cold capture · no level limit · 3 behaviours
 - device attributes (DA1): `?65;1;3;4;7;9;18;21;22;29;52;314c`
 - secondary device attributes (DA2): `>65;800;0c`
 - version (XTVERSION): `contour 0.8.0`

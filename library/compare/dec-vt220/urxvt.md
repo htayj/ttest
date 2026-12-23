@@ -2,13 +2,13 @@
 
 **335 of 472 applicable tests passed.** [Compare terminals on VT220](../dec-vt220.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/urxvt/dec-vt220.card.md)
 
-[101 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [19 blocked](#tests-blocked) · [335 passed](#tests-passed) · [3 not applicable](#tests-excluded)
+[102 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [18 blocked](#tests-blocked) · [335 passed](#tests-passed) · [3 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (101)
+## Failed (102)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -42,6 +42,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-32a44c7e3545"></a>[A soft reset does not move the cursor](../../dec-vt220/reset/decstr-keeps-cursor-position/README.md) | [`demo`](_tests-1.md#c-32a44c7e3545) | Failed · expected the terminal to report the cursor at row 8, column 41; it reported row 1, column 2 | [VT520](../../../results/urxvt/dec-vt520.card.md#dec-vt220-reset-decstr-keeps-cursor-position) |
 | <a id="t-b2ce33fdaf52"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`last-column-overwrites`](_tests-1.md#c-b2ce33fdaf52) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
 | <a id="t-9e03e046e7b1"></a>[A soft reset turns automatic wrapping off](../../dec-vt220/reset/decstr-turns-autowrap-off/README.md) | [`demo`](_tests-1.md#c-9e03e046e7b1) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 2 | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-turns-autowrap-off) |
+| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Failed · expected the cell at row 3, column 1 to hold “R”; the cell at row 3, column 1 held an empty cell | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-6c12faf2cc02"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`restore-goes-home`](_tests-1.md#c-6c12faf2cc02) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 10 | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-b13e8387ba3d"></a>[A soft reset forgets a saved cursor position](../../dec-vt220/reset/decstr-resets-saved-cursor/README.md) | [`demo`](_tests-1.md#c-b13e8387ba3d) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 30 | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-saved-cursor) |
 | <a id="t-a23e7a611c59"></a>[A soft reset brings back ordinary letters](../../dec-vt220/reset/decstr-resets-character-sets/README.md) | [`designation-and-shift`](_tests-1.md#c-a23e7a611c59) | Failed · expected row 8 to read “lqqk”; row 8 was blank; expected row 9 to read “lqqk”; row 9 was blank | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-sets) |
@@ -147,7 +148,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (19)
+## Blocked (18)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -161,7 +162,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-5a1bb405b00e"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`reply-prefix`](_tests-1.md#c-5a1bb405b00e) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
 | <a id="t-384931d79e4a"></a>[Seven-bit replies use a two-byte command prefix](../../dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md) | [`demo`](_tests-1.md#c-384931d79e4a) | Blocked · Required check failed. [Eight-bit replies use a one-byte command prefix](#t-3835ff8c1130) | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-level-s7c1t-selects-seven-bit-replies) |
 | <a id="t-d213512c8b82"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`protection`](_tests-1.md#c-d213512c8b82) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
-| <a id="t-3fdba5ab6f8a"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`rendition`](_tests-1.md#c-3fdba5ab6f8a) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-ffdbff036a45"></a>[A soft reset makes new text plain and erasable again](../../dec-vt220/reset/decstr-resets-character-attributes/README.md) | [`demo`](_tests-1.md#c-ffdbff036a45) | Blocked · Required check was inconclusive at the time. The linked test now shows “Failed”. [Selective erase of a line spares protected text](#t-0d8dcb84e38f) | [VT220](../../../results/urxvt/dec-vt220.card.md#dec-vt220-reset-decstr-resets-character-attributes) |
 | <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-1.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-1.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [VT100](../../../results/urxvt/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |

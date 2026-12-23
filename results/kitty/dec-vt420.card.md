@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 14 pass, 24 fail, 5 unsupported, 8 unobservable. Of the unobservable ones: 8 blocked by another check.
+The newest results recorded outcomes for 51 behaviours: 14 pass, 25 fail, 5 unsupported, 7 unobservable. Of the unobservable ones: 7 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -27,7 +27,6 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Text wraps at the right margin, back to the left margin](#dec-vt420-margins-decawm-wraps-at-right-margin) | Not scored: it relies on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
 | ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
 | ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ❌ fail | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
@@ -47,6 +46,7 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Setting side margins sends the cursor home](#dec-vt420-margins-decslrm-homes-cursor) | When a program sets the left and right margins, the cursor jumps to the top-left corner of the screen. |
 | ❌ fail | [Impossible side margins are ignored](#dec-vt420-margins-decslrm-ignores-invalid-margins) | If a program asks for a left margin that is not to the left of the right margin, the terminal ignores the request and keeps the margins it had. |
 | ❌ fail | [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | In origin mode a program gives positions relative to the top-left corner of its margin area instead of the whole screen, and the cursor cannot leave that area. |
+| ❌ fail | [Text wraps at the right margin, back to the left margin](#dec-vt420-margins-decawm-wraps-at-right-margin) | With side margins set and automatic wrapping on, text that reaches the right margin carries on at the left margin of the next line, not at the edge of the screen. |
 | ❌ fail | [Carriage return goes back to the left margin](#dec-vt420-margins-cr-returns-to-left-margin) | A carriage return sends the cursor back to the start of the line. |
 | ❌ fail | [Scrolling stays inside the margin box](#dec-vt420-margins-ind-scrolls-only-margin-box) | When the cursor moves down past the bottom margin, the terminal scrolls up only the text inside the box formed by the four margins; text to the left and right of the box stays where it is. |
 | ❌ fail | [Inserting and deleting characters stays inside the side margins](#dec-vt420-margins-ich-dch-stay-inside-margins) | When a program inserts or deletes characters in a line, the rest of the line shifts right or left, but only as far as the right margin: characters pushed past it are lost, gaps open at it, and text beyond it does not move. |
@@ -176,9 +176,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T094238Z-a3d7`, primary cold run of a paired acquisition, recorded 2026-12-21T09:42:38Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8cd2a80e5a054ca8b84751e7640a1d9a84f701f5b373d49c1dbb959bbe4636df.
+- Run `2026-12-22T203706Z-91bc`, primary cold run of a paired acquisition, recorded 2026-12-22T20:37:06Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -193,21 +193,19 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 ![Jumping past the edge of the screen stops at the edge on kitty in an isolated X11 window (test demo)](../media/74/745563af6d5aa7221decca6245836c37378ba96541305ecba6a46d53ae97c99e.png)
 
-*No screenshot was captured for this behaviour in this run.*
-
 The picture has not been compared with an approved picture for this terminal.
 
 This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
 
-<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅</sub>
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T231629Z-8923`, primary cold run of a paired acquisition, recorded 2026-12-20T23:16:29Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2c0268efe9df484e789bf67cb8ffa73396e2f137f8f1fd393f0d4847bc9c7886.
+- Run `2026-12-22T203706Z-91bc`, primary cold run of a paired acquisition, recorded 2026-12-22T20:37:06Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -370,8 +368,6 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 
-One behaviour on this card relies on this one and was not scored: [Text wraps at the right margin, back to the left margin](#dec-vt420-margins-decawm-wraps-at-right-margin).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
@@ -380,9 +376,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203706Z-91bc`, primary cold run of a paired acquisition, recorded 2026-12-22T20:37:06Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1040,27 +1036,37 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt420-margins-decawm-wraps-at-right-margin"></a>
 
-## ⏸️ Text wraps at the right margin, back to the left margin
+## ❌ Text wraps at the right margin, back to the left margin
 
 With side margins set and automatic wrapping on, text that reaches the right margin carries on at the left margin of the next line, not at the edge of the screen. This keeps text flowing inside a panel, like a column in a newspaper.
 
 **What you should see:** The sentence "Text that reaches the right margin carries on at the left margin." is broken across four rows, up to 21 characters including spaces per row, all between the bars at columns 19 and 41. If the margins are not honoured, the sentence runs over the right bar to the screen edge and continues at the very start of the next row.
 
-*No screenshot was captured for this behaviour in this run.*
+![Text wraps at the right margin, back to the left margin on kitty in an isolated X11 window (test demo)](../media/43/4371001137fc1ea66112eac2be99c6e8f35b257a4a9a21702942196145e841ca.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test wraps <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *demo*: expected the terminal to report the cursor at row 9, column 22; it reported row 7, column 5
+- Test *wraps*: expected the terminal to report the cursor at row 5, column 20; it reported row 5, column 21
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/margins/decawm-wraps-at-right-margin/README.md)
 
-<sub>`dec-vt420/margins/decawm-wraps-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decawm-wraps-at-right-margin#wraps` ⏸️, `dec-vt420/margins/decawm-wraps-at-right-margin#demo` ⏸️</sub>
+<sub>`dec-vt420/margins/decawm-wraps-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decawm-wraps-at-right-margin#demo` ❌, `dec-vt420/margins/decawm-wraps-at-right-margin#wraps` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111318Z-ba46`, single session with resets between cases, recorded 2026-12-19T11:13:18Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203706Z-91bc`, primary cold run of a paired acquisition, recorded 2026-12-22T20:37:06Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
+- Note from test `dec-vt420/margins/decawm-wraps-at-right-margin#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt420/margins/decawm-wraps-at-right-margin#wraps`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1645,8 +1651,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 32.6% (14/43) | 84.3% (43/51) | 51 | 14 | 24 | 0 | 5 | 8 | 0 | 0 |
-| dec-vt420 (own) | 10.3% (3/29) | 80.6% (29/36) | 36 | 3 | 21 | 0 | 5 | 7 | 0 | 0 |
+| dec-vt420 | 31.8% (14/44) | 86.3% (44/51) | 51 | 14 | 25 | 0 | 5 | 7 | 0 | 0 |
+| dec-vt420 (own) | 10% (3/30) | 83.3% (30/36) | 36 | 3 | 22 | 0 | 5 | 6 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1660,8 +1666,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 83.3% (10/12) | 100% (12/12) | 12 | 10 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 100% (3/3) | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 10.7% (3/28) | 82.4% (28/34) | 34 | 3 | 20 | 0 | 5 | 6 | 0 | 0 |
-| cumulative L1–L4 | 32.6% (14/43) | 84.3% (43/51) | 51 | 14 | 24 | 0 | 5 | 8 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 10.3% (3/29) | 85.3% (29/34) | 34 | 3 | 21 | 0 | 5 | 5 | 0 | 0 |
+| cumulative L1–L4 | 31.8% (14/44) | 86.3% (44/51) | 51 | 14 | 25 | 0 | 5 | 7 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1690,6 +1696,22 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T203706Z-91bc`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T145648Z-1c3c`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -1724,7 +1746,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - For text checks, ttest uses the terminal’s own get-text command on a private socket. It checks a fresh marker and the cleared screen before each test. The reader covers 24 rows and cannot verify cell attributes.
-- Run `2026-12-21T094238Z-a3d7`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-21T094238Z-a3d7`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1756,7 +1778,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-20T231629Z-8923`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-20T231629Z-8923`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -1856,7 +1878,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111318Z-ba46`: single session with resets between cases · no level limit · 14 behaviours
+- Run `2026-12-19T111318Z-ba46`: single session with resets between cases · no level limit · 11 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

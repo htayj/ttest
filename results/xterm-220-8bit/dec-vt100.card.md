@@ -2,15 +2,15 @@
 
 xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 disabled so raw eight-bit control bytes work. It stands in for a real VT220, which ttest cannot run.
 
-The newest results counted 13 behaviours: 7 pass, 4 fail, 1 unsupported, 1 unobservable. 4 more were measured only in part and are not counted. Of the unobservable ones: 1 blocked by another check.
+The newest results counted 13 behaviours: 8 pass, 4 fail, 1 unsupported. 5 more were measured only in part and are not counted.
 
-<sub>Verification of the rules themselves: 2 verified; 3 verified-provisional; 4 awaiting re-verification; 8 draft.</sub>
+<sub>Verification of the rules themselves: 2 verified; 4 verified-provisional; 4 awaiting re-verification; 8 draft.</sub>
 
 <sub>ttest scorecard · terminal `xterm-220-8bit` 412 · standard `dec-vt100`</sub>
 
 Scope: declared claim.
 
-This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 4 more were measured only in part and are not counted. The remaining 94 have not been run on xterm acting as an eight-bit VT220 for this card.
+This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). 5 more were measured only in part and are not counted. The remaining 93 have not been run on xterm acting as an eight-bit VT220 for this card.
 
 ## Summary
 
@@ -26,13 +26,14 @@ This card covers 13 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
 | ❌ fail | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
-| ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
+| ✅ pass | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | When the screen, or the part holding a double-width line, is erased, the line goes back to ordinary width. |
 | ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ❔ not checked yet · *scaled glyph class: pass*<sub> · not counted: the runs did not measure every required step</sub> | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | ✅ pass · *scaled glyph class* | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it. |
 | ✅ pass · *scaled glyph class* | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
+| ❔ not checked yet<sub> · not counted: the runs did not measure every required step</sub> | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks.<br>*Not all required rows were checked.* |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -42,7 +43,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as an eight-bit VT220 (test demo)](../media/4f/4f189ed11fb89ba98990f1beb7343285de9930651395680440f23394e3214ec3.png)
+![Asking the terminal where the cursor is on xterm acting as an eight-bit VT220 (test demo)](../media/06/06f8c97ea17a2112e4b520536dce84b3310c7ea7877e9fab6822c1b2460c32b3.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -54,9 +55,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T072550Z-6cba`, primary cold run of a paired acquisition, recorded 2026-12-21T07:25:50Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c05bee0ae83eb31aabe13fcb794c29d300a692c0059f321271d4dd01fb703dce.
+- Run `2026-12-22T220825Z-72cf`, primary cold run of a paired acquisition, recorded 2026-12-22T22:08:25Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9cb7a550ff3c9eec8dc24d895712f2feb4e83b63`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 513750b0914ef43ad99828c978e4cf59eb3d82e63dd3bcf25decad8094320a62.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -145,9 +146,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T223810Z-c88a`, single cold capture, recorded 2026-12-19T22:38:10Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4435cae1ab83d5416c5eb489ae44a94b59a2a0fa6e52c8b173cc91d5a86e5038.
+- Run `2026-12-22T193802Z-40fb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:38:02Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `88f40d98b4d5b6ca55bcebc699623d983e58f3eb`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b1b75c1847a0cff4eeccc4cc55525a0201a305ecc4344171909292cc520089b2.
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: Readback: printed screen contents
 - Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: Readback: printed screen contents
@@ -318,8 +319,6 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 - Test *cursor-pulled-in*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 41
 - Test *demo*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
 
-One behaviour on this card relies on this one and was not scored: [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/lines/decdwl-halves-line-width/README.md)
@@ -328,36 +327,46 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T115704Z-dc53`, single session with resets between cases, recorded 2026-12-19T11:57:04Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Run `2026-12-22T193802Z-40fb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:38:02Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `88f40d98b4d5b6ca55bcebc699623d983e58f3eb`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b1b75c1847a0cff4eeccc4cc55525a0201a305ecc4344171909292cc520089b2.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-lines-erase-restores-single-width"></a>
 
-## ⏸️ Clearing the screen makes wide lines normal again
+## ✅ Clearing the screen makes wide lines normal again
 
 When the screen, or the part holding a double-width line, is erased, the line goes back to ordinary width. A program that clears the screen therefore starts with ordinary lines everywhere and does not inherit a heading's double width.
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-*No screenshot was captured for this behaviour in this run.*
+![Clearing the screen makes wide lines normal again on xterm acting as an eight-bit VT220 (test demo)](../media/90/901e63f4ec40177fb2159041978411ad5b3c7672264e7ed018244098e5bf6018.png)
 
-**Why this could not be scored**
+Screen measurements for test ed-two <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="one cursor cell before changing the line width" width="240"> <img src="../media/04/044626a636041c6be38f28e65592808cd28e389fbe8937a7e8ba08b7ec39888e.png" alt="two cursor cells before erasing the line" width="240"> <img src="../media/8e/8e4c8455d3f978032a9550ae22bd2832574bc936353c6ca1fa56ef4289643d80.png" alt="cursor at the right edge after erasure" width="240">
 
-It depends on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test ed-zero-from-above <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="one cursor cell before changing the line width" width="240"> <img src="../media/04/044626a636041c6be38f28e65592808cd28e389fbe8937a7e8ba08b7ec39888e.png" alt="two cursor cells before erasing the line" width="240"> <img src="../media/8e/8e4c8455d3f978032a9550ae22bd2832574bc936353c6ca1fa56ef4289643d80.png" alt="cursor at the right edge after erasure" width="240">
+
+Screen measurements for test demo <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="one cursor cell before changing the line width" width="240"> <img src="../media/04/044626a636041c6be38f28e65592808cd28e389fbe8937a7e8ba08b7ec39888e.png" alt="two cursor cells before erasing the line" width="240"> <img src="../media/5b/5b59d905f5f21b630a09628c1c145f3614a83fd52ab5b6209fdcad01f2547d54.png" alt="cursor at the right edge after erasure" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/lines/erase-restores-single-width/README.md)
 
-<sub>`dec-vt100/lines/erase-restores-single-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/erase-restores-single-width#ed-two` ⏸️, `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` ⏸️, `dec-vt100/lines/erase-restores-single-width#demo` ⏸️</sub>
+<sub>`dec-vt100/lines/erase-restores-single-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/erase-restores-single-width#ed-two` ✅, `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` ✅, `dec-vt100/lines/erase-restores-single-width#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T115704Z-dc53`, single session with resets between cases, recorded 2026-12-19T11:57:04Z.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c92eb541f15bb37d88747b762d466beb3c06b41dfcf1a03ce311066f2173915f.
+- Run `2026-12-22T193802Z-40fb`, primary cold run of a paired acquisition, recorded 2026-12-22T19:38:02Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `88f40d98b4d5b6ca55bcebc699623d983e58f3eb`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b1b75c1847a0cff4eeccc4cc55525a0201a305ecc4344171909292cc520089b2.
+- Note from test `dec-vt100/lines/erase-restores-single-width#ed-two`: On row 5 the cursor grew from one cell to two before erasure. After erasure it filled one cell at column 80. The separate width report test failed.
+- Note from test `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above`: On row 5 the cursor grew from one cell to two before erasure. After erasure it filled one cell at column 80. The separate width report test failed.
+- Note from test `dec-vt100/lines/erase-restores-single-width#demo`: On row 5 the cursor grew from one cell to two before erasure. After erasure it filled one cell at column 80. The separate width report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -586,6 +595,32 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 </details>
 
+<a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
+
+## ❔ Erasing leaves plain blanks, whatever the style
+
+When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
+
+**What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
+
+*No screenshot was captured for this behaviour in this run.*
+
+1 required case still lack a current result. This partial selection cannot establish a pass.
+
+[Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
+
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-22T220825Z-72cf`, primary cold run of a paired acquisition, recorded 2026-12-22T22:08:25Z.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9cb7a550ff3c9eec8dc24d895712f2feb4e83b63`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 513750b0914ef43ad99828c978e4cf59eb3d82e63dd3bcf25decad8094320a62.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents; A marker in column 49 made xterm include the erased cells in the print. Plain and styled spaces were checked separately.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA) read through the screen print route; Readback: printed screen contents; A marker in column 49 made xterm include the erased cells in the print. Plain and styled spaces were checked separately.
+
+</details>
+
 ## The numbers
 
 **Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
@@ -606,8 +641,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 58.3% (7/12) | 92.3% (12/13) | 13 | 7 | 4 | 0 | 1 | 1 | 0 | 0 |
-| dec-vt100 (own) | 54.5% (6/11) | 91.7% (11/12) | 12 | 6 | 4 | 0 | 1 | 1 | 0 | 0 |
+| dec-vt100 | 61.5% (8/13) | 100% (13/13) | 13 | 8 | 4 | 0 | 1 | 0 | 0 | 0 |
+| dec-vt100 (own) | 58.3% (7/12) | 100% (12/12) | 12 | 7 | 4 | 0 | 1 | 0 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -627,6 +662,42 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T220825Z-72cf`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-12-22T193802Z-40fb`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-22T163945Z-d7af`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
@@ -663,7 +734,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-21T072550Z-6cba`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-21T072550Z-6cba`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -699,7 +770,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T223810Z-c88a`: single cold capture · no level limit · 3 behaviours
+- Run `2026-12-19T223810Z-c88a`: single cold capture · no level limit · 2 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -717,7 +788,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T115704Z-dc53`: single session with resets between cases · no level limit · 6 behaviours
+- Run `2026-12-19T115704Z-dc53`: single session with resets between cases · no level limit · 4 behaviours
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`

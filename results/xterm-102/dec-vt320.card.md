@@ -93,9 +93,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T140555Z-258d`, primary cold run of a paired acquisition, recorded 2026-12-22T14:05:55Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4a9bedc04c41a79fded996564542dabf12f1290d`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d79cc95a684f6780203a3e927b2b212b706c41d60dc7340a13c9964af1227483.
+- Run `2026-12-22T201344Z-24a8`, primary cold run of a paired acquisition, recorded 2026-12-22T20:13:44Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5373145131fc469aca7b08653eeee71cf098294fa2e1a1990dfc96d2cb10e9f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -194,11 +194,11 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 ![Cursor jumps inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/94/949667f84d6415ea8c9758a28641be9fa89345f40b34bf5c3a915d0cf2f51ed1.png)
 
-Screen measurements for test relative-line <img src="../media/8e/8e54e15fa14111c1cec9c41a32c768da4e4faf7b2323bbcc002d9b6d9f424f14.png" alt="cursor on a space" width="240"> <img src="../media/25/254575a65acfa35e2e8dcc14b8fc721352017f479b09531de2e81f7bf4fa7314.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+Screen measurements for test relative-line <img src="../media/10/103791527091176639ed7b4589905eb14f4c6a07806f3d10fee6079e54de0c5e.png" alt="cursor on a space" width="240"> <img src="../media/29/296740c9d24b2049cc518bef8defb859a20771f5c5ec5d521114fe15079df565.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-Screen measurements for test clamped-to-region <img src="../media/fc/fc15949830c986b3b35b6ddc22e8c8506ce810e0ab8dbadc6e603a84a63861f7.png" alt="cursor on a space" width="240"> <img src="../media/66/664cfff5e3b7a99bdf47255cbb6342ca69c88be9abe2a8bc936eb97b2bb30e4e.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="before reading the screen" width="240"> <img src="../media/0c/0c080d286dbd047a5e5d170723cc4a65ac5afc9cbe8d86ac4cdd75ef739059e0.png" alt="after reading the screen" width="240">
+Screen measurements for test clamped-to-region <img src="../media/11/11a76b2e6419ce27c5461271e76a8279ba91dd8291071e049244713674de9118.png" alt="cursor on a space" width="240"> <img src="../media/67/67455009e81214ffc873a2a1fa7df1dd23517ffa36cc79f195d71e53092522ac.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="before reading the screen" width="240"> <img src="../media/80/80d6a75b6648cf4c40f88f39be8e8144d32a221dbb6caeeb88493d7b382bf882.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/3f/3fb3b80f9f97d1d4df3e756d101a8958428bc572f2e483d11785bbc0d787cf09.png" alt="cursor on a space" width="240"> <img src="../media/9a/9a557c47ea7a60254cd0479e3e3c6648f3e5bb2792650530b39f745f9b7a56fd.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="before reading the screen" width="240"> <img src="../media/4a/4a79bea02dfdbc17378096537631528c9cfd99b2f4888ec4211e126180c9988e.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/cb/cb30c5f114fe2091c4bebdd361fbf22c1909a6e79946e15b20f60f5d74b80534.png" alt="cursor on a space" width="240"> <img src="../media/45/458fa3478099f6052b57d3073b72b68d26c36d10f24c77eeac02afe6aed8a07d.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="before reading the screen" width="240"> <img src="../media/31/31d4402ec7ac41988afe078b58bd68616205499ad61fde6a280876374e3f0385.png" alt="after reading the screen" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -210,9 +210,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T004402Z-3531`, single cold capture, recorded 2026-12-21T00:44:02Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Run `2026-12-22T201344Z-24a8`, primary cold run of a paired acquisition, recorded 2026-12-22T20:13:44Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5373145131fc469aca7b08653eeee71cf098294fa2e1a1990dfc96d2cb10e9f6.
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -228,13 +228,13 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT102 (test demo)](../media/6e/6eca16a6c9fb3f2fdeb6878ec804754879238a8c114975c01099768d1be1d074.png)
 
-Screen measurements for test home-of-region <img src="../media/81/8187cb0d408d9040892be13c906303b566ec1c0011c252f7f1a79fea595eda69.png" alt="cursor on a space" width="240"> <img src="../media/2c/2c4b091b844a907b81192781563c73f113636dbfb726f9dc1d76f3ba3a9cdf7b.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+Screen measurements for test home-of-region <img src="../media/0b/0b57545f0426751542689c56362d1903375a1fa02dfc0ddd29f1514d2f4ee7af.png" alt="cursor on a space" width="240"> <img src="../media/16/16da6a24335516af8cee8360cb1e783dc04daf5f60ece78953e6cde9202112f4.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
 
-Screen measurements for test after-relative-motion <img src="../media/6a/6a1ee9227e10924b6a3d644372a1139a122e16d0ed0bf9a9354a96e7269b3b8c.png" alt="cursor on a space" width="240"> <img src="../media/0b/0b4bb6758d32bd68f982c2f3b808941c12b9ae5b4eaeb125d44e7ea7c803e5d8.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="before reading the screen" width="240"> <img src="../media/a5/a5a061158f975cf503361cf3e1f035029ba714b1373113b7221ab61ed696a714.png" alt="after reading the screen" width="240">
+Screen measurements for test after-relative-motion <img src="../media/12/12e95fd88b7565db1e1c002394d36c28b8b6c14496e14ece2328ba69cc3a817e.png" alt="cursor on a space" width="240"> <img src="../media/ab/ab58f83cb9dba4c22cfb281817b90ab5d2bd01ac02435a9ebde47e37eb027db0.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="before reading the screen" width="240"> <img src="../media/f0/f049f7e98ab0054b593aed6f01acd23ab4791cdea1ec648fdcc22d95c1b72db5.png" alt="after reading the screen" width="240">
 
-Screen measurements for test after-margin-clamp <img src="../media/b6/b6c68c42a3f08fecd7a08e4757030964db90891cb93aeb866a8744758a987614.png" alt="cursor on a space" width="240"> <img src="../media/cd/cdad633de037d49c89fcab3d10db6d0f7316adce89cf333712c8ff015c6b785f.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="before reading the screen" width="240"> <img src="../media/90/90d4ac536eecf84ede722761f499cb9bae846aabb32ecbd073a445a3d71733bf.png" alt="after reading the screen" width="240">
+Screen measurements for test after-margin-clamp <img src="../media/ca/ca1ed4436a748bfbbc8cfdb55f256c149ebd505d931351de9efc88445681083d.png" alt="cursor on a space" width="240"> <img src="../media/19/193bf69164bf7b29e2d1e6a494701c417da75c18a86bbe0d83757a236184abd1.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="before reading the screen" width="240"> <img src="../media/4d/4dc200bfdcf87af78648c741f009ca2e65da1081fbb6f9b1808a8a81036c8e12.png" alt="after reading the screen" width="240">
 
-Screen measurements for test demo <img src="../media/33/33a4d216f0b6ef015d8b1299b6924ffaeddb5550db357831860f016a306bb7db.png" alt="cursor on a space" width="240"> <img src="../media/d4/d44501cf86e0379ab1955a4b555e24da823df8c054793010f6b5c8c9b303830f.png" alt="cursor on A" width="240"> <img src="../media/87/8774373b3d8e80ae34e2a78432696c4854267c9cbee991ccba320ab641996376.png" alt="cleared screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="before reading the screen" width="240"> <img src="../media/36/36eb8a7f3bacd36406e70935285c17ed35ccde30db910aafb9644be32ea60ae2.png" alt="after reading the screen" width="240">
+Screen measurements for test demo <img src="../media/44/449a7681d4f774c9bf80924713144ad2798f1203f7f9b485d786e62229fecbc5.png" alt="cursor on a space" width="240"> <img src="../media/6b/6b92d366e4bfca6904ba46f2c9abcff5ccadeaf11208ab6581c1fcdfb5a02437.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="before reading the screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="after reading the screen" width="240">
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -246,9 +246,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T004402Z-3531`, single cold capture, recorded 2026-12-21T00:44:02Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 71ef551573ef9bcb75e6543c845df0077b3cc7d2f9e231e17e8332676f5b49da.
+- Run `2026-12-22T201344Z-24a8`, primary cold run of a paired acquisition, recorded 2026-12-22T20:13:44Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5373145131fc469aca7b08653eeee71cf098294fa2e1a1990dfc96d2cb10e9f6.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -338,9 +338,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T222129Z-7e59`, single cold capture, recorded 2026-12-19T22:21:29Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
+- Run `2026-12-22T201344Z-24a8`, primary cold run of a paired acquisition, recorded 2026-12-22T20:13:44Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5373145131fc469aca7b08653eeee71cf098294fa2e1a1990dfc96d2cb10e9f6.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 1
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 1
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: reprobed after DECSCL: level 1
@@ -595,21 +595,26 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 
 **What you should see:** The terminal was switched to VT300 behaviour with 7-bit replies, then asked which level is in force. The line "Terminal answered:" must start with "DECRQSS "\\"p" answered "63;1\\"p"", like the correct answer above it: 63 is Level 3 and 1 means 7-bit replies (a "(flag …)" number after it is not part of this check). A different first number means the terminal reports another level; "answered nothing" or "(no answer)" means it did not report it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Asking which terminal generation the terminal is imitating on xterm acting as a VT102 (test demo)](../media/5b/5b804340cf8eece68f2a4efd9abe79ca2f1bdc3626ff05e6571e06a704ff30c8.png)
 
 **Why this could not be scored**
 
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#demo` ⏸️, `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T222129Z-7e59`, single cold capture, recorded 2026-12-19T22:21:29Z.
-- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment dadd2b8e4801c06992cacb724812cfa070b3c38ab1db365f2c26d4f84616cdd3.
+- Run `2026-12-22T201344Z-24a8`, primary cold run of a paired acquisition, recorded 2026-12-22T20:13:44Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2582e056a157118aab40ed721715dc310d6d45ae`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5373145131fc469aca7b08653eeee71cf098294fa2e1a1990dfc96d2cb10e9f6.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1031,7 +1036,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T140555Z-258d`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-22T201344Z-24a8`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1049,7 +1054,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-21T004402Z-3531`: single cold capture · no level limit · 2 behaviours
+- Run `2026-12-22T140555Z-258d`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1067,7 +1072,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T222129Z-7e59`: single cold capture · no level limit · 9 behaviours
+- Run `2026-12-19T222129Z-7e59`: single cold capture · no level limit · 7 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`
 - version (XTVERSION): `XTerm(412)`

@@ -312,7 +312,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - screen checksum (DECRQCRA): `:unanswered`
 - screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
 - terminal's own plain text copy: `:st`
-- : `"┘┐┌└┼─├┤┴┬│£↑↓→"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£↑↓→"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.

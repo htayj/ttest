@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results counted 18 behaviours: 2 pass, 7 fail, 1 unsupported, 8 unobservable. 2 more were measured only in part and are not counted. Of the unobservable ones: 6 blocked by another check, 2 not checked yet.
+The newest results counted 18 behaviours: 3 pass, 8 fail, 1 unsupported, 6 unobservable. 2 more were measured only in part and are not counted. Of the unobservable ones: 4 blocked by another check, 2 not checked yet.
 
 <sub>Verification of the rules themselves: 3 verified; 2 verified-provisional; 11 awaiting re-verification; 4 draft.</sub>
 
@@ -33,7 +33,8 @@ This card covers 18 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ❌ fail | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
-| ⏸️ blocked by another check | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Not scored: they rely on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal. |
+| ❌ fail | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
+| ✅ pass | [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. |
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -55,9 +56,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-21T043035Z-3ad3`, primary cold run of a paired acquisition, recorded 2026-12-21T04:30:35Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d3b830fbf1d5fcff638b6a19d0561406093f7837fb3cf504e1cf35b237069a34.
+- Run `2026-12-22T203133Z-a2fa`, primary cold run of a paired acquisition, recorded 2026-12-22T20:31:33Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -199,9 +200,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T202904Z-6101`, single cold capture, recorded 2026-12-19T20:29:04Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 4d5eb21a73fcb5205cf598d1b2f6259542f33a29baf8cfc389155eae64265e31.
+- Run `2026-12-22T203133Z-a2fa`, primary cold run of a paired acquisition, recorded 2026-12-22T20:31:33Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -564,8 +565,6 @@ With automatic wrapping on, a character written in the last column of a line sta
 - Test *mid-screen*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 - Test *demo*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
 
-2 behaviours on this card rely on this one and were not scored: [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion), [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
@@ -574,62 +573,88 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111239Z-d26a`, single session with resets between cases, recorded 2026-12-19T11:12:39Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203133Z-a2fa`, primary cold run of a paired acquisition, recorded 2026-12-22T20:31:33Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion"></a>
 
-## ⏸️ Moving the cursor away cancels a waiting wrap
+## ❌ Moving the cursor away cancels a waiting wrap
 
 After a character lands in the last column, the terminal waits to wrap until the next character arrives. If the program moves the cursor away from that column in between, for example back to the start of the line, the waiting wrap is cancelled and the next character goes where the cursor now is. Programs that redraw a full-width line rely on this to avoid an unwanted jump to the next line.
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-*No screenshot was captured for this behaviour in this run.*
+Screen measurements for test cr <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
 
-**Why this could not be scored**
+Screen measurements for test cub <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test cup-elsewhere <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+![Moving the cursor away cancels a waiting wrap on kitty in an isolated X11 window (test demo)](../media/f3/f311cb683ad28e12064afd9155bec7d3aab517c3ed3123355b24b3eedea1cbb8.png)
+
+Screen measurements for test demo <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+**What went wrong**
+
+- Test *cub*: expected the terminal to report the cursor at row 5, column 80; it reported row 6, column 1
+- Test *demo*: expected the terminal to report the cursor at row 8, column 80; it reported row 9, column 1
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
 
-<sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ⏸️, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ⏸️</sub>
+<sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ❌, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111239Z-d26a`, single session with resets between cases, recorded 2026-12-19T11:12:39Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203133Z-a2fa`, primary cold run of a paired acquisition, recorded 2026-12-22T20:31:33Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-wrap-pending-wrap-survives-sgr"></a>
 
-## ⏸️ Changing the text style keeps a waiting wrap
+## ✅ Changing the text style keeps a waiting wrap
 
 Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. Programs that write coloured text right up to the edge of the screen depend on the next character still starting the next line.
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![Changing the text style keeps a waiting wrap on kitty in an isolated X11 window (test demo)](../media/30/3001208320f32c6db45a184f93f278e4c3a217ecc8eb27a229cd6cd577405535.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
 
-It depends on [“Writing in the last column waits before wrapping”](#dec-vt100-wrap-decawm-pending-wrap), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test sgr-on-and-off <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+Screen measurements for test sgr-zero <img src="../media/b2/b2cd870c4ba229fafe9245120bfaa0954bf7f595eacc1ce25ae9fcdbb981c7e5.png" alt="plain X and Y and cursor over X" width="240"> <img src="../media/ab/abd977fac85fe0a535e782d1bc18ae4a04c9df514a3f34a90a8fa8ca57722ded.png" alt="after writing X at the right edge" width="240"> <img src="../media/1c/1c5659ae00fdeb809282d9d8529d3e9584a7547128cc70beae2f7eebe610e0ba.png" alt="after writing the next letter" width="240"> <img src="../media/b4/b42775621ed579cbcb7db7e3f8d547c844604c9a15ebbe1dbb6d03f5255bcda3.png" alt="X at the bottom right before scrolling" width="240"> <img src="../media/e6/e67d3263709f365054455149b15277f0285247d7de108eae172c9e3c20e90935.png" alt="one row of scrolling after Y" width="240"> <img src="../media/b0/b05a09bad97688e6dff7221c020c1bb23ada28945b6c5779385efed7f0e5347d.png" alt="cleared screen with the cursor at home" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
-<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ⏸️, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ⏸️, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ⏸️</sub>
+<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T111239Z-d26a`, single session with resets between cases, recorded 2026-12-19T11:12:39Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a3db5cc9c365492ae13ca66f973f8a36040f794de7d3c02e8a3d708375f18713.
+- Run `2026-12-22T203133Z-a2fa`, primary cold run of a paired acquisition, recorded 2026-12-22T20:31:33Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a2dba3f2f66fd5dbee8ab531fc8baf9d5244fd9c9c105e91355f6777c9161221.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: A screen check in this window showed Y wrapping after X in column 80. At the bottom edge, scrolling waited for Y. The separate cursor report test failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -651,8 +676,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 20% (2/10) | 55.6% (10/18) | 18 | 2 | 7 | 0 | 1 | 8 | 0 | 0 |
-| dec-vt100 (own) | — (1/8, n<10) | 57.1% (8/14) | 14 | 1 | 6 | 0 | 1 | 6 | 0 | 0 |
+| dec-vt100 | 25% (3/12) | 66.7% (12/18) | 18 | 3 | 8 | 0 | 1 | 6 | 0 | 0 |
+| dec-vt100 (own) | 20% (2/10) | 71.4% (10/14) | 14 | 2 | 7 | 0 | 1 | 4 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/1, n<10) | 33.3% (1/3) | 3 | 0 | 1 | 0 | 0 | 2 | 0 | 0 |
 
@@ -672,6 +697,38 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T203133Z-a2fa`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T201614Z-a6ef`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-12-22T140153Z-d3e6`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
@@ -688,7 +745,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-21T043035Z-3ad3`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-12-21T043035Z-3ad3`: primary cold run of a paired acquisition · no level limit · 2 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -720,7 +777,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T202904Z-6101`: single cold capture · no level limit · 6 behaviours
+- Run `2026-12-19T202904Z-6101`: single cold capture · no level limit · 5 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -736,7 +793,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T111239Z-d26a`: single session with resets between cases · no level limit · 9 behaviours
+- Run `2026-12-19T111239Z-d26a`: single session with resets between cases · no level limit · 6 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`

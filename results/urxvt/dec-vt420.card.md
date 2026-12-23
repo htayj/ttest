@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 51 behaviours: 11 pass, 22 fail, 6 unsupported, 12 unobservable. Of the unobservable ones: 12 blocked by another check.
+The newest results recorded outcomes for 51 behaviours: 11 pass, 23 fail, 6 unsupported, 11 unobservable. Of the unobservable ones: 11 blocked by another check.
 
 <sub>Verification of the rules themselves: 3 verified; 8 verified-provisional; 37 awaiting re-verification; 3 draft.</sub>
 
@@ -22,7 +22,7 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
 | ❌ fail | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | Not scored: they rely on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal. |
 | ❌ fail | [Identifying as a VT420](#dec-vt100-reports-da1-vt100-parameters) | A VT420 answers a device-identification question with 64, followed by numbers for its optional features. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
 | ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
@@ -41,6 +41,7 @@ This card covers 51 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../lib
 | ❌ fail | [Making the page taller](#dec-vt420-geometry-decslpp-sets-lines-per-page) | A program can ask for pages with more lines than the usual 24, for example 36, so that more text fits on one page. |
 | ✅ pass | [Backarrow can send Backspace or Delete](#dec-vt420-keyboard-decbkm-selects-backarrow-byte) | The demo taps Backspace twice. |
 | ✅ pass | [Side margins only work after they are switched on](#dec-vt420-margins-declrmm-gates-left-right-margins) | A VT420 can keep text inside a band of columns between a left and a right margin, but only after a program has switched that feature on; until then a request for side margins is ignored, and switching the feature off puts the margins back at the screen edges. |
+| ❌ fail | [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins) | Once side margins are switched on, a program can choose the first and last column of the area in which text wraps and scrolls. |
 | ❌ fail | [Setting side margins sends the cursor home](#dec-vt420-margins-decslrm-homes-cursor) | When a program sets the left and right margins, the cursor jumps to the top-left corner of the screen. |
 | ❌ fail | [Impossible side margins are ignored](#dec-vt420-margins-decslrm-ignores-invalid-margins) | If a program asks for a left margin that is not to the left of the right margin, the terminal ignores the request and keeps the margins it had. |
 | ❌ fail | [Text wraps at the right margin, back to the left margin](#dec-vt420-margins-decawm-wraps-at-right-margin) | With side margins set and automatic wrapping on, text that reaches the right margin carries on at the left margin of the next line, not at the edge of the screen. |
@@ -168,9 +169,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T215422Z-416b`, primary cold run of a paired acquisition, recorded 2026-12-19T21:54:22Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a7f1259c4bd0152f021fc4ead8e876720f8bf86314987c37c53a5e0add3e6e1.
+- Run `2026-12-22T213708Z-e425`, primary cold run of a paired acquisition, recorded 2026-12-22T21:37:08Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ba22c06fab96fd27a74541c060a566752ea9b9e552e3c58bbf20a4d3818e8d50.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -241,6 +242,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 ![Cursor reports inside a scrolling region (origin mode) on rxvt-unicode in an isolated X11 window (test demo)](../media/c7/c784608245acf89d0394f7817134f1af11b0e1f511f3076fb4bf24796fc1cf74.png)
 
+Screen measurements for test home-of-region <img src="../media/0c/0caf02eafa989fd382a7065f77ca2617f21b334d4ecf6cba9fcf43198eb2dcb0.png" alt="cursor on a space" width="240"> <img src="../media/7f/7fcb69ffe1c78f353928d6a02ec38fb09769e8cb354a1f2c294de4d336a2af0b.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-relative-motion <img src="../media/e2/e2cc86f55b41a7de668ef6c9b9a2c610daa150652352af43d6c300b3ec0e63e3.png" alt="cursor on a space" width="240"> <img src="../media/45/456ae152257694a7ade2722aa8116827b80ab11f50ae8c1d983cf12d655682c7.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test after-margin-clamp <img src="../media/cc/cc25efec3246cc13d6529ed3cacde58c5da98650fa15982b5cb95a2162a59454.png" alt="cursor on a space" width="240"> <img src="../media/0c/0c7aec5acf32c42ac787d6395a18f19cd5bdecf9b1a994e945a2ce7644d3de5a.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240">
+
+Screen measurements for test demo <img src="../media/cf/cf6b70840e145a43fe86003921dfaf7e2ccafd00ce8e3ccb9a9c70fca435625b.png" alt="cursor on a space" width="240"> <img src="../media/04/047c263a503524a7c2381c1095e9e62d6f9006a094a53295c46b3c9b962353ed.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="before reading the screen" width="240"> <img src="../media/61/61b4ed9dbf45d5257a57ac4159af33c3a7356931638d2c03decab6997097e876.png" alt="after reading the screen" width="240">
+
 **What went wrong**
 
 - Test *home-of-region*: expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1
@@ -248,7 +257,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 - Test *after-margin-clamp*: expected the terminal to report the cursor at row 1, column 1; it reported row 5, column 1
 - Test *demo*: expected an answer like `ESC [ 3 ; 4 R`; it answered `ESC [ 7 ; 4 R`
 
-7 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [Setting the left and right margins](#dec-vt420-margins-decslrm-sets-left-and-right-margins), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins).
+6 behaviours on this card rely on this one and were not scored: [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode), [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset), [An older operating mode does not change the VT420's identity](#dec-vt320-level-da1-keeps-level-three-after-decscl), [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level), [Choosing to work as a VT420](#dec-vt420-level-decscl-sixty-four-selects-level-four), [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins).
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -258,9 +267,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T212901Z-34a7`, single cold capture, recorded 2026-12-19T21:29:01Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b4b3fe479e89920fcf36b4eff7d6ffc2ee4ad8a1d74238c9d9ed5c847fbea02.
+- Run `2026-12-22T213708Z-e425`, primary cold run of a paired acquisition, recorded 2026-12-22T21:37:08Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ba22c06fab96fd27a74541c060a566752ea9b9e552e3c58bbf20a4d3818e8d50.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -914,13 +923,19 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt420-margins-decslrm-sets-left-and-right-margins"></a>
 
-## ⏸️ Setting the left and right margins
+## ❌ Setting the left and right margins
 
 Once side margins are switched on, a program can choose the first and last column of the area in which text wraps and scrolls. Split-screen programs use this to keep a side panel still while the text in the rest of the screen moves.
 
 **What you should see:** Row 8 shows a row of dots between two square brackets, at columns 9 and 21. With margins set to columns 10 and 20 and origin mode on, L was sent to the first column of the margin area and R to column 99; R must stop at the right margin. So L and R sit just inside the brackets, covering the first and the last dot. If the margins were not set, L lands at the left edge of the screen and R at the far right edge, and both dots stay visible.
 
+Screen measurements for test margins <img src="../media/8b/8b1d3bff05aaef41c69f8bfa180bdc925cb6295b246d518bcddffc53c3dfb205.png" alt="cursor on a space" width="240"> <img src="../media/b3/b360628c7fa2aa7513fa9818818440f74c18fa62815b2edcbfe30f8eb7e2e1d6.png" alt="cursor on A" width="240"> <img src="../media/a9/a9c2cb416b6d938670926241de55a5bb493fdd6c8bbc95da106cba1b891f2e65.png" alt="cleared screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="before reading the screen" width="240"> <img src="../media/52/52d12994d9ae41f6084c5d1af7897a5322204183013919e48a051f7f9f93cad2.png" alt="after reading the screen" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *margins*: expected the terminal to report the cursor at row 1, column 11; it reported row 1, column 80
 
 **Why this could not be scored**
 
@@ -928,13 +943,14 @@ It depends on [“Cursor reports inside a scrolling region (origin mode)”](#de
 
 [Compare with the original](../../library/dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md)
 
-<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ⏸️</sub>
+<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ❌, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ⏸️, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T113211Z-9ece`, single session with resets between cases, recorded 2026-12-19T11:32:11Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 069eb3360af7a0a4b9196cc6f2361dcd4f33e15880be04934b233f583a29c275.
+- Run `2026-12-22T213708Z-e425`, primary cold run of a paired acquisition, recorded 2026-12-22T21:37:08Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `890454802f5cbdfce1bc2ad39f6c551a7ad11461`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ba22c06fab96fd27a74541c060a566752ea9b9e552e3c58bbf20a4d3818e8d50.
+- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins`: The screen independently showed the cursor in column 80. The right margin should be at column 20.; Readback: cursor position report (CPR); The margin test used its own report route. The separate check of relative cursor reporting failed.
 
 </details>
 
@@ -1651,8 +1667,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 28.2% (11/39) | 76.5% (39/51) | 51 | 11 | 22 | 0 | 6 | 12 | 0 | 0 |
-| dec-vt420 (own) | 7.4% (2/27) | 75% (27/36) | 36 | 2 | 19 | 0 | 6 | 9 | 0 | 0 |
+| dec-vt420 | 27.5% (11/40) | 78.4% (40/51) | 51 | 11 | 23 | 0 | 6 | 11 | 0 | 0 |
+| dec-vt420 (own) | 7.1% (2/28) | 77.8% (28/36) | 36 | 2 | 20 | 0 | 6 | 8 | 0 | 0 |
 | dec-vt320 (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt220 (own) | — (0/1, n<10) | 50% (1/2) | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt102 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -1666,8 +1682,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | L1 dec-vt102 | 72.7% (8/11) | 91.7% (11/12) | 12 | 8 | 3 | 0 | 0 | 1 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — (1/2, n<10) | 66.7% (2/3) | 3 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 7.7% (2/26) | 76.5% (26/34) | 34 | 2 | 18 | 0 | 6 | 8 | 0 | 0 |
-| cumulative L1–L4 | 28.2% (11/39) | 76.5% (39/51) | 51 | 11 | 22 | 0 | 6 | 12 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | 7.4% (2/27) | 79.4% (27/34) | 34 | 2 | 19 | 0 | 6 | 7 | 0 | 0 |
+| cumulative L1–L4 | 27.5% (11/40) | 78.4% (40/51) | 51 | 11 | 23 | 0 | 6 | 11 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1696,6 +1712,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T213708Z-e425`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - Run `2026-12-22T161210Z-fddb`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
@@ -1752,7 +1786,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T215422Z-416b`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-19T215422Z-416b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —
@@ -1770,7 +1804,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
-- Run `2026-12-19T212901Z-34a7`: single cold capture · no level limit · 9 behaviours
+- Run `2026-12-19T212901Z-34a7`: single cold capture · no level limit · 8 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

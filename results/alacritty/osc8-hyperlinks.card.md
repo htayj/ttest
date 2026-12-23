@@ -207,7 +207,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - version (XTVERSION): —
 - screen size: 24 rows × 80 columns, found by asking the window size
 - DEC level claimed on the wire: Level 1
-- : `:hyperlinks`
+- screen exported on exit: `:hyperlinks`
 - mode report (DECRQM): `:answered`
 - setting report (DECRQSS): `:unanswered`
 - cursor and tab-stop report (DECRQPSR): `:unanswered`

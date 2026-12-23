@@ -2,7 +2,7 @@
 
 The same WezTerm program as the default WezTerm subject, on a private display with a fixed font and a fresh configuration, except that its configuration turns on enable\_kitty\_keyboard. WezTerm leaves that protocol off unless asked, so this subject shows what WezTerm does when it is enabled. Results here are never merged with the default WezTerm subject.
 
-The newest results recorded outcomes for 72 behaviours: 43 pass, 16 fail, 1 unsupported, 12 unobservable. Of the unobservable ones: 7 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 72 behaviours: 45 pass, 17 fail, 1 unsupported, 9 unobservable. Of the unobservable ones: 4 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 5 verified; 8 verified-provisional; 47 awaiting re-verification; 12 draft.</sub>
 
@@ -29,7 +29,6 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
 | ✅ pass | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
 | ❌ fail | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
-| ⏸️ blocked by another check | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count), [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes), [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing), [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | Not scored: they rely on [“Jumping past the edge of the screen stops at the edge”](#dec-vt100-cursor-cup-clamps-to-screen), which came out fail on this terminal. |
 | ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
 | ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
 | ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
@@ -53,6 +52,8 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
 | ⏸️ blocked by another check | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | Not scored: it relies on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal. |
 | ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
+| ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
+| ⏸️ blocked by another check | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Not scored: it relies on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal. |
 | ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
 | ❌ fail | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
@@ -64,6 +65,8 @@ This card covers 72 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ❌ fail | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
+| ✅ pass | [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing) | A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. |
+| ✅ pass | [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
@@ -105,9 +108,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -518,8 +521,6 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 - Test *demo*: expected the cell at row 1, column 80 to hold “R”; the cell at row 1, column 80 held an empty cell; expected the cell at row 24, column 80 to hold “C”; the cell at row 24, column 80 held an empty cell
 
-4 behaviours on this card rely on this one and were not scored: [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count), [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes), [How long a full reset keeps the terminal from answering](#dec-vt100-reset-ris-reply-timing), [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode).
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
@@ -528,9 +529,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-20T233734Z-bf0a`, primary cold run of a paired acquisition, recorded 2026-12-20T23:37:34Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 59eeaa4afe0569b261c60b5b9908ee9cf8ffd9e5d2e3bccbcc0994342fb85108.
+- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -609,9 +610,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Run `2026-12-22T205225Z-3142`, primary cold run of a paired acquisition, recorded 2026-12-22T20:52:25Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1212,27 +1213,36 @@ It depends on [“Double-width lines hold half as many characters”](#dec-vt100
 
 <a id="dec-vt100-modes-deccolm-selects-column-count"></a>
 
-## ⏸️ Switching between 80 and 132 columns
+## ❌ Switching between 80 and 132 columns
 
 A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. After the switch the cursor can reach the 132nd column; switching back gives the usual 80.
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-*No screenshot was captured for this behaviour in this run.*
+![Switching between 80 and 132 columns on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/9f/9f6e34808c22fa57697ad49e62a0db3d7196c9ec366095944db710e834bc8c43.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-It depends on [“Jumping past the edge of the screen stops at the edge”](#dec-vt100-cursor-cup-clamps-to-screen), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+- Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
+- Test *set-gives-132*: expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80
+
+One behaviour on this card relies on this one and was not scored: [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes).
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
-<sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ⏸️, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ⏸️, `dec-vt100/modes/deccolm-selects-column-count#demo` ⏸️</sub>
+<sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#demo` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Run `2026-12-22T210105Z-bfff`, primary cold run of a paired acquisition, recorded 2026-12-22T21:01:05Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `e2ce06b9c2c6d88c963434bd0493147ae2e82ec4`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Note from test `dec-vt100/modes/deccolm-selects-column-count#demo`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Note from test `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Note from test `dec-vt100/modes/deccolm-selects-column-count#set-gives-132`: The cursor report and tty both measured 80 columns in this window. The separate test of writing at the right edge failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1248,9 +1258,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **Why this could not be scored**
 
-It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
-
-That in turn relies on [“Jumping past the edge of the screen stops at the edge”](#dec-vt100-cursor-cup-clamps-to-screen), which came out fail on this terminal.
+It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out unobservable on this terminal when this check ran (its newest result is fail), so its own checks could not be trusted and were not scored.
 
 [Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
 
@@ -1626,53 +1634,79 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-reset-ris-reply-timing"></a>
 
-## ⏸️ How long a full reset keeps the terminal from answering
+## ✅ How long a full reset keeps the terminal from answering
 
 A full reset makes a VT100 run its power-on self-test, and DEC's guide warns that characters arriving during it are thrown away. This check measures that pause. It resets the terminal, asks for the cursor position on a fixed timetable, notes when the first answer comes back and counts every answer. It then waits for a quiet line before reading the screen state once. The same timetable without the reset is the comparison. This is a measurement for the test suite's own use, not a conformance check.
 
 **What you should see:** The top rows explain the check: rows 5 to 10 were a scrolling region with origin mode on, then the terminal was fully reset and left alone for ten seconds before it was asked three times where its cursor was. Row 15 is empty: a line written there before the reset was erased by it. The bottom row starts with the letter A, written after a jump to row 99, and after a gap reads "&lt;- A belongs here". If an answer is missing or the jump does not reach the bottom row, the check stops before the picture is taken and reports why, including how long the terminal stayed silent.
 
-*No screenshot was captured for this behaviour in this run.*
+![How long a full reset keeps the terminal from answering on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/d6/d65cf4d1ba2fdf623e71fb8793e3181cb8397aaa36e808574382c94eaf2eeee4.png)
 
-**Why this could not be scored**
+Screen measurements for test delayed <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/7f/7fd4c6831cbb9bdb015cf4492ac2195f138d17ae994d44127087457616640ca2.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
 
-It depends on [“Jumping past the edge of the screen stops at the edge”](#dec-vt100-cursor-cup-clamps-to-screen), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test delayed-control <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/1a/1a3e2412a521f264a5948df7bad7d1637f81e7763fa4abb3ee6a613fd50d1f7a.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/ce/cedd7bbcf294becbc906b2505076956c968c03b35f317383806e853d717c38df.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/a4/a4f351b6d3cd8b95955471485b8040396650eeaaf86ffc41b56e00972598d00f.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+Screen measurements for test immediate <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/7f/7fd4c6831cbb9bdb015cf4492ac2195f138d17ae994d44127087457616640ca2.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+Screen measurements for test immediate-control <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/1a/1a3e2412a521f264a5948df7bad7d1637f81e7763fa4abb3ee6a613fd50d1f7a.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reset/ris-reply-timing/README.md)
 
-<sub>`dec-vt100/reset/ris-reply-timing` · status draft · tests `dec-vt100/reset/ris-reply-timing#immediate-control` ⏸️, `dec-vt100/reset/ris-reply-timing#immediate` ⏸️, `dec-vt100/reset/ris-reply-timing#delayed-control` ⏸️, `dec-vt100/reset/ris-reply-timing#delayed` ⏸️, `dec-vt100/reset/ris-reply-timing#demo` ⏸️</sub>
+<sub>`dec-vt100/reset/ris-reply-timing` · status draft · tests `dec-vt100/reset/ris-reply-timing#delayed` ✅, `dec-vt100/reset/ris-reply-timing#delayed-control` ✅, `dec-vt100/reset/ris-reply-timing#demo` ✅, `dec-vt100/reset/ris-reply-timing#immediate` ✅, `dec-vt100/reset/ris-reply-timing#immediate-control` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Run `2026-12-22T205225Z-3142`, primary cold run of a paired acquisition, recorded 2026-12-22T20:52:25Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Note from test `dec-vt100/reset/ris-reply-timing#delayed`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-reply-timing#delayed-control`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-reply-timing#demo`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-reply-timing#immediate`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-reply-timing#immediate-control`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-reset-ris-resets-margins-and-origin-mode"></a>
 
-## ⏸️ A full reset removes the scrolling region
+## ✅ A full reset removes the scrolling region
 
 The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. Settings the user chose in the terminal's setup screen (such as automatic wrapping and tab stops) come back from that setup, so they are not checked here.
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-*No screenshot was captured for this behaviour in this run.*
+![A full reset removes the scrolling region on WezTerm with the kitty keyboard protocol turned on (test demo)](../media/f5/f5f6c7dfade991c2cbe70c87a7692504084990c3ab7fce8afdb6cf765001c7d1.png)
 
-**Why this could not be scored**
+Screen measurements for test demo <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/3f/3f7c83dca65ddec0ca0a45b0bdbf1b5b9f403a2b4945858b1adc3f5435a7b61c.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240"> <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/3f/3fffaac9fb83deb3793b521a716ac3f60bd36661afb7c3c1dbafbd03941ad852.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
 
-It depends on [“Jumping past the edge of the screen stops at the edge”](#dec-vt100-cursor-cup-clamps-to-screen), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+Screen measurements for test homes-and-clears <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/b7/b7870758b9aa6652e0bdbea65b5cbb5fdda968bb5777282d91c5ea60c0a3a45c.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+Screen measurements for test margins-and-origin <img src="../media/c7/c7fc46a2e1ce938f9ef60887de0e4867a3a6e7965c0861d8aeafd592380c79fa.png" alt="reference X and cursor on a blank cell" width="240"> <img src="../media/06/06a18987febbc785be452ef37cf252cd15b90d9eac984514fd40577b8d9c985b.png" alt="X at each position needed by the case" width="240"> <img src="../media/54/54b8f88c8de1bdcf76b963963619131a1d896f9e53fad5970bf04401f7dddc08.png" alt="markers cleared and cursor back at home" width="240">
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
-<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ⏸️, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ⏸️, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ⏸️</sub>
+<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T214450Z-0fd0`, single cold capture, recorded 2026-12-19T21:44:50Z.
-- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9862686082766d2dd3cd50944b1d30f713c4200bb27bd2d41a73d12f70bc3c1c.
+- Run `2026-12-22T205225Z-3142`, primary cold run of a paired acquisition, recorded 2026-12-22T20:52:25Z.
+- Terminal `wezterm-kitty-keyboard 0-unstable-2026-11-08` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bad3a1371d3d8f35fecc7433e94af2d6b577b4d1`
+- Capture: WEZTERM; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment dac5e3171f8af72d409c2548361e5ba6cd50d9b528213c09dd5e88ed8b78715a.
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: Screen markers confirmed the cursor movements used by this case. The separate column overflow example failed.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2288,8 +2322,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 71.7% (43/60) | 83.3% (60/72) | 72 | 43 | 16 | 0 | 1 | 12 | 0 | 0 |
-| dec-vt100 (own) | 82.4% (42/51) | 83.6% (51/61) | 61 | 42 | 9 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt100 | 71.4% (45/63) | 87.5% (63/72) | 72 | 45 | 17 | 0 | 1 | 9 | 0 | 0 |
+| dec-vt100 (own) | 81.5% (44/54) | 88.5% (54/61) | 61 | 44 | 10 | 0 | 0 | 7 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 
@@ -2309,7 +2343,55 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-20T233734Z-bf0a`: primary cold run of a paired acquisition · no level limit · 36 behaviours
+- Run `2026-12-22T210105Z-bfff`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T205225Z-3142`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-22T201937Z-52a1`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?65;4;6;18;22;52c`
+- secondary device attributes (DA2): `>1;277;0c`
+- version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-12-20T233734Z-bf0a`: primary cold run of a paired acquisition · no level limit · 34 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`
@@ -2391,7 +2473,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 16 behaviours
+- Run `2026-12-19T214450Z-0fd0`: single cold capture · no level limit · 12 behaviours
 - device attributes (DA1): `?65;4;6;18;22;52c`
 - secondary device attributes (DA2): `>1;277;0c`
 - version (XTVERSION): `WezTerm 0-unstable-2026-11-08`

@@ -1,14 +1,14 @@
 # st · st
 
-**265 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
+**271 of 323 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/st/st.card.md)
 
-[37 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [265 passed](#tests-passed)
+[40 failed](#tests-failed) · [9 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [271 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (37)
+## Failed (40)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -45,6 +45,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4893e95e81ff"></a>[The screen-alignment test pattern](../../dec-vt100/reset/decaln-fills-screen-with-e/README.md) | [`demo`](_tests-1.md#c-4893e95e81ff) | Failed · expected the terminal to report the cursor at row 1, column 1; it reported row 15, column 30 | st `2026-11-16T211226Z-b873` |
 | <a id="t-3f2850bce549"></a>[The test pattern also removes the scrolling region](../../dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md) | [`origin-mode-reset`](_tests-1.md#c-3f2850bce549) | Failed · expected the terminal to report the cursor at row 24, column 1; it reported row 10, column 1 | [st](../../../results/st/st.card.md#dec-vt100-reset-decaln-resets-margins-and-origin-mode) |
 | <a id="t-5b8e1d84c400"></a>[The test pattern also removes the scrolling region](../../dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md) | [`demo`](_tests-1.md#c-5b8e1d84c400) | Failed · expected the terminal to report the cursor at row 24, column 1; it reported row 10, column 1 | [st](../../../results/st/st.card.md#dec-vt100-reset-decaln-resets-margins-and-origin-mode) |
+| <a id="t-1a75f0283c6a"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`one-line`](_tests-1.md#c-1a75f0283c6a) | Failed · expected the terminal to report the cursor at row 7, column 7; it reported row 1, column 1 | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
+| <a id="t-5aa046899adc"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`bottom-above-top`](_tests-1.md#c-5aa046899adc) | Failed · expected the terminal to report the cursor at row 7, column 7; it reported row 1, column 1 | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
+| <a id="t-e09e38140aa2"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`demo`](_tests-1.md#c-e09e38140aa2) | Failed · expected the terminal to report the cursor at row 7, column 20; it reported row 1, column 1 | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
 | <a id="t-0df31221b3aa"></a>[Using character slot G2 for just one character](../../ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md) | [`scored`](_tests-2.md#c-0df31221b3aa) | Failed · expected row 6 to read “─qq”; row 6 read “qqq” | [ECMA-35](../../../results/st/ecma-35.card.md#ecma-35-invocation-ss2-invokes-g2-for-one-character) |
 | <a id="t-9cc5d4a41c52"></a>[Using character slot G2 for just one character](../../ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md) | [`demo`](_tests-2.md#c-9cc5d4a41c52) | Failed · expected row 6 to read “─qq”; row 6 read “qqq” | [ECMA-35](../../../results/st/ecma-35.card.md#ecma-35-invocation-ss2-invokes-g2-for-one-character) |
 | <a id="t-586597420c0b"></a>[Using character slot G3 for just one character](../../ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md) | [`scored`](_tests-2.md#c-586597420c0b) | Failed · expected row 6 to read “─qq”; row 6 read “qqq” | [ECMA-35](../../../results/st/ecma-35.card.md#ecma-35-invocation-ss3-invokes-g3-for-one-character) |
@@ -68,26 +71,17 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (12)
+## Blocked (3)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
-| <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-1.md#c-832cbc6012c2) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor up stops at the top of the scrolling region](#t-6906b486a305) | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
-| <a id="t-bd0c6d75eb46"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate`](_tests-1.md#c-bd0c6d75eb46) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor up stops at the top of the scrolling region](#t-6906b486a305) | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
-| <a id="t-2f98bafbc053"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`delayed-control`](_tests-1.md#c-2f98bafbc053) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor up stops at the top of the scrolling region](#t-6906b486a305) | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
-| <a id="t-933ffe9bd364"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`delayed`](_tests-1.md#c-933ffe9bd364) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor up stops at the top of the scrolling region](#t-6906b486a305) | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
-| <a id="t-001139267848"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`demo`](_tests-1.md#c-001139267848) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor up stops at the top of the scrolling region](#t-6906b486a305) | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
-| <a id="t-1a75f0283c6a"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`one-line`](_tests-1.md#c-1a75f0283c6a) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
-| <a id="t-5aa046899adc"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`bottom-above-top`](_tests-1.md#c-5aa046899adc) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
-| <a id="t-e09e38140aa2"></a>[A scrolling region must be at least two rows](../../dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) | [`demo`](_tests-1.md#c-e09e38140aa2) | Blocked · Required check failed. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-rejects-single-line-region) |
-| <a id="t-419d3ecdf382"></a>[Leaving out the region's limits means the whole screen](../../dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) | [`no-parameters`](_tests-1.md#c-419d3ecdf382) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-defaults-to-full-screen) |
 | <a id="t-59251e4fac6a"></a>[Leaving out the region's limits means the whole screen](../../dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) | [`top-only`](_tests-1.md#c-59251e4fac6a) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-defaults-to-full-screen) |
 | <a id="t-517396644ee3"></a>[Leaving out the region's limits means the whole screen](../../dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) | [`bottom-only`](_tests-1.md#c-517396644ee3) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-defaults-to-full-screen) |
 | <a id="t-b4d8fa55c964"></a>[Leaving out the region's limits means the whole screen](../../dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) | [`demo`](_tests-1.md#c-b4d8fa55c964) | Blocked · Required check failed. The linked result is from a different run. [Moving the cursor down stops at the bottom of the scrolling region](#t-1e421c371fb2) | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-defaults-to-full-screen) |
 
 <a id="tests-passed"></a>
 
-## Passed (265)
+## Passed (271)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -189,6 +183,11 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-360e7952605a"></a>[Reversing the screen colours](../../dec-vt100/rendering/decscnm-reverses-screen/README.md) | [`demo`](_tests-1.md#c-360e7952605a) | Passed | [st](../../../results/st/st.card.md#dec-vt100-rendering-decscnm-reverses-screen) |
 | <a id="t-05f7220b7f01"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`da1`](_tests-1.md#c-05f7220b7f01) | Passed | [st](../../../results/st/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
 | <a id="t-222066b05ab0"></a>[Identifying as a VT102](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) | [`demo`](_tests-1.md#c-222066b05ab0) | Passed | [st](../../../results/st/st.card.md#dec-vt100-reports-da1-vt100-parameters) |
+| <a id="t-832cbc6012c2"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate-control`](_tests-1.md#c-832cbc6012c2) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
+| <a id="t-bd0c6d75eb46"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`immediate`](_tests-1.md#c-bd0c6d75eb46) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
+| <a id="t-2f98bafbc053"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`delayed-control`](_tests-1.md#c-2f98bafbc053) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
+| <a id="t-933ffe9bd364"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`delayed`](_tests-1.md#c-933ffe9bd364) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
+| <a id="t-001139267848"></a>[How long a full reset keeps the terminal from answering](../../dec-vt100/reset/ris-reply-timing/README.md) | [`demo`](_tests-1.md#c-001139267848) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-reset-ris-reply-timing) |
 | <a id="t-0ad7ab82deeb"></a>[A full reset removes the scrolling region](../../dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md) | [`margins-and-origin`](_tests-1.md#c-0ad7ab82deeb) | Passed | [st](../../../results/st/st.card.md#dec-vt100-reset-ris-resets-margins-and-origin-mode) |
 | <a id="t-39324bc10552"></a>[A full reset removes the scrolling region](../../dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md) | [`homes-and-clears`](_tests-1.md#c-39324bc10552) | Passed | [st](../../../results/st/st.card.md#dec-vt100-reset-ris-resets-margins-and-origin-mode) |
 | <a id="t-9bea561a84ab"></a>[A full reset removes the scrolling region](../../dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md) | [`demo`](_tests-1.md#c-9bea561a84ab) | Passed | st `2026-11-16T211226Z-b873` |
@@ -198,6 +197,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-56b20aadeb7a"></a>[Setting a scrolling region sends the cursor home](../../dec-vt100/scroll/decstbm-homes-cursor/README.md) | [`demo`](_tests-1.md#c-56b20aadeb7a) | Passed | [st](../../../results/st/st.card.md#dec-vt100-scroll-decstbm-homes-cursor) |
 | <a id="t-167bf4a4e1ab"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`origin-mode-set`](_tests-1.md#c-167bf4a4e1ab) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
 | <a id="t-7dd819f75aca"></a>[Setting a scrolling region with origin mode on sends the cursor to the top of the region](../../dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) | [`demo`](_tests-1.md#c-7dd819f75aca) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) |
+| <a id="t-419d3ecdf382"></a>[Leaving out the region's limits means the whole screen](../../dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) | [`no-parameters`](_tests-1.md#c-419d3ecdf382) | Passed | [VT100](../../../results/st/dec-vt100.card.md#dec-vt100-scroll-decstbm-defaults-to-full-screen) |
 | <a id="t-44828d952f83"></a>[Index: moving down one row](../../dec-vt100/scroll/ind-moves-down-one-line/README.md) | [`one-step`](_tests-1.md#c-44828d952f83) | Passed | st `2026-11-16T211226Z-b873` |
 | <a id="t-90b4a2092c2f"></a>[Index: moving down one row](../../dec-vt100/scroll/ind-moves-down-one-line/README.md) | [`two-steps`](_tests-1.md#c-90b4a2092c2f) | Passed | st `2026-11-16T211226Z-b873` |
 | <a id="t-0bd92961d3e3"></a>[Index: moving down one row](../../dec-vt100/scroll/ind-moves-down-one-line/README.md) | [`demo`](_tests-1.md#c-0bd92961d3e3) | Passed | [st](../../../results/st/st.card.md#dec-vt100-scroll-ind-moves-down-one-line) |
@@ -357,4 +357,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-4aa269e54b14"></a>[Using character slot G3 until switching back](../../ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md) | [`scored`](_tests-2.md#c-4aa269e54b14) | Passed | [ECMA-35](../../../results/st/ecma-35.card.md#ecma-35-invocation-ls3-invokes-g3-until-shift-in) |
 | <a id="t-cb7070e5e235"></a>[Using character slot G3 until switching back](../../ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md) | [`demo`](_tests-2.md#c-cb7070e5e235) | Passed | [ECMA-35](../../../results/st/ecma-35.card.md#ecma-35-invocation-ls3-invokes-g3-until-shift-in) |
 
-51 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+60 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

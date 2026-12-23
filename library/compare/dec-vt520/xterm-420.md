@@ -1,8 +1,8 @@
 # xterm VT420 · VT520
 
-**628 of 679 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt520.card.md)
+**631 of 679 applicable tests passed.** [Compare terminals on VT520](../dec-vt520.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-420/dec-vt520.card.md)
 
-[42 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [3 blocked](#tests-blocked) · [628 passed](#tests-passed) · [16 not applicable](#tests-excluded)
+[42 failed](#tests-failed) · [2 unsupported](#tests-unsupported) · [4 inconclusive](#tests-inconclusive) · [631 passed](#tests-passed) · [16 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -48,9 +48,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-8c8fbebda545"></a>[The keypad can send application reports](../../dec-vt100/keyboard/deckpam-selects-application-keypad/README.md) | [`demo`](_tests-2.md#c-8c8fbebda545) | Failed · expected the terminal to send `ESC O q`; it sent `ESC [ F` | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-keyboard-deckpam-selects-application-keypad) |
 | <a id="t-f7727a38e6b0"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`scored`](_tests-2.md#c-f7727a38e6b0) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 | <a id="t-50089a153f38"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`demo`](_tests-2.md#c-50089a153f38) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
-| <a id="t-a3bad24d7565"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`usable-width`](_tests-2.md#c-a3bad24d7565) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdwl-halves-line-width) |
-| <a id="t-94d5d19a51bb"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`cursor-pulled-in`](_tests-2.md#c-94d5d19a51bb) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 41 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdwl-halves-line-width) |
-| <a id="t-8729934c79d5"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`demo`](_tests-2.md#c-8729934c79d5) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-a3bad24d7565"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`usable-width`](_tests-2.md#c-a3bad24d7565) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-94d5d19a51bb"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`cursor-pulled-in`](_tests-2.md#c-94d5d19a51bb) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 41 | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-8729934c79d5"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`demo`](_tests-2.md#c-8729934c79d5) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
 | <a id="t-f8211b1b8169"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`top-half`](_tests-2.md#c-f8211b1b8169) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-1d9f260c9cb7"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`bottom-half`](_tests-2.md#c-1d9f260c9cb7) | Failed · expected the terminal to report the cursor at row 6, column 40; it reported row 6, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdhl-halves-line-width) |
 | <a id="t-5a4c9e09d9f3"></a>[Double-height lines hold half as many characters](../../dec-vt100/lines/decdhl-halves-line-width/README.md) | [`demo`](_tests-2.md#c-5a4c9e09d9f3) | Failed · expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80 | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdhl-halves-line-width) |
@@ -75,19 +75,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-df560106c4f5"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`scored`](_tests-1.md#c-df560106c4f5) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 | <a id="t-8f8ae7b887dd"></a>[Hiding the text cursor](../../dec-vt220/rendering/dectcem-hides-cursor/README.md) | [`demo`](_tests-1.md#c-8f8ae7b887dd) | Inconclusive · The cursor must be visible before the hide request. Two independent launches must agree on what happened to that cell afterwards. | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt220-rendering-dectcem-hides-cursor) |
 
-<a id="tests-blocked"></a>
-
-## Blocked (3)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-2.md#c-ae6497bd6e33) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-2.md#c-cbc3357376e0) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-erase-restores-single-width) |
-| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-2.md#c-64880756c419) | Blocked · Required check failed. [Double-width lines hold half as many characters](#t-a3bad24d7565) | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-erase-restores-single-width) |
-
 <a id="tests-passed"></a>
 
-## Passed (628)
+## Passed (631)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -420,7 +410,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-e0f9a8979b57"></a>[Erasing part of a line leaves the cursor where it is](../../dec-vt100/erase/el-leaves-cursor-in-place/README.md) | [`demo`](_tests-2.md#c-e0f9a8979b57) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-erase-el-leaves-cursor-in-place) |
 | <a id="t-d4123b6dc552"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`scored`](_tests-2.md#c-d4123b6dc552) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
 | <a id="t-98e94d5df7b2"></a>[Arrow keys switch their reports](../../dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md) | [`demo`](_tests-2.md#c-98e94d5df7b2) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-keyboard-decckm-selects-cursor-encoding) |
-| <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-2.md#c-5bb62440346f) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-5bb62440346f"></a>[Double-width lines hold half as many characters](../../dec-vt100/lines/decdwl-halves-line-width/README.md) | [`decswl-restores`](_tests-2.md#c-5bb62440346f) | Passed | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-decdwl-halves-line-width) |
+| <a id="t-ae6497bd6e33"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-two`](_tests-2.md#c-ae6497bd6e33) | Passed | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-cbc3357376e0"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`ed-zero-from-above`](_tests-2.md#c-cbc3357376e0) | Passed | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
+| <a id="t-64880756c419"></a>[Clearing the screen makes wide lines normal again](../../dec-vt100/lines/erase-restores-single-width/README.md) | [`demo`](_tests-2.md#c-64880756c419) | Passed | [VT100](../../../results/xterm-420/dec-vt100.card.md#dec-vt100-lines-erase-restores-single-width) |
 | <a id="t-a4e728049137"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`set-gives-132`](_tests-2.md#c-a4e728049137) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-6ab367a071ec"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`reset-gives-80`](_tests-2.md#c-6ab367a071ec) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-modes-deccolm-selects-column-count) |
 | <a id="t-bad89f73548e"></a>[Switching between 80 and 132 columns](../../dec-vt100/modes/deccolm-selects-column-count/README.md) | [`demo`](_tests-2.md#c-bad89f73548e) | Passed | [xterm (VT420)](../../../results/xterm-420/xterm-terminal.card.md#dec-vt100-modes-deccolm-selects-column-count) |
@@ -743,4 +736,4 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f4816c220665"></a>[Identifying as a VT520](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt520) | [`da1`](_tests-2.md#c-f4816c220665) | Not applicable · identity assertion is for dec-vt520; subject is configured to identify as dec-vt420 |  |
 | <a id="t-ee44573eb757"></a>[Identifying as a VT520](../../dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt520) | [`demo`](_tests-2.md#c-ee44573eb757) | Not applicable · identity assertion is for dec-vt520; subject is configured to identify as dec-vt420 |  |
 
-627 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).
+630 tests used identical checks recorded for another target on this terminal with the same setup. Behaviour scorecards group tests and apply separate rules for a conformance verdict. [How to read the results](../../../README.md#test-counts).

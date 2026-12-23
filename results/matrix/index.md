@@ -59,6 +59,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [contour--dec-vt220](contour--dec-vt220.md)
 - [contour--dec-vt320](contour--dec-vt320.md)
 - [contour--dec-vt420](contour--dec-vt420.md)
+- [contour--dec-vt52](contour--dec-vt52.md)
 - [contour--dec-vt520](contour--dec-vt520.md)
 - [contour--ecma-35](contour--ecma-35.md)
 - [contour--ecma-48](contour--ecma-48.md)

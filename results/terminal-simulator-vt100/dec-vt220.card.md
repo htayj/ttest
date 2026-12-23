@@ -2,7 +2,7 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 43 behaviours: 12 pass, 14 fail, 3 unsupported, 14 unobservable. Of the unobservable ones: 9 blocked by another check, 5 not checked yet.
+The newest results recorded outcomes for 43 behaviours: 12 pass, 15 fail, 3 unsupported, 13 unobservable. Of the unobservable ones: 8 blocked by another check, 5 not checked yet.
 
 <sub>Verification of the rules themselves: 2 verified; 1 verified-provisional; 32 awaiting re-verification; 8 draft.</sub>
 
@@ -34,7 +34,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
 | ❌ fail | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | ❌ fail | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
-| ⏸️ blocked by another check | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Not scored: they rely on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out fail on this terminal. |
+| ⏸️ blocked by another check | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | Not scored: it relies on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out fail on this terminal. |
 | ✅ pass | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ❌ fail | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
@@ -55,6 +55,7 @@ This card covers 43 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ❌ fail | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ⏸️ blocked by another check | [A soft reset does not move the cursor](#dec-vt220-reset-decstr-keeps-cursor-position) | Not scored: it relies on [“A soft reset undoes a scrolling region and relative addressing”](#dec-vt220-reset-decstr-resets-origin-mode-and-margins), which came out fail on this terminal. |
 | ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
+| ❌ fail | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ❌ fail | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ❌ fail | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
 
@@ -610,28 +611,28 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What went wrong**
 
-- Test *demo*: expected the cell at row 6, column 1 to hold “N”; the cell at row 6, column 1 held an empty cell; expected the cell at row 6, column 5 to hold “:”; the cell at row 6, column 5 held an empty cell; expected the cell at row 6, column 30 to hold “(”; the cell at row 6, column 30 held an empty cell
-- Test *from-start*: expected the cell at row 3, column 3 to hold “C”; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold “D”; the cell at row 3, column 4 held an empty cell; expected the cell at row 3, column 6 to hold “f”; the cell at row 3, column 6 held “q”
 - Test *to-end*: expected the cell at row 3, column 3 to hold “C”; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold “D”; the cell at row 3, column 4 held an empty cell
+- Test *from-start*: expected the cell at row 3, column 3 to hold “C”; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold “D”; the cell at row 3, column 4 held an empty cell; expected the cell at row 3, column 6 to hold “f”; the cell at row 3, column 6 held “q”
 - Test *whole-line*: expected the cell at row 3, column 3 to hold “C”; the cell at row 3, column 3 held an empty cell; expected the cell at row 3, column 4 to hold “D”; the cell at row 3, column 4 held an empty cell
+- Test *demo*: expected the cell at row 6, column 1 to hold “N”; the cell at row 6, column 1 held an empty cell; expected the cell at row 6, column 5 to hold “:”; the cell at row 6, column 5 held an empty cell; expected the cell at row 6, column 30 to hold “(”; the cell at row 6, column 30 held an empty cell
 
-2 behaviours on this card rely on this one and were not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state), [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes).
+One behaviour on this card relies on this one and was not scored: [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state).
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❌, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❌, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❌, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T131421Z-0d11`, primary cold run of a paired acquisition, recorded 2026-12-22T13:14:21Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `101f4f082ba608fa5c4482f32e5bbf2410f5959a`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment b992b43ddef2227e1c6653a36812b11faffb5529ebebca0e9f5087b6e0472c0a.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: native screen copy cannot show the protected attribute
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: native screen copy cannot show the protected attribute
+- Run `2026-12-22T220413Z-a6c2`, primary cold run of a paired acquisition, recorded 2026-12-22T22:04:13Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 0e4f0cebe0fb8f9ada99e013f25285c22797cb0f559ba17c10e7dd56a4c0e57c.
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: native screen copy cannot show the protected attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: native screen copy cannot show the protected attribute
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: native screen copy cannot show the protected attribute
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: native screen copy cannot show the protected attribute
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1376,13 +1377,19 @@ It depends on [“Typing in insert mode”](#ecma-48-edit-irm-inserts-written-ch
 
 <a id="dec-vt220-reset-decstr-resets-character-attributes"></a>
 
-## ⏸️ A soft reset makes new text plain and erasable again
+## ❌ A soft reset makes new text plain and erasable again
 
 Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased.
 
 **What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
+Screen measurements for test rendition <img src="../media/27/27f37c367a4a141d73bf0ea073c02fbafc891a1af9d7e586cdca5f251ef6c493.png" alt="VT100 character reference" width="240"> <img src="../media/27/27f37c367a4a141d73bf0ea073c02fbafc891a1af9d7e586cdca5f251ef6c493.png" alt="VT100 character reference" width="240"> <img src="../media/7a/7abc4f25091af478486f5c52d51c50c2a8eef9acf588e7517f4e6cf6f2ba249b.png" alt="VT100 character reference" width="240"> <img src="../media/27/27f37c367a4a141d73bf0ea073c02fbafc891a1af9d7e586cdca5f251ef6c493.png" alt="VT100 character reference" width="240"> <img src="../media/27/27f37c367a4a141d73bf0ea073c02fbafc891a1af9d7e586cdca5f251ef6c493.png" alt="VT100 character reference" width="240"> <img src="../media/7a/7abc4f25091af478486f5c52d51c50c2a8eef9acf588e7517f4e6cf6f2ba249b.png" alt="VT100 character reference" width="240"> <img src="../media/67/678a6656ad8152d364677aabdc98834bfaf568262301c987a3c1cd7b39f82f67.png" alt="VT100 cursor blink" width="240"> <img src="../media/67/678a6656ad8152d364677aabdc98834bfaf568262301c987a3c1cd7b39f82f67.png" alt="VT100 cursor blink" width="240"> <img src="../media/a5/a5621384dfcf47eb8e0d04ed962c95647321fa27de471dd062a59977e99568d2.png" alt="VT100 cursor blink" width="240"> <img src="../media/67/678a6656ad8152d364677aabdc98834bfaf568262301c987a3c1cd7b39f82f67.png" alt="VT100 cursor blink" width="240"> <img src="../media/67/678a6656ad8152d364677aabdc98834bfaf568262301c987a3c1cd7b39f82f67.png" alt="VT100 cursor blink" width="240"> <img src="../media/a5/a5621384dfcf47eb8e0d04ed962c95647321fa27de471dd062a59977e99568d2.png" alt="VT100 cursor blink" width="240"> <img src="../media/4f/4fcd070848d66492b41e47e0be55a45eb8b6509176c869c281ccadd608be382d.png" alt="VT100 cursor blink" width="240"> <img src="../media/4f/4fcd070848d66492b41e47e0be55a45eb8b6509176c869c281ccadd608be382d.png" alt="VT100 cursor blink" width="240"> <img src="../media/a5/a5621384dfcf47eb8e0d04ed962c95647321fa27de471dd062a59977e99568d2.png" alt="VT100 cursor blink" width="240"> <img src="../media/4f/4fcd070848d66492b41e47e0be55a45eb8b6509176c869c281ccadd608be382d.png" alt="VT100 cursor blink" width="240"> <img src="../media/4f/4fcd070848d66492b41e47e0be55a45eb8b6509176c869c281ccadd608be382d.png" alt="VT100 cursor blink" width="240"> <img src="../media/a5/a5621384dfcf47eb8e0d04ed962c95647321fa27de471dd062a59977e99568d2.png" alt="VT100 cursor blink" width="240">
+
 *No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *rendition*: expected the cell at row 3, column 1 to hold “R”; the cell at row 3, column 1 held “p”
 
 **Why this could not be scored**
 
@@ -1390,13 +1397,14 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
+<sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#rendition` ❌, `dec-vt220/reset/decstr-resets-character-attributes#protection` ⏸️, `dec-vt220/reset/decstr-resets-character-attributes#demo` ⏸️</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-19T153003Z-cd6b`, single session with resets between cases, recorded 2026-12-19T15:30:03Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5c69906dee7a46bd396b7579b9741f920ba12345`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment bd46909e35ece1e915d032a364eb6093665d9b14c191c0115c28df217917f4b6.
+- Run `2026-12-22T220413Z-a6c2`, primary cold run of a paired acquisition, recorded 2026-12-22T22:04:13Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `aa61c0348851a4a89f23741df0065e7e2fc9f52d`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 0e4f0cebe0fb8f9ada99e013f25285c22797cb0f559ba17c10e7dd56a4c0e57c.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen checksum (DECRQCRA) read through the terminal's own screen copy; Readback: screen grid attributes; This case checks the letter R and its styles after a soft reset. The separate selective erase check failed.
 
 </details>
 
@@ -1559,8 +1567,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 41.4% (12/29) | 67.4% (29/43) | 43 | 12 | 14 | 0 | 3 | 14 | 0 | 0 |
-| dec-vt220 (own) | 17.6% (3/17) | 54.8% (17/31) | 31 | 3 | 11 | 0 | 3 | 14 | 0 | 0 |
+| dec-vt220 | 40% (12/30) | 69.8% (30/43) | 43 | 12 | 15 | 0 | 3 | 13 | 0 | 0 |
+| dec-vt220 (own) | 16.7% (3/18) | 58.1% (18/31) | 31 | 3 | 12 | 0 | 3 | 13 | 0 | 0 |
 | dec-vt100 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (2/5, n<10) | 100% (5/5) | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1570,8 +1578,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | 90% (9/10) | 100% (10/10) | 10 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | 15.8% (3/19) | 57.6% (19/33) | 33 | 3 | 13 | 0 | 3 | 14 | 0 | 0 |
-| cumulative L1–L2 | 41.4% (12/29) | 67.4% (29/43) | 43 | 12 | 14 | 0 | 3 | 14 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | 15% (3/20) | 60.6% (20/33) | 33 | 3 | 14 | 0 | 3 | 13 | 0 | 0 |
+| cumulative L1–L2 | 40% (12/30) | 69.8% (30/43) | 43 | 12 | 15 | 0 | 3 | 13 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1597,6 +1605,24 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-22T220413Z-a6c2`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- terminal's own plain text copy: `:vt100`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For plain text checks, the VT100 simulator copies the character rows sent to its video renderer. Before each test ttest checks a fresh marker, the right edge and the cleared screen. Each read requires two identical refreshes of 24 rows of printable ASCII. This reader cannot verify cell attributes or double-size lines.
 - Run `2026-12-22T143319Z-c126`: primary cold run of a paired acquisition · no level limit · 4 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
@@ -1629,7 +1655,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-12-22T131421Z-0d11`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- Run `2026-12-22T131421Z-0d11`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -1675,7 +1701,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
 - terminal's own plain text copy: `:vt100`
-- : `"┘┐┌└┼─├┤┴┬│£"`
+- line-drawing characters: `"┘┐┌└┼─├┤┴┬│£"`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.

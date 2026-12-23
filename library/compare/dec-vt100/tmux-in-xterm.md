@@ -1,14 +1,14 @@
 # tmux in xterm · VT100
 
-**228 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt100.card.md)
+**233 of 329 applicable tests passed.** [Compare terminals on VT100](../dec-vt100.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/tmux-in-xterm/dec-vt100.card.md)
 
-[65 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [19 blocked](#tests-blocked) · [228 passed](#tests-passed)
+[67 failed](#tests-failed) · [6 unsupported](#tests-unsupported) · [11 inconclusive](#tests-inconclusive) · [12 blocked](#tests-blocked) · [233 passed](#tests-passed)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
 <a id="tests-failed"></a>
 
-## Failed (65)
+## Failed (67)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -46,6 +46,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-21d9ac86431f"></a>[Writing in the last column waits before wrapping](../../dec-vt100/wrap/decawm-pending-wrap/README.md) | [`advance`](_tests-1.md#c-21d9ac86431f) | Failed · expected the terminal to report the cursor at row 1, column 80; it reported row 1, column 81 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-pending-wrap) |
 | <a id="t-dd8de79e5864"></a>[Writing in the last column waits before wrapping](../../dec-vt100/wrap/decawm-pending-wrap/README.md) | [`mid-screen`](_tests-1.md#c-dd8de79e5864) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-pending-wrap) |
 | <a id="t-1b39dc96512f"></a>[Writing in the last column waits before wrapping](../../dec-vt100/wrap/decawm-pending-wrap/README.md) | [`demo`](_tests-1.md#c-1b39dc96512f) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-pending-wrap) |
+| <a id="t-2cb38eb8793d"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cub`](_tests-1.md#c-2cb38eb8793d) | Failed · expected the terminal to report the cursor at row 5, column 80; it reported row 5, column 81 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
+| <a id="t-754567c755f5"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`demo`](_tests-1.md#c-754567c755f5) | Failed · expected the terminal to report the cursor at row 8, column 80; it reported row 8, column 81 | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
 | <a id="t-065f05b8decc"></a>[Using character slot G2 until switching back](../../ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md) | [`scored`](_tests-2.md#c-065f05b8decc) | Failed · expected row 6 to read “──q”; row 6 read “qqq” | [ECMA-35](../../../results/tmux-in-xterm/ecma-35.card.md#ecma-35-invocation-ls2-invokes-g2-until-shift-in) |
 | <a id="t-ec436125beca"></a>[Using character slot G2 until switching back](../../ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md) | [`demo`](_tests-2.md#c-ec436125beca) | Failed · expected row 6 to read “──q”; row 6 read “qqq” | [ECMA-35](../../../results/tmux-in-xterm/ecma-35.card.md#ecma-35-invocation-ls2-invokes-g2-until-shift-in) |
 | <a id="t-0df31221b3aa"></a>[Using character slot G2 for just one character](../../ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md) | [`scored`](_tests-2.md#c-0df31221b3aa) | Failed · expected row 6 to read “─qq”; row 6 read “qqq” | [ECMA-35](../../../results/tmux-in-xterm/ecma-35.card.md#ecma-35-invocation-ss2-invokes-g2-for-one-character) |
@@ -111,7 +113,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-blocked"></a>
 
-## Blocked (19)
+## Blocked (12)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -122,13 +124,6 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-dfb8d9f03753"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`removes-margins`](_tests-1.md#c-dfb8d9f03753) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-4dc3cbb5d041"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`clears-screen`](_tests-1.md#c-4dc3cbb5d041) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
 | <a id="t-55d17a895540"></a>[Switching the line width clears the screen](../../dec-vt100/modes/deccolm-clears-screen-and-homes/README.md) | [`demo`](_tests-1.md#c-55d17a895540) | Blocked · Required check failed. [Switching between 80 and 132 columns](#t-a4e728049137) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-modes-deccolm-clears-screen-and-homes) |
-| <a id="t-46a26bf434a0"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cr`](_tests-1.md#c-46a26bf434a0) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
-| <a id="t-2cb38eb8793d"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cub`](_tests-1.md#c-2cb38eb8793d) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
-| <a id="t-90b493e0d149"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cup-elsewhere`](_tests-1.md#c-90b493e0d149) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
-| <a id="t-754567c755f5"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`demo`](_tests-1.md#c-754567c755f5) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
-| <a id="t-5bd80d3791ad"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`sgr-zero`](_tests-1.md#c-5bd80d3791ad) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
-| <a id="t-016c7374838a"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`sgr-on-and-off`](_tests-1.md#c-016c7374838a) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
-| <a id="t-4fbf6b7de9f0"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`demo`](_tests-1.md#c-4fbf6b7de9f0) | Blocked · Required check failed. [Writing in the last column waits before wrapping](#t-21d9ac86431f) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
 | <a id="t-c818b335704d"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`line-out-of-range`](_tests-2.md#c-c818b335704d) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
 | <a id="t-93c829cd31cb"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`column-out-of-range`](_tests-2.md#c-93c829cd31cb) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
 | <a id="t-5cca7a2dc75c"></a>[A VT52 jump past the edge keeps that coordinate](../../dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md) | [`demo`](_tests-2.md#c-5cca7a2dc75c) | Blocked · Required check failed. [The VT52 jump to a row and column](#t-1309a42ccd49) | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) |
@@ -137,7 +132,7 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 
 <a id="tests-passed"></a>
 
-## Passed (228)
+## Passed (233)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -271,6 +266,11 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-1.md#c-444a6dce695c) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
 | <a id="t-cc8239830dcc"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`never-wraps`](_tests-1.md#c-cc8239830dcc) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
 | <a id="t-46bf671ce55f"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`demo`](_tests-1.md#c-46bf671ce55f) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-tabs-ht-stops-at-last-column) |
+| <a id="t-46a26bf434a0"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cr`](_tests-1.md#c-46a26bf434a0) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
+| <a id="t-90b493e0d149"></a>[Moving the cursor away cancels a waiting wrap](../../dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md) | [`cup-elsewhere`](_tests-1.md#c-90b493e0d149) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) |
+| <a id="t-5bd80d3791ad"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`sgr-zero`](_tests-1.md#c-5bd80d3791ad) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
+| <a id="t-016c7374838a"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`sgr-on-and-off`](_tests-1.md#c-016c7374838a) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
+| <a id="t-4fbf6b7de9f0"></a>[Changing the text style keeps a waiting wrap](../../dec-vt100/wrap/pending-wrap-survives-sgr/README.md) | [`demo`](_tests-1.md#c-4fbf6b7de9f0) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-pending-wrap-survives-sgr) |
 | <a id="t-4601d99d7e2e"></a>[With wrapping off, the last column is overwritten](../../dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md) | [`overwrites`](_tests-1.md#c-4601d99d7e2e) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-reset-overwrites-last-column) |
 | <a id="t-6ff5632e910a"></a>[With wrapping off, the last column is overwritten](../../dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md) | [`long-line`](_tests-1.md#c-6ff5632e910a) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-reset-overwrites-last-column) |
 | <a id="t-0b6453dbdc25"></a>[With wrapping off, the last column is overwritten](../../dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md) | [`demo`](_tests-1.md#c-0b6453dbdc25) | Passed | [VT100](../../../results/tmux-in-xterm/dec-vt100.card.md#dec-vt100-wrap-decawm-reset-overwrites-last-column) |

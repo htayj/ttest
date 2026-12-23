@@ -123,8 +123,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty/sgr/sgr-221-resets-only-bold#scored`: Readback: setting report (DECRQSS)
 - Note from test `kitty/sgr/sgr-221-resets-only-bold#demo`: Readback: setting report (DECRQSS)
@@ -191,8 +191,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty/sgr/sgr-222-resets-only-faint#scored`: Readback: setting report (DECRQSS)
 - Note from test `kitty/sgr/sgr-222-resets-only-faint#demo`: Readback: setting report (DECRQSS)
@@ -256,8 +256,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -319,8 +319,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -382,8 +382,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -447,8 +447,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -510,8 +510,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -573,8 +573,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -647,8 +647,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#backspace`: No pinned terminfo bytes for this key chord
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords#i`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
@@ -713,8 +713,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -776,8 +776,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -845,8 +845,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/editing-key-release-gated#backspace`: No pinned terminfo bytes for this key chord
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -942,8 +942,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#backspace`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/functional-key-codes#f26`: No GhosttyKey for f26 in the pinned libghostty-vt header (22d13172)
@@ -1030,8 +1030,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1093,8 +1093,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1148,21 +1148,18 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **What went wrong**
 
+- Test *kp-0*: expected the terminal to send `ESC [ 5 7 4 2 5 u`; it sent `0`
+- Test *kp-1*: expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `1`
+- Test *kp-2*: expected the terminal to send `ESC [ 5 7 4 2 0 u`; it sent `2`
+- Test *kp-3*: expected the terminal to send `ESC [ 5 7 4 2 2 u`; it sent `3`
+- Test *kp-4*: expected the terminal to send `ESC [ 5 7 4 1 7 u`; it sent `4`
+- Test *kp-5*: expected the terminal to send `ESC [ E` or `ESC [ 5 7 4 2 7 ~`; it sent `5`
+- Test *kp-6*: expected the terminal to send `ESC [ 5 7 4 1 8 u`; it sent `6`
+- Test *kp-7*: expected the terminal to send `ESC [ 5 7 4 2 3 u`; it sent `7`
+- Test *kp-8*: expected the terminal to send `ESC [ 5 7 4 1 9 u`; it sent `8`
+- Test *kp-9*: expected the terminal to send `ESC [ 5 7 4 2 1 u`; it sent `9`
+- Test *kp-decimal*: expected the terminal to send `ESC [ 5 7 4 2 6 u`; it sent `.`
 - Test *demo*: expected the terminal to send `ESC [ 5 7 4 2 4 u`; it sent `ESC [ 5 7 4 0 0 u`
-
-**Why this could not be scored**
-
-- Test *kp-0*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-1*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-2*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-3*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-4*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-5*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-6*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-7*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-8*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-9*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
-- Test *kp-decimal*: The test calls libghostty-vt directly. There is no child terminal with a TERM setting to supply a terminfo entry.
 
 The selected records do not establish every required step for this rule. You can see the case results below, but this selection does not count toward either whole-rule score.
 
@@ -1172,24 +1169,35 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/keypad-distinct-identity/README.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❔, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ❌</sub>
+<sub>`kitty-keyboard-protocol/keyboard/keypad-distinct-identity` · status draft · tests `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal` ❌, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-divide` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-multiply` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-subtract` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-add` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-enter` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-equal` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-separator` ✅, `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9`: No pinned terminfo bytes for this key chord
-- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal`: No pinned terminfo bytes for this key chord
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Note from test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal`: An earlier tap had no pinned terminfo bytes. A later tap failed its own byte check.
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-0`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 53 117))`; input bytes `0 (fail) [hex: 30] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-1`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 52 117))`; input bytes `1 (fail) [hex: 31] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-2`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 48 117))`; input bytes `2 (fail) [hex: 32] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-3`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 50 117))`; input bytes `3 (fail) [hex: 33] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-4`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 55 117))`; input bytes `4 (fail) [hex: 34] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-5`: expected `(:INPUT (:ONE-OF (:BYTES 27 91 69) (:BYTES 27 91 53 55 52 50 55 126)))`; input bytes `5 (fail) [hex: 35] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-6`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 56 117))`; input bytes `6 (fail) [hex: 36] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-7`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 51 117))`; input bytes `7 (fail) [hex: 37] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-8`: expected `(:INPUT (:BYTES 27 91 53 55 52 49 57 117))`; input bytes `8 (fail) [hex: 38] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-9`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 49 117))`; input bytes `9 (fail) [hex: 39] (gui)`
+- Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#kp-decimal`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 54 117))`; input bytes `. (fail) [hex: 2E] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/keypad-distinct-identity#demo`: expected `(:INPUT (:BYTES 27 91 53 55 52 50 52 117))`; input bytes `ESC [ 5 7 4 0 0 u (fail) [hex: 1B 5B 35 37 34 30 30 75] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1263,8 +1271,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#backspace`: No pinned terminfo bytes for this key chord
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-c0-keys#enter`: expected `(:INPUT (:BYTES 13))`; input bytes `ESC [ 2 7 ; 5 ; 1 3 ~ (fail) [hex: 1B 5B 32 37 3B 35 3B 31 33 7E] (gui)`
@@ -1344,8 +1352,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#bracket-left`: expected `(:INPUT (:BYTES 27))`; input bytes `ESC [ 9 1 ; 5 u (fail) [hex: 1B 5B 39 31 3B 35 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map#question-mark`: expected `(:INPUT (:BYTES 27 91 52 55 59 54 117))`; input bytes `0x7F (fail) [hex: 7F] (gui)`
@@ -1430,8 +1438,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#up`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode#down`: No pinned terminfo bytes for this key chord
@@ -1500,8 +1508,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1577,8 +1585,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#up`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys#down`: No pinned terminfo bytes for this key chord
@@ -1660,8 +1668,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#insert`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete`: No pinned terminfo bytes for this key chord
@@ -1749,8 +1757,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f1`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12#f2`: No pinned terminfo bytes for this key chord
@@ -1841,8 +1849,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-0`: No pinned terminfo bytes for this key chord
 - Note from test `kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence#kp-1`: No pinned terminfo bytes for this key chord
@@ -1943,8 +1951,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#i`: expected `(:INPUT (:BYTES 9))`; input bytes `ESC [ 1 0 5 ; 5 u (fail) [hex: 1B 5B 31 30 35 3B 35 75] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix#m`: expected `(:INPUT (:BYTES 13))`; input bytes `ESC [ 1 0 9 ; 5 u (fail) [hex: 1B 5B 31 30 39 3B 35 75] (gui)`
@@ -2031,8 +2039,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2109,8 +2117,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-left`: No GhosttyKey for hyper-left in the pinned libghostty-vt header (22d13172)
 - Note from test `kitty-keyboard-protocol/keyboard/modifier-as-key#hyper-right`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
@@ -2179,8 +2187,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2242,8 +2250,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2305,8 +2313,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2368,8 +2376,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2431,8 +2439,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2494,8 +2502,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2557,8 +2565,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2620,8 +2628,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2683,8 +2691,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2746,8 +2754,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2811,8 +2819,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2874,8 +2882,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2937,8 +2945,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3013,8 +3021,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#hyper`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
 - Note from test `kitty-keyboard-protocol/keyboard/super-hyper-meta-mask#meta`: The pinned libghostty-vt key API (22d13172) takes layout, keymap and repeat from its caller; no hyper-meta fixture is defined on the library route
@@ -3130,8 +3138,8 @@ Every other cell stays blank: no text, no cursor.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: This library does not render the terminal display.
 - Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: This library does not render the terminal display.
@@ -3196,8 +3204,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3262,8 +3270,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#demo`: no reply before the sentinel
@@ -3327,8 +3335,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3390,8 +3398,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3453,8 +3461,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3516,8 +3524,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3579,8 +3587,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-22T160740Z-0746`, reference run, recorded 2026-12-22T16:07:40Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `38ebb3944ab171990af2dbc7a69380a86793e508`
+- Run `2026-12-22T221503Z-f9dd`, reference run, recorded 2026-12-22T22:15:03Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fc6ecd4595d405e8f40ad6a30c4f34871d7721b4`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3628,7 +3636,7 @@ Each case uses its latest compatible result. A behaviour can combine cases from 
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-22T160740Z-0746`: reference run · no level limit · 49 behaviours
+- Run `2026-12-22T221503Z-f9dd`: reference run · no level limit · 49 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

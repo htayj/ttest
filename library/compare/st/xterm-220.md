@@ -1,8 +1,8 @@
 # xterm VT220 · st
 
-**313 of 321 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/st.card.md)
+**315 of 321 applicable tests passed.** [Compare terminals on st](../st.md) · [All targets](../../../README.md) · [Behaviour scorecard](../../../results/xterm-220/st.card.md)
 
-[6 failed](#tests-failed) · [2 inconclusive](#tests-inconclusive) · [313 passed](#tests-passed) · [2 not applicable](#tests-excluded)
+[6 failed](#tests-failed) · [315 passed](#tests-passed) · [2 not applicable](#tests-excluded)
 
 Select a test to compare it across terminals. *Recorded for* links to the source scorecard when it includes that run.
 
@@ -19,18 +19,9 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-f7727a38e6b0"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`scored`](_tests-1.md#c-f7727a38e6b0) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 | <a id="t-50089a153f38"></a>[The keypad returns to numbers](../../dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md) | [`demo`](_tests-1.md#c-50089a153f38) | Failed · expected the terminal to send `1`; it sent `ESC [ F` | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) |
 
-<a id="tests-inconclusive"></a>
-
-## Inconclusive (2)
-
-| Behaviour | Test | Result | Recorded for |
-|---|---|---|---|
-| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Inconclusive · The screen print cannot show the attributes of the blank cell at row 3, column 3. A blank cell can still carry a text style. | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
-
 <a id="tests-passed"></a>
 
-## Passed (313)
+## Passed (315)
 
 | Behaviour | Test | Result | Recorded for |
 |---|---|---|---|
@@ -78,10 +69,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-48a6cc25137b"></a>[Drawing boxes with the line-drawing characters](../../dec-vt100/charset/special-graphics-draws-lines/README.md) | [`line-pieces`](_tests-1.md#c-48a6cc25137b) | Passed | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-charset-special-graphics-draws-lines) |
 | <a id="t-389b7f1a438c"></a>[Drawing boxes with the line-drawing characters](../../dec-vt100/charset/special-graphics-draws-lines/README.md) | [`ascii-unaffected`](_tests-1.md#c-389b7f1a438c) | Passed | [VT102](../../../results/xterm-220/dec-vt102.card.md#dec-vt100-charset-special-graphics-draws-lines) |
 | <a id="t-1a2649bc9ffa"></a>[Drawing boxes with the line-drawing characters](../../dec-vt100/charset/special-graphics-draws-lines/README.md) | [`demo`](_tests-1.md#c-1a2649bc9ffa) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-charset-special-graphics-draws-lines) |
-| <a id="t-583f1431b511"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`row-overflow`](_tests-1.md#c-583f1431b511) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
-| <a id="t-c1ff33f5426f"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`col-overflow`](_tests-1.md#c-c1ff33f5426f) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
-| <a id="t-38baa79870b4"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`both-overflow`](_tests-1.md#c-38baa79870b4) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
-| <a id="t-883701b4da50"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`demo`](_tests-1.md#c-883701b4da50) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
+| <a id="t-583f1431b511"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`row-overflow`](_tests-1.md#c-583f1431b511) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
+| <a id="t-c1ff33f5426f"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`col-overflow`](_tests-1.md#c-c1ff33f5426f) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
+| <a id="t-38baa79870b4"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`both-overflow`](_tests-1.md#c-38baa79870b4) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
+| <a id="t-883701b4da50"></a>[Jumping past the edge of the screen stops at the edge](../../dec-vt100/cursor/cup-clamps-to-screen/README.md) | [`demo`](_tests-1.md#c-883701b4da50) | Passed | [VT100](../../../results/xterm-220/dec-vt100.card.md#dec-vt100-cursor-cup-clamps-to-screen) |
 | <a id="t-f55d604a4bab"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`both-zero`](_tests-1.md#c-f55d604a4bab) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-daa1d354963d"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`line-zero`](_tests-1.md#c-daa1d354963d) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
 | <a id="t-b3dc099108ee"></a>[A zero row or column in a cursor jump means 1](../../dec-vt100/cursor/cup-zero-parameter-means-one/README.md) | [`column-zero`](_tests-1.md#c-b3dc099108ee) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-cursor-cup-zero-parameter-means-one) |
@@ -214,6 +205,8 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-aa7401041aa3"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cup`](_tests-1.md#c-aa7401041aa3) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-abb7df19730f"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`after-cr-lf`](_tests-1.md#c-abb7df19730f) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
 | <a id="t-c99f99c90cfd"></a>[A text style stays on when the cursor moves](../../dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md) | [`demo`](_tests-1.md#c-c99f99c90cfd) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-sgr-persists-across-cursor-moves) |
+| <a id="t-2a338987290e"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`el`](_tests-1.md#c-2a338987290e) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
+| <a id="t-182fe5919590"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`ed`](_tests-1.md#c-182fe5919590) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-2e45fb99e705"></a>[Erasing leaves plain blanks, whatever the style](../../dec-vt100/sgr/erase-leaves-cells-unattributed/README.md) | [`demo`](_tests-1.md#c-2e45fb99e705) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#dec-vt100-sgr-erase-leaves-cells-unattributed) |
 | <a id="t-89a8b1fcf2df"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`no-stops`](_tests-1.md#c-89a8b1fcf2df) | Passed | VT220 `2026-11-21T203639Z-d89a` |
 | <a id="t-444a6dce695c"></a>[A tab past the last tab stop stops at the right edge](../../dec-vt100/tabs/ht-stops-at-last-column/README.md) | [`past-last-stop`](_tests-1.md#c-444a6dce695c) | Passed | VT220 `2026-11-21T203639Z-d89a` |
@@ -292,10 +285,10 @@ Select a test to compare it across terminals. *Recorded for* links to the source
 | <a id="t-35b80f7a4407"></a>[Erasing from the start of the row to the cursor](../../ecma-48/erase/el-one-erases-from-start-of-line/README.md) | [`demo`](_tests-1.md#c-35b80f7a4407) | Passed | [ECMA-48](../../../results/xterm-220/ecma-48.card.md#ecma-48-erase-el-one-erases-from-start-of-line) |
 | <a id="t-dd9a07b68140"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`erases-line`](_tests-1.md#c-dd9a07b68140) | Passed | [ECMA-48](../../../results/xterm-220/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
 | <a id="t-30d15def8f9c"></a>[Erasing the whole row](../../ecma-48/erase/el-two-erases-whole-line/README.md) | [`demo`](_tests-1.md#c-30d15def8f9c) | Passed | [ECMA-48](../../../results/xterm-220/ecma-48.card.md#ecma-48-erase-el-two-erases-whole-line) |
-| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-1.md#c-1b369e36860f) | Passed | [VT320](../../../results/xterm-220/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-1.md#c-b9330606c8cb) | Passed | [VT320](../../../results/xterm-220/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-1.md#c-6aed803d0a48) | Passed | [VT320](../../../results/xterm-220/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
-| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-1.md#c-b212e866da3e) | Passed | [VT320](../../../results/xterm-220/dec-vt320.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-1b369e36860f"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`answered`](_tests-1.md#c-1b369e36860f) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b9330606c8cb"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`home-is-one-one`](_tests-1.md#c-b9330606c8cb) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-6aed803d0a48"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`reports-position`](_tests-1.md#c-6aed803d0a48) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-cpr-reply) |
+| <a id="t-b212e866da3e"></a>[Asking the terminal where the cursor is](../../ecma-48/reports/cpr-reply/README.md) | [`demo`](_tests-1.md#c-b212e866da3e) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-cpr-reply) |
 | <a id="t-1f00584f0828"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`no-parameter`](_tests-1.md#c-1f00584f0828) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-7e5e455a617d"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`zero-parameter`](_tests-1.md#c-7e5e455a617d) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-da-request-answered) |
 | <a id="t-391772ccdddb"></a>[Asking the terminal what kind of device it is](../../ecma-48/reports/da-request-answered/README.md) | [`demo`](_tests-1.md#c-391772ccdddb) | Passed | [VT220](../../../results/xterm-220/dec-vt220.card.md#ecma-48-reports-da-request-answered) |
