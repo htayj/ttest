@@ -33,7 +33,14 @@
      (e2e-x11-spec adapter context
                   (append (list "kitty" "--config" (namestring file) "--class"
                                 (e2e-x11-safe-name (e2e-context-value context :window-class))
-                                "--name" (e2e-context-value context :window-class)) runner-argv)
+                                "--name" (e2e-context-value context :window-class))
+                          ;; Only Kitty needs a short path for its socket. The
+                          ;; original-child witness requires the real private
+                          ;; directory and rejects aliases, including /proc.
+                          (when (eq :escape (e2e-context-value context :isolated-shortcut))
+                            (list "env" (format nil "XDG_RUNTIME_DIR=~A"
+                                                (merge-pathnames "runtime/" (truename (e2e-context-value context :work-directory))))))
+                          runner-argv)
                   :files (list file) :spare 1 :paste :shift-insert) context runner-argv observer)))
 
 (defmethod e2e-discover-window ((adapter (eql :kitty)) context) (e2e-x11-discover context))

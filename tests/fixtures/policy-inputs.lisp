@@ -263,7 +263,7 @@
    :sha256 "07a4b1efd7e9b81e2a76007aad570cc2308b35a4f7e4fcfec16725d8f4af1247"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/kitty.lisp"
-   :sha256 "dbf36082049a9284e20d6082aafb9ca35c20fc130725c096fb1e033c5aabf5df"
+   :sha256 "466db9aaa76dbefb5345601539132ed4388be09b3d4d9a95772d8d5ac9edf827"
    :class :explicit :routes ("dump:m3-static" "dump:m4-glyph"))
   ("src/e2e/adapters/mame.lisp"
    :sha256 "fa552fbd76a491553f3edaa9016bb0621a378008b5276e2869cb817e9b1cee5a"
