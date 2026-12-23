@@ -6,11 +6,13 @@
   catalog root describe-result
   (targets (make-id-table))
   (configs (make-id-table))
+  (definitions (make-id-table))
   (groups (make-id-table))
   (legacy (make-id-table)))
 
 (defstruct matrix-target
   subject standard version config scopes
+  (definitions (make-id-table))
   (groups (make-id-table)) (pins (make-id-table)))
 
 (defstruct matrix-observation
@@ -34,19 +36,23 @@
                                    (cons (resolve-subject-version catalog subject)
                                          (subject-config-pin catalog subject)))))
                  (scopes (bound-resolution catalog subject standard-id))
-                 (target (make-matrix-target :subject subject :standard standard-id
+                 (definitions (matrix-index-definitions index))
+                 (target (make-matrix-target :subject subject :standard standard-id :definitions definitions
                                              :version (car config) :config (cdr config) :scopes scopes)))
             (loop for (entry) being the hash-values of scopes
-                  do (dolist (case (resolved-case-pins entry))
+                  do (dolist (case (matrix-case-pins entry definitions))
                        (let ((id (getf case :id)))
                          (when (gethash id (matrix-target-pins target))
                            (error "Duplicate case ~A in ~A" id key))
                          (setf (gethash id (matrix-target-pins target)) case))))
             (setf (gethash key (matrix-index-targets index)) target))))))
 
+(defun matrix-target-group (target entry)
+  (matrix-case-group entry (matrix-target-scopes target) (matrix-target-groups target)
+                     (matrix-target-definitions target)))
+
 (defun matrix-group-key (target entry case-id)
-  (list (subject-id (matrix-target-subject target)) case-id
-        (matrix-case-group entry (matrix-target-scopes target) (matrix-target-groups target))))
+  (list (subject-id (matrix-target-subject target)) case-id (matrix-target-group target entry)))
 
 (defun matrix-action-confirmed-p (data subject)
   ;; A Wayland press has a focus acknowledgement. A library call has a
@@ -502,10 +508,7 @@
                     (incf (getf counts :selected))
                     (incf (getf counts state 0))
                     (when (matrix-index-describe-result index)
-                      (push (matrix-test test
-                                         (matrix-case-group entry (matrix-target-scopes target)
-                                                            (matrix-target-groups target))
-                                         entry state reason observation)
+                      (push (matrix-test test (matrix-target-group target entry) entry state reason observation)
                             (getf counts :tests)))
                     (when (member state *matrix-open-states*)
                       ;; Retain only names and explanations. No report page

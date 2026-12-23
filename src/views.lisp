@@ -312,11 +312,20 @@
         collect (list :id (ttest-case-id case) :behaviour (behaviour-id (resolved-behaviour entry))
                       :source-hash (e2e-case-source-hash entry case))))
 
+(defun matrix-case-pins (entry definitions)
+  ;; Resolution reuses the catalog's behaviour and test objects. Hash
+  ;; those once per inventory, even when many terminals inherit them.
+  ;; EQUAL compares these structures by identity, so an override with
+  ;; the same case IDs and different steps has its own pins.
+  (let ((key (cons (resolved-behaviour entry) (resolved-tests entry))))
+    (or (gethash key definitions)
+        (setf (gethash key definitions) (resolved-case-pins entry)))))
+
 (defun resolved-context-key (entry)
   (let ((context (resolved-context entry)))
     (and context (list (edge-under context) (edge-enter context) (edge-exit context)))))
 
-(defun matrix-case-group (entry scopes memo)
+(defun matrix-case-group (entry scopes memo definitions)
   ;; A case hash alone misses target-specific setup (such as VT52 mode),
   ;; overrides and changes in the set of tests for an assumed behaviour.
   (let* ((behaviour (resolved-behaviour entry))
@@ -324,11 +333,11 @@
     (or (gethash id memo)
         (setf (gethash id memo)
               (scope-digest
-               (list (resolved-case-pins entry) (resolved-context-key entry)
+               (list (matrix-case-pins entry definitions) (resolved-context-key entry)
                      (third (gethash id scopes))
                      (loop for dependency in (behaviour-assumes behaviour)
                            for dep = (first (gethash dependency scopes))
-                           collect (and dep (matrix-case-group dep scopes memo)))))))))
+                           collect (and dep (matrix-case-group dep scopes memo definitions)))))))))
 
 (defun same-test-p (id target source &optional seen)
   (let ((here (gethash id target)) (there (gethash id source)))

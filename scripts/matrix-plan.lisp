@@ -7,7 +7,7 @@
   (asdf:load-system "ttest/e2e"))
 (in-package #:ttest)
 
-(defun matrix-plan-target (catalog subject id)
+(defun matrix-plan-target (catalog subject id definitions)
   (let* ((adapter (matrix-route subject))
          (controller (gethash adapter *e2e-adapters*))
          (version (resolve-subject-version catalog subject))
@@ -17,8 +17,9 @@
     (dolist (entry (matrix-entries catalog subject id))
       (let* ((behaviour (resolved-behaviour entry))
              (excluded (matrix-inapplicable-reason entry subject version))
-             (group (matrix-case-group entry scopes memo)))
-        (dolist (case (resolved-tests entry))
+             (group (matrix-case-group entry scopes memo definitions)))
+        (loop for case in (resolved-tests entry)
+              for pin in (matrix-case-pins entry definitions) do
           (let* ((test (ttest-case-id case))
                  (steps (case-steps case))
                  (keys (case-key-stimuli case))
@@ -36,7 +37,7 @@
             (matrix-tsv (subject-id subject) (if (eq adapter :telnet)
                                                 (getf (subject-config subject) :e2e-adapter) adapter)
                         (standard-role catalog id) id
-                        (behaviour-id behaviour) test (e2e-case-source-hash entry case)
+                        (behaviour-id behaviour) test (getf pin :source-hash)
                         group excluded (getf key-gap :key)
                         isolation
                         (cond (keys :key) ((check-tree-has-head-p :input steps) :input))
@@ -54,6 +55,7 @@
       (error "Empty matrix selection ~A ~A" (subject-id subject) id))))
 
 (let* ((catalog (load-catalog))
+       (definitions (make-id-table))
        (requested (rest sb-ext:*posix-argv*))
        (subjects (if requested (mapcar (lambda (id) (find-subject catalog id)) requested)
                      (matrix-subjects catalog))))
@@ -64,4 +66,4 @@
     (unless (matrix-targets subject)
       (error "No overview route for ~A" (subject-id subject)))
     (dolist (target (matrix-targets subject))
-      (matrix-plan-target catalog subject target))))
+      (matrix-plan-target catalog subject target definitions))))
