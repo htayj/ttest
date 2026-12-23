@@ -179,6 +179,30 @@
         (unless mask (grid-readback-fail "test cell did not match both images of any style"))
         (chart-style-flags mask)))))
 
+(defun read-reverse-space (adapter bright dim index letter)
+  ;; In the two colour-free erase cases only SGR 7 can be active.
+  ;; st tclearregion, Foot erase_cell_range and Rio blank_with_bg /
+  ;; reset_region keep default colours in this situation. A reversed
+  ;; blank therefore has the foreground fill, never a custom background.
+  ;; Check both flat fills independently of the requested cell.
+  (let ((background (if (eq adapter :foot) 103 0))
+        (foreground (if (eq adapter :st) 229 255))
+        (size (apply #'* 4 (chart-cell-size adapter))))
+    (flet ((steady (i)
+             (let ((tile (style-chart-tile bright i adapter)))
+               (unless (equalp tile (style-chart-tile dim i adapter))
+                 (grid-readback-fail "unstable space on the erase chart"))
+               tile)))
+      (let ((plain (steady (style-chart-index 0 letter)))
+            (reverse (steady (style-chart-index 4 letter)))
+            (target (steady index)))
+        (unless (and (style-grey-tile-p plain background background size)
+                     (style-grey-tile-p reverse foreground foreground size))
+          (grid-readback-fail "the erase chart did not distinguish plain and reversed spaces"))
+        (cond ((equalp target plain) nil)
+              ((equalp target reverse) '(:reverse))
+              (t (grid-readback-fail "erased cell did not match either space control")))))))
+
 (defun decode-style-grid (adapter grid positions letters bright dim)
   (let ((attributes (make-array 24 :initial-element nil)))
     ;; Check W separately if it is not one of the requested letters.
@@ -189,7 +213,9 @@
           do (unless (svref attributes (1- row))
                (setf (svref attributes (1- row)) (make-array 80 :initial-element :unread)))
              (setf (svref (svref attributes (1- row)) (1- col))
-                   (read-chart-style adapter bright dim index letter)))
+                   (if (and *reverse-erase-rows* (equal " " (nth letter letters)))
+                       (read-reverse-space adapter bright dim index letter)
+                       (read-chart-style adapter bright dim index letter))))
     (make-grid :rows (grid-rows grid) :attributes attributes)))
 
 (defun chart-style-grid (session view cursor clauses)
@@ -204,12 +230,18 @@
   (let* ((adapter (first *selected-text-observer*))
          (foot (eq adapter :foot))
          (original (native-text-dump session :read))
-         (positions (loop for clause in clauses for row = (second clause) for col = (third clause)
+         (printed (loop for clause in clauses for row = (second clause) for col = (third clause)
                           when (and (eq :attrs (fifth clause)) (not (equal " " (grid-cell original row col))))
                             collect (list row col)))
-         (letters (style-chart-letters original positions))
+         (positions (if *reverse-erase-rows*
+                        (loop for clause in clauses when (eq :attrs (fifth clause))
+                                collect (list (second clause) (third clause)))
+                        printed))
+         (letters (append (style-chart-letters original printed) (when *reverse-erase-rows* '(" "))))
          (nonce (print-nonce)))
-    (when (member cursor positions :test #'equal)
+    ;; Erase leaves the cursor on a target. The controls park it at
+    ;; (24,24) during both observations and the saved image must return.
+    (when (and (not *reverse-erase-rows*) (member cursor positions :test #'equal))
       (grid-readback-fail "the cursor covers a requested style cell"))
     (check-style-chart-text original original)
     (let ((before (cursor-view-snapshot view :before-style))

@@ -593,7 +593,7 @@
   ;; A bare space cannot show whether a bold or blinking glyph would
   ;; have been drawn. Retain its character check and every other cell.
   (let* ((checked (loop for clause in clauses
-                        collect (if (and (eq :cell (first clause))
+                        collect (if (and (not *reverse-erase-rows*) (eq :cell (first clause))
                                          (equal " " (grid-cell grid (second clause) (third clause))))
                                     (clause-without-attributes clause) clause)))
          (partial (not (equal checked clauses)))
@@ -1332,10 +1332,12 @@
   (let ((specs (mapcar #'first groups))
         (unavailable '()))
     ;; The checksum branch also checks the surviving B for empty
-    ;; rendition. Preserve that assertion on the marked Kitty copy.
-    (when (and *kitty-erase-rows* (native-sgr-substitute-group-p session (first groups) env))
+    ;; rendition. Preserve that assertion on both alternate readers.
+    (when (and *reverse-erase-rows* (native-sgr-substitute-group-p session (first groups) env))
       (return-from perform-via
-        (perform-attribute-substitute session (first groups) env nil "Kitty’s formatted screen copy")))
+        (perform-attribute-substitute session (first groups) env nil
+                                      (if *style-chart-view* "the calibrated plain and reversed space controls"
+                                          "Kitty’s formatted screen copy"))))
     (dolist (group groups)
       (when (via-group-available-p group env)
         (let ((inner (copy-step-env env)))
@@ -4266,8 +4268,8 @@
                                           (selected-text-observer (subject-id subject) entry max-level probe
                                                                   environment semantic-config)))
            (*selected-text-session* (and *selected-text-observer* session))
-           (*kitty-erase-rows* (and (not initial-probe) (not *delivery-mutation*)
-                                   (selected-kitty-erase-rows entry e2e)))
+           (*reverse-erase-rows* (and (not initial-probe) (not *delivery-mutation*)
+                                   (selected-reverse-erase-rows entry e2e)))
            (*kitty-erase-read* nil)
            (*style-chart-view*
              (when (and (native-sgr-observer-p) (member (first *selected-text-observer*) '(:st :foot :rio)))
@@ -4525,7 +4527,7 @@
                                  (list :print-encoding (fifth *selected-text-observer*)))
                                (when *xterm-protection-session* '(:print-protection :xterm-412))
                                (when *xterm-spaces-read* (list :print-spaces *xterm-space-case*))
-                               (when *kitty-erase-read* (list :kitty-erase-rows *kitty-erase-rows*))
+                               (when *kitty-erase-read* (list :kitty-erase-rows *reverse-erase-rows*))
                                (when *rendition-reset-reader* (list :rendition-reset *rendition-reset-reader*))
                                (when (and *line-erase-view* (member (result-outcome (first results)) '(:pass :fail)))
                                  (list :line-width line-reader))

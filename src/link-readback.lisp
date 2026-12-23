@@ -9,7 +9,7 @@
 
 (defvar *xterm-print-view* nil)
 (defvar *native-sgr-probe* nil)
-(defvar *kitty-erase-rows* nil)
+(defvar *reverse-erase-rows* nil)
 (defvar *kitty-erase-read* nil)
 (defvar *style-chart-view* nil)
 (defvar *style-chart-clauses* nil)
@@ -1349,7 +1349,8 @@
                               (vt100-style-grid session (list row col)))
                              (*vt100-grid-proof* (vt100-grid-frame session (list row col)))
                              ((eq :acute (fifth *selected-text-observer*)) (read-accent-screen session row col))
-                             (*kitty-erase-rows* (kitty-erase-grid session (list row col)))
+                             ((and *reverse-erase-rows* (eq :kitty (first *selected-text-observer*)))
+                              (kitty-erase-grid session (list row col)))
                              ((native-sgr-observer-p) (native-sgr-dump session :read))
                              (t (native-text-dump session :read)))))
              (unless (or (grid-cursor grid) (eq :kitty (first *selected-text-observer*)))
