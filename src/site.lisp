@@ -389,6 +389,42 @@ main:has(.test-chart) { max-width: 74rem; }
   table.gaps td:nth-child(3)::before { content: \"Fails or lacks it: \"; font-weight: 600; }
 }
 
+.page-nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.page-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+.page-nav li { margin: 0; }
+.page-nav a { display: inline-block; padding: 0.5rem 0; }
+main:has(.page-nav) [id] { scroll-margin-top: 3.5rem; }
+main:has(.page-nav) details > p[id] { scroll-margin-top: 6.5rem; }
+main:has(.page-nav) h4 { font-size: 1rem; line-height: 1.35; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+main:has(.page-nav) h4:target { box-shadow: inset 0.25rem 0 var(--focus); padding-left: 0.75rem; }
+main:has(.page-nav) > p, main:has(.page-nav) details > p { max-width: 46rem; }
+.illustration { max-width: 46rem; padding: 0.75rem; border: 2px dashed var(--border); border-radius: 6px; }
+.illustration pre.screen { margin: 0; }
+.illustration .row-number { color: #9a9aa6; user-select: none; }
+.illustration .cursor { background: var(--screen-fg); }
+.illustration .one-cell { display: inline-block; width: 1ch; white-space: nowrap; }
+.exchange { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.exchange svg { flex: 1 1 18rem; max-width: 26rem; height: auto; }
+.exchange ol { flex: 1 1 14rem; margin: 0; padding-left: 1.5rem; }
+.exchange li { margin: 0.4rem 0; }
+.exchange text { fill: var(--fg); font: 12px ui-monospace, Menlo, Consolas, \"DejaVu Sans Mono\", monospace; text-anchor: middle; }
+.exchange .name { font: 600 13px system-ui, sans-serif; }
+.exchange .number { font: 600 11px system-ui, sans-serif; }
+.exchange rect, .exchange circle { fill: var(--bg); stroke: var(--muted); }
+.exchange .actor { fill: var(--surface); }
+.exchange .state { fill: var(--pass-bg); }
+.exchange .key { stroke-width: 1.5; }
+.exchange .lane { stroke: var(--border); stroke-dasharray: 4 4; }
+.exchange .arrow { stroke: var(--link); stroke-width: 2; }
+.exchange .head { fill: var(--link); }
+.yellow-on-blue { background: #0000c0; color: #ffff55; }
+@media print { .page-nav { position: static; } }
 figure { margin: 1rem 0; }
 a.thumbnail { display: inline-block; vertical-align: top; }
 a.thumbnail img, img.thumbnail { width: 15rem; max-width: 60vw; }

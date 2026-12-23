@@ -686,7 +686,7 @@
                            (list (list :heading 2 (inlines (standard-display-name catalog standard-id) " "
                                                            (list :sub (list :code standard-id))
                                                            (when compare-p
-                                                             (inlines " · " (list :link (list :compare standard-id)
+                                                             (inlines " · " (list :link (list :compare standard-id "results")
                                                                                   *compare-link-text*))))
                                        :id standard-id)
                                  (standard-closure-block catalog standard-id (length rows))
@@ -2446,7 +2446,7 @@
                         (list "gaps.md" "library/gaps.html" '("library")
                               (gaps-document catalog cards) :gaps))
                   (derived-target-documents catalog cards root)
-                  (compare-documents catalog cards compared)
+                  (compare-documents catalog cards compared :library-directory library-directory)
                   documents)
           #'string< :key #'first)))
 
@@ -4089,7 +4089,7 @@
      (append
       (list (list :heading 1 (inlines title))
             (list :paragraph
-                  (inlines (list :link (list :compare standard) "Compare totals") " · "
+                  (inlines (list :link (list :compare standard "results") "Compare totals") " · "
                            '(:link (:overview) "All targets")
                            ". Select a mark to open the exact result on that terminal."))
             (list :paragraph
@@ -4318,7 +4318,7 @@
        (list :paragraph
              (inlines (list :strong (if (zerop applicable) "No applicable tests."
                                         (format nil "~D of ~D applicable tests passed." (getf row :passed) applicable)))
-                      " " (list :link (list :compare standard) (format nil "Compare terminals on ~A" name))
+                      " " (list :link (list :compare standard "results") (format nil "Compare terminals on ~A" name))
                       " · " '(:link (:overview) "All targets")
                       (when (and card (getf card :card))
                         (inlines " · " (list :link (card-target card) "Behaviour scorecard")))))
@@ -4446,29 +4446,39 @@
                         '(:link (:overview) "overview") " · "
                         '(:link (:coverage) "test coverage"))))))))
 
-(defun compare-document (catalog cards standard-id)
-  (let ((tests (loop for row in (comparison-survey cards) when (equal standard-id (getf row :standard)) collect row))
-        (scorecards (compare-scorecard-blocks catalog cards standard-id)))
-    (make-document
-     :title (format nil "~A · Compare terminals" (comparison-target-name standard-id))
-     :blocks
-     (append
-      (list (list :heading 1 (inlines "Compare terminals · " (standard-display-name catalog standard-id))))
-      (compare-test-blocks tests)
-      (cond ((not tests) scorecards)
-            (scorecards
-             (list (list :disclosure (inlines "Behaviour scorecards for direct runs")
-                         (cons (list :paragraph
-                                     (inlines "One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets."))
-                               scorecards)))))))))
+(defun compare-document (catalog cards standard-id &key library-directory (pictures (make-hash-table :test 'equal)))
+  (multiple-value-bind (behaviours excluded) (guide-behaviours catalog cards standard-id)
+    (let* ((tests (loop for row in (comparison-survey cards) when (equal standard-id (getf row :standard)) collect row))
+           (scorecards (compare-scorecard-blocks catalog cards standard-id))
+           (name (standard-display-name catalog standard-id))
+           (guide (gethash standard-id (guide-data-guides (catalog-guide-data catalog)))))
+      (make-document
+       :title (format nil "~A · Compare terminals" (comparison-target-name standard-id))
+       :blocks
+       (append
+        (list (list :heading 1 (inlines name))
+              (guide-navigation-block guide behaviours))
+        (guide-about-blocks guide name)
+        (guide-behaviours-blocks catalog cards standard-id behaviours library-directory pictures)
+        (guide-excluded-blocks guide excluded)
+        (list (list :heading 2 (inlines "Results") :id "results"))
+        (compare-test-blocks tests)
+        (cond ((not tests) scorecards)
+              (scorecards
+               (list (list :disclosure (inlines "Behaviour scorecards for direct runs")
+                           (cons (list :paragraph
+                                       (inlines "One behaviour can require several tests. These scorecards use direct runs for this target. The totals above also include identical tests recorded on the same terminal for other targets."))
+                                 scorecards))))))))))
 
-(defun compare-documents (catalog cards compared)
-  (loop for standard-id in compared
-        collect (list (format nil "compare/~A.md" standard-id)
-                      (target-path (list :compare standard-id) :html)
-                      (list "library" "compare")
-                      (compare-document catalog cards standard-id)
-                      :library)))
+(defun compare-documents (catalog cards compared &key library-directory)
+  (let ((pictures (make-hash-table :test 'equal)))
+    (loop for standard-id in compared
+          collect (list (format nil "compare/~A.md" standard-id)
+                        (target-path (list :compare standard-id) :html)
+                        (list "library" "compare")
+                        (compare-document catalog cards standard-id :library-directory library-directory
+                                                                    :pictures pictures)
+                        :library))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))
   (render-markdown (overview-document catalog cards :repository t) '()))

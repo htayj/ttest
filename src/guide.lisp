@@ -1,0 +1,544 @@
+(in-package #:ttest)
+
+(defvar *guide-data* (make-hash-table :test #'eq :weakness :key :synchronized t))
+
+(defstruct guide-data
+  (guides (make-id-table))
+  (uses (make-id-table))
+  (illustrations (make-id-table)))
+
+(defun guide-form-p (form name)
+  (and (consp form) (symbolp (first form)) (string= name (symbol-name (first form)))))
+
+(defun check-guide-text (value file form)
+  (unless (and (stringp value) (plusp (length value)))
+    (data-fail file form "expected a nonempty string, got ~S" value)))
+
+(defun read-guides (path catalog)
+  (let ((table (make-id-table)))
+    (dolist (form (read-data-file path) table)
+      (unless (guide-form-p form "GUIDE") (data-fail path form "expected a GUIDE form"))
+      (let* ((guide (check-plist (rest form) '(:id :lede :history :problem :today :further :excluded) path form))
+             (id (getf guide :id)))
+        (require-keys guide '(:id :lede :history :problem :today :further) path form)
+        (unless (gethash id (catalog-standards catalog)) (data-fail path form "unknown standard ~S" id))
+        (when (gethash id table) (data-fail path form "a second guide for ~A" id))
+        (dolist (text (list* (getf guide :lede) (getf guide :today)
+                             (append (getf guide :history) (getf guide :problem) (reduce #'append (getf guide :further)))))
+          (check-guide-text text path form))
+        (loop for (nil url) in (getf guide :further)
+              unless (uiop:string-prefix-p "https://" url)
+                do (data-fail path form "expected an https link, got ~S" url))
+        (setf (gethash id table) guide)))))
+
+(defun check-guide-behaviour (catalog id file form)
+  (unless (gethash id (catalog-behaviours catalog))
+    (data-fail file form "unknown behaviour ~S" id)))
+
+(defun read-behaviour-uses (path catalog)
+  (let ((table (make-hash-table :test 'equal)))
+    (dolist (form (read-data-file path) table)
+      (unless (guide-form-p form "USES") (data-fail path form "expected a USES form"))
+      (loop for (suffix . more) in (cddr form)
+            for id = (concatenate 'string (second form) suffix)
+            for in = (and (consp (first more)) (second (first more)))
+            for text = (if in (second more) (first more))
+            for key = (cons id in)
+            do (check-guide-behaviour catalog id path form)
+               (when (and in (not (find-override catalog id in)))
+                 (data-fail path form "~A has no version of its own in ~A" id in))
+               (check-guide-text text path form)
+               (when (gethash key table) (data-fail path form "a second use for ~A" key))
+               (setf (gethash key table) text)))))
+
+(defun read-illustrations (path catalog)
+  (let ((table (make-id-table)))
+    (dolist (form (read-data-file path) table)
+      (unless (guide-form-p form "ILLUSTRATION") (data-fail path form "expected an ILLUSTRATION form"))
+      (let ((id (second form))
+            (illustration (check-plist (cddr form) '(:screen :exchange :caption :see) path form)))
+        (check-guide-behaviour catalog id path form)
+        (check-guide-text (getf illustration :caption) path form)
+        (unless (exactly-one-p (getf illustration :screen) (getf illustration :exchange))
+          (data-fail path form "expected either :screen or :exchange"))
+        (when (gethash id table) (data-fail path form "a second illustration for ~A" id))
+        (setf (gethash id table) illustration)))))
+
+(defun exactly-one-p (left right)
+  (if left (not right) (and right t)))
+
+(defun catalog-guide-data (catalog)
+  (multiple-value-bind (data cached) (gethash catalog *guide-data*)
+    (if cached
+        data
+        (setf (gethash catalog *guide-data*)
+              (let ((data (make-guide-data)) (root (catalog-root catalog)))
+                (flet ((file (name)
+                         (and root (probe-file (merge-pathnames (format nil "standards/~A.lisp" name) root)))))
+                  (let ((guides (file "guides")) (uses (file "uses")) (illustrations (file "illustrations")))
+                    (when guides (setf (guide-data-guides data) (read-guides guides catalog)))
+                    (when uses (setf (guide-data-uses data) (read-behaviour-uses uses catalog)))
+                    (when illustrations
+                      (setf (guide-data-illustrations data) (read-illustrations illustrations catalog)))))
+                data)))))
+
+(defun behaviour-use (catalog id in)
+  (let ((uses (guide-data-uses (catalog-guide-data catalog))))
+    (or (and in (gethash (cons id in) uses)) (gethash (cons id nil) uses))))
+
+;; Tested behaviours and where they come from.
+
+(defun guide-behaviours (catalog cards standard-id)
+  "Return the behaviours tested on some terminal, then those that apply to none."
+  (let ((applies (make-hash-table :test 'equal)) (found '()))
+    (flet ((add (resolved applicable)
+             (let ((key (cons (behaviour-id (resolved-behaviour resolved)) (resolved-overridden-in resolved))))
+               (unless (nth-value 1 (gethash key applies))
+                 (push (cons key resolved) found))
+               (when applicable (setf (gethash key applies) t))
+               (unless (nth-value 1 (gethash key applies)) (setf (gethash key applies) nil)))))
+      (dolist (row (comparison-survey cards))
+        (when (equal standard-id (getf row :standard))
+          (dolist (test (getf row :tests))
+            (add (matrix-test-entry test) (not (eq :excluded (test-section test)))))))
+      (let ((projection (nth-value 1 (standard-role catalog standard-id))))
+        (dolist (card (compare-columns cards standard-id))
+          (dolist (resolved (compare-selection catalog card projection))
+            (add resolved (not (nth-value 1 (gethash (cons (behaviour-id (resolved-behaviour resolved))
+                                                            (resolved-overridden-in resolved))
+                                                      applies))))))))
+    (loop for (key . resolved) in (nreverse found)
+          if (gethash key applies) collect resolved into tested
+          else collect resolved into excluded
+          finally (return (values tested excluded)))))
+
+(defun guide-behaviour-origin (resolved)
+  (or (resolved-overridden-in resolved)
+      (first (split-path (behaviour-id (resolved-behaviour resolved))))))
+
+(defun guide-behaviour-area (resolved)
+  (or (second (split-path (behaviour-id (resolved-behaviour resolved)))) ""))
+
+(defun guide-groups (catalog standard-id behaviours)
+  (let ((groups (make-id-table)))
+    (dolist (resolved behaviours)
+      (push resolved (gethash (guide-behaviour-origin resolved) groups)))
+    (sort (loop for origin being the hash-keys of groups using (hash-value members)
+                collect (cons origin (stable-sort (nreverse members) #'string< :key #'guide-behaviour-area)))
+          (lambda (left right)
+            (and (not (equal right standard-id))
+                 (or (equal left standard-id)
+                     (< (standard-rank catalog left) (standard-rank catalog right)))))
+          :key #'car)))
+
+(defparameter *guide-area-names*
+  '(("sgr" . "Text styles") ("winops" . "Window") ("charset" . "Character sets") ("alt-screen" . "Alternate screen")
+    ("edit" . "Inserting and deleting") ("erase" . "Erasing") ("wrap" . "Line wrapping") ("scroll" . "Scrolling")
+    ("rendering" . "Appearance") ("level" . "Operating level") ("designation" . "Choosing character sets")
+    ("invocation" . "Switching character sets") ("lines" . "Line size") ("tabs" . "Tab stops")
+    ("controls" . "Basic controls") ("parser" . "Reading commands") ("width" . "Character width")
+    ("cells" . "Linked text") ("geometry" . "Page and screen size") ("printer" . "Printing")
+    ("rectangles" . "Rectangular areas") ("checksum" . "Checksums")))
+
+(defun guide-area-name (area)
+  (or (cdr (assoc area *guide-area-names* :test #'string=))
+      (if (string= area "") "General"
+          (let ((words (substitute #\Space #\- area)))
+            (concatenate 'string (string-upcase (subseq words 0 1)) (subseq words 1))))))
+
+(defun guide-behaviour-anchor (resolved)
+  (format nil "b-~A~@[-in-~A~]" (behaviour-anchor (behaviour-id (resolved-behaviour resolved)))
+          (resolved-overridden-in resolved)))
+
+(defun guide-behaviour-target (resolved)
+  (list :behaviour (behaviour-id (resolved-behaviour resolved))
+        (and (resolved-overridden-in resolved) (override-anchor (resolved-overridden-in resolved)))))
+
+(defun guide-group-anchor (origin)
+  (concatenate 'string "from-" origin))
+
+(defun guide-index-block (members target)
+  (let ((areas (remove-duplicates (mapcar #'guide-behaviour-area members) :test #'string= :from-end t)))
+    (list :list
+          (loop for area in areas
+                collect (inlines (list :strong (guide-area-name area)) " "
+                                 (join-inlines
+                                  (loop for resolved in members
+                                        when (string= area (guide-behaviour-area resolved))
+                                          collect (list :link (funcall target resolved) (compare-row-title resolved)))
+                                  " · "))))))
+
+;; A picture of the correct result. A capture counts only when its own test
+;; passed. Everything else is drawn and labelled as an illustration.
+
+(defun guide-behaviour-override (catalog resolved)
+  (and (resolved-overridden-in resolved)
+       (find-override catalog (behaviour-id (resolved-behaviour resolved)) (resolved-overridden-in resolved))))
+
+(defun guide-tests (catalog resolved)
+  (let ((override (guide-behaviour-override catalog resolved)))
+    (or (and override (override-tests override)) (behaviour-tests (resolved-behaviour resolved))
+        (resolved-tests resolved))))
+
+(defun guide-demo-test (catalog resolved)
+  (let ((tests (guide-tests catalog resolved)))
+    (or (find :demo tests :key #'ttest-case-slug) (find-if #'demo-test-p tests) (first tests))))
+
+(defun guide-picture-test-ids (catalog resolved)
+  "The description beside a picture is written for the demo when there is one."
+  (let* ((tests (guide-tests catalog resolved))
+         (demo (find :demo tests :key #'ttest-case-slug)))
+    (mapcar #'ttest-case-id (if demo (list demo) (remove-if-not #'demo-test-p tests)))))
+
+(defun guide-needs-animation-p (catalog resolved)
+  (animated-demo-test (resolved-behaviour resolved) (guide-behaviour-override catalog resolved)))
+
+(defun guide-picture-item (items animated)
+  (find-if (lambda (item)
+             (if animated (verified-animation-p item) (member (getf item :kind) *picture-evidence-kinds*)))
+           items))
+
+;; The size keeps the page from moving under a deep link while pictures load.
+(defun picture-size (path)
+  (let ((path (and path (probe-file path))))
+    (when path
+      (with-open-file (stream path :element-type '(unsigned-byte 8))
+        (let* ((head (make-array 24 :element-type '(unsigned-byte 8) :initial-element 0))
+               (length (read-sequence head stream)))
+          (flet ((starts (&rest octets) (equalp octets (coerce (subseq head 0 (length octets)) 'list)))
+                 (number (&rest indexes) (reduce (lambda (sum index) (+ (* 256 sum) (aref head index)))
+                                                 indexes :initial-value 0)))
+            (cond ((and (= length 24) (starts 137 80 78 71 13 10 26 10))
+                   (list (number 16 17 18 19) (number 20 21 22 23)))
+                  ((and (>= length 10) (starts 71 73 70 56))
+                   (list (number 7 6) (number 9 8))))))))))
+
+(defun guide-picture-block (item target poster alt caption directory)
+  (append (list :image target alt :caption caption
+                :size (and directory
+                           (picture-size (merge-pathnames (uiop:parse-unix-namestring (getf item :path)) directory))))
+          (and (eq :gif (getf item :kind)) poster (list :poster poster))))
+
+(defun guide-capture-caption (item name &optional stand-in)
+  (inlines (if (eq :svg (getf item :kind))
+               "Drawn by ttest from the screen contents of "
+               "Captured on ")
+           (list :strong name)
+           (and stand-in ", standing in for the original system")
+           ". This terminal passed the test."))
+
+(defun guide-exemplar-picture (catalog resolved library-directory alt)
+  (let* ((behaviour (resolved-behaviour resolved))
+         (id (behaviour-id behaviour))
+         (in (resolved-overridden-in resolved))
+         (spec (getf (plain-fields behaviour (guide-behaviour-override catalog resolved)) :exemplar))
+         (provenance (and library-directory (not (getf spec :gap))
+                          (read-exemplar-provenance library-directory id in)))
+         (item (and (eq :pass (getf provenance :outcome))
+                    (equal (exemplar-system-id spec) (exemplar-system-id provenance))
+                    (guide-picture-item (getf provenance :evidence) (guide-needs-animation-p catalog resolved)))))
+    (when item
+      (guide-picture-block item (list :exemplar id in (getf item :path))
+                           (and (getf item :poster) (list :exemplar id in (getf item :poster)))
+                           alt
+                           (guide-capture-caption item (subject-plain-name catalog (exemplar-system-id provenance))
+                                                  (exemplar-stand-in spec))
+                           (merge-pathnames (uiop:parse-unix-namestring (exemplar-subdirectory id in))
+                                            library-directory)))))
+
+(defun guide-scored-runs (cards id)
+  (loop for card in cards
+        for row = (cdr (assoc id (getf card :rows) :test #'equal))
+        when row collect row))
+
+(defun guide-passing-pictures (catalog cards resolved)
+  (let ((id (behaviour-id (resolved-behaviour resolved)))
+        (animated (guide-needs-animation-p catalog resolved))
+        (shown (guide-picture-test-ids catalog resolved)))
+    (loop for (scored . entry) in (behaviour-run-rows id (guide-scored-runs cards id))
+          for run = (getf scored :run)
+          when (and (eq :pass (counted-entry-outcome entry))
+                    (not (eq :common-term-engine (run-backend run)))
+                    (equal (resolved-overridden-in resolved) (getf entry :overridden-in)))
+            append (loop for result in (getf entry :results)
+                         for items = (and (eq :pass (result-outcome result))
+                                          (member (result-test-id result) shown :test #'string=)
+                                          (loop for (nil . item) in (evidence-items (list result))
+                                                unless (glyph-hidden-frame-p result item) collect item))
+                         for item = (guide-picture-item items animated)
+                         when item
+                           collect (list (run-subject run) item
+                                         (getf (or (case-source entry result) scored) :directory))))))
+
+(defparameter *guide-capture-order* '("xterm" "kitty" "foot" "wezterm" "ghostty" "alacritty"))
+
+(defun guide-capture-rank (picture)
+  (destructuring-bind (subject item directory) picture
+    (declare (ignore directory))
+    (+ (if (eq :svg (getf item :kind)) 100 0)
+       (or (position subject *guide-capture-order* :test #'string=) (length *guide-capture-order*)))))
+
+(defun guide-terminal-picture (catalog cards resolved alt library-directory)
+  (let ((picture (first (sort (guide-passing-pictures catalog cards resolved)
+                              (lambda (left right)
+                                (let ((a (guide-capture-rank left)) (b (guide-capture-rank right)))
+                                  (if (= a b) (string< (first left) (first right)) (< a b))))))))
+    (when picture
+      (destructuring-bind (subject item directory) picture
+        (guide-picture-block item (evidence-target directory item)
+                             (and (getf item :poster) (list :evidence directory (getf item :poster)))
+                             alt
+                             (guide-capture-caption item (subject-plain-name catalog subject))
+                             (and library-directory directory
+                                  (merge-pathnames (uiop:parse-unix-namestring directory)
+                                                   (uiop:pathname-parent-directory-pathname library-directory))))))))
+
+(defun guide-key-name (key)
+  (let ((name (symbol-name key)))
+    (cond ((uiop:string-prefix-p "KP-" name) (format nil "keypad ~A" (string-capitalize (subseq name 3))))
+          ((uiop:string-prefix-p "DIGIT-" name) (subseq name 6))
+          (t (string-capitalize (substitute #\Space #\- name))))))
+
+(defun guide-chord-name (key mods)
+  (format nil "~{~A + ~}~A"
+          (mapcar (lambda (mod) (if (eq mod :control) "Ctrl" (string-capitalize (substitute #\Space #\- (symbol-name mod)))))
+                  mods)
+          (guide-key-name key)))
+
+(defun guide-place-text (place)
+  (if (eq :pixel (first place))
+      (format nil "pixel ~D, ~D" (second place) (third place))
+      (position-text (second place) (third place))))
+
+;; An exchange row holds who acts, the bytes sent and a description. Either
+;; of the last two can be missing.
+(defun guide-person-row (action)
+  (destructuring-bind (kind &optional subject &rest options) action
+    (ecase kind
+      (:press
+       (destructuring-bind (&key mods event locks) options
+         (let ((chord (guide-chord-name subject mods)))
+           (list (case event
+                   (:tap "Person presses and releases")
+                   ((:hold-on :hold-off) "Person holds down")
+                   (:repeat "Person keeps holding")
+                   (:release "Person releases")
+                   (t "Person presses"))
+                 nil
+                 (format nil "~A~@[ with ~{~A~^ and ~} on~]" chord (mapcar #'guide-key-name locks))))))
+      (:mouse
+       (destructuring-bind (&key button at &allow-other-keys) options
+         (list (case subject (:down "Person presses") (:up "Person releases") (:move "Person moves the pointer")
+                 (:click "Person clicks")
+                 (t "Person uses the mouse"))
+               nil
+               (format nil "~:[~;to ~]~@[~(~A~) mouse button at ~]~A" (eq subject :move) button (guide-place-text at)))))
+      (:paste (list "Person pastes" nil (quoted-text subject)))
+      (:focus (list "Person switches" nil (if (eq subject :out) "to another window" "back to this window")))
+      (:resize (list "Person resizes" nil (format nil "the window to ~D rows by ~D columns" subject (first options)))))))
+
+(defun guide-sequence-text (form)
+  (case (first form)
+    (:csi (format nil "ESC [ ~@[~A ~]~A" (and (plusp (length (second form))) (spaced-characters (second form)))
+                  (third form)))
+    (:esc (format nil "ESC ~A" (spaced-characters
+                                (format nil "~{~A~}" (loop for part in (rest form) until (keywordp part) collect part)))))
+    (:dcs (format nil "ESC P ~A ESC \\" (second form)))
+    (:osc (format nil "ESC ] ~A ESC \\" (second form)))
+    (:apc (format nil "ESC _ ~A ESC \\" (second form)))
+    (t (sequence-text form))))
+
+(defun guide-shown-command-p (form)
+  (not (or (member (first form) '(:text :repeat :decscl))
+           (and (eq :csi (first form)) (member (third form) '(#\H #\J))))))
+
+(defun separate-reports (row)
+  (let* ((bytes (second row)) (found (and bytes (search " + ESC" bytes))))
+    (if found
+        (cons (list (first row) (subseq bytes 0 found) nil)
+              (separate-reports (list (first row) (subseq bytes (+ found 3)) (third row))))
+        (list row))))
+
+(defun guide-input-row (expectation repeats)
+  (let ((expectation (case (first expectation)
+                       (:kitty-tap (or (resolve-kitty-tap expectation t nil) expectation))
+                       (:escape-hold (escape-hold-expectation (second expectation) repeats))
+                       (t expectation))))
+    (when (eq :one-of (first expectation)) (setf expectation (second expectation)))
+    (case (first expectation)
+      (:bytes (if (rest expectation)
+                  (list "Terminal sends"
+                        (escaped-input-octets (coerce (rest expectation) '(vector (unsigned-byte 8)))) nil)
+                  (list "Terminal sends" nil "nothing")))
+      (:utf8 (list "Terminal sends" (second expectation) nil))
+      (:reports (list "Terminal sends" (format nil "~{~A~^, then ~}" (mapcar #'human-pattern (rest expectation))) nil))
+      (t (list "Terminal sends" nil (inline-text (input-expectation-inlines expectation)))))))
+
+(defun guide-step-rows (step &optional (repeats 0))
+  (case (first step)
+    (:send (loop for form in (rest step)
+                 when (guide-shown-command-p form) collect (list "Program sends" (guide-sequence-text form) nil)))
+    (:input (let ((held (find :hold-on (rest step) :key (lambda (action) (and (eq :press (first action))
+                                                                              (getf (cddr action) :event))))))
+              (mapcan (lambda (action) (guide-step-rows action (if held 1 0))) (rest step))))
+    ((:press :mouse :paste :focus :resize) (list (guide-person-row step)))
+    (:expect-input (separate-reports (guide-input-row (second step) repeats)))
+    (:expect-reply (list (list "Terminal answers" (human-pattern (second step)) nil)))
+    (:expect-no-reply (list (list "Terminal answers" nil "nothing")))
+    ((:expect-cursor :expect-grid :expect-mode :expect-status :expect-cursor-report)
+     (list (list "Expected" nil
+                 (inline-text (expectation-inlines
+                               (cons (intern (subseq (symbol-name (first step)) (length "EXPECT-")) :keyword)
+                                     (rest step)))))))))
+
+(defparameter *guide-exchange-limit* 8)
+
+(defun exchange-setup-p (row next)
+  (or (member (second row) '("ESC [ ? 2 5 l" "ESC [ ? 2 5 h") :test #'equal)
+      (and (equal "ESC [ = 0 u" (second row)) next (uiop:string-prefix-p "ESC [ = " (or (second next) "")))))
+
+(defun tidy-exchange (rows)
+  "Leave out preparation and put presses that follow each other in one step."
+  (let ((kept (or (loop for (row next) on rows unless (exchange-setup-p row next) collect row) rows))
+        (merged '()))
+    (dolist (row kept)
+      (let ((last (first merged)))
+        (cond ((not (equal (first last) (first row))) (push (copy-list row) merged))
+              ((equal (rest last) (rest row)))
+              ((uiop:string-prefix-p "Person" (first row))
+               (setf (third last) (format nil "~A, then ~A" (third last) (third row))))
+              (t (push (copy-list row) merged)))))
+    (let ((outcome (position "Program sends" merged :key #'first :test-not #'equal)))
+      (if (and outcome (some (lambda (row) (not (uiop:string-prefix-p "P" (first row)))) merged))
+          (setf merged (nthcdr outcome merged))
+          (push (list "Result" nil "The result described above") merged)))
+    (nreverse merged)))
+
+(defun shorten-exchange (rows)
+  (let ((hidden (- (length rows) *guide-exchange-limit*)))
+    (if (> hidden 1)
+        (let ((half (floor *guide-exchange-limit* 2)))
+          (append (subseq rows 0 half)
+                  (list (list "Then" nil (format nil "~D more step~:P, left out here" hidden)))
+                  (last rows half)))
+        rows)))
+
+(defun guide-authored-row (row)
+  (if (stringp row)
+      row
+      (flet ((part (part)
+               (cond ((stringp part) part)
+                     ((integerp part) (list :span '(:class "row-number") (format nil "~2D  " part)))
+                     (t (list :span (list :class (string-downcase (symbol-name (first part)))) (second part))))))
+        (mapcar #'part row))))
+
+(defun guide-authored-illustration (illustration)
+  (let ((caption (inlines '(:strong "Illustration.") " " (getf illustration :caption))))
+    (if (getf illustration :screen)
+        (list :screen (mapcar #'guide-authored-row (getf illustration :screen)) caption)
+        (list :exchange (getf illustration :exchange) caption))))
+
+(defun guide-test-illustration (catalog resolved)
+  (let* ((test (guide-demo-test catalog resolved))
+         (rows (and test (mapcan #'guide-step-rows (append (ttest-case-setup test) (ttest-case-steps test))))))
+    (when rows
+      (list :exchange (shorten-exchange (tidy-exchange rows))
+            (inlines '(:strong "Illustration.")
+                     " Drawn from the test. ESC stands for the escape byte, and spaces separate the bytes for reading.")))))
+
+(defun guide-picture (catalog cards resolved library-directory)
+  "Return the picture and the text describing the correct result."
+  (let* ((title (compare-row-title resolved))
+         (see (resolved-you-should-see resolved))
+         (alt (format nil "Correct result for “~A”" title))
+         (capture (or (guide-exemplar-picture catalog resolved library-directory alt)
+                      (guide-terminal-picture catalog cards resolved alt library-directory)))
+         (illustration (and (not capture)
+                            (gethash (behaviour-id (resolved-behaviour resolved))
+                                     (guide-data-illustrations (catalog-guide-data catalog))))))
+    (cond (capture (values capture see))
+          (illustration (values (guide-authored-illustration illustration) (or (getf illustration :see) see)))
+          (t (let ((drawn (guide-test-illustration catalog resolved)))
+               (values drawn (unless (find "Terminal sends" (second drawn) :key #'first :test #'equal) see)))))))
+
+(defun guide-behaviour-blocks (catalog cards resolved library-directory pictures)
+  (let* ((id (behaviour-id (resolved-behaviour resolved)))
+         (in (resolved-overridden-in resolved))
+         (use (behaviour-use catalog id in)))
+    (destructuring-bind (picture see)
+        (or (gethash (cons id in) pictures)
+            (setf (gethash (cons id in) pictures)
+                  (multiple-value-list (guide-picture catalog cards resolved library-directory))))
+      (append
+       (list (list :heading 4 (inlines (list :link (guide-behaviour-target resolved) (compare-row-title resolved)))
+                   :id (guide-behaviour-anchor resolved)))
+       (when (resolved-explain resolved) (list (list :paragraph (inlines (resolved-explain resolved)))))
+       (when use (list (list :paragraph (inlines '(:strong "Why programs use it.") " " use))))
+       (when see (list (list :paragraph (inlines '(:strong "Correct result.") " " see))))
+       (when picture (list picture))))))
+
+(defun guide-group-blocks (catalog cards standard-id group library-directory pictures)
+  (destructuring-bind (origin . members) group
+    (let* ((own (equal origin standard-id))
+           (name (standard-display-name catalog origin))
+           (anchor (guide-group-anchor origin))
+           (details (loop for resolved in members
+                          append (guide-behaviour-blocks catalog cards resolved library-directory pictures)))
+           (index (guide-index-block members (lambda (resolved)
+                                               (concatenate 'string "#" (guide-behaviour-anchor resolved))))))
+      (if own
+          (list* (list :heading 3 (inlines (format nil "Defined by ~A" name)) :id anchor) index details)
+          (list (list :disclosure (inlines (format nil "From ~A · ~D behaviour~:P" name (length members)))
+                      (list* (list :paragraph
+                                   (inlines "These behaviours come from " (list :strong name)
+                                            " and are part of this target too.")
+                                   :id anchor)
+                             index details)))))))
+
+(defun guide-about-blocks (guide name)
+  (when guide
+    (flet ((paragraphs (texts) (mapcar (lambda (text) (list :paragraph (inlines text))) texts)))
+      (append
+       (list (list :heading 2 (inlines "About " name) :id "about"))
+       (paragraphs (list (getf guide :lede)))
+       (list (list :heading 3 (inlines "History")))
+       (paragraphs (getf guide :history))
+       (list (list :heading 3 (inlines "The problem it solves")))
+       (paragraphs (getf guide :problem))
+       (list (list :heading 3 (inlines "Where it is used today")))
+       (paragraphs (list (getf guide :today)))
+       (list (list :heading 3 (inlines "Further reading"))
+             (list :list (loop for (title url) in (getf guide :further)
+                               collect (inlines (list :link url title)))))))))
+
+(defun guide-behaviours-blocks (catalog cards standard-id behaviours library-directory pictures)
+  (when behaviours
+    (let ((groups (guide-groups catalog standard-id behaviours)))
+      (append
+       (list (list :heading 2 (inlines "What is tested") :id "behaviours")
+             (list :paragraph
+                   (inlines (format nil "The tests cover ~D behaviour~:P. Each entry explains the behaviour, why programs use it and what a correct result looks like. Pictures labelled as captures come from a terminal that passed the test. Those labelled as illustrations were drawn to show the expected result and are not test evidence."
+                                    (length behaviours)))))
+       (when (rest groups)
+         (list (list :list
+                     (loop for (origin . members) in groups
+                           collect (inlines (list :link (format nil "#~A" (guide-group-anchor origin))
+                                                  (standard-display-name catalog origin))
+                                            (format nil " · ~D behaviour~:P" (length members)))))))
+       (loop for group in groups
+             append (guide-group-blocks catalog cards standard-id group library-directory pictures))))))
+
+(defun guide-excluded-blocks (guide excluded)
+  (when excluded
+    (list (list :heading 3 (inlines "Inherited but not tested here") :id "not-tested")
+          (list :paragraph
+                (inlines (format nil "~D more behaviour~:P belong~:*~[~;s~:;~] to this target but appl~:*~[~;ies~:;y~] to none of the configurations compared below. The totals leave ~:*~[~;it~:;them~] out."
+                                 (length excluded))
+                         (when (getf guide :excluded) (inlines " " (getf guide :excluded)))))
+          (guide-index-block excluded #'guide-behaviour-target))))
+
+(defun guide-navigation-block (guide behaviours)
+  (list :navigation "On this page"
+        (append (when guide (list '(:link "#about" "About")))
+                (when behaviours (list '(:link "#behaviours" "What is tested")))
+                (list '(:link "#results" "Results")))))

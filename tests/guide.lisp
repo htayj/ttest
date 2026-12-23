@@ -1,0 +1,173 @@
+(in-package #:ttest/tests)
+
+(define-test "guide")
+
+(defun guide-fixture-data (catalog)
+  (setf (gethash catalog t::*guide-data*)
+        (let ((data (t::make-guide-data)))
+          (setf (gethash "dec-vt102" (t::guide-data-guides data))
+                '(:id "dec-vt102" :lede "Fixture lede." :history ("Fixture history.") :problem ("Fixture problem.")
+                  :today "Fixture today." :further (("Fixture manual" "https://example.org/manual"))
+                  :excluded "Fixture reason.")
+                (gethash (cons "ecma-48/cursor/cup" nil) (t::guide-data-uses data)) "Fixture use.")
+          data)))
+
+(defun guide-positions (text &rest needles)
+  (mapcar (lambda (needle) (search needle text)) needles))
+
+(defun guide-prose-problems (text)
+  (loop for (needle name) in '(("; " "semicolon") (": " "colon") (", not " "contrast"))
+        when (search needle text) collect name))
+
+(define-test guide-data-covers-every-comparison
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (data (t::catalog-guide-data catalog)))
+    (dolist (target (loop for (nil . ids) in t::*comparison-sections* append ids))
+      (true (gethash target (t::guide-data-guides data)) "~A has an introduction" target)
+      (dolist (resolved (t::effective-behaviours catalog target))
+        (let ((id (t::behaviour-id (t::resolved-behaviour resolved))))
+          (true (t::behaviour-use catalog id (t::resolved-overridden-in resolved)) "~A says why programs use it" id))))
+    (loop for guide being the hash-values of (t::guide-data-guides data) using (hash-key id)
+          do (dolist (text (list* (getf guide :lede) (getf guide :today)
+                                  (append (getf guide :history) (getf guide :problem))))
+               (is equal nil (guide-prose-problems text) "~A: ~A" id text)))
+    (loop for text being the hash-values of (t::guide-data-uses data) using (hash-key key)
+          do (is equal nil (guide-prose-problems text) "~A" key))))
+
+(define-test guide-key-illustrations-match-their-tests
+  :parent "guide"
+  (let ((catalog (t::load-catalog)))
+    (dolist (slug '("functional-key-codes" "keypad-distinct-identity" "legacy-cursor-key-mode"
+                    "legacy-functional-editing-keys" "legacy-functional-f1-f12" "lock-modifier-bits"))
+      (let* ((id (format nil "kitty-keyboard-protocol/keyboard/~A" slug))
+             (resolved (resolved-entry catalog "kitty-keyboard-protocol" id))
+             (block (t::guide-test-illustration catalog resolved))
+             (reference (loop for step in (t::ttest-case-steps (t::guide-demo-test catalog resolved))
+                              append (loop for form in (rest step)
+                                           when (and (consp form) (eq :text (first form))
+                                                     (search "Kitty reference bytes: " (second form)))
+                                             collect (subseq (second form) (length "Kitty reference bytes: ")))))
+             (sent (second (find "Terminal sends" (second block) :key #'first :test #'equal))))
+        (is eq :exchange (first block))
+        (true (find-if (lambda (row) (uiop:string-prefix-p "Person presses" (first row))) (second block)) "~A" id)
+        (is string= (remove #\Space (first reference))
+            (remove #\Space sent) "~A" id)))))
+
+(define-test guide-page-order-and-links
+  :parent "guide"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog)))
+      (site-fixture root catalog)
+      (guide-fixture-data catalog)
+      (let* ((cards (t::current-scorecards catalog root))
+             (t::*site-root* root)
+             (t::*site-files* (make-hash-table :test 'equal))
+             (t::*site-media-names* (make-hash-table :test 'equal))
+             (location '("library" "compare"))
+             (document (t::compare-document catalog cards "dec-vt102"
+                                            :library-directory (merge-pathnames "library/" root)))
+             (page (t::site-page document location "abc1234" :current :library))
+             (markdown (t::render-markdown document location))
+             (order (guide-positions page "<h1>" "class=\"page-nav\"" "id=\"about\"" "Fixture history."
+                                     "Fixture problem." "id=\"behaviours\"" "id=\"results\"" "<table")))
+        (true (every #'identity order) "~S" order)
+        (is equal (sort (copy-list order) #'<) order)
+        (true (search "<details><summary>From ECMA-48" page))
+        (true (search "id=\"b-ecma-48-cursor-cup\"" page))
+        (true (search "Fixture use." page))
+        (true (search "href=\"https://example.org/manual\"" page))
+        (true (search "src=\"../ecma-48/cursor/cup/exemplar.png\"" page))
+        (true (search "![Correct result for “Fixture cursor jump”](../ecma-48/cursor/cup/exemplar.png)" markdown))
+        (true (search "](../ecma-48/cursor/cup/README.md)" markdown))
+        (loop for start = (search "href=\"#" page) then (search "href=\"#" page :start2 (1+ start))
+              while start
+              do (let ((anchor (subseq page (+ start 7) (position #\" page :start (+ start 7)))))
+                   (is = 1 (site-count-substrings (format nil "id=\"~A\"" anchor) page) "~A" anchor)))
+        (loop for start = (search "<img " page) then (search "<img " page :start2 (1+ start))
+              while start
+              do (true (search "loading=\"lazy\"" page :start2 start :end2 (position #\> page :start start))))))))
+
+(define-test guide-uses-only-captures-that-passed
+  :parent "guide"
+  (with-results-directory (root)
+    (let ((catalog (report-catalog)))
+      (site-fixture root catalog)
+      (guide-fixture-data catalog)
+      (let* ((cards (t::current-scorecards catalog root))
+             (library (merge-pathnames "library/" root))
+             (resolved (resolved-entry catalog "dec-vt102" "ecma-48/cursor/cup"))
+             (exemplar (merge-pathnames "ecma-48/cursor/cup/exemplar.lisp" library)))
+        (flet ((picture () (t::guide-picture catalog cards resolved library)))
+          (is equal '(:exemplar "ecma-48/cursor/cup" nil "exemplar.png") (second (picture)))
+          (t::write-data-forms '((t::exemplar :behaviour "ecma-48/cursor/cup" :system :xterm-102 :run "r"
+                                  :test "ecma-48/cursor/cup#demo" :outcome :fail
+                                  :evidence ((:kind :png :path "exemplar.png"))))
+                               exemplar)
+          (false (equal :exemplar (first (second (picture)))) "a failed exemplar is not shown as correct")
+          (delete-file exemplar)
+          (let ((drawn (t::guide-test-illustration catalog resolved)))
+            (is eq :exchange (first drawn))
+            (is equal '(:strong "Illustration.") (first (third drawn)))))))))
+
+(define-test guide-separates-behaviours-that-apply-nowhere
+  :parent "guide"
+  (let* ((catalog (t::load-catalog))
+         (entries (t::effective-behaviours catalog "telnet-nvt"))
+         (inherited (remove "telnet-nvt" entries :key #'t::guide-behaviour-origin :test #'equal))
+         (tests (loop for entry in entries
+                      append (loop for case in (t::resolved-tests entry)
+                                   collect (t::matrix-test (t::ttest-case-id case) "g" entry
+                                                           (if (member entry inherited) :inapplicable :missing)
+                                                           nil nil))))
+         (unused (count :inapplicable tests :key #'t::matrix-test-state))
+         (used (- (length tests) unused))
+         (row (list :subject "plink-telnet" :standard "telnet-nvt" :tests tests :selected (length tests)
+                    :inapplicable unused :executed used :passed used :shared 0 :unobserved 0 :prerequisite 0
+                    :missing 0 :error 0 :not-applicable 0 :failed 0 :unsupported 0 :unobservable 0 :refused 0 :visual 0))
+         (cards (list (list :run (t::make-run :id "r" :subject "plink-telnet" :standard-id "telnet-nvt")
+                            :matrix-survey (list row)))))
+    (true inherited)
+    (multiple-value-bind (tested excluded) (t::guide-behaviours catalog cards "telnet-nvt")
+      (is = (length inherited) (length excluded))
+      (is = (- (length entries) (length inherited)) (length tested)))
+    (let ((page (t::render-html-body (t::compare-document catalog cards "telnet-nvt") '("library" "compare"))))
+      (true (search "id=\"not-tested\"" page))
+      (true (search "carry the connection" page))
+      (is < (search "id=\"results\"" page) (search "id=\"not-tested\"" page)))))
+
+(define-test guide-animations-load-lazily
+  :parent "guide"
+  (let ((html (t::render-html-block '(:image "a.gif" "blink" :poster "a.png" :size (640 384)) #'identity)))
+    (is = 3 (site-count-substrings "loading=\"lazy\"" html))
+    (is = 3 (site-count-substrings "width=\"640\" height=\"384\"" html))))
+
+(define-test guide-draws-every-behaviour-without-a-capture
+  :parent "guide"
+  (let* ((catalog (t::load-catalog)) (seen (make-hash-table :test 'equal))
+         (authored (t::guide-data-illustrations (t::catalog-guide-data catalog))))
+    (dolist (target (loop for (nil . ids) in t::*comparison-sections* append ids))
+      (dolist (resolved (t::effective-behaviours catalog target))
+        (let ((id (t::behaviour-id (t::resolved-behaviour resolved))))
+          (unless (gethash id seen)
+            (setf (gethash id seen) t)
+            (let* ((block (if (gethash id authored)
+                              (t::guide-authored-illustration (gethash id authored))
+                              (t::guide-test-illustration catalog resolved)))
+                   (html (and block (t::render-html-block block #'identity))))
+              (true block "~A can be drawn" id)
+              (when (eq :exchange (first block))
+                (true (search "<svg " html) "~A" id)
+                (false (svg-ratio-p html) "~A" id)))))))
+    (let* ((resolved (resolved-entry catalog "kitty-keyboard-protocol" "kitty-keyboard-protocol/keyboard/repeat-event"))
+           (rows (second (t::guide-test-illustration catalog resolved))))
+      (is equal '("ESC [ 2 7 u" "ESC [ 2 7 ; 1 : 2 u" "ESC [ 2 7 ; 1 : 3 u")
+          (loop for row in rows when (equal "Terminal sends" (first row)) collect (second row)))
+      (true (find "Person holds down" rows :key #'first :test #'equal)))))
+
+(defun svg-ratio-p (html)
+  (loop for name in '(" x=\"" " y=\"" " x1=\"" " x2=\"" " y1=\"" " y2=\"" " cx=\"" " cy=\"" "viewBox=\"")
+        thereis (loop for start = (search name html) then (search name html :start2 (1+ start))
+                      while start
+                      thereis (let ((value (+ start (length name))))
+                                (find #\/ html :start value :end (position #\" html :start value))))))

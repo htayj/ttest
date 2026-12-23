@@ -208,6 +208,12 @@
                                      (markdown-link-title (rest arguments)))
                              (write-string text stream)))))))))))
 
+(defun inline-text (content)
+  (format nil "~{~A~}" (loop for node in (ensure-inlines content)
+                             collect (if (stringp node) node
+                                         (inline-text (remove-if-not (lambda (part) (or (stringp part) (inline-node-p part)))
+                                                                     (if (eq :span (first node)) (cddr node) (rest node))))))))
+
 (defun code-fence (text)
   (if (search "```" text) "````" "```"))
 
@@ -253,8 +259,8 @@
                          do (terpri stream) (start-table)
                        do (write-string (markdown-table-row row resolver) stream)))))))
         (:image
-         (destructuring-bind (target alt &key caption poster) arguments
-           (declare (ignore poster))
+         (destructuring-bind (target alt &key caption poster size) arguments
+           (declare (ignore poster size))
            (format nil "![~A](~A)~%~@[~%*~A*~%~]"
                    (markdown-text alt) (funcall resolver target)
                    (and caption (text caption)))))
@@ -276,6 +282,20 @@
          (destructuring-bind (summary blocks) arguments
            (format nil "<details><summary>~A</summary>~%~%~{~A~^~%~}~%</details>~%"
                    (text summary) (mapcar (lambda (child) (render-markdown-block child resolver)) blocks))))
+        (:navigation
+         (destructuring-bind (label links) arguments
+           (declare (ignore label))
+           (format nil "~A~%" (text (join-inlines links " · ")))))
+        (:screen
+         (destructuring-bind (rows caption) arguments
+           (let ((body (format nil "~{~A~^~%~}" (mapcar #'inline-text rows))))
+             (format nil "~A~%~A~A~%~%~A~%" (code-fence body) (fresh-line-text body) (code-fence body) (text caption)))))
+        (:exchange
+         (destructuring-bind (rows caption) arguments
+           (format nil "~:{~D. **~A** ~A~%~}~%~A~%"
+                   (loop for row in rows for number from 1
+                         collect (list number (first row) (text (exchange-row-inlines row))))
+                   (text caption))))
         (:code-block
          (let* ((body (first arguments))
                 (fence (code-fence body)))
@@ -366,6 +386,80 @@
         (format stream "<tr>~A</tr>~%" (cells "td" row row-headers)))
       (format stream "</tbody></table></div>~%"))))
 
+(defun wrap-words (text width lines)
+  "Break TEXT into at most LINES lines of WIDTH characters."
+  (let ((rows '()) (row ""))
+    (dolist (word (loop for word in (uiop:split-string text :separator '(#\Space))
+                        append (loop for start from 0 below (max 1 (length word)) by width
+                                     collect (subseq word start (min (length word) (+ start width))))))
+      (cond ((string= row "") (setf row word))
+            ((<= (+ (length row) 1 (length word)) width) (setf row (format nil "~A ~A" row word)))
+            (t (push row rows) (setf row word))))
+    (setf rows (nreverse (cons row rows)))
+    (if (> (length rows) lines)
+        (append (subseq rows 0 (1- lines))
+                (list (let ((last (nth (1- lines) rows)))
+                        (concatenate 'string (subseq last 0 (min (length last) (1- width))) "…"))))
+        rows)))
+
+(defun exchange-route (who)
+  "The lanes an arrow joins. Lane 0 is the person, 1 the terminal and 2 the program."
+  (flet ((starts (prefix) (uiop:string-prefix-p prefix who)))
+    (cond ((or (starts "Person") (starts "Client receives")) (values 0 1))
+          ((or (starts "Program") (starts "Server sends")) (values 2 1))
+          ((starts "Server reads") (values 2 2))
+          ((or (starts "Terminal") (starts "Client")) (values 1 2))
+          (t (values 1 1)))))
+
+(defun exchange-svg (rows)
+  (let* ((routes (mapcar (lambda (row) (multiple-value-list (exchange-route (first row)))) rows))
+         (network (some (lambda (row) (or (search "Client" (first row)) (search "Server" (first row)))) rows))
+         (person (find 0 routes :key #'first))
+         (width 400)
+         (lanes (if person '(45 200 355) '(nil 70 330)))
+         (y 44)
+         (body (make-string-output-stream)))
+    (loop for row in rows
+          for number from 1
+          for (from to) in routes
+          for x1 = (nth from lanes)
+          for x2 = (nth to lanes)
+          for state = (= from to)
+          for lines = (wrap-words (or (second row) (third row) "") (cond (state 46) (person 18) (t 30)) 4)
+          for box = (+ 14 (* 7.3 (reduce #'max lines :key #'length)))
+          for middle = (if state
+                           (max (+ 2 (/ box 2)) (min x1 (- width 2 (/ box 2))))
+                           (/ (+ x1 x2) 2))
+          for top = y
+          do (incf y (* 15 (length lines)))
+             (when (or state (= from 0))
+               (format body "<rect class=\"~:[key~;state~]\" x=\"~,1F\" y=\"~D\" width=\"~,1F\" height=\"~D\" rx=\"5\"/>"
+                       state (- middle (/ box 2)) (- top 2) box (+ 8 (* 15 (length lines)))))
+             (loop for line in lines for offset from 1
+                   do (format body "<text x=\"~,1F\" y=\"~D\">~A</text>" middle (- (+ top (* 15 offset)) 2) (html-escape line)))
+             (unless state
+               (incf y 14)
+               (let ((tip (if (< x1 x2) (- x2 2) (+ x2 2))) (back (if (< x1 x2) (- x2 11) (+ x2 11))))
+                 (format body "<line class=\"arrow\" x1=\"~D\" y1=\"~D\" x2=\"~D\" y2=\"~D\"/><path class=\"head\" d=\"M~D ~D L~D ~D L~D ~D Z\"/>"
+                         x1 y back y tip y back (- y 5) back (+ y 5))
+                 (format body "<circle cx=\"~D\" cy=\"~D\" r=\"9\"/><text class=\"number\" x=\"~D\" y=\"~D\">~D</text>"
+                         x1 y x1 (+ y 4) number)))
+             (incf y (if state 24 26)))
+    (with-output-to-string (stream)
+      (format stream "<svg viewBox=\"0 0 ~D ~D\" role=\"img\" aria-label=\"Diagram of the numbered steps that follow\">" width y)
+      (loop for x in lanes
+            for name in (if network '("Person" "Client" "Server") '("Person" "Terminal" "Program"))
+            when x
+              do (format stream "<line class=\"lane\" x1=\"~D\" y1=\"28\" x2=\"~D\" y2=\"~D\"/><rect class=\"actor\" x=\"~D\" y=\"2\" width=\"84\" height=\"26\" rx=\"5\"/><text class=\"name\" x=\"~D\" y=\"19\">~A</text>"
+                         x x y (- x 42) x name))
+      (write-string (get-output-stream-string body) stream)
+      (write-string "</svg>" stream))))
+
+(defun exchange-row-inlines (row)
+  (destructuring-bind (who bytes meaning) row
+    (declare (ignore who))
+    (inlines (and bytes (list :code bytes)) (and bytes meaning ". ") meaning)))
+
 (defun render-html-block (block resolver)
   (destructuring-bind (kind &rest arguments) block
     (flet ((text (content) (render-html-inlines content resolver)))
@@ -390,14 +484,16 @@
            (declare (ignore repeat-header))
            (render-html-table header rows align resolver :class class :row-headers row-headers)))
         (:image
-         (destructuring-bind (target alt &key caption poster) arguments
-           (let ((source (html-escape (funcall resolver target))))
+         (destructuring-bind (target alt &key caption poster size) arguments
+           (let ((source (html-escape (funcall resolver target)))
+                 (size (format nil "~@[ width=\"~D\"~]~@[ height=\"~D\"~]" (first size) (second size))))
              (if poster
-                 (format nil "<figure><style>.motion-play{display:none}@media print,(prefers-reduced-motion:reduce){.motion{display:none}.motion-poster{display:block!important}}@media not print and (prefers-reduced-motion:reduce){.motion-play{display:block}}</style><img class=\"motion\" src=\"~A\" alt=\"~A\" loading=\"lazy\"><img class=\"motion-poster\" style=\"display:none\" src=\"~A\" alt=\"Animation poster\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\" loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
-                         source (html-escape alt) (html-escape (funcall resolver poster)) source (html-escape alt)
+                 (format nil "<figure><style>.motion-play{display:none}@media print,(prefers-reduced-motion:reduce){.motion{display:none}.motion-poster{display:block!important}}@media not print and (prefers-reduced-motion:reduce){.motion-play{display:block}}</style><img class=\"motion\" src=\"~A\" alt=\"~A\"~A loading=\"lazy\"><img class=\"motion-poster\" style=\"display:none\" src=\"~A\" alt=\"Animation poster\"~A loading=\"lazy\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
+                         source (html-escape alt) size (html-escape (funcall resolver poster)) size
+                         source (html-escape alt) size
                          (and caption (text caption)))
-                 (format nil "<figure><img src=\"~A\" alt=\"~A\" loading=\"lazy\">~@[<figcaption>~A</figcaption>~]</figure>~%"
-                         source (html-escape alt) (and caption (text caption)))))))
+                 (format nil "<figure><img src=\"~A\" alt=\"~A\"~A loading=\"lazy\">~@[<figcaption>~A</figcaption>~]</figure>~%"
+                         source (html-escape alt) size (and caption (text caption)))))))
         (:video
          (destructuring-bind (target label) arguments
            (format nil "<figure><video controls preload=\"metadata\" src=\"~A\" aria-label=\"~A\"></video><figcaption>~A</figcaption></figure>~%"
@@ -416,6 +512,20 @@
          (destructuring-bind (summary blocks) arguments
            (format nil "<details><summary>~A</summary>~%~{~A~}</details>~%"
                    (text summary) (mapcar (lambda (child) (render-html-block child resolver)) blocks))))
+        (:navigation
+         (destructuring-bind (label links) arguments
+           (format nil "<nav class=\"page-nav\" aria-label=\"~A\"><ul>~{<li>~A</li>~}</ul></nav>~%"
+                   (html-escape label) (mapcar #'text links))))
+        (:screen
+         (destructuring-bind (rows caption) arguments
+           (format nil "<figure class=\"illustration\"><pre class=\"screen\" tabindex=\"0\">~{~A~%~}</pre><figcaption>~A</figcaption></figure>~%"
+                   (mapcar #'text rows) (text caption))))
+        (:exchange
+         (destructuring-bind (rows caption) arguments
+           (format nil "<figure class=\"illustration\"><div class=\"exchange\">~A<ol>~:{<li><strong>~A</strong> ~A</li>~}</ol></div><figcaption>~A</figcaption></figure>~%"
+                   (exchange-svg rows)
+                   (loop for row in rows collect (list (html-escape (first row)) (text (exchange-row-inlines row))))
+                   (text caption))))
         (:code-block
          (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))
 

@@ -306,7 +306,7 @@
           (true (search "href=\"../../cards/xterm-102/dec-vt102.html#ecma-48-cursor-cup\"" page))
           (true (search "<a href=\"../ecma-48/cursor/cup/index.html\">" page))
           (is = 1 (site-count-substrings "href=\"library/compare/dec-vt102.html\"" index))
-          (is = 1 (site-count-substrings "href=\"compare/dec-vt102.html\"" library))
+          (is = 1 (site-count-substrings "href=\"compare/dec-vt102.html#results\"" library))
           (true (search "<h2 id=\"dec-vt102\">" library))
           (true (search ".compare thead th { position: sticky;" css))
           (true (search ".compare .col-label { display: inline-block; writing-mode: vertical-rl;" css))
