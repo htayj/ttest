@@ -160,7 +160,7 @@
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
                        "animation" "capture" "window" "released" "selection" "target" "stimulus" "delivery" "fixture"
-                       "challenge" "frames" "shortcut_child"))
+                       "challenge" "frames" "shortcut_child" "wayland_hold"))
   (maphash
    (lambda (key value)
      (cond
@@ -185,6 +185,21 @@
         (unless (and (stringp value) (= 32 (length value)) (every (lambda (c) (digit-char-p c 16)) value))
           (control-fail "Invalid fence challenge observation")))
        ((equal key "frames") (control-json-integer value 1 64))
+       ((equal key "wayland_hold")
+        (control-json-keys value '("keyboard" "repeat_info" "press" "release" "modifiers" "elapsed_ms" "active")
+                           '("timer_fd" "samples"))
+        (unless (and (eq t (gethash "focus" object)) (gethash "window" object)
+                     (not (or (gethash "stimulus" object) (gethash "delivery" object) (gethash "fixture" object))))
+          (control-fail "Ambiguous Wayland hold"))
+        (flet ((numbers (row size)
+                 (map nil (lambda (n) (control-json-integer n 0 #xffffffff)) (control-json-array row size))))
+          (control-json-integer (gethash "keyboard" value) 1 #xffffffff)
+          (control-json-integer (gethash "elapsed_ms" value) 700 1100)
+          (numbers (gethash "repeat_info" value) 2)
+          (dolist (name '("press" "release" "modifiers" "active")) (numbers (gethash name value) 4))
+          (when (or (nth-value 1 (gethash "samples" value)) (nth-value 1 (gethash "timer_fd" value)))
+            (control-json-integer (gethash "timer_fd" value) 3 #x7fffffff)
+            (map nil (lambda (sample) (numbers sample 6)) (control-json-array (gethash "samples" value) 4)))))
        ((equal key "shortcut_child")
         ;; A helper can echo a fresh nonce. Kitty's own control shell
         ;; identifies the original and new panes on the same private tab.
@@ -659,7 +674,7 @@
                                                        :focused-after-tap :refocused)) 'null))
                   ((keywordp value) (control-enum-name value))
                   ((and (listp value) (member key '(:action :observed :animation :capture :window
-                                                   :stimulus :delivery :fixture :shortcut-child)))
+                                                   :stimulus :delivery :fixture :shortcut-child :wayland-hold)))
                    (control-plist-json value))
                   ((listp value) (map 'vector (lambda (item) (if (listp item) (map 'vector (lambda (v) (if (null v) 'null v)) item) item)) value)) (t value))))
     object))

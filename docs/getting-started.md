@@ -209,7 +209,11 @@ The comparison names the key and its terminfo capability when the controller and
 
 Foot uses a virtual keyboard and pointer inside the private headless compositor. An independent receiver checks the key sequence, modifier and lock states, layout switch and pointer events. The check establishes the input route. It cannot establish passive delivery of each key to Foot. On X11 the controller also verifies delivery at the receiving client.
 
-Foot generates repeated keys inside the client. The controller cannot independently count those repeats from a Wayland key press and release, so the Escape hold checks remain unavailable there. The pinned keyboard maps also lack a normal reverse playback key. Sending Rewind would exercise a different protocol code.
+Foot generates repeated keys inside the client. For the two Escape hold cases on the pinned Linux build, a private Sway session supplies a 250 ms delay. The controller holds Escape for 725 ms and checks the client’s Wayland trace for one unmodified press and one release. At zero repeats per second, Foot leaves the timer disarmed. At one per second, the controller checks the same timer in `/proc/PID/fdinfo` before the hold, on both sides of the first expiration and after release. The remaining time must advance by one interval after accounting for elapsed time, with no pending tick. Release must disarm the timer before the second expiration.
+
+Foot 1.28.0 reads that counter in `wayland.c` (`fdm_repeat`) and calls `input_repeat` once per expiration. The controller derives the expected count from the timer independently of the terminal bytes. Only the event fields and timer readings enter the result. A missing release, ambiguous timer or late sample leaves the action unconfirmed. Other Foot keyboard cases keep repeat disabled.
+
+The pinned keyboard maps lack a normal reverse playback key. Sending Rewind would exercise a different protocol code.
 
 A silent startup probe for one setting does not establish how a terminal answers requests for other settings. A direct mode, status or presentation report test can still send its own request on a session with cursor and reply support. Level limits and control-string restrictions still apply. The pinned builds of Alacritty, st and rxvt-unicode identify as level 1 but can consume a complete device control string. Uncapped E2E runs on those builds can send a direct status request. Tests with a choice of routes keep using the calibrated routes.
 
@@ -397,7 +401,7 @@ scripts/dev-env -- python3 -IB scripts/e2e-dispatch.py --runners 1 -- \
 
 The test holds Escape in a private headless Sway session. Before Foot encodes a key, a counter records how many repeats it processes for the requested hold. A separate program in the terminal reads the bytes from its raw PTY without access to the counter. After Foot exits, the runner’s normal Escape hold check compares the recorded bytes with the count for Kitty keyboard flags 1 and 3. A control with flags 0 checks plain Escape bytes. It also checks that an unarmed counter stays silent and that a malformed request closes the channel.
 
-The counter is off by default. It accepts only a single unmodified Escape hold per request and returns only the count over a private socket. The diagnostic prints the trial counts, writes a log under `$scratch/diagnostic` and never creates a conformance recording. The stock Foot matrix still reports the missing independent repeat count.
+The counter is off by default. It accepts only a single unmodified Escape hold per request and returns only the count over a private socket. The diagnostic prints the trial counts, writes a log under `$scratch/diagnostic` and never creates a conformance recording. The matrix uses the stock terminal and the passive timing checks described above.
 
 ## 7. Exit status
 

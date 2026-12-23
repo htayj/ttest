@@ -13,13 +13,13 @@
       (control-fail "Foot requires a safe unique window class"))
     (concatenate 'string "ttest-" name)))
 
-(defun foot-e2e-semantic-config ()
+(defun foot-e2e-semantic-config (&optional escape-hold)
   (list :adapter :foot :revision 1 :app-id :app-id :font "DejaVu Sans Mono"
         :font-faces '("Book" "Bold" "Oblique" "Bold Oblique") :font-size 12 :dpi 96
         :font-features '("liga=0" "clig=0") :scale 1 :geometry '(24 80)
         :pad '(0 0) :resize-by-cells t :decorations nil :cursor-blink nil
         :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
-        :keyboard-layout "us" :repeat nil :paste :shift-insert-primary
+        :keyboard-layout "us" :repeat (when escape-hold '(:rates (0 1) :delay-ms 250)) :paste :shift-insert-primary
         :renderer :pixman :mouse :virtual-pointer))
 
 (defun foot-e2e-build-policy (context)
@@ -54,8 +54,12 @@
                                             :terminal-package (e2e-program-pin "foot")
                                             :display '(:server :sway :backend :headless :screen (1920 1200) :scale 1 :xwayland nil)
                                             :environment '(:scope :owned :operator-display nil :operator-bus nil))
-                       :input-policy '(:paste :shift-insert-primary :repeat nil :holds nil :keyboard :virtual-keyboard
-                                       :fixtures (:hyper-meta :second-group :extended-keys) :pointer :virtual-pointer :layout :us)
+                       :input-policy (let ((hold (e2e-context-value context :escape-hold)))
+                                       (list :paste :shift-insert-primary
+                                             :repeat (when hold '(:rates (0 1) :delay-ms 250 :observer :timerfd))
+                                             :holds (when hold '(:escape :duration-ms 725 :observer :wl-keyboard))
+                                             :keyboard :virtual-keyboard :fixtures '(:hyper-meta :second-group :extended-keys)
+                                             :pointer :virtual-pointer :layout :us))
                        :printer-policy '(:enabled nil) :printer-helper nil
                        :helper-pins (mapcar #'e2e-program-pin
                                            '("sway" "swaymsg" "wl-copy" "wl-paste" "grim" "magick" "python3"
@@ -99,11 +103,13 @@
             (control-fail "Foot visible text helper path unavailable"))
           (format stream "pipe-visible=[~A -IB \"~A\"] Control+Shift+F35~%"
                   (getf pin :file) helper))))
-    (setf (e2e-context-value context :foot-semantic-config) (foot-e2e-semantic-config)
+    (setf (e2e-context-value context :foot-semantic-config) (foot-e2e-semantic-config (e2e-context-value context :escape-hold))
           (e2e-context-value context :measure-geometry) #'foot-e2e-measure-geometry)
     (list :argv (append (list "foot" (format nil "--config=~A" config)
                              (format nil "--app-id=~A" (foot-e2e-app-id context))) runner-argv)
-          :env (e2e-wayland-environment context) :config-files (list config)
+          :env (append (e2e-wayland-environment context)
+                       (when (e2e-context-value context :escape-hold) '(("WAYLAND_DEBUG" . "client"))))
+          :config-files (list config)
           :discovery (list :app-id (foot-e2e-app-id context) :pid-required t)
           :capabilities (e2e-ready-capabilities context))))
 
@@ -209,6 +215,138 @@
 (defun foot-e2e-type (context key mods &optional locks (fixture (e2e-context-value context :foot-fixture)))
   (let ((reply (e2e-wayland-seat-request context (foot-e2e-key-gesture key mods locks fixture))))
     (unless (equal "ok" reply) (control-fail "Invalid Wayland keyboard reply: ~S" reply))))
+
+;; The private Wayland client trace is used only for this single-key
+;; fixture. Retain the event fields in the receipt, never the trace.
+(defun foot-keyboard-trace (path)
+  (let ((prefix "{Default Queue} wl_keyboard#"))
+    (loop for line in (e2e-x11-lines (uiop:read-file-string path :external-format :latin-1))
+          for offset = (search prefix line)
+          when offset collect (subseq line (+ offset (length prefix))))))
+
+(defun foot-keyboard-hold (before after)
+  ;; Bind exactly one down/up pair to the same focused, unmodified
+  ;; keyboard and its last repeat_info. Sway need not resend an unchanged
+  ;; rate between two holds.
+  (let ((keyboard nil) (entered nil) (mods nil) (repeat nil) (keys nil))
+    (flet ((reject () (return-from foot-keyboard-hold nil)))
+      (unless (and before (<= (length before) (length after))
+                   (equal before (subseq after 0 (length before)))) (reject))
+      (loop for line in after for i from 0 for current = (>= i (length before))
+            for dot = (position #\. line) for open = (position #\( line)
+            do (unless (and dot open (< 0 dot open) (char= #\) (char line (1- (length line))))) (reject))
+               (let* ((id (parse-integer line :end dot))
+                      (name (subseq line (1+ dot) open))
+                      (args (subseq line (1+ open) (1- (length line)))))
+                 (unless (eql id (or keyboard (setf keyboard id))) (reject))
+                 (flet ((numbers () (map 'vector #'parse-integer (uiop:split-string args :separator ","))))
+                   (cond ((equal name "keymap") (when current (reject)))
+                         ;; The receiver and the focus sink each take focus
+                         ;; during admission. Only a later clean enter counts.
+                         ((equal name "leave")
+                          (when current (reject))
+                          (setf entered nil mods nil))
+                         ((equal name "enter")
+                          (when (or current entered (not (uiop:string-suffix-p args "array[0]"))) (reject))
+                          (setf entered t))
+                         ((equal name "modifiers")
+                          (let ((state (numbers)))
+                            (unless (hold-numbers-p state 5) (reject))
+                            (setf mods (subseq state 1))
+                            (when (and current (not (equalp #(0 0 0 0) mods))) (reject))))
+                         ((equal name "repeat_info")
+                          (when keys (reject))
+                          (setf repeat (numbers)))
+                         ((equal name "key")
+                          (unless (and entered (equalp #(0 0 0 0) mods) repeat) (reject))
+                          (when current (push (numbers) keys)))
+                         (t (reject))))))
+      (when (= 2 (length keys))
+        (list :keyboard keyboard :repeat-info repeat :modifiers mods :press (second keys) :release (first keys))))))
+
+(defun foot-timer-state (lines)
+  ;; Linux /proc/PID/fdinfo/FD. Reading these fields does not consume
+  ;; timerfd expirations or change the client's file position.
+  (flet ((field (name)
+           (let ((line (find-if (lambda (line) (uiop:string-prefix-p name line)) lines)))
+             (when line (subseq line (length name))))))
+    (flet ((duration (name)
+             (let* ((pair (string-trim '(#\Space #\Tab) (field name)))
+                    (comma (position #\, pair)))
+               (unless (and comma (uiop:string-prefix-p "(" pair) (uiop:string-suffix-p pair ")"))
+                 (control-fail "Invalid timer duration"))
+               (+ (* 1000000000 (parse-integer pair :start 1 :end comma))
+                  (parse-integer pair :start (1+ comma) :end (1- (length pair)))))))
+      (when (field "it_interval:")
+        (vector (parse-integer (field "clockid:")) (parse-integer (field "ticks:"))
+                (parse-integer (field "settime flags:") :radix 16)
+                (duration "it_value:") (duration "it_interval:"))))))
+
+(defun foot-timers (pid)
+  (loop for path in (directory (format nil "/proc/~D/fdinfo/*" pid))
+        for lines = (handler-case (uiop:read-file-lines path)
+                      (file-error (condition) (when (probe-file path) (error condition))))
+        for timer = (foot-timer-state lines)
+        when timer collect (cons (parse-integer (file-namestring path)) timer)))
+
+(defun foot-repeat-observation (rate times snapshots)
+  (let* ((active (map 'vector (lambda (snapshot)
+                                (loop for (fd . timer) in snapshot when (eql 1000000000 (aref timer 4))
+                                        collect fd))
+                      snapshots))
+         (counts (map 'vector #'length active))
+         (fd (first (aref active 1))))
+    (cond ((and (zerop rate) (every #'identity snapshots) (equalp counts #(0 0 0 0)))
+           (list :active counts))
+          ((and (= rate 1) (equalp counts #(0 1 1 0)) (eql fd (first (aref active 2)))
+                (every (lambda (snapshot) (assoc fd snapshot)) snapshots))
+           (list :active counts :timer-fd fd
+                 :samples (map 'vector (lambda (ms snapshot)
+                                         (concatenate 'vector (vector ms) (cdr (assoc fd snapshot))))
+                               times snapshots))))))
+
+(defun foot-e2e-observe-hold (context action)
+  (let* ((rate (ecase (getf action :event) (:hold-on 1) (:hold-off 0)))
+         (pin (getf (e2e-policy-value context :render-policy nil) :terminal-package))
+         (window (e2e-context-value context :window))
+         (pid (e2e-context-value context :pid))
+         (owner (e2e-process-identity pid))
+         (log (merge-pathnames "stderr.log" (e2e-context-value context :work-directory)))
+         (times (make-array 4 :initial-element 0)) (snapshots (make-array 4))
+         (start nil) (elapsed nil))
+    (labels ((focused ()
+               (let ((node (foot-e2e-find-node context)))
+                 (and (e2e-process-live-p owner) (eql pid (getf window :pid))
+                      (eql (getf window :id) (gethash "id" node)) (gethash "focused" node) (gethash "visible" node)
+                      (equal (getf window :global) (e2e-wayland-rectangle (gethash "rect" node))))))
+             (ms () (round (* 1000 (- (get-internal-real-time) start)) internal-time-units-per-second))
+             (sample (index)
+               (setf (aref snapshots index) (foot-timers pid) (aref times index) (ms)))
+             (unproved ()
+               (return-from foot-e2e-observe-hold
+                 '(:status :unavailable :observed nil :reason "No independent Foot Escape hold measurement"))))
+      ;; The meaning of a timer read is specific to this stock build.
+      (unless (and (focused) (eql (getf owner :parent) (e2e-context-value context :supervisor-pid))
+                   (equal (second *foot-text-pin*) (getf pin :store))
+                   (equal (getf pin :file) (namestring (truename (format nil "/proc/~D/exe" pid)))))
+        (unproved))
+      (unwind-protect
+           (progn
+             (e2e-wayland-sway context (format nil "input * repeat_rate ~D" rate))
+             (let ((before (foot-keyboard-trace log)))
+               (setf (aref snapshots 0) (foot-timers pid) start (get-internal-real-time))
+               (e2e-wayland-hold-escape context (lambda () (sleep 0.075) (sample 1) (sleep 0.35) (sample 2)))
+               (setf elapsed (ms))
+               (sleep 0.04)
+               (sample 3)
+               (let* ((keys (foot-keyboard-hold before (foot-keyboard-trace log)))
+                      (timer (foot-repeat-observation rate times snapshots))
+                      (observed (list :focus t :window (list :id (getf window :id) :pid pid)
+                                      :wayland-hold (append keys (list :elapsed-ms elapsed) timer))))
+                 (unless (and (focused) keys timer (eql rate (wayland-escape-hold-count action observed)))
+                   (unproved))
+                 (list :status :ok :observed observed))))
+        (when (plusp rate) (e2e-wayland-sway context "input * repeat_rate 0"))))))
 
 (defun foot-e2e-note-shortcut (context action)
   (let ((key (getf action :key)) (mods (getf action :mods)))
@@ -379,6 +517,12 @@
     (:press
      (unless (and context (e2e-context-value context :wayland-seat-process))
        (return-from e2e-action '(:status :unavailable :observed nil :reason "No owned Wayland keyboard")))
+     (when (and (member (getf action :event) '(:hold-on :hold-off))
+                (eq :escape (getf action :key)) (null (getf action :mods)) (null (getf action :locks))
+                (not (e2e-context-value context :foot-fixture))
+                (e2e-context-value context :escape-hold)
+                (getf (e2e-ready-capabilities context) :escape-hold))
+       (return-from e2e-action (foot-e2e-observe-hold context action)))
      (let ((reason (e2e-press-problem adapter action)))
        (when reason
          (return-from e2e-action (list :status :unavailable :observed nil :reason reason))))

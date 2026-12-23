@@ -56,15 +56,23 @@
 (defun e2e-adapter-route (adapter)
   (getf (find-e2e-adapter adapter) :route :pty-child))
 
+(defun e2e-foot-hold-plan-p (plan)
+  ;; Foot repeats in the client. Enable the timer observer only on the
+  ;; two dedicated, unmodified Escape cases in their own compositor.
+  (let ((id (getf plan :id)) (keys (getf plan :key-stimuli)))
+    (cond ((equal id "kitty-keyboard-protocol/keyboard/repeat-event#scored")
+           (equal keys '((:escape nil nil :hold-off) (:escape nil nil :hold-on))))
+          ((equal id "kitty-keyboard-protocol/keyboard/repeat-event#demo")
+           (equal keys '((:escape nil nil :hold-on)))))))
+
 (defun e2e-escape-hold-p (adapter plan)
-  ;; Only the X11 VT controller measures server repeats and release at
-  ;; the receiving client. Common-Term selects presses only. The VT100
-  ;; simulator uses its own timed keyboard interface.
   (let ((spec (gethash adapter *e2e-adapters*)))
     (and (getf plan :escape-hold)
-         (eq :x11 (getf spec :display)) (eq :pty-child (getf spec :route))
+         (eq :pty-child (getf spec :route))
          (eq :vt (getf spec :admission-policy))
-         (not (member adapter '(:common-term :vt100))))))
+         (case (getf spec :display)
+           (:x11 (not (member adapter '(:common-term :vt100))))
+           (:wayland (and (eq adapter :foot) (e2e-foot-hold-plan-p plan)))))))
 
 (defun find-e2e-adapter (name)
   (or (gethash name *e2e-adapters*) (control-fail "Unknown E2E adapter ~S" name)))

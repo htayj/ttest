@@ -64,7 +64,11 @@
                   (cons "WLR_LIBINPUT_NO_DEVICES" "1")
                   (cons "TTEST_E2E_WAYLAND_HARNESS" "1")))
       (with-open-file (stream config :direction :output :if-exists :error)
-        (format stream "output HEADLESS-1 mode 1920x1200@60Hz~%output HEADLESS-1 scale 1~%default_border none~%default_floating_border none~%focus_follows_mouse no~%input * xkb_layout us~%input * repeat_delay 0~%seat seat0 hide_cursor 0~%font pango:DejaVu Sans Mono 12~%xwayland disable~%for_window [app_id=\"^ttest-.*\"] floating enable~%"))
+        (format stream "output HEADLESS-1 mode 1920x1200@60Hz~%output HEADLESS-1 scale 1~%default_border none~%default_floating_border none~%focus_follows_mouse no~%input * xkb_layout us~%")
+        (if (e2e-context-value context :escape-hold)
+            (format stream "input * repeat_delay 250~%input * repeat_rate 0~%")
+            (format stream "input * repeat_delay 0~%"))
+        (format stream "seat seat0 hide_cursor 0~%font pango:DejaVu Sans Mono 12~%xwayland disable~%for_window [app_id=\"^ttest-.*\"] floating enable~%"))
       (handler-case
           (let ((process (e2e-launch-owned-program
                           (e2e-wayland-command context
@@ -137,7 +141,7 @@
            process)
       (unless ready (e2e-wayland-stop-seat context)))))
 
-(defun e2e-wayland-seat-request (context args &optional (deadline (deadline-after 5)))
+(defun e2e-wayland-seat-request (context args &optional (deadline (deadline-after 5)) observe)
   (when (e2e-context-value context :wayland-seat-failure)
     (control-fail "Wayland seat helper failed: ~A" (e2e-context-value context :wayland-seat-failure)))
   (let* ((process (or (e2e-context-value context :wayland-seat-process)
@@ -152,6 +156,7 @@
                (unless (plusp remaining) (control-fail "Wayland seat helper deadline expired"))
                (format input "~{~A~^ ~}~%" args)
                (finish-output input)
+               (when observe (funcall observe))
                (let ((reply (or (read-line (uiop:process-info-output process) nil nil)
                                 (control-fail "Wayland seat helper exited: ~S" args))))
                  (when (uiop:string-prefix-p "err " reply)
@@ -286,12 +291,27 @@
                         collect mask)
                 '("0 0 0 0" "4 0 0 0" "0 0 2 0" "0 0 16 0" "4 0 0 1" "160 0 0 0" "0 0 0 0")))))
 
+(defun e2e-wayland-hold-escape (context &optional observe)
+  (unless (and (e2e-context-value context :escape-hold)
+               (equal "ok" (e2e-wayland-seat-request context '("hold-escape" 725) (deadline-after 3) observe)))
+    (control-fail "No isolated Escape hold")))
+
+(defun e2e-wayland-hold-probe-p (text)
+  ;; The preceding key probe ended with a focused, unmodified keyboard.
+  (let ((events nil))
+    (dolist (line (e2e-x11-lines text))
+      (cond ((uiop:string-prefix-p "key " line) (push line events))
+            ((or (uiop:string-prefix-p "focus " line)
+                 (and (uiop:string-prefix-p "mods " line) (not (equal "mods 0 0 0 0" line))))
+             (return-from e2e-wayland-hold-probe-p nil))))
+    (equal (reverse events) '("key Escape 1" "key Escape 0"))))
+
 (defun e2e-wayland-calibrate-input (context)
   (let* ((work (e2e-context-value context :work-directory))
          (name (concatenate 'string (foot-e2e-app-id context) "-receiver"))
          (log (merge-pathnames "logs/wayland-receiver.log" work))
          (receiver (make-e2e-context :work-directory (merge-pathnames "receiver/" work)))
-         (process nil) (clipboard nil) (pointer-proof nil))
+         (process nil) (clipboard nil) (pointer-proof nil) (hold-proof nil))
     (unwind-protect
          (progn
            (ensure-directories-exist (merge-pathnames "receiver/identity" work))
@@ -316,6 +336,19 @@
               (lambda () (search (format nil "key Up 0~%") (uiop:read-file-string log))))
              (unless (e2e-wayland-key-probe-p (uiop:read-file-string log))
                (control-fail "Independent Wayland receiver observed wrong keys or modifier states"))
+             (when (e2e-context-value context :escape-hold)
+               (let ((offset (length (uiop:read-file-string log))) (start (get-internal-real-time)))
+                 (e2e-wayland-hold-escape context)
+                 (let* ((elapsed (round (* 1000 (- (get-internal-real-time) start)) internal-time-units-per-second))
+                        (events (e2e-calibration-wait
+                                 (lambda ()
+                                   (let ((text (subseq (uiop:read-file-string log) offset)))
+                                     (and (search (format nil "key Escape 0~%") text) text))))))
+                   (unless (and (<= 700 elapsed 1100) (e2e-wayland-hold-probe-p events))
+                     (control-fail "Independent Wayland receiver did not confirm one Escape hold"))
+                   (setf hold-proof (list :receiver name :pid (e2e-context-value receiver :pid)
+                                          :events events :elapsed-ms elapsed :helper (e2e-wayland-seat-pin context)
+                                          :observer (e2e-program-pin "ttest-e2e-wayland-receiver"))))))
              (e2e-wayland-sway context (format nil "[con_id=~D] resize set width 128 px height 96 px" (gethash "id" node)))
              (e2e-calibration-wait
               (lambda ()
@@ -378,6 +411,7 @@
               (list :key (list :receiver name :pid (e2e-context-value receiver :pid)
                                :events (uiop:read-file-string log) :helper (e2e-program-pin "ttest-e2e-wayland-seat")
                                :observer (e2e-program-pin "ttest-e2e-wayland-receiver"))
+                    :escape-hold hold-proof
                     :paste-primary '(:owner :wl-copy :receiver :wl-paste :selection :primary
                                      :exact "independent-WAYLAND-clipboard")
                     :mouse pointer-proof

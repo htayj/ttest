@@ -1,14 +1,8 @@
 { pkgs }:
 let
   terminal = pkgs.callPackage ./foot.nix { };
-  seat = (pkgs.callPackage ../e2e-wayland-seat.nix { }).overrideAttrs (old: {
+  seat = (pkgs.callPackage ../e2e-wayland-seat.nix { }).overrideAttrs (_: {
     pname = "ttest-foot-escape-seat";
-    buildPhase = ''
-      cp "$src" e2e-wayland-seat.c
-      chmod u+w e2e-wayland-seat.c
-      patch --fuzz=0 -p1 < ${./seat-hold-escape.patch}
-      src="$PWD/e2e-wayland-seat.c"
-    '' + old.buildPhase;
     installPhase = ''
       install -Dm755 ttest-e2e-wayland-seat "$out/bin/ttest-foot-escape-seat"
     '';
